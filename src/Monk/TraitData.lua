@@ -5,24 +5,28 @@ local MONK_ASPECTS = {
 	{
 		name = "StaffMonkAspect",
 		mesh = "Monk_MagicStaff_Mesh",
+		icon = "MonkIcon_MagicStaff",
 		setup = "SetupMonkAspect",
 		statLine = "MonkAspectStatDisplay1",
 	},
 	{
 		name = "StaffMonkTomeAspect",
 		mesh = "Monk_Tome_Mesh",
+		icon = "MonkIcon_Tome",
 		setup = "SetupMonkTomeAspect",
 		statLine = "MonkTomeAspectStatDisplay1",
 	},
 	{
 		name = "StaffMonkChimesAspect",
 		mesh = "Monk_Chimes_Mesh",
+		icon = "MonkIcon_Chimes",
 		setup = "SetupMonkChimesAspect",
 		statLine = "MonkChimesAspectStatDisplay1",
 	},
 	{
 		name = "StaffMonkMaceAspect",
 		mesh = "Monk_Mace_Mesh",
+		icon = "MonkIcon_Mace",
 		setup = "SetupMonkMaceAspect",
 		statLine = "MonkMaceAspectStatDisplay1",
 	},
@@ -37,7 +41,7 @@ for _, spec in ipairs(MONK_ASPECTS) do
 		Slot = "Aspect",
 		HideInHUD = true,
 		HideInRunHistory = true,
-		Icon = "Hammer_Staff_40",
+		Icon = spec.icon,
 		RequiredWeapon = "WeaponStaffSwing",
 		WeaponKitGrannyModel = spec.mesh,
 		ReplacementGrannyModels = {

@@ -123,6 +123,7 @@ local ASPECT_TO_PREFIX = {
 local function load_monk_packages()
 	game.LoadPackages({
 		Names = {
+			"JarlUlsfark-SWORNConstructs_MonkWeapons",
 			"Monk_Base_Albedo",
 			"Monk_MagicStaff_Albedo",
 			"Monk_Tome_Albedo",
@@ -174,6 +175,11 @@ function game.EndMonkAspect()
 end
 
 modutil.mod.Path.Wrap("OpenWeaponUpgradeScreen", function(base, args)
+	load_monk_packages()
+	return base(args)
+end)
+
+modutil.mod.Path.Wrap("OpenWeaponShopScreen", function(base, args)
 	load_monk_packages()
 	return base(args)
 end)

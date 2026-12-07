@@ -52,6 +52,23 @@ local MONK_ANIM_SETS = {
 	},
 }
 
+local guiBoonsFile = rom.path.combine(rom.paths.Content(), "Game", "Animations", "GUI_Boons_VFX.sjson")
+sjson.hook(guiBoonsFile, function(data)
+	local icons = {
+		{ Name = "MonkIcon_MagicStaff", FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkWeaponIcons\\T_MagicStaffIcon_Base" },
+		{ Name = "MonkIcon_Tome", FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkWeaponIcons\\T_TomeIcon_Base" },
+		{ Name = "MonkIcon_Chimes", FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkWeaponIcons\\T_ChimesIcon_Base" },
+		{ Name = "MonkIcon_Mace", FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkWeaponIcons\\T_MaceIcon_Base" },
+	}
+	for _, icon in ipairs(icons) do
+		table.insert(data.Animations, {
+			Name = icon.Name,
+			InheritFrom = "BoonIcon",
+			FilePath = icon.FilePath,
+		})
+	end
+end)
+
 local staffAnimFile = rom.path.combine(rom.paths.Content(), "Game", "Animations", "Model", "Hero_Melinoe_Staff_Animation.sjson")
 sjson.hook(staffAnimFile, function(data)
 	for _, set in ipairs(MONK_ANIM_SETS) do

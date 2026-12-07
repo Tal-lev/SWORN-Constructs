@@ -1,4 +1,4 @@
----@meta SwornStuff-MonkSkelly
+---@meta JarlUlsfark-SWORNConstructs
 local public = {}
 
 -- document whatever you made publicly available to other plugins here
