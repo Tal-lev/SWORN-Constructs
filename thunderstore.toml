@@ -1,0 +1,53 @@
+[config]
+schemaVersion = "0.0.1"
+
+
+[package]
+namespace = "SwornStuff"
+name = "MonkSkelly"
+versionNumber = "0.0.1"
+description = "Adds SwornStuff Monk assets and converts Skelly's model, texture, and idle animation to the Monk."
+websiteUrl = "https://github.com/SwornStuff/MonkSkelly"
+containsNsfwContent = false
+
+[package.dependencies]
+Hell2Modding-Hell2Modding = "1.0.112"
+LuaENVY-ENVY = "1.2.0"
+SGG_Modding-Chalk = "2.1.2"
+SGG_Modding-ReLoad = "1.0.3"
+SGG_Modding-SJSON = "1.0.2"
+SGG_Modding-ModUtil = "4.0.1"
+
+# # Uncomment the section to add any soft dependecies.
+# # Learn more about them here https://sgg-modding.github.io/Hades2ModWiki/docs/creating-mods/first-mod-guide/mod-template#packagerom_soft_deps
+# [package.rom_soft_deps]
+# AuthorName-ModName = "0.0.0"
+
+[build]
+icon = "./icon.png"
+readme = "./README.md"
+outdir = "./build"
+
+[[build.copy]]
+source = "./CHANGELOG.md"
+target = "./CHANGELOG.md"
+
+[[build.copy]]
+source = "./LICENSE"
+target = "./LICENSE"
+
+[[build.copy]]
+source = "./src"
+target = "./plugins"
+
+[[build.copy]]
+source = "./data"
+target = "./plugins_data"
+
+[publish]
+repository = "https://thunderstore.io"
+communities = [ "hades-ii", ]
+
+# Does this mod contain a significant amount of code, or assets created by Generative AI? Then please add the "ai-generated" tag to disclose this fact to the category list below
+[publish.categories]
+hades-ii = [ "mods", ]
