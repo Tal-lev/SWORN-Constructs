@@ -43,6 +43,10 @@ local function on_ready()
 	if config.enabled == false then return end
 	mod = modutil.mod.Mod.Register(_PLUGIN.guid)
 
+	import 'Monk/text.lua'
+	import 'Monk/Animations.lua'
+	import 'Monk/TraitData.lua'
+	import 'WeaponShop.lua'
 	import 'ready.lua'
 end
 
