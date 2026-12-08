@@ -4,10 +4,16 @@ A Hades II mod that adds aspects from SWORN into Hades 2.
 
 ## Features
 
-- 1 Playable character, each with 4 unique weapons.
-  - Monk - Mace, Magic Staff, Tome, Chimes 
+- 4 Playable character, each with 4 unique weapons.
+  - Vigilante - Sword, Bow, Bo Staff, Chakrams
+  - Monk - Mace, Magic Staff, Tome, Chimes
+  - Rook - Hammer, Hand Cannon,
+  - Specter - 
 - Enemies
-  - Wirral Forest Minor enemies.
+  - Wirral  Minor enemies.
+  - Cornwall Minor enemies.
+  - DeepHarbor Minor enemies.
+  - Camelot Minor enemies.
 
 ## Install
 
