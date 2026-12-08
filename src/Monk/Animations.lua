@@ -898,3 +898,22 @@ sjson.hook(staffAnimFile, function(data)
 		})
 	end
 end)
+
+local weaponAnimFile = rom.path.combine(rom.paths.Content(), "Game", "Animations", "Model", "Weapon_Animation.sjson")
+sjson.hook(weaponAnimFile, function(data)
+	for _, set in ipairs(MONK_ANIM_SETS) do
+		table.insert(data.Animations, {
+			Name = set.prefix .. "_KitModel",
+			GrannyModel = set.mesh,
+		})
+	end
+	for _, anim in ipairs(data.Animations) do
+		if anim.Name == "WeaponStaffFloatingIdle" then
+			anim.ExtraGrannyAnimations = anim.ExtraGrannyAnimations or {}
+			for _, set in ipairs(MONK_ANIM_SETS) do
+				table.insert(anim.ExtraGrannyAnimations, { Name = set.prefix .. "_KitModel" })
+			end
+			break
+		end
+	end
+end)

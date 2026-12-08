@@ -305,9 +305,6 @@ for _, spec in ipairs(MONK_ASPECTS) do
 		Icon = spec.icon,
 		RequiredWeapon = "WeaponStaffSwing",
 		WeaponKitGrannyModel = spec.mesh,
-		ReplacementGrannyModels = {
-			WeaponStaff_Mesh = spec.mesh,
-		},
 		PropertyChanges = spec.propertyChanges or make_projectile_changes(spec.attackProj, spec.chargedProj),
 		WeaponDataOverride = spec.weaponDataOverride,
 		SetupFunction = {

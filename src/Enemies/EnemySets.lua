@@ -2,7 +2,7 @@
 ---@diagnostic disable: lowercase-global
 
 game.OverwriteTableKeys(game.EnemySets, {
-	BiomeSworn = {
+	BiomeSwornWirralForest = {
 		"Sworn_AxeThrower",
 		"Sworn_MajorAxeThrower",
 		"Sworn_Boar",
@@ -12,5 +12,42 @@ game.OverwriteTableKeys(game.EnemySets, {
 		"Sworn_Mortoad",
 		"Sworn_MajorMortoad",
 		"Sworn_Snake",
+	},
+	BiomeSwornCornwallTownship = {
+		"Sworn_BombCaster",
+		"Sworn_MajorBombCaster",
+		"Sworn_GooMortar",
+		"Sworn_MajorGooMortar",
+		"Sworn_Mosquito",
+		"Sworn_MajorMosquito",
+		"Sworn_Zombie",
+		"Sworn_MajorZombie",
+		"Sworn_Berserker",
+		"Sworn_MajorBerserker",
+		"Sworn_ExplodingRat",
+		"Sworn_Scarecrow",
+		"Sworn_ShielderScarecrow",
+		"Sworn_Pouncer",
+	},
+	BiomeSwornDeepHarbor = {
+		"Sworn_Abomination",
+		"Sworn_MajorAbomination",
+		"Sworn_BeamShooter",
+		"Sworn_MajorBeamShooter",
+		"Sworn_OceanBiter",
+		"Sworn_MajorOceanBiter",
+		"Sworn_WaveWaller",
+		"Sworn_MajorWaveWaller",
+		"Sworn_SwooperGull",
+		"Sworn_HarpoonShooter",
+		"Sworn_InkSpitter",
+		"Sworn_IslandMortar",
+		"Sworn_IslandSwarmer",
+	},
+	BiomeSwornCamelot = {
+		"Sworn_SwordKnight",
+		"Sworn_HammerKnight",
+		"Sworn_BowKnight",
+		"Sworn_MageKnight",
 	},
 })

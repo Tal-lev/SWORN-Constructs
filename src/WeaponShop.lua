@@ -8,12 +8,32 @@ local MONK_SHOP_ASPECTS = {
 	"StaffMonkMaceAspect",
 }
 
-if game.WeaponShopItemData then
-	local shopEntries = {}
-	for _, aspectName in ipairs(MONK_SHOP_ASPECTS) do
+local VIGILANTE_SHOP_ASPECTS = {
+	"DaggerVigilanteSwordAspect",
+	"DaggerVigilanteBoStaffAspect",
+	"DaggerVigilanteChakramsAspect",
+	"DaggerVigilanteBowAspect",
+}
+
+local ROOK_SHOP_ASPECTS = {
+	"AxeRookHalberdAspect",
+	"AxeRookGauntletsAspect",
+	"AxeRookGreatHammerAspect",
+	"AxeRookHandCannonAspect",
+}
+
+local SPECTER_SHOP_ASPECTS = {
+	"TorchSpecterArcaneOrbAspect",
+	"TorchSpecterClawsAspect",
+	"TorchSpecterScytheAspect",
+	"TorchSpecterArcaneBladeAspect",
+}
+
+local function add_aspect_shop_entries(shopEntries, aspectList, weaponName, upgradeVoiceLines)
+	for _, aspectName in ipairs(aspectList) do
 		shopEntries[aspectName] = {
 			Name = aspectName,
-			WeaponName = "WeaponStaffSwing",
+			WeaponName = weaponName,
 			HideAfterPurchased = true,
 			IconScale = 0.8,
 			Graphic = "WeaponArt05",
@@ -33,7 +53,7 @@ if game.WeaponShopItemData then
 			local itemName = aspectName .. rank
 			shopEntries[itemName] = {
 				Name = itemName,
-				WeaponName = "WeaponStaffSwing",
+				WeaponName = weaponName,
 				HideAfterPurchased = (rank < 5),
 				SkipAutoEquip = true,
 				IconScale = 0.8,
@@ -47,11 +67,18 @@ if game.WeaponShopItemData then
 						PathTrue = { "GameState", "WeaponsUnlocked", prevItem },
 					},
 				},
-				PreRevealGlobalVoiceLines = "StaffAspectUpgradedVoiceLines",
+				PreRevealGlobalVoiceLines = upgradeVoiceLines,
 			}
 		end
 	end
+end
 
+if game.WeaponShopItemData then
+	local shopEntries = {}
+	add_aspect_shop_entries(shopEntries, MONK_SHOP_ASPECTS, "WeaponStaffSwing", "StaffAspectUpgradedVoiceLines")
+	add_aspect_shop_entries(shopEntries, VIGILANTE_SHOP_ASPECTS, "WeaponDagger", "DaggerAspectUpgradedVoiceLines")
+	add_aspect_shop_entries(shopEntries, ROOK_SHOP_ASPECTS, "WeaponAxe", "AxeAspectUpgradedVoiceLines")
+	add_aspect_shop_entries(shopEntries, SPECTER_SHOP_ASPECTS, "WeaponTorch", "TorchAspectUpgradedVoiceLines")
 	game.OverwriteTableKeys(game.WeaponShopItemData, shopEntries)
 end
 
@@ -64,7 +91,27 @@ if game.ScreenData and game.ScreenData.WeaponShop and game.ScreenData.WeaponShop
 					table.insert(category, aspectName .. rank)
 				end
 			end
-			break
+		elseif category.Name == "WeaponShop_DaggerUpgrades" then
+			for _, aspectName in ipairs(VIGILANTE_SHOP_ASPECTS) do
+				table.insert(category, aspectName)
+				for rank = 2, 5 do
+					table.insert(category, aspectName .. rank)
+				end
+			end
+		elseif category.Name == "WeaponShop_AxeUpgrades" then
+			for _, aspectName in ipairs(ROOK_SHOP_ASPECTS) do
+				table.insert(category, aspectName)
+				for rank = 2, 5 do
+					table.insert(category, aspectName .. rank)
+				end
+			end
+		elseif category.Name == "WeaponShop_TorchUpgrades" then
+			for _, aspectName in ipairs(SPECTER_SHOP_ASPECTS) do
+				table.insert(category, aspectName)
+				for rank = 2, 5 do
+					table.insert(category, aspectName .. rank)
+				end
+			end
 		end
 	end
 end
