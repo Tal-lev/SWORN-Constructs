@@ -75,7 +75,7 @@ sjson.hook(projFile, function(data)
 			DetonateFx = "MonkStaffSpecialDetonateFxStage2",
 		},
 
-		-- Tome: Homing arcane rune bolts
+		-- Tome: Homing arcane spell cards
 		{
 			Name = "MonkTomeBolt",
 			InheritFrom = "ProjectileStaffBolt",
@@ -85,6 +85,9 @@ sjson.hook(projFile, function(data)
 			Damage = 28,
 			DamageRadius = 120,
 			DamageRadiusScaleY = 0.6,
+			StartFx = "null",
+			DissipateFx = "null",
+			DeathFx = "null",
 			DetonateFx = "MonkTomeDetonateFx",
 			Thing = {
 				Graphic = "MonkTomeBoltFx",
@@ -100,13 +103,13 @@ sjson.hook(projFile, function(data)
 			Speed = 2400,
 			DetonateFx = "MonkTomeDetonateFx",
 			Thing = {
-				Graphic = "MonkTomeBoltFx",
+				Graphic = "MonkTomeChargedCardFx",
 				OffsetZ = 65,
 				RotateGeometry = true,
 			},
 		},
 
-		-- Chimes: Resonant sonic waves & expanding rings
+		-- Chimes: Resonant harmonic orbs & expanding rings
 		{
 			Name = "MonkChimesWave",
 			InheritFrom = "ProjectileStaffSwing1",
@@ -117,6 +120,9 @@ sjson.hook(projFile, function(data)
 			DamageRadiusScaleY = 0.6,
 			UnlimitedUnitPenetration = true,
 			UseRadialImpact = true,
+			StartFx = "null",
+			DissipateFx = "null",
+			DeathFx = "null",
 			DetonateFx = "MonkChimesDetonateFx",
 			Thing = {
 				Graphic = "MonkChimesNoteFx",
@@ -134,23 +140,30 @@ sjson.hook(projFile, function(data)
 			DamageRadius = 350,
 			DamageRadiusScaleY = 0.6,
 			UseRadialImpact = true,
-			DetonateFx = "MonkChimesDetonateFx",
+			StartFx = "null",
+			DissipateFx = "null",
+			DeathFx = "null",
+			DetonateFx = "MonkChimesResonanceNovaFx",
 			Thing = {
-				Graphic = "MonkChimesRingFx",
+				Graphic = "null",
 				OffsetZ = 0,
 			},
 		},
 
-		-- Mace: 3-hit combo (2 wide swings + ground-cracking slam) & Thunder line specials
+		-- Mace: 3-hit combo (2 wide swings anchored in front + ground-cracking slam) & Thunder line specials
 		{
 			Name = "MonkMaceSwing1",
 			InheritFrom = "ProjectileStaffSwing1",
-			Speed = 2200,
-			Range = 240,
+			Speed = 400,
+			Range = 80,
+			Fuse = 0.20,
 			Damage = 45,
 			DamageRadius = 180,
 			DamageRadiusScaleY = 0.6,
 			UseRadialImpact = true,
+			StartFx = "null",
+			DissipateFx = "null",
+			DeathFx = "null",
 			DetonateFx = "null",
 			Thing = {
 				Graphic = "MonkMaceSwing1Fx",
@@ -178,6 +191,9 @@ sjson.hook(projFile, function(data)
 			DamageRadius = 240,
 			DamageRadiusScaleY = 0.6,
 			UseRadialImpact = true,
+			StartFx = "null",
+			DissipateFx = "null",
+			DeathFx = "null",
 			DetonateFx = "MonkMaceSwing3SlamFx",
 			Thing = {
 				Graphic = "null",
@@ -206,6 +222,9 @@ sjson.hook(projFile, function(data)
 			FuseStart = 0.06,
 			Fuse = 0.12,
 			TotalFuse = 0.42,
+			StartFx = "null",
+			DissipateFx = "null",
+			DeathFx = "null",
 			DetonateFx = "MonkMaceThunderExplosionFx",
 			DetonateSound = "/SFX/Player Sounds/ZeusLightningImpact",
 			Thing = {

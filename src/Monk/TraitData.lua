@@ -185,7 +185,7 @@ local MONK_ASPECTS = {
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkMaceSwing1",
-					BarrelLength = -80,
+					BarrelLength = 60,
 				},
 			},
 			{
@@ -193,7 +193,7 @@ local MONK_ASPECTS = {
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkMaceSwing2",
-					BarrelLength = -80,
+					BarrelLength = 60,
 				},
 			},
 			{
@@ -201,7 +201,7 @@ local MONK_ASPECTS = {
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkMaceSwing3Slam",
-					BarrelLength = -60,
+					BarrelLength = 120,
 				},
 			},
 			{
@@ -209,7 +209,7 @@ local MONK_ASPECTS = {
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkMaceSwing1",
-					BarrelLength = -80,
+					BarrelLength = 60,
 				},
 			},
 			{
@@ -217,7 +217,7 @@ local MONK_ASPECTS = {
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkMaceHeavySlam",
-					BarrelLength = -60,
+					BarrelLength = 120,
 				},
 			},
 			{
@@ -241,7 +241,7 @@ local MONK_ASPECTS = {
 		},
 		weaponDataOverride = {
 			WeaponStaffSwing = {
-				BarrelLength = -80,
+				BarrelLength = 60,
 				FireScreenshake = {
 					Distance = 6,
 					Speed = 350,
@@ -251,10 +251,10 @@ local MONK_ASPECTS = {
 				},
 			},
 			WeaponStaffSwing2 = {
-				BarrelLength = -80,
+				BarrelLength = 60,
 			},
 			WeaponStaffSwing3 = {
-				BarrelLength = -60,
+				BarrelLength = 120,
 				FireScreenshake = {
 					Distance = 10,
 					Speed = 450,

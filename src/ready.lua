@@ -110,6 +110,22 @@ local MONK_ANIM_TARGETS = {
 	["MelinoeBoonInteractPowerUp"] = "_Interact",
 	["MelinoeBoonInteractPowerUpCancellable"] = "_Interact",
 	["MelinoeIdlePostInteract"] = "_Idle",
+	["MelinoeDeathReEnter"] = "_Idle",
+	["MelinoeDeathReEnterHeadUp"] = "_Idle",
+	["MelinoeDeathReEnterToIdle"] = "_Idle",
+	["MelinoeDeathReEnterToIdleCancelable"] = "_Idle",
+	["Melinoe_DeathHover_Start"] = "_Idle",
+	["MelinoeCrossCastAnticReverse"] = "_Idle",
+	["MelinoeEquip"] = "_Interact",
+	["Melinoe_Drop_Exit_Start"] = "_SpecialCharge",
+	["Melinoe_Drop_Exit_FireLoop"] = "_SpecialCharge",
+	["Melinoe_Drop_Exit_End"] = "_Idle",
+	["Melinoe_Drop_Entrance_Fire"] = "_SpecialSlam",
+	["Melinoe_Drop_Entrance_Fire_NoEquip"] = "_SpecialSlam",
+	["Melinoe_HeroLanding"] = "_Idle",
+	["Melinoe_Combat_Return_ReEnter"] = "_Idle",
+	["Melinoe_Witchcraft_Start"] = "_SpecialCharge",
+	["Melinoe_Witchcraft_End"] = "_Idle",
 	["MelinoeSpellCharge"] = "_SpecialCharge",
 	["MelinoeSpellMovingCharge"] = "_SpecialCharge",
 	["MelinoeSpellFire"] = "_SpecialSlam",
@@ -140,13 +156,13 @@ local function load_monk_packages()
 			"Monk_Chimes_Albedo",
 			"Monk_Mace_Albedo",
 			"AxeThrower_Albedo",
-			"MajorAxeThrower_Albedo",
+			"SwornMajorAxeThrower_Tex",
 			"Boar_Albedo",
-			"MajorBoar_Albedo",
+			"SwornMajorBoar_Tex",
 			"HammerMob_Albedo",
-			"MajorHammerMob_Albedo",
+			"SwornMajorHammerMob_Tex",
 			"Mortoad_Albedo",
-			"MajorMortoad_Albedo",
+			"SwornMajorMortoad_Tex",
 			"Snake_Albedo",
 		},
 	})
@@ -193,6 +209,18 @@ function game.EndMonkAspect()
 	end
 end
 
+local function apply_active_monk_variant()
+	if not game.CurrentRun or not game.CurrentRun.Hero then
+		return
+	end
+	for aspectName, prefix in pairs(ASPECT_TO_PREFIX) do
+		if game.HeroHasTrait(aspectName) then
+			setup_monk_variant(prefix)
+			break
+		end
+	end
+end
+
 modutil.mod.Path.Wrap("OpenWeaponUpgradeScreen", function(base, args)
 	load_monk_packages()
 	return base(args)
@@ -208,13 +236,41 @@ modutil.mod.Path.Wrap("SetupMap", function(base, ...)
 	return base(...)
 end)
 
-modutil.mod.Path.Wrap("EquipWeaponUpgrade", function(base, hero, args)
-	local ret = base(hero, args)
-	for aspectName, prefix in pairs(ASPECT_TO_PREFIX) do
-		if game.HeroHasTrait(aspectName) then
-			setup_monk_variant(prefix)
-			break
+modutil.mod.Path.Wrap("StartNewRun", function(base, prevRun, args)
+	local run = base(prevRun, args)
+	if run and run.Hero and run.Hero.Weapons and run.Hero.Weapons.WeaponStaffSwing then
+		local lastAspect = game.GameState and game.GameState.LastWeaponUpgradeName and game.GameState.LastWeaponUpgradeName.WeaponStaffSwing
+		if lastAspect and ASPECT_TO_PREFIX[lastAspect] and not game.HeroHasTrait(lastAspect) then
+			local numRanks = game.GetWeaponUpgradeLevel(lastAspect)
+			local rarity = game.TraitRarityData.WeaponRarityUpgradeOrder[numRanks]
+			game.AddTraitToHero({
+				SkipNewTraitHighlight = true,
+				SkipUIUpdate = true,
+				TraitName = lastAspect,
+				Rarity = rarity,
+			})
+			if game.WeaponData and game.WeaponData.WeaponStaffSwing and game.WeaponData.WeaponStaffSwing.DummyTraitName then
+				game.RemoveTrait(run.Hero, game.WeaponData.WeaponStaffSwing.DummyTraitName)
+			end
 		end
 	end
+	return run
+end)
+
+modutil.mod.Path.Wrap("EquipWeaponUpgrade", function(base, hero, args)
+	local ret = base(hero, args)
+	apply_active_monk_variant()
+	return ret
+end)
+
+modutil.mod.Path.Wrap("SetupHeroObject", function(base, room, applyLuaUpgrades)
+	local ret = base(room, applyLuaUpgrades)
+	apply_active_monk_variant()
+	return ret
+end)
+
+modutil.mod.Path.Wrap("HandleWeaponAnimSwaps", function(base, ...)
+	local ret = base(...)
+	apply_active_monk_variant()
 	return ret
 end)
