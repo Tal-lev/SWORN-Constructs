@@ -13,6 +13,15 @@ local function ensure_granny_assets()
 		"Monk_Tome.gpk", "Monk_Tome.sdb",
 		"Monk_Chimes.gpk", "Monk_Chimes.sdb",
 		"Monk_Mace.gpk", "Monk_Mace.sdb",
+		"AxeThrower.gpk", "AxeThrower.sdb",
+		"MajorAxeThrower.gpk", "MajorAxeThrower.sdb",
+		"Boar.gpk", "Boar.sdb",
+		"MajorBoar.gpk", "MajorBoar.sdb",
+		"HammerMob.gpk", "HammerMob.sdb",
+		"MajorHammerMob.gpk", "MajorHammerMob.sdb",
+		"Mortoad.gpk", "Mortoad.sdb",
+		"MajorMortoad.gpk", "MajorMortoad.sdb",
+		"Snake.gpk", "Snake.sdb",
 	}
 
 	for _, filename in ipairs(files) do
@@ -124,11 +133,21 @@ local function load_monk_packages()
 	game.LoadPackages({
 		Names = {
 			"JarlUlsfark-SWORNConstructs_MonkWeapons",
+			"JarlUlsfark-SWORNConstructs_EnemyVFX",
 			"Monk_Base_Albedo",
 			"Monk_MagicStaff_Albedo",
 			"Monk_Tome_Albedo",
 			"Monk_Chimes_Albedo",
 			"Monk_Mace_Albedo",
+			"AxeThrower_Albedo",
+			"MajorAxeThrower_Albedo",
+			"Boar_Albedo",
+			"MajorBoar_Albedo",
+			"HammerMob_Albedo",
+			"MajorHammerMob_Albedo",
+			"Mortoad_Albedo",
+			"MajorMortoad_Albedo",
+			"Snake_Albedo",
 		},
 	})
 end

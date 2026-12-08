@@ -45,7 +45,14 @@ local function on_ready()
 
 	import 'Monk/text.lua'
 	import 'Monk/Animations.lua'
+	import 'Monk/Projectiles.lua'
 	import 'Monk/TraitData.lua'
+	import 'Enemies/EnemyText.lua'
+	import 'Enemies/EnemyAnimations.lua'
+	import 'Enemies/EnemyProjectiles.lua'
+	import 'Enemies/EnemyWeapons.lua'
+	import 'Enemies/EnemyUnits.lua'
+	import 'Enemies/EnemySets.lua'
 	import 'WeaponShop.lua'
 	import 'ready.lua'
 end
