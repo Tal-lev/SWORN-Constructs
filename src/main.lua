@@ -65,6 +65,7 @@ local function on_ready()
 	import 'Enemies/EnemyWeapons.lua'
 	import 'Enemies/EnemyUnits.lua'
 	import 'Enemies/EnemySets.lua'
+	import 'Enemies/EnemyEncounters.lua'
 	import 'WeaponShop.lua'
 	import 'ready.lua'
 end
