@@ -50,6 +50,15 @@ local ENEMY_TEXTS = {
 	{ Id = "Sworn_HammerKnight", DisplayName = "Hammer Knight" },
 	{ Id = "Sworn_BowKnight", DisplayName = "Bow Knight" },
 	{ Id = "Sworn_MageKnight", DisplayName = "Mage Knight" },
+	{ Id = "Sworn_TreantScourge", DisplayName = "The Treant Scourge" },
+	{ Id = "Sworn_QuestingBeast", DisplayName = "The Questing Beast" },
+	{ Id = "TreantScourgeMinibossDefeatedMessage", DisplayName = "THE TREANT SCOURGE VANQUISHED" },
+	{ Id = "QuestingBeastMinibossDefeatedMessage", DisplayName = "THE QUESTING BEAST VANQUISHED" },
+	{ Id = "Sworn_RavingBlight", DisplayName = "The Raving Blight" },
+	{ Id = "Sworn_MaulerRat", DisplayName = "Mauler Rat" },
+	{ Id = "Sworn_MaulerRatTwin", DisplayName = "Mauler Rat" },
+	{ Id = "RavingBlightMinibossDefeatedMessage", DisplayName = "THE RAVING BLIGHT VANQUISHED" },
+	{ Id = "MaulerRatMinibossDefeatedMessage", DisplayName = "DUO MAULER RATS VANQUISHED" },
 }
 
 local screenTextFile = rom.path.combine(rom.paths.Content(), "Game", "Text", "en", "ScreenText.en.sjson")

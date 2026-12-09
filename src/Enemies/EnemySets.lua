@@ -13,6 +13,10 @@ game.OverwriteTableKeys(game.EnemySets, {
 		"Sworn_MajorMortoad",
 		"Sworn_Snake",
 	},
+	BiomeSwornWirralForestMiniboss = {
+		"Sworn_TreantScourge",
+		"Sworn_QuestingBeast",
+	},
 	BiomeSwornCornwallTownship = {
 		"Sworn_BombCaster",
 		"Sworn_MajorBombCaster",
@@ -28,6 +32,10 @@ game.OverwriteTableKeys(game.EnemySets, {
 		"Sworn_Scarecrow",
 		"Sworn_ShielderScarecrow",
 		"Sworn_Pouncer",
+	},
+	BiomeSwornCornwallTownshipMiniboss = {
+		"Sworn_RavingBlight",
+		"Sworn_MaulerRat",
 	},
 	BiomeSwornDeepHarbor = {
 		"Sworn_Abomination",

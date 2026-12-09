@@ -198,6 +198,64 @@ local SWORN_SJSON_UNITS = {
 			Points = diamond_points(50, 25),
 		},
 	},
+	{
+		Name = "Sworn_TreantScourge",
+		InheritFrom = "1_BaseBoss",
+		DisplayInEditor = true,
+		MoveGraphic = "Enemy_Sworn_TreantScourge_Move",
+		StartGraphic = "Enemy_Sworn_TreantScourge_Move",
+		StopGraphic = "Enemy_Sworn_TreantScourge_Idle",
+		RotationSpeed = 700,
+		CosmeticRotationSpeed = 400,
+		Speed = 10.0,
+		StunBreakModifier = 1.35,
+		ImmuneToStun = true,
+		SlowEffectModifier = 0.4,
+		Thing = {
+			GrannyModel = "TreantScourge_Mesh",
+			EditorOutlineDrawBounds = false,
+			Graphic = "Enemy_Sworn_TreantScourge_Idle",
+			Tallness = 340,
+			Scale = 1.0,
+			RotateGeometry = true,
+			DrawEmbeddedBehind = true,
+			UseBoundsForSortDrawArea = true,
+			SortBoundsScale = 0.85,
+			SelectionHeight = 400.0,
+			SelectionWidth = 340.0,
+			SelectionShiftY = 90.0,
+			Points = diamond_points(110, 60),
+		},
+	},
+	{
+		Name = "Sworn_QuestingBeast",
+		InheritFrom = "1_BaseBoss",
+		DisplayInEditor = true,
+		MoveGraphic = "Enemy_Sworn_QuestingBeast_Move",
+		StartGraphic = "Enemy_Sworn_QuestingBeast_Move",
+		StopGraphic = "Enemy_Sworn_QuestingBeast_Idle",
+		RotationSpeed = 600,
+		CosmeticRotationSpeed = 350,
+		Speed = 360.0,
+		StunBreakModifier = 1.35,
+		ImmuneToStun = true,
+		SlowEffectModifier = 0.4,
+		Thing = {
+			GrannyModel = "QuestingBeast_Mesh",
+			EditorOutlineDrawBounds = false,
+			Graphic = "Enemy_Sworn_QuestingBeast_Idle",
+			Tallness = 375,
+			Scale = 1.0,
+			RotateGeometry = true,
+			DrawEmbeddedBehind = true,
+			UseBoundsForSortDrawArea = true,
+			SortBoundsScale = 0.85,
+			SelectionHeight = 360.0,
+			SelectionWidth = 340.0,
+			SelectionShiftY = 100.0,
+			Points = diamond_points(140, 75),
+		},
+	},
 	-- Cornwall Township (Biome 2) Units
 	{
 		Name = "Sworn_BombCaster",
@@ -485,6 +543,69 @@ local SWORN_SJSON_UNITS = {
 			SelectionShiftY = 40.0,
 			Points = diamond_points(60, 30),
 		},
+	},
+	-- Cornwall Township Minibosses: The Raving Blight & Duo Mauler Rat
+	{
+		Name = "Sworn_RavingBlight",
+		InheritFrom = "1_BaseBoss",
+		DisplayInEditor = true,
+		MoveGraphic = "Enemy_Sworn_RavingBlight_Move",
+		StartGraphic = "Enemy_Sworn_RavingBlight_Move",
+		StopGraphic = "Enemy_Sworn_RavingBlight_Idle",
+		RotationSpeed = 900,
+		CosmeticRotationSpeed = 450,
+		Speed = 420.0,
+		StunBreakModifier = 1.35,
+		ImmuneToStun = true,
+		SlowEffectModifier = 0.4,
+		Thing = {
+			GrannyModel = "RavingBlight_Mesh",
+			EditorOutlineDrawBounds = false,
+			Graphic = "Enemy_Sworn_RavingBlight_Idle",
+			Tallness = 260,
+			Scale = 1.15,
+			RotateGeometry = true,
+			DrawEmbeddedBehind = true,
+			UseBoundsForSortDrawArea = true,
+			SortBoundsScale = 0.85,
+			SelectionHeight = 340.0,
+			SelectionWidth = 280.0,
+			SelectionShiftY = 75.0,
+			Points = diamond_points(95, 50),
+		},
+	},
+	{
+		Name = "Sworn_MaulerRat",
+		InheritFrom = "1_BaseBoss",
+		DisplayInEditor = true,
+		MoveGraphic = "Enemy_Sworn_MaulerRat_Move",
+		StartGraphic = "Enemy_Sworn_MaulerRat_Move",
+		StopGraphic = "Enemy_Sworn_MaulerRat_Idle",
+		RotationSpeed = 520,
+		CosmeticRotationSpeed = 300,
+		Speed = 210.0,
+		StunBreakModifier = 1.35,
+		ImmuneToStun = true,
+		SlowEffectModifier = 0.4,
+		Thing = {
+			GrannyModel = "MaulerRat_Mesh",
+			EditorOutlineDrawBounds = false,
+			Graphic = "Enemy_Sworn_MaulerRat_Idle",
+			Tallness = 350,
+			Scale = 0.95,
+			RotateGeometry = true,
+			DrawEmbeddedBehind = true,
+			UseBoundsForSortDrawArea = true,
+			SortBoundsScale = 0.85,
+			SelectionHeight = 400.0,
+			SelectionWidth = 360.0,
+			SelectionShiftY = 95.0,
+			Points = diamond_points(130, 70),
+		},
+	},
+	{
+		Name = "Sworn_MaulerRatTwin",
+		InheritFrom = "Sworn_MaulerRat",
 	},
 	-- Deep Harbor (Biome 3) Units
 	{
@@ -864,6 +985,36 @@ local SWORN_PKG_CORNWALL = "JarlUlsfark-SWORNConstructs_BiomeCornwallTownship"
 local SWORN_PKG_DEEP_HARBOR = "JarlUlsfark-SWORNConstructs_BiomeDeepHarbor"
 local SWORN_PKG_CAMELOT = "JarlUlsfark-SWORNConstructs_BiomeCamelot"
 
+function game.SwornKillSpawnerMinions(victim)
+	if not victim or not victim.ObjectId or not game.ActiveEnemies then
+		return
+	end
+	local spawnGroupName = "Spawner" .. victim.ObjectId
+	local ids = game.GetIds({ Name = spawnGroupName })
+	if not ids then
+		return
+	end
+	for _, minionId in ipairs(ids) do
+		local minion = game.ActiveEnemies[minionId]
+		if minion and not minion.IsDead and minion.Name ~= "Sworn_MaulerRatTwin" then
+			game.thread(game.Kill, minion, { BlockLoot = true, Silent = true })
+		end
+	end
+end
+
+function game.SwornMaulerRatOnDeath(victim, args)
+	if game.ActiveEnemies then
+		for enemyId, enemy in pairs(game.ActiveEnemies) do
+			if enemy and not enemy.IsDead and enemyId ~= victim.ObjectId and (enemy.Name == "Sworn_MaulerRat" or enemy.Name == "Sworn_MaulerRatTwin") then
+				enemy.MaulerRatTwinDead = true
+				game.CreateAnimation({ Name = "Sworn_MaulerRatRoarFx", DestinationId = enemyId })
+				return
+			end
+		end
+	end
+	game.GenericBossKillPresentation(victim, args)
+end
+
 game.UnitSetData.SwornEnemies = {
 	Sworn_AxeThrower = {
 		InheritFrom = { "BaseFEnemy", "BaseVulnerableEnemy" },
@@ -1098,6 +1249,116 @@ game.UnitSetData.SwornEnemies = {
 		},
 		GeneratorData = {
 			DifficultyRating = 30,
+		},
+	},
+
+	Sworn_TreantScourge = {
+		InheritFrom = { "BaseBossEnemy", "BaseFEnemy", "BaseVulnerableEnemy" },
+		BlockRaiseDead = true,
+		IsBoss = false,
+		BlockCharm = true,
+		IgnoreSpeedShrine = true,
+		ImmuneToPolymorph = true,
+		IgnoreSprintPhasingStasisStun = true,
+		BlockRespawnShrineUpgrade = true,
+		StartAggroed = true,
+		OnDeathFunctionName = "GenericBossKillPresentation",
+		OnDeathFunctionArgs = {
+			Message = "TreantScourgeMinibossDefeatedMessage",
+			StartPanTime = 1.0,
+			EndPanTime = 5.0,
+			EndAngle = 270,
+			FlashRed = true,
+			MessageDelay = 0.5,
+			EndMusicEarly = true,
+		},
+		OnDeathThreadedFunctionName = "SwornKillSpawnerMinions",
+		DeathFx = "EnemyDeathFx_Medium",
+		DeathAnimation = "Enemy_Sworn_TreantScourge_Death",
+		DeathSound = "/SFX/Enemy Sounds/Treant/EmoteDying",
+		HealthDamageSound = "/SFX/Enemy Sounds/ZombieBoarMiniboss/EmoteHurt",
+		MaxHealth = 4200,
+		HealthBarOffsetY = -250,
+		Material = "Organic",
+		PreferredSpawnPoint = "EnemyPointRanged",
+		LoadPackages = { SWORN_PKG_WIRRAL },
+		StunAnimations = {},
+		DefaultAIData = {
+			DeepInheritance = true,
+			MoveWithinRangeTimeout = 3.0,
+		},
+		OutgoingDamageModifiers = {
+			{
+				NonPlayerMultiplier = 0,
+			},
+		},
+		AIOptions = {
+			"AttackerAI",
+		},
+		WeaponOptions = {
+			"Sworn_TreantScourgeBeam",
+			"Sworn_TreantScourgeVolley",
+			"Sworn_TreantScourgeMortar",
+			"Sworn_TreantScourgeJump",
+			"Sworn_TreantScourgeSummon",
+		},
+		GeneratorData = {
+			DifficultyRating = 100,
+		},
+	},
+
+	Sworn_QuestingBeast = {
+		InheritFrom = { "BaseBossEnemy", "BaseFEnemy", "BaseVulnerableEnemy" },
+		BlockRaiseDead = true,
+		IsBoss = false,
+		BlockCharm = true,
+		IgnoreSpeedShrine = true,
+		ImmuneToPolymorph = true,
+		IgnoreSprintPhasingStasisStun = true,
+		BlockRespawnShrineUpgrade = true,
+		StartAggroed = true,
+		OnDeathFunctionName = "GenericBossKillPresentation",
+		OnDeathFunctionArgs = {
+			Message = "QuestingBeastMinibossDefeatedMessage",
+			StartPanTime = 1.0,
+			EndPanTime = 5.0,
+			EndAngle = 270,
+			FlashRed = true,
+			MessageDelay = 0.5,
+			EndMusicEarly = true,
+		},
+		OnDeathThreadedFunctionName = "SwornKillSpawnerMinions",
+		DeathFx = "EnemyDeathFx_Medium",
+		DeathAnimation = "Enemy_Sworn_QuestingBeast_Death",
+		DeathSound = "/SFX/Enemy Sounds/ZombieBoarMiniboss/EmoteDying",
+		HealthDamageSound = "/SFX/Enemy Sounds/ZombieBoarMiniboss/EmoteHurt",
+		MaxHealth = 5000,
+		HealthBarOffsetY = -250,
+		Material = "Organic",
+		PreferredSpawnPoint = "EnemyPointMelee",
+		LoadPackages = { SWORN_PKG_WIRRAL },
+		StunAnimations = {},
+		DefaultAIData = {
+			DeepInheritance = true,
+			MoveWithinRangeTimeout = 3.0,
+		},
+		OutgoingDamageModifiers = {
+			{
+				NonPlayerMultiplier = 0,
+			},
+		},
+		AIOptions = {
+			"AttackerAI",
+		},
+		WeaponOptions = {
+			"Sworn_QuestingBeastTrailShot",
+			"Sworn_QuestingBeastMortar",
+			"Sworn_QuestingBeastTailSpin",
+			"Sworn_QuestingBeastLeap",
+			"Sworn_QuestingBeastSummon",
+		},
+		GeneratorData = {
+			DifficultyRating = 100,
 		},
 	},
 
@@ -1466,6 +1727,126 @@ game.UnitSetData.SwornEnemies = {
 		},
 		GeneratorData = {
 			DifficultyRating = 42,
+		},
+	},
+
+	-- Cornwall Township Minibosses: The Raving Blight & Duo Mauler Rat
+	Sworn_RavingBlight = {
+		InheritFrom = { "BaseBossEnemy", "BaseFEnemy", "BaseVulnerableEnemy" },
+		BlockRaiseDead = true,
+		IsBoss = false,
+		BlockCharm = true,
+		IgnoreSpeedShrine = true,
+		ImmuneToPolymorph = true,
+		IgnoreSprintPhasingStasisStun = true,
+		BlockRespawnShrineUpgrade = true,
+		StartAggroed = true,
+		OnDeathFunctionName = "GenericBossKillPresentation",
+		OnDeathFunctionArgs = {
+			Message = "RavingBlightMinibossDefeatedMessage",
+			StartPanTime = 1.0,
+			EndPanTime = 5.0,
+			EndAngle = 270,
+			FlashRed = true,
+			MessageDelay = 0.5,
+			EndMusicEarly = true,
+		},
+		OnDeathThreadedFunctionName = "SwornKillSpawnerMinions",
+		DeathFx = "EnemyDeathFx_Medium",
+		DeathAnimation = "Enemy_Sworn_RavingBlight_Death",
+		DeathSound = "/SFX/Enemy Sounds/ZombieBoarMiniboss/EmoteDying",
+		HealthDamageSound = "/SFX/Enemy Sounds/ZombieBoarMiniboss/EmoteHurt",
+		MaxHealth = 6000,
+		HealthBarOffsetY = -250,
+		Material = "Organic",
+		PreferredSpawnPoint = "EnemyPointMelee",
+		LoadPackages = { SWORN_PKG_CORNWALL },
+		StunAnimations = {},
+		DefaultAIData = {
+			DeepInheritance = true,
+			MoveWithinRangeTimeout = 3.0,
+		},
+		OutgoingDamageModifiers = {
+			{
+				NonPlayerMultiplier = 0,
+			},
+		},
+		AIOptions = {
+			"AttackerAI",
+		},
+		WeaponOptions = {
+			"Sworn_RavingBlightClawCombo",
+			"Sworn_RavingBlightSickleThrow",
+			"Sworn_RavingBlightPoisonBarrage",
+			"Sworn_RavingBlightSummon",
+		},
+		GeneratorData = {
+			DifficultyRating = 100,
+		},
+	},
+
+	Sworn_MaulerRat = {
+		InheritFrom = { "BaseBossEnemy", "BaseFEnemy", "BaseVulnerableEnemy" },
+		BlockRaiseDead = true,
+		IsBoss = false,
+		BlockCharm = true,
+		IgnoreSpeedShrine = true,
+		ImmuneToPolymorph = true,
+		IgnoreSprintPhasingStasisStun = true,
+		BlockRespawnShrineUpgrade = true,
+		StartAggroed = true,
+		OnDeathFunctionName = "SwornMaulerRatOnDeath",
+		OnDeathFunctionArgs = {
+			Message = "MaulerRatMinibossDefeatedMessage",
+			StartPanTime = 1.0,
+			EndPanTime = 5.0,
+			EndAngle = 270,
+			FlashRed = true,
+			MessageDelay = 0.5,
+			EndMusicEarly = true,
+		},
+		OnDeathThreadedFunctionName = "SwornKillSpawnerMinions",
+		DeathFx = "EnemyDeathFx_Medium",
+		DeathAnimation = "Enemy_Sworn_MaulerRat_Death",
+		DeathSound = "/SFX/Enemy Sounds/ZombieBoarMiniboss/EmoteDying",
+		HealthDamageSound = "/SFX/Enemy Sounds/ZombieBoarMiniboss/EmoteHurt",
+		MaxHealth = 4000,
+		HealthBarOffsetY = -265,
+		Material = "Organic",
+		PreferredSpawnPoint = "EnemyPointMelee",
+		LoadPackages = { SWORN_PKG_CORNWALL },
+		StunAnimations = {},
+		DefaultAIData = {
+			DeepInheritance = true,
+			MoveWithinRangeTimeout = 3.0,
+		},
+		OutgoingDamageModifiers = {
+			{
+				NonPlayerMultiplier = 0,
+			},
+		},
+		AIOptions = {
+			"AttackerAI",
+		},
+		WeaponOptions = {
+			"Sworn_MaulerRatSpawnTwin",
+			"Sworn_MaulerRatJumpSlam",
+			"Sworn_MaulerRatSeismicSlam1",
+			"Sworn_MaulerRatArmCannon",
+			"Sworn_MaulerRatSummon",
+		},
+		GeneratorData = {
+			DifficultyRating = 100,
+		},
+	},
+
+	Sworn_MaulerRatTwin = {
+		InheritFrom = { "Sworn_MaulerRat" },
+		WeaponOptions = {
+			"Sworn_MaulerRatJumpSlam",
+			"Sworn_MaulerRatSeismicSlam1",
+			"Sworn_MaulerRatArmCannon",
+			"Sworn_MaulerRatSummon",
 		},
 	},
 
