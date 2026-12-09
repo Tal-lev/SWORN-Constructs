@@ -7,3 +7,9 @@
 -- 	so you will most likely want to have it reference
 --	values and functions later defined in `reload_late.lua`.
 
+if public and public.RegisterSwornLateWraps then
+	public.RegisterSwornLateWraps()
+elseif mod and mod.RegisterSwornLateWraps then
+	mod.RegisterSwornLateWraps()
+end
+

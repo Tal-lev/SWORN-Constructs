@@ -541,6 +541,13 @@ local function reverse_sworn_swaps(targets)
 	end
 end
 
+local function is_other_custom_hero_active()
+	if not game.HeroHasTrait then
+		return false
+	end
+	return game.HeroHasTrait("ChronosAspect") or game.HeroHasTrait("NemesisAspect")
+end
+
 local function clear_sworn_variant(fallbackTargets, skipSetIdle)
 	isApplyingSworn = true
 	local targetsToReverse = (activeSworn and activeSworn.targets) or fallbackTargets
@@ -551,41 +558,17 @@ local function clear_sworn_variant(fallbackTargets, skipSetIdle)
 	if game.CurrentRun and game.CurrentRun.Hero and game.CurrentRun.Hero.ObjectId then
 		local heroId = game.CurrentRun.Hero.ObjectId
 		restore_base_weapon_swaps()
-		game.SetThingProperty({ Property = "GrannyModel", Value = "Melinoe_Mesh", DestinationId = heroId })
-		if not skipSetIdle then
-			game.SetAnimation({ Name = "MelinoeIdle", DestinationId = heroId })
+		if not is_other_custom_hero_active() then
+			game.SetThingProperty({ Property = "GrannyModel", Value = "Melinoe_Mesh", DestinationId = heroId })
+			game.SetThingProperty({ Property = "Graphic", Value = "LaurelCindersSpawner", DestinationId = heroId })
+			game.SetUnitProperty({ Property = "StartGraphic", Value = "MelinoeStart", DestinationId = heroId })
+			game.SetUnitProperty({ Property = "MoveGraphic", Value = "MelinoeRun", DestinationId = heroId })
+			game.SetUnitProperty({ Property = "StopGraphic", Value = "MelinoeStop", DestinationId = heroId })
+			if not skipSetIdle then
+				game.SetAnimation({ Name = "MelinoeIdle", DestinationId = heroId })
+			end
 		end
 	end
-	isApplyingSworn = false
-end
-
-local function apply_sworn_spec(spec, opts)
-	if not spec or not game.CurrentRun or not game.CurrentRun.Hero or not game.CurrentRun.Hero.ObjectId then
-		return
-	end
-	opts = opts or {}
-	local heroId = game.CurrentRun.Hero.ObjectId
-	ensure_monk_packages_loaded(false)
-	isApplyingSworn = true
-	if activeSworn ~= nil and activeSworn.targets ~= spec.targets then
-		reverse_sworn_swaps(activeSworn.targets)
-	end
-	local sameVariant = (activeSworn ~= nil and activeSworn.heroId == heroId and activeSworn.prefix == spec.prefix)
-	for fromAnim, suffix in pairs(spec.targets) do
-		game.SwapAnimation({ Name = fromAnim, DestinationName = spec.prefix .. suffix })
-	end
-	if not sameVariant or opts.forceModel then
-		game.SetThingProperty({ Property = "GrannyModel", Value = spec.model, DestinationId = heroId })
-	end
-	if not sameVariant or opts.forceIdle then
-		game.SetAnimation({ Name = spec.prefix .. "_Idle", DestinationId = heroId })
-	end
-	activeSworn = {
-		heroId = heroId,
-		prefix = spec.prefix,
-		model = spec.model,
-		targets = spec.targets,
-	}
 	isApplyingSworn = false
 end
 
@@ -612,6 +595,60 @@ local function get_weapon_last_sworn_spec(weaponName)
 	return nil
 end
 
+local apply_sworn_spec
+local reassertToken = 0
+
+local function schedule_swap_reassert(expectedPrefix)
+	reassertToken = reassertToken + 1
+	local myToken = reassertToken
+	if game.thread and game.wait then
+		game.thread(function()
+			game.wait(0.25)
+			if myToken ~= reassertToken or isApplyingSworn or isSelectingAspect then
+				return
+			end
+			local spec = get_active_sworn_spec()
+			if spec ~= nil and spec.prefix == expectedPrefix then
+				apply_sworn_spec(spec, { swapsOnly = true })
+			end
+		end)
+	end
+end
+
+apply_sworn_spec = function(spec, opts)
+	if not spec or not game.CurrentRun or not game.CurrentRun.Hero or not game.CurrentRun.Hero.ObjectId then
+		return
+	end
+	opts = opts or {}
+	local heroId = game.CurrentRun.Hero.ObjectId
+	ensure_monk_packages_loaded(false)
+	isApplyingSworn = true
+	if activeSworn ~= nil and activeSworn.targets ~= spec.targets then
+		reverse_sworn_swaps(activeSworn.targets)
+	end
+	for fromAnim, suffix in pairs(spec.targets) do
+		game.SwapAnimation({ Name = fromAnim, DestinationName = spec.prefix .. suffix })
+	end
+	if not opts.swapsOnly then
+		-- Always re-apply model, graphics, and idle because other hero mods
+		-- (e.g. MelinoeCallsForAid) reset Melinoe defaults during EquipWeaponUpgrade.
+		game.SetThingProperty({ Property = "GrannyModel", Value = spec.model, DestinationId = heroId })
+		game.SetThingProperty({ Property = "Graphic", Value = spec.prefix .. "_Idle", DestinationId = heroId })
+		game.SetUnitProperty({ Property = "StartGraphic", Value = spec.prefix .. "_Run", DestinationId = heroId })
+		game.SetUnitProperty({ Property = "MoveGraphic", Value = spec.prefix .. "_Run", DestinationId = heroId })
+		game.SetUnitProperty({ Property = "StopGraphic", Value = spec.prefix .. "_Idle", DestinationId = heroId })
+		game.SetAnimation({ Name = spec.prefix .. "_Idle", DestinationId = heroId })
+		schedule_swap_reassert(spec.prefix)
+	end
+	activeSworn = {
+		heroId = heroId,
+		prefix = spec.prefix,
+		model = spec.model,
+		targets = spec.targets,
+	}
+	isApplyingSworn = false
+end
+
 local function sync_sworn_variant(opts)
 	if isApplyingSworn then
 		return
@@ -625,14 +662,14 @@ local function sync_sworn_variant(opts)
 end
 
 local function run_setup_aspect(aspectName)
-	if isSelectingAspect then
+	if isSelectingAspect or isApplyingSworn then
 		return
 	end
-	apply_sworn_spec(SWORN_ASPECTS[aspectName], { forceModel = false, forceIdle = false })
+	apply_sworn_spec(SWORN_ASPECTS[aspectName], {})
 end
 
 local function run_end_aspect(targets)
-	if pendingWeaponKitName ~= nil or isSelectingAspect then
+	if pendingWeaponKitName ~= nil or isSelectingAspect or isApplyingSworn then
 		return
 	end
 	clear_sworn_variant(targets, false)
@@ -768,59 +805,75 @@ modutil.mod.Path.Wrap("StartNewRun", function(base, prevRun, args)
 	return run
 end)
 
-modutil.mod.Path.Wrap("PickupWeaponKit", function(base, weaponKit, args)
-	pendingWeaponKitName = weaponKit and weaponKit.Name
-	local ok, ret = pcall(base, weaponKit, args)
-	pendingWeaponKitName = nil
-	if not ok then
-		error(ret)
+local lateWrapsRegistered = false
+
+function RegisterSwornLateWraps()
+	if lateWrapsRegistered then
+		return
 	end
-	sync_sworn_variant({ forceModel = false, forceIdle = false })
-	return ret
-end)
+	lateWrapsRegistered = true
 
-modutil.mod.Path.Wrap("SelectWeaponUpgrade", function(base, screen, weaponName, traitData)
-	isSelectingAspect = true
-	local ok, ret = pcall(base, screen, weaponName, traitData)
-	isSelectingAspect = false
-	if not ok then
-		error(ret)
-	end
-	sync_sworn_variant({ forceModel = false, forceIdle = false })
-	return ret
-end)
-
-modutil.mod.Path.Wrap("EquipWeaponUpgrade", function(base, hero, args)
-	local ret = base(hero, args)
-	if not isSelectingAspect and not isApplyingSworn then
-		sync_sworn_variant({ forceModel = false, forceIdle = false })
-	end
-	return ret
-end)
-
-modutil.mod.Path.Wrap("SetupHeroObject", function(base, room, applyLuaUpgrades)
-	local ret = base(room, applyLuaUpgrades)
-	sync_sworn_variant({ forceModel = true, forceIdle = true })
-	return ret
-end)
-
-modutil.mod.Path.Wrap("HandleWeaponAnimSwaps", function(base, ...)
-	local ret = base(...)
-	if isApplyingSworn or isSelectingAspect then
+	modutil.mod.Path.Wrap("PickupWeaponKit", function(base, weaponKit, args)
+		pendingWeaponKitName = weaponKit and weaponKit.Name
+		local ok, ret = pcall(base, weaponKit, args)
+		pendingWeaponKitName = nil
+		if not ok then
+			error(ret)
+		end
+		sync_sworn_variant({})
 		return ret
-	end
-	if pendingWeaponKitName ~= nil then
-		local targetSpec = get_weapon_last_sworn_spec(pendingWeaponKitName)
-		if targetSpec ~= nil then
-			apply_sworn_spec(targetSpec, { forceModel = false, forceIdle = false })
-		elseif activeSworn ~= nil then
-			clear_sworn_variant(nil, false)
+	end)
+
+	modutil.mod.Path.Wrap("SelectWeaponUpgrade", function(base, screen, weaponName, traitData)
+		isSelectingAspect = true
+		local ok, ret = pcall(base, screen, weaponName, traitData)
+		isSelectingAspect = false
+		if not ok then
+			error(ret)
 		end
-	else
-		local spec = get_active_sworn_spec()
-		if spec ~= nil then
-			apply_sworn_spec(spec, { forceModel = false, forceIdle = false })
+		sync_sworn_variant({})
+		return ret
+	end)
+
+	modutil.mod.Path.Wrap("EquipWeaponUpgrade", function(base, hero, args)
+		local ret = base(hero, args)
+		if not isSelectingAspect and not isApplyingSworn then
+			sync_sworn_variant({})
 		end
-	end
-	return ret
-end)
+		return ret
+	end)
+
+	modutil.mod.Path.Wrap("SetupHeroObject", function(base, room, applyLuaUpgrades)
+		local ret = base(room, applyLuaUpgrades)
+		sync_sworn_variant({})
+		return ret
+	end)
+
+	modutil.mod.Path.Wrap("HandleWeaponAnimSwaps", function(base, ...)
+		local ret = base(...)
+		if isApplyingSworn or isSelectingAspect then
+			return ret
+		end
+		if pendingWeaponKitName ~= nil then
+			local targetSpec = get_weapon_last_sworn_spec(pendingWeaponKitName)
+			if targetSpec ~= nil then
+				apply_sworn_spec(targetSpec, {})
+			elseif activeSworn ~= nil then
+				clear_sworn_variant(nil, false)
+			end
+		else
+			local spec = get_active_sworn_spec()
+			if spec ~= nil then
+				apply_sworn_spec(spec, { swapsOnly = true })
+			end
+		end
+		return ret
+	end)
+end
+
+if mod ~= nil then
+	mod.RegisterSwornLateWraps = RegisterSwornLateWraps
+end
+if public ~= nil then
+	public.RegisterSwornLateWraps = RegisterSwornLateWraps
+end
