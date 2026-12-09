@@ -3,11 +3,11 @@ schemaVersion = "0.0.1"
 
 
 [package]
-namespace = "SwornStuff"
-name = "MonkSkelly"
+namespace = "SWORN-Constructs"
+name = "JarlUlsfark"
 versionNumber = "0.0.1"
-description = "Adds SwornStuff Monk assets and converts Skelly's model, texture, and idle animation to the Monk."
-websiteUrl = "https://github.com/SwornStuff/MonkSkelly"
+description = "Adds Aspects of SWORN into Hades 2."
+websiteUrl = "https://github.com/Tal-lev/SWORN-Constructs"
 containsNsfwContent = false
 
 [package.dependencies]
