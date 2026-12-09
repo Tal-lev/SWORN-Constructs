@@ -3,8 +3,8 @@ schemaVersion = "0.0.1"
 
 
 [package]
-namespace = "SWORN-Constructs"
-name = "JarlUlsfark"
+namespace = "JarlUlsfark"
+name = "SWORN-Constructs"
 versionNumber = "0.0.1"
 description = "Adds Aspects of SWORN into Hades 2."
 websiteUrl = "https://github.com/Tal-lev/SWORN-Constructs"
