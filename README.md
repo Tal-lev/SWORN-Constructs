@@ -10,8 +10,8 @@ A Hades II mod that adds aspects from SWORN into Hades 2.
   - Rook - Hammer, Hand Cannon,
   - Specter - 
 - Enemies
-  - Wirral  Minor enemies.
-  - Cornwall Minor enemies.
+  - Wirral  Minor enemies and minibosses.
+  - Cornwall Minor enemies and minibosses.
   - DeepHarbor Minor enemies.
   - Camelot Minor enemies.
 
