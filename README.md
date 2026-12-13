@@ -7,8 +7,8 @@ A Hades II mod that adds aspects from SWORN into Hades 2.
 - 4 Playable character, each with 4 unique weapons.
   - Vigilante - Sword, Bow, Bo Staff, Chakrams
   - Monk - Mace, Magic Staff, Tome, Chimes
-  - Rook - Hammer, Hand Cannon,
-  - Specter - 
+  - Rook - Hammer, Hand Cannon, Halberd, Gauntlents
+  - Specter - Sphere, Arcane Blade, Scythe, Claws
 - Enemies
   - Wirral  Minor enemies and minibosses.
   - Cornwall Minor enemies and minibosses.
