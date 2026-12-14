@@ -9,11 +9,11 @@ A Hades II mod that adds aspects from SWORN into Hades 2.
   - Monk - Mace, Magic Staff, Tome, Chimes
   - Rook - Hammer, Hand Cannon, Halberd, Gauntlents
   - Specter - Sphere, Arcane Blade, Scythe, Claws
-- Enemies
-  - Wirral  Minor enemies and minibosses.
-  - Cornwall Minor enemies and minibosses.
-  - DeepHarbor Minor enemies.
-  - Camelot Minor enemies.
+- A new route including 4 new biomes, each with its own minor enemies/minibosses/bosses and special encounters.
+  - Wirral
+  - Cornwall
+  - DeepHarbor
+  - Camelot
 
 ## Install
 
