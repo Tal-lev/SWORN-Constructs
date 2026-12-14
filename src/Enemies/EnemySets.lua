@@ -17,6 +17,10 @@ game.OverwriteTableKeys(game.EnemySets, {
 		"Sworn_TreantScourge",
 		"Sworn_QuestingBeast",
 	},
+	BiomeSwornWirralForestBoss = {
+		"Sworn_SirGawain",
+		"Sworn_LadyKay",
+	},
 	BiomeSwornCornwallTownship = {
 		"Sworn_BombCaster",
 		"Sworn_MajorBombCaster",
@@ -37,6 +41,21 @@ game.OverwriteTableKeys(game.EnemySets, {
 		"Sworn_RavingBlight",
 		"Sworn_MaulerRat",
 	},
+	BiomeSwornCornwallTownshipBoss = {
+		"Sworn_SirPercival",
+		"Sworn_SirDagonet",
+	},
+	SwornBosses = {
+		"Sworn_SirPercival",
+		"Sworn_SirGawain",
+		"Sworn_LadyKay",
+		"Sworn_SirDagonet",
+		"Sworn_KingArthur",
+		"Sworn_DragonArthur",
+		"Sworn_Morgana",
+		"Sworn_LadyBedivere",
+		"Sworn_LadyAgravain",
+	},
 	BiomeSwornDeepHarbor = {
 		"Sworn_Abomination",
 		"Sworn_MajorAbomination",
@@ -52,10 +71,23 @@ game.OverwriteTableKeys(game.EnemySets, {
 		"Sworn_IslandMortar",
 		"Sworn_IslandSwarmer",
 	},
+	BiomeSwornDeepHarborMiniboss = {
+		"Sworn_AbyssalWatcher",
+		"Sworn_GalvanicWitch",
+	},
+	BiomeSwornDeepHarborBoss = {
+		"Sworn_LadyBedivere",
+		"Sworn_LadyAgravain",
+	},
 	BiomeSwornCamelot = {
 		"Sworn_SwordKnight",
 		"Sworn_HammerKnight",
 		"Sworn_BowKnight",
 		"Sworn_MageKnight",
+	},
+	BiomeSwornCamelotBoss = {
+		"Sworn_KingArthur",
+		"Sworn_DragonArthur",
+		"Sworn_Morgana",
 	},
 })

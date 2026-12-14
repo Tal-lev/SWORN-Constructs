@@ -1,0 +1,140 @@
+{
+	Obstacles = [
+		{
+			Name = "Sworn_LunaDrop"
+			InheritFrom = "1_BaseGameplayStanding"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornVFX_Challenge_LunaDropFx"
+				OffsetZ = 35
+				StopsUnits = false
+				StopsProjectiles = false
+				Interact = {
+					Distance = 175.0
+				}
+				Points = [
+					{ X = 0, Y = 16 }
+					{ X = 28, Y = 0 }
+					{ X = 0, Y = -16 }
+					{ X = -28, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LunaBlossomPlant"
+			InheritFrom = "1_BaseGameplayStanding"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornVFX_Challenge_LunaBlossomIdleFx"
+				OffsetZ = 10
+				StopsUnits = false
+				StopsProjectiles = false
+				Interact = {
+					Distance = 215.0
+				}
+				Points = [
+					{ X = 0, Y = 20 }
+					{ X = 36, Y = 0 }
+					{ X = 0, Y = -20 }
+					{ X = -36, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_AreaCaptureZone"
+			InheritFrom = "1_BaseDecalObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornVFX_Challenge_CaptureZoneIdleFx"
+				Points = [
+					{ X = -2, Y = 2 }
+					{ X = 2, Y = 2 }
+					{ X = 0, Y = -2 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_ChallengeAshDrop"
+			InheritFrom = "BaseLoot"
+			DisplayInEditor = false
+			Magnetism = 260.0
+			MagnetismSpeedMin = 750.0
+			MagnetismSpeedMax = 1000.0
+			MagnetismWhileBlocked = 0.0
+			RequiresUsable = true
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "MetaCardPointsCommonDrop"
+				Scale = 0.62
+				StopsUnits = false
+				StopsProjectiles = false
+				Interact = {
+					Distance = 68
+					OffsetY = -15
+					AutoActivate = true
+					DestroyOnUse = true
+				}
+				Points = [
+					{ X = 0, Y = 16 }
+					{ X = 32, Y = 0 }
+					{ X = 0, Y = -16 }
+					{ X = -32, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_ChallengeBoneDrop"
+			InheritFrom = "BaseLoot"
+			DisplayInEditor = false
+			Magnetism = 260.0
+			MagnetismSpeedMin = 750.0
+			MagnetismSpeedMax = 1000.0
+			MagnetismWhileBlocked = 0.0
+			RequiresUsable = true
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "MetaCurrencyDrop"
+				Scale = 0.62
+				StopsUnits = false
+				StopsProjectiles = false
+				Interact = {
+					Distance = 68
+					OffsetY = -15
+					AutoActivate = true
+					DestroyOnUse = true
+				}
+				Points = [
+					{ X = 0, Y = 16 }
+					{ X = 32, Y = 0 }
+					{ X = 0, Y = -16 }
+					{ X = -32, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornHubDescendingGate"
+			InheritFrom = "1_BaseGameplayDecal"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornVFX_HubDescendingGateFx"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				Tallness = 20
+				Interact = {
+					Distance = 160.0
+				}
+				Points = [
+					{ X = 0, Y = 45 }
+					{ X = 80, Y = 0 }
+					{ X = 0, Y = -45 }
+					{ X = -80, Y = 0 }
+				]
+			}
+		}
+	]
+}

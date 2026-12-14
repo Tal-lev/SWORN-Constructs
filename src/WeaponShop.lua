@@ -115,3 +115,24 @@ if game.ScreenData and game.ScreenData.WeaponShop and game.ScreenData.WeaponShop
 		end
 	end
 end
+
+-- Attach custom _KitModel entries (defined in Hell2Modding-SJSON) to vanilla WeaponShop floating idle animations
+local SWORN_WEAPON_KIT_PATCHES = {
+	WeaponStaffFloatingIdle = { "Monk_Player_KitModel", "Monk_Tome_Player_KitModel", "Monk_Chimes_Player_KitModel", "Monk_Mace_Player_KitModel" },
+	WeaponDaggerFloatingIdle = { "Vigilante_Player_KitModel", "Vigilante_BoStaff_Player_KitModel", "Vigilante_Chakrams_Player_KitModel", "Vigilante_Bow_Player_KitModel" },
+	WeaponAxeFloatingIdle = { "Rook_Player_KitModel", "Rook_Gauntlets_Player_KitModel", "Rook_GreatHammer_Player_KitModel", "Rook_HandCannon_Player_KitModel" },
+	WeaponTorchFloatingIdle = { "Specter_Player_KitModel", "Specter_Claws_Player_KitModel", "Specter_Scythe_Player_KitModel", "Specter_ArcaneBlade_Player_KitModel" },
+}
+
+local weaponAnimFile = rom.path.combine(rom.paths.Content(), "Game", "Animations", "Model", "Weapon_Animation.sjson")
+sjson.hook(weaponAnimFile, function(data)
+	for _, anim in ipairs(data.Animations) do
+		local kitNames = SWORN_WEAPON_KIT_PATCHES[anim.Name]
+		if kitNames then
+			anim.ExtraGrannyAnimations = anim.ExtraGrannyAnimations or {}
+			for _, kitName in ipairs(kitNames) do
+				table.insert(anim.ExtraGrannyAnimations, { Name = kitName })
+			end
+		end
+	end
+end)

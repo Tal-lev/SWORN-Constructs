@@ -1,0 +1,4259 @@
+{
+	Animations = [
+		{
+			Name = "MonkIcon_MagicStaff"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkWeaponIcons\\T_MagicStaffIcon_Base"
+		}
+		{
+			Name = "MonkIcon_Tome"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkWeaponIcons\\T_TomeIcon_Base"
+		}
+		{
+			Name = "MonkIcon_Chimes"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkWeaponIcons\\T_ChimesIcon_Base"
+		}
+		{
+			Name = "MonkIcon_Mace"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkWeaponIcons\\T_MaceIcon_Base"
+		}
+		{
+			Name = "MonkStaffCubeProjectileFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkStaffCube\\MonkStaffCube"
+			Material = "Unlit"
+			GroupName = "FX_Standing"
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			StartFrame = 1
+			EndFrame = 15
+			NumFrames = 15
+			PlaySpeed = 30.0
+			StartScale = 0.5
+			EndScale = 0.55
+			Loop = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkStaffCubeChargedProjectileFx"
+			InheritFrom = "MonkStaffCubeProjectileFx"
+			StartScale = 0.85
+			EndScale = 0.95
+		}
+		{
+			Name = "MonkStaffSquarePattern"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkStaffSquareBarrier"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.35
+			Green = 0.85
+			Blue = 1.0
+			PostRotateScaleY = 0.5
+			StartScale = 0.4
+			EndScale = 1.35
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.45
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkStaffSquarePatternInner"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkStaffSquareBarrier"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.6
+			Green = 0.95
+			Blue = 1.0
+			AngleMin = 45.0
+			AngleMax = 45.0
+			PostRotateScaleY = 0.5
+			StartScale = 0.25
+			EndScale = 1.0
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.4
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkStaffSquarePatternOuter"
+			InheritFrom = "MonkStaffSquarePattern"
+			StartScale = 0.7
+			EndScale = 1.8
+			Duration = 0.55
+		}
+		{
+			Name = "MonkStaffCubeDetonateFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_Ring_62"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.45
+			Green = 0.9
+			Blue = 1.0
+			StartScale = 0.5
+			EndScale = 1.3
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.3
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "MonkStaffSquarePattern" }
+				{ Name = "MonkStaffSquarePatternInner" }
+				{ Name = "MonkStaffSquarePatternOuter" }
+			]
+		}
+		{
+			Name = "MonkStaffSpecialDetonateFx"
+			InheritFrom = "MonkStaffCubeDetonateFx"
+			StartScale = 0.7
+			EndScale = 1.5
+		}
+		{
+			Name = "MonkStaffSquarePatternStage1"
+			InheritFrom = "MonkStaffSquarePattern"
+			StartScale = 0.6
+			EndScale = 2.0
+			Duration = 0.55
+		}
+		{
+			Name = "MonkStaffSquarePatternInnerStage1"
+			InheritFrom = "MonkStaffSquarePatternInner"
+			StartScale = 0.4
+			EndScale = 1.5
+			Duration = 0.5
+		}
+		{
+			Name = "MonkStaffSpecialDetonateFxStage1"
+			InheritFrom = "MonkStaffCubeDetonateFx"
+			StartScale = 1.0
+			EndScale = 2.1
+			CreateAnimations = [
+				{ Name = "MonkStaffSquarePatternStage1" }
+				{ Name = "MonkStaffSquarePatternInnerStage1" }
+				{ Name = "MonkStaffSquarePatternOuter" }
+			]
+		}
+		{
+			Name = "MonkStaffSquarePatternStage2"
+			InheritFrom = "MonkStaffSquarePattern"
+			StartScale = 0.85
+			EndScale = 2.75
+			Duration = 0.65
+		}
+		{
+			Name = "MonkStaffSquarePatternInnerStage2"
+			InheritFrom = "MonkStaffSquarePatternInner"
+			StartScale = 0.6
+			EndScale = 2.1
+			Duration = 0.6
+		}
+		{
+			Name = "MonkStaffSpecialDetonateFxStage2"
+			InheritFrom = "MonkStaffCubeDetonateFx"
+			StartScale = 1.35
+			EndScale = 2.8
+			CreateAnimations = [
+				{ Name = "MonkStaffSquarePatternStage2" }
+				{ Name = "MonkStaffSquarePatternInnerStage2" }
+				{ Name = "MonkStaffSquarePatternOuter" }
+			]
+		}
+		{
+			Name = "MonkTomeTrailFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkTomeTrail"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			Red = 0.58
+			Green = 0.9
+			Blue = 1.0
+			StartScale = 0.75
+			EndScale = 0.25
+			StartAlpha = 0.85
+			EndAlpha = 0.0
+			Duration = 0.22
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkTomeBoltFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkTomeCard\\MonkTomeCard"
+			Material = "Unlit"
+			GroupName = "FX_Standing"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			StartFrame = 1
+			EndFrame = 16
+			NumFrames = 16
+			PlaySpeed = 36.0
+			Scale = 0.85
+			Loop = true
+			VisualFx = "MonkTomeTrailFx"
+			VisualFxDistanceMin = 28
+			VisualFxDistanceMax = 28
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkTomeChargedAuraFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_Ring_15"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 0.96
+			Green = 0.82
+			Blue = 0.38
+			Scale = 0.85
+			Loop = true
+			Duration = 0.35
+			DieWithOwner = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkTomeChargedCardFx"
+			InheritFrom = "MonkTomeBoltFx"
+			Scale = 1.25
+			ChildAnimation = "MonkTomeChargedAuraFx"
+		}
+		{
+			Name = "MonkTomeRuneGround"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_Rune_18"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 0.46
+			Green = 0.86
+			Blue = 0.94
+			PostRotateScaleY = 0.5
+			StartScale = 0.45
+			EndScale = 1.15
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.48
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkTomeShockwaveRing"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_Ring_15"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 0.96
+			Green = 0.82
+			Blue = 0.38
+			PostRotateScaleY = 0.5
+			StartScale = 0.35
+			EndScale = 1.3
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.35
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkTomeFlareFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_Flare_13"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 0.98
+			Green = 0.85
+			Blue = 0.42
+			StartScale = 0.45
+			EndScale = 0.9
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.22
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkTomeDetonateFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkTomeCardBurst\\MonkTomeCardBurst"
+			Material = "Unlit"
+			GroupName = "FX_Standing"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			StartFrame = 1
+			EndFrame = 8
+			NumFrames = 8
+			PlaySpeed = 24.0
+			Scale = 1.1
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "MonkTomeRuneGround" }
+				{ Name = "MonkTomeShockwaveRing" }
+				{ Name = "MonkTomeFlareFx" }
+			]
+		}
+		{
+			Name = "MonkChimesTrailFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkChimesTrail"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			Red = 0.55
+			Green = 0.9
+			Blue = 0.96
+			StartScale = 0.75
+			EndScale = 0.3
+			StartAlpha = 0.85
+			EndAlpha = 0.0
+			Duration = 0.24
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkChimesNoteFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkChimesOrb\\MonkChimesOrb"
+			Material = "Unlit"
+			GroupName = "FX_Standing"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			StartFrame = 1
+			EndFrame = 8
+			NumFrames = 8
+			PlaySpeed = 24.0
+			Scale = 0.8
+			Loop = true
+			VisualFx = "MonkChimesTrailFx"
+			VisualFxDistanceMin = 30
+			VisualFxDistanceMax = 30
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkChimesBlackFrame"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_Ring_68"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Dark"
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			PostRotateScaleY = 0.5
+			StartScale = 0.4
+			EndScale = 1.25
+			StartAlpha = 0.8
+			EndAlpha = 0.0
+			Duration = 0.45
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkChimesRuneFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_Ring_67"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 0.48
+			Green = 0.86
+			Blue = 0.92
+			PostRotateScaleY = 0.5
+			StartScale = 0.4
+			EndScale = 1.25
+			StartAlpha = 0.9
+			EndAlpha = 0.0
+			Duration = 0.45
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkChimesRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_Ring_66"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 0.6
+			Green = 0.92
+			Blue = 0.98
+			PostRotateScaleY = 0.5
+			StartScale = 0.35
+			EndScale = 1.55
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.45
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkChimesGoldShockwave"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_Ring_69"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 0.96
+			Green = 0.82
+			Blue = 0.38
+			PostRotateScaleY = 0.5
+			StartScale = 0.4
+			EndScale = 1.5
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.4
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkChimesDetonateFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkChimesNoteBurst\\MonkChimesNoteBurst"
+			Material = "Unlit"
+			GroupName = "FX_Standing"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			StartFrame = 1
+			EndFrame = 8
+			NumFrames = 8
+			PlaySpeed = 24.0
+			Scale = 1.1
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "MonkChimesBlackFrame" }
+				{ Name = "MonkChimesRuneFx" }
+				{ Name = "MonkChimesRingFx" }
+				{ Name = "MonkChimesGoldShockwave" }
+				{ Name = "MonkTomeFlareFx" }
+			]
+		}
+		{
+			Name = "MonkChimesResonanceNovaFx"
+			InheritFrom = "MonkChimesDetonateFx"
+			Scale = 1.55
+		}
+		{
+			Name = "MonkMaceSwing1DarkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkMaceSlashDark\\MonkMaceSlashDark"
+			Material = "Unlit"
+			GroupName = "FX_Dark"
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			Red = 0.0
+			Green = 0.0
+			Blue = 0.0
+			StartFrame = 1
+			EndFrame = 8
+			NumFrames = 8
+			PlaySpeed = 42.0
+			PostRotateScaleY = 0.65
+			Scale = 1.28
+			Alpha = 0.85
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkMaceSwing1Fx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkMaceSlash\\MonkMaceSlash"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			Red = 0.88
+			Green = 0.98
+			Blue = 1.0
+			StartFrame = 1
+			EndFrame = 8
+			NumFrames = 8
+			PlaySpeed = 42.0
+			PostRotateScaleY = 0.65
+			Scale = 1.25
+			ChildAnimation = "MonkMaceSwing1DarkFx"
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkMaceSwing2DarkFx"
+			InheritFrom = "MonkMaceSwing1DarkFx"
+			FlipVertical = true
+		}
+		{
+			Name = "MonkMaceSwing2Fx"
+			InheritFrom = "MonkMaceSwing1Fx"
+			FlipVertical = true
+			ChildAnimation = "MonkMaceSwing2DarkFx"
+		}
+		{
+			Name = "MonkMaceGroundCracks"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_GroundCracks4"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Dark"
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			PostRotateScaleY = 0.5
+			Scale = 0.9
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 1.2
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkMaceGroundCracksGlow"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_GroundCracks6"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 0.48
+			Green = 0.88
+			Blue = 0.94
+			PostRotateScaleY = 0.5
+			Scale = 0.9
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.65
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkMaceGroundSparksFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkMaceGroundSparks\\MonkMaceGroundSparks"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.92
+			Blue = 0.65
+			StartFrame = 1
+			EndFrame = 4
+			NumFrames = 4
+			PlaySpeed = 18.0
+			Scale = 0.9
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkMaceSwing3SlamFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_Mask_45"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 0.72
+			Green = 0.96
+			Blue = 1.0
+			StartScale = 0.4
+			EndScale = 0.95
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.25
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "MonkMaceGroundCracks" }
+				{ Name = "MonkMaceGroundCracksGlow" }
+				{ Name = "MonkMaceGroundSparksFx" }
+			]
+		}
+		{
+			Name = "MonkMaceLightningDarkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkMaceLightningDark\\MonkMaceLightningDark"
+			Material = "Unlit"
+			GroupName = "FX_Dark"
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 0.0
+			Green = 0.0
+			Blue = 0.0
+			StartFrame = 1
+			EndFrame = 8
+			NumFrames = 8
+			PlaySpeed = 32.0
+			OffsetY = -140
+			Scale = 1.18
+			Alpha = 0.85
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkMaceLightningStrikeFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\MonkMaceLightning\\MonkMaceLightning"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 0.75
+			Green = 0.96
+			Blue = 1.0
+			StartFrame = 1
+			EndFrame = 8
+			NumFrames = 8
+			PlaySpeed = 32.0
+			OffsetY = -140
+			Scale = 1.15
+			ChildAnimation = "MonkMaceLightningDarkFx"
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkMaceThunderRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_Ring_52"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.42
+			PostRotateScaleY = 0.5
+			StartScale = 0.35
+			EndScale = 1.05
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.35
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkMaceElectricCracks"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_GroundCracks5"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 0.48
+			Green = 0.88
+			Blue = 0.96
+			PostRotateScaleY = 0.5
+			Scale = 0.9
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.7
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "MonkMaceThunderExplosionFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\\\T_Mask_45"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.92
+			Blue = 0.65
+			StartScale = 0.45
+			EndScale = 1.15
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.28
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "MonkMaceThunderRingFx" }
+				{ Name = "MonkMaceLightningStrikeFx" }
+				{ Name = "MonkMaceGroundSparksFx" }
+				{ Name = "MonkMaceElectricCracks" }
+				{ Name = "MonkMaceGroundCracks" }
+			]
+		}
+		{
+			Name = "MonkMaceOmegaThunderRingFx"
+			InheritFrom = "MonkMaceThunderRingFx"
+			StartScale = 0.5
+			EndScale = 1.45
+			Duration = 0.42
+		}
+		{
+			Name = "MonkMaceOmegaLightningDarkFx"
+			InheritFrom = "MonkMaceLightningDarkFx"
+			OffsetY = -185
+			Scale = 1.55
+		}
+		{
+			Name = "MonkMaceOmegaLightningStrikeFx"
+			InheritFrom = "MonkMaceLightningStrikeFx"
+			OffsetY = -185
+			Scale = 1.5
+			ChildAnimation = "MonkMaceOmegaLightningDarkFx"
+		}
+		{
+			Name = "MonkMaceOmegaGroundCracks"
+			InheritFrom = "MonkMaceGroundCracks"
+			Scale = 1.25
+			Duration = 1.5
+		}
+		{
+			Name = "MonkMaceOmegaElectricCracks"
+			InheritFrom = "MonkMaceElectricCracks"
+			Scale = 1.25
+			Duration = 0.9
+		}
+		{
+			Name = "MonkMaceOmegaGroundSparksFx"
+			InheritFrom = "MonkMaceGroundSparksFx"
+			Scale = 1.25
+		}
+		{
+			Name = "MonkMaceOmegaThunderExplosionFx"
+			InheritFrom = "MonkMaceThunderExplosionFx"
+			StartScale = 0.65
+			EndScale = 1.55
+			Duration = 0.34
+			CreateAnimations = [
+				{ Name = "MonkMaceOmegaThunderRingFx" }
+				{ Name = "MonkMaceOmegaLightningStrikeFx" }
+				{ Name = "MonkMaceOmegaGroundSparksFx" }
+				{ Name = "MonkMaceOmegaElectricCracks" }
+				{ Name = "MonkMaceOmegaGroundCracks" }
+			]
+		}
+		{
+			Name = "Monk_Player_WeaponAttachment"
+			GrannyModel = "Monk_MagicStaff_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Monk_Player_Idle"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Player_Run"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Player_Attack1"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Player_Attack2"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Player_Attack3"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Player_SpecialCharge"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_SecondaryCharge_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Player_SpecialSlam"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_SecondarySlam_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Player_Interact"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_SecondarySlam_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Player_KitModel"
+			GrannyModel = "Monk_MagicStaff_Mesh"
+		}
+		{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			GrannyModel = "Monk_Tome_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Monk_Tome_Player_Idle"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Run"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack1"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack2"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack3"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_SpecialCharge"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_SecondaryCharge_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_SpecialSlam"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Secondary_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Interact"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_OpenDoorTome_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_KitModel"
+			GrannyModel = "Monk_Tome_Mesh"
+		}
+		{
+			Name = "Monk_Chimes_Player_WeaponAttachment"
+			GrannyModel = "Monk_Chimes_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Monk_Chimes_Player_Idle"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Run"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack1"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack2"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack3"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack03_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_SpecialCharge"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_SecondaryCharge_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_SpecialSlam"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Secondary_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Interact"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_DoorOpenChimes_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_KitModel"
+			GrannyModel = "Monk_Chimes_Mesh"
+		}
+		{
+			Name = "Monk_Mace_Player_WeaponAttachment"
+			GrannyModel = "Monk_Mace_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Monk_Mace_Player_Idle"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Mace_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Mace_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Mace_Player_Run"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Mace_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Mace_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Mace_Player_Attack1"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Mace_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Mace_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Mace_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Mace_Player_Attack2"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Mace_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Mace_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Mace_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Mace_Player_Attack3"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Mace_Attack03_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Mace_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Mace_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Mace_Player_SpecialCharge"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_SecondaryCharge_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Mace_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Mace_Player_SpecialSlam"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Mace_Secondary_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Mace_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Mace_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Mace_Player_Interact"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_SecondarySlam_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Mace_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Mace_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Mace_Player_KitModel"
+			GrannyModel = "Monk_Mace_Mesh"
+		}
+		{
+			Name = "VigilanteIcon_Sword"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteWeaponIcons\\T_SwordIcon_Base"
+		}
+		{
+			Name = "VigilanteIcon_BoStaff"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteWeaponIcons\\T_BoStaffIcon_Base"
+		}
+		{
+			Name = "VigilanteIcon_Chakrams"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteWeaponIcons\\T_ChakramsIcon_Base"
+		}
+		{
+			Name = "VigilanteIcon_Bow"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteWeaponIcons\\T_BombBowIcon_Base"
+		}
+		{
+			Name = "VigilanteSwordSlash1Fx"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\VigilanteSlashArc"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.65
+			Green = 0.92
+			Blue = 1.0
+			AngleMin = -18.0
+			AngleMax = -18.0
+			PostRotateScaleY = 0.65
+			StartScale = 0.95
+			EndScale = 1.1
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.16
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "VigilanteSwordSlash2Fx"
+			InheritFrom = "VigilanteSwordSlash1Fx"
+			AngleMin = 18.0
+			AngleMax = 18.0
+		}
+		{
+			Name = "VigilanteSwordSlash3Fx"
+			InheritFrom = "VigilanteSwordSlash1Fx"
+			AngleMin = 0.0
+			AngleMax = 0.0
+			StartScale = 1.15
+			EndScale = 1.35
+			Duration = 0.22
+		}
+		{
+			Name = "VigilanteSwordSpinFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\VigilanteSpinRing"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.65
+			Green = 0.95
+			Blue = 1.0
+			PostRotateScaleY = 0.5
+			StartScale = 0.85
+			EndScale = 1.25
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.24
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "VigilanteSwordSpinChargedRing"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\T_Ring_24"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.55
+			Green = 0.9
+			Blue = 1.0
+			PostRotateScaleY = 0.5
+			StartScale = 0.6
+			EndScale = 1.5
+			StartAlpha = 0.9
+			EndAlpha = 0.0
+			Duration = 0.35
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "VigilanteSwordSpinChargedFx"
+			InheritFrom = "VigilanteSwordSpinFx"
+			StartScale = 1.15
+			EndScale = 1.65
+			Duration = 0.32
+			CreateAnimations = [
+				{ Name = "VigilanteSwordSpinChargedRing" }
+			]
+		}
+		{
+			Name = "VigilanteBoStaffSlash1Fx"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\VigilanteSlashArc"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.5
+			Green = 0.95
+			Blue = 0.75
+			AngleMin = -14.0
+			AngleMax = -14.0
+			PostRotateScaleY = 0.65
+			StartScale = 1.05
+			EndScale = 1.25
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.16
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "VigilanteBoStaffSlash2Fx"
+			InheritFrom = "VigilanteBoStaffSlash1Fx"
+			AngleMin = 14.0
+			AngleMax = 14.0
+		}
+		{
+			Name = "VigilanteBoStaffFlurryFx"
+			InheritFrom = "VigilanteBoStaffSlash1Fx"
+			StartScale = 0.9
+			EndScale = 1.15
+			Duration = 0.12
+		}
+		{
+			Name = "VigilanteBoStaffGroundCracks"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\T_GroundCracks4"
+			GroupName = "FX_Terrain_Dark"
+			ColorFromOwner = "Ignore"
+			PostRotateScaleY = 0.5
+			Scale = 0.95
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 1.1
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "VigilanteBoStaffSlamRing"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\VigilanteSpinRing"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.55
+			Green = 0.95
+			Blue = 0.8
+			PostRotateScaleY = 0.5
+			StartScale = 0.65
+			EndScale = 1.35
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.3
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "VigilanteBoStaffSlamFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\T_Flare_1"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.6
+			Green = 1.0
+			Blue = 0.85
+			StartScale = 0.45
+			EndScale = 1.0
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.24
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "VigilanteBoStaffSlamRing" }
+				{ Name = "VigilanteBoStaffGroundCracks" }
+			]
+		}
+		{
+			Name = "VigilanteBoStaffChargedSlamRing"
+			InheritFrom = "VigilanteBoStaffSlamRing"
+			StartScale = 0.9
+			EndScale = 1.85
+			Duration = 0.38
+		}
+		{
+			Name = "VigilanteBoStaffChargedSlamFx"
+			InheritFrom = "VigilanteBoStaffSlamFx"
+			StartScale = 0.65
+			EndScale = 1.45
+			Duration = 0.32
+			CreateAnimations = [
+				{ Name = "VigilanteBoStaffChargedSlamRing" }
+				{ Name = "VigilanteBoStaffGroundCracks" }
+			]
+		}
+		{
+			Name = "VigilanteChakramProjFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\VigilanteChakram\\VigilanteChakram"
+			GroupName = "FX_Standing"
+			ColorFromOwner = "Ignore"
+			StartFrame = 1
+			EndFrame = 8
+			NumFrames = 8
+			PlaySpeed = 30.0
+			Scale = 0.55
+			Loop = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "VigilanteChakramHeavyFx"
+			InheritFrom = "VigilanteChakramProjFx"
+			Scale = 0.8
+		}
+		{
+			Name = "VigilanteChakramImpactFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\T_Flare_8"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.6
+			Green = 0.95
+			Blue = 1.0
+			StartScale = 0.35
+			EndScale = 0.75
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.18
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "VigilanteBowArrowFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\VigilanteBowArrow"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.75
+			Green = 0.95
+			Blue = 1.0
+			Scale = 0.6
+			Loop = true
+			Duration = 0.25
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "VigilanteBowChargedArrowFx"
+			InheritFrom = "VigilanteBowArrowFx"
+			Red = 1.0
+			Green = 0.88
+			Blue = 0.45
+			Scale = 0.9
+		}
+		{
+			Name = "VigilanteBowBombFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\VigilanteBowBomb"
+			GroupName = "FX_Standing"
+			ColorFromOwner = "Ignore"
+			Scale = 0.45
+			Loop = true
+			Duration = 0.3
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "VigilanteBowBombCracks"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\T_GroundCracks6"
+			GroupName = "FX_Terrain_Dark"
+			ColorFromOwner = "Ignore"
+			PostRotateScaleY = 0.5
+			Scale = 0.9
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 1.1
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "VigilanteBowBombRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\T_Ring_25"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.6
+			Blue = 0.2
+			PostRotateScaleY = 0.5
+			StartScale = 0.4
+			EndScale = 1.25
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.32
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "VigilanteBowBombExplodeFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_VigilanteWeapons\\VigilanteAttackVFX\\\\T_Flare_24"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.7
+			Blue = 0.25
+			StartScale = 0.5
+			EndScale = 1.25
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.28
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "VigilanteBowBombRingFx" }
+				{ Name = "VigilanteBowBombCracks" }
+			]
+		}
+		{
+			Name = "VigilanteBowVolleyRingFx"
+			InheritFrom = "VigilanteBowBombRingFx"
+			StartScale = 0.55
+			EndScale = 1.65
+			Duration = 0.38
+		}
+		{
+			Name = "VigilanteBowVolleyExplodeFx"
+			InheritFrom = "VigilanteBowBombExplodeFx"
+			StartScale = 0.7
+			EndScale = 1.6
+			Duration = 0.34
+			CreateAnimations = [
+				{ Name = "VigilanteBowVolleyRingFx" }
+				{ Name = "VigilanteBowBombCracks" }
+			]
+		}
+		{
+			Name = "Vigilante_Sword_Player_WeaponAttachment"
+			GrannyModel = "Vigilante_Sword_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Vigilante_Sword_Player_Idle"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Sword_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Sword_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Sword_Player_Run"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Sword_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Sword_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Sword_Player_Dash"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Base_Dash_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Sword_Player_Idle"
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Sword_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Sword_Player_Attack1"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Sword_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Sword_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Sword_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Sword_Player_Attack2"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Sword_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Sword_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Sword_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Sword_Player_Attack3"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Sword_Attack03_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Sword_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Sword_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Sword_Player_Attack4"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Sword_Attack03_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Sword_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Sword_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Sword_Player_SpecialCharge"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Base_ShadowStab_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Sword_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Sword_Player_Special"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Sword_Spin_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Sword_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Sword_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Sword_Player_Interact"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Sword_OpenDoor_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Sword_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Sword_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Sword_Player_KitModel"
+			GrannyModel = "Vigilante_Sword_Mesh"
+		}
+		{
+			Name = "Vigilante_BoStaff_Player_WeaponAttachment"
+			GrannyModel = "Vigilante_BoStaff_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Vigilante_BoStaff_Player_Idle"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_BoStaff_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_BoStaff_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_BoStaff_Player_Run"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_BoStaff_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_BoStaff_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_BoStaff_Player_Dash"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Base_Dash_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_BoStaff_Player_Idle"
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_BoStaff_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_BoStaff_Player_Attack1"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_BoStaff_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_BoStaff_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_BoStaff_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_BoStaff_Player_Attack2"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_BoStaff_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_BoStaff_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_BoStaff_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_BoStaff_Player_Attack3"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_BoStaff_Attack03_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_BoStaff_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_BoStaff_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_BoStaff_Player_Attack4"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_BoStaff_Attack05_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_BoStaff_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_BoStaff_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_BoStaff_Player_SpecialCharge"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_BoStaff_Attack04_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_BoStaff_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_BoStaff_Player_Special"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_BoStaff_Secondary_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_BoStaff_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_BoStaff_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_BoStaff_Player_Interact"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_BoStaff_OpenDoor_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_BoStaff_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_BoStaff_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_BoStaff_Player_KitModel"
+			GrannyModel = "Vigilante_BoStaff_Mesh"
+		}
+		{
+			Name = "Vigilante_Chakrams_Player_WeaponAttachment_R"
+			GrannyModel = "Vigilante_Chakrams_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Vigilante_Chakrams_Player_WeaponAttachment_L"
+			GrannyModel = "Vigilante_Chakrams_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Vigilante_Chakrams_Player_Idle"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Chakrams_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Chakrams_Player_Run"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Chakrams_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Chakrams_Player_Dash"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Base_Dash_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Chakrams_Player_Idle"
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Chakrams_Player_Attack1"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Chakrams_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Chakrams_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Chakrams_Player_Attack2"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Chakrams_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Chakrams_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Chakrams_Player_Attack3"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Chakrams_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Chakrams_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Chakrams_Player_Attack4"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Chakrams_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Chakrams_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Chakrams_Player_SpecialCharge"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Base_DaggerThrow_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Chakrams_Player_Special"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Base_FlurryFlip_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Chakrams_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Chakrams_Player_Interact"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Chakrams_OpenDoor_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Chakrams_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Vigilante_Chakrams_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Chakrams_Player_KitModel"
+			GrannyModel = "Vigilante_Chakrams_Mesh"
+		}
+		{
+			Name = "Vigilante_Bow_Player_WeaponAttachment"
+			GrannyModel = "Vigilante_Bow_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Vigilante_Bow_Player_Idle"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Bow_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Bow_Player_WeaponAttachment"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Bow_Player_Run"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Bow_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Bow_Player_WeaponAttachment"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Bow_Player_Dash"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Base_Dash_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Bow_Player_Idle"
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Bow_Player_WeaponAttachment"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Bow_Player_Attack1"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Bow_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Bow_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Bow_Player_WeaponAttachment"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Bow_Player_Attack2"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Bow_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Bow_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Bow_Player_WeaponAttachment"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Bow_Player_Attack3"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Bow_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Bow_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Bow_Player_WeaponAttachment"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Bow_Player_Attack4"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Bow_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Bow_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Bow_Player_WeaponAttachment"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Bow_Player_SpecialCharge"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Bow_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Bow_Player_WeaponAttachment"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Bow_Player_Special"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Bow_Special_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Bow_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Bow_Player_WeaponAttachment"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Bow_Player_Interact"
+			GrannyModel = "Vigilante_Mesh"
+			GrannyAnimation = "Vigilante_Bow_OpenDoor_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Vigilante_Bow_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Vigilante_Bow_Player_WeaponAttachment"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Vigilante_Bow_Player_KitModel"
+			GrannyModel = "Vigilante_Bow_Mesh"
+		}
+		{
+			Name = "RookIcon_Halberd"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookWeaponIcons\\T_HalberdIcon_Base"
+		}
+		{
+			Name = "RookIcon_Gauntlets"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookWeaponIcons\\T_GauntletsIcon_Base"
+		}
+		{
+			Name = "RookIcon_GreatHammer"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookWeaponIcons\\T_GreatHammerIcon_Base"
+		}
+		{
+			Name = "RookIcon_HandCannon"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookWeaponIcons\\T_HandCannonIcon_Base"
+		}
+		{
+			Name = "RookHalberdSweep1Fx"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\RookCleaveArc"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.85
+			Green = 0.92
+			Blue = 1.0
+			AngleMin = -14.0
+			AngleMax = -14.0
+			PostRotateScaleY = 0.65
+			StartScale = 1.15
+			EndScale = 1.35
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.22
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "RookHalberdSweep2Fx"
+			InheritFrom = "RookHalberdSweep1Fx"
+			AngleMin = 14.0
+			AngleMax = 14.0
+			StartScale = 1.3
+			EndScale = 1.55
+			Duration = 0.26
+		}
+		{
+			Name = "RookHalberdSpinFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\RookSlamRing"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.8
+			Green = 0.92
+			Blue = 1.0
+			PostRotateScaleY = 0.55
+			StartScale = 0.9
+			EndScale = 1.55
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.28
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "RookHalberdLungeFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\RookLungeThrust"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.85
+			Green = 0.94
+			Blue = 1.0
+			StartScale = 0.95
+			EndScale = 1.15
+			Loop = true
+			Duration = 0.28
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "RookHalberdLungeChargedFx"
+			InheritFrom = "RookHalberdLungeFx"
+			Red = 1.0
+			Green = 0.88
+			Blue = 0.45
+			StartScale = 1.2
+			EndScale = 1.5
+		}
+		{
+			Name = "RookHalberdLungeImpactFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\T_Flare_2"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.85
+			Green = 0.95
+			Blue = 1.0
+			StartScale = 0.4
+			EndScale = 0.95
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.18
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "RookHalberdLungeChargedImpactFx"
+			InheritFrom = "RookHalberdLungeImpactFx"
+			Red = 1.0
+			Green = 0.82
+			Blue = 0.4
+			StartScale = 0.6
+			EndScale = 1.35
+			Duration = 0.25
+		}
+		{
+			Name = "RookGauntletJab1Fx"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\RookFistImpact"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.55
+			AngleMin = -10.0
+			AngleMax = -10.0
+			StartScale = 0.75
+			EndScale = 0.95
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.15
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "RookGauntletJab2Fx"
+			InheritFrom = "RookGauntletJab1Fx"
+			AngleMin = 10.0
+			AngleMax = 10.0
+		}
+		{
+			Name = "RookGauntletHookFx"
+			InheritFrom = "RookGauntletJab1Fx"
+			AngleMin = 0.0
+			AngleMax = 0.0
+			StartScale = 0.95
+			EndScale = 1.25
+			Duration = 0.22
+		}
+		{
+			Name = "RookGauntletRushFx"
+			InheritFrom = "RookGauntletJab1Fx"
+			StartScale = 0.85
+			EndScale = 1.15
+			Duration = 0.16
+		}
+		{
+			Name = "RookGauntletGroundCracks"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\T_GroundCracks6"
+			GroupName = "FX_Terrain_Dark"
+			ColorFromOwner = "Ignore"
+			PostRotateScaleY = 0.52
+			Scale = 1.05
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 1.2
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "RookGauntletSlamFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\RookSlamRing"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.78
+			Blue = 0.35
+			PostRotateScaleY = 0.52
+			StartScale = 0.65
+			EndScale = 1.35
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.28
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "RookGauntletGroundCracks" }
+			]
+		}
+		{
+			Name = "RookGauntletSlamChargedFx"
+			InheritFrom = "RookGauntletSlamFx"
+			StartScale = 0.85
+			EndScale = 1.75
+			Duration = 0.36
+		}
+		{
+			Name = "RookHammerSwing1Fx"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\RookCleaveArc"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.72
+			Blue = 0.32
+			AngleMin = -18.0
+			AngleMax = -18.0
+			PostRotateScaleY = 0.65
+			StartScale = 1.15
+			EndScale = 1.35
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.24
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "RookHammerSwing2Fx"
+			InheritFrom = "RookHammerSwing1Fx"
+			AngleMin = 18.0
+			AngleMax = 18.0
+			StartScale = 1.25
+			EndScale = 1.45
+		}
+		{
+			Name = "RookHammerGroundCracks"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\T_GroundCracks31"
+			GroupName = "FX_Terrain_Dark"
+			ColorFromOwner = "Ignore"
+			PostRotateScaleY = 0.52
+			Scale = 1.25
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 1.4
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "RookHammerSmashFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\RookSlamRing"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.68
+			Blue = 0.25
+			PostRotateScaleY = 0.52
+			StartScale = 0.8
+			EndScale = 1.75
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.34
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "RookHammerGroundCracks" }
+			]
+		}
+		{
+			Name = "RookHammerSpinFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\T_Ring_15"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.72
+			Blue = 0.3
+			PostRotateScaleY = 0.52
+			StartScale = 0.9
+			EndScale = 1.65
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.28
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "RookHammerShockwaveFx"
+			InheritFrom = "RookHammerSmashFx"
+			StartScale = 0.7
+			EndScale = 1.45
+			Duration = 0.3
+		}
+		{
+			Name = "RookHammerQuakeFx"
+			InheritFrom = "RookHammerSmashFx"
+			StartScale = 0.95
+			EndScale = 1.95
+			Duration = 0.4
+		}
+		{
+			Name = "RookCannonballFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\RookCannonball\\RookCannonball"
+			GroupName = "FX_Standing"
+			ColorFromOwner = "Ignore"
+			StartFrame = 1
+			EndFrame = 8
+			NumFrames = 8
+			PlaySpeed = 24.0
+			Scale = 0.65
+			Loop = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "RookCannonGroundScorch"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\T_GroundCracks32"
+			GroupName = "FX_Terrain_Dark"
+			ColorFromOwner = "Ignore"
+			PostRotateScaleY = 0.52
+			Scale = 0.95
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 1.2
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "RookCannonBlastRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\T_Ring_32"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.52
+			Blue = 0.12
+			PostRotateScaleY = 0.52
+			StartScale = 0.5
+			EndScale = 1.4
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.32
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "RookCannonBlastFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_RookWeapons\\RookAttackVFX\\\\RookCannonBlast"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.62
+			Blue = 0.18
+			StartScale = 0.55
+			EndScale = 1.25
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.28
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "RookCannonBlastRingFx" }
+			]
+		}
+		{
+			Name = "RookCannonBlastLargeFx"
+			InheritFrom = "RookCannonBlastFx"
+			StartScale = 0.85
+			EndScale = 1.85
+			Duration = 0.36
+			CreateAnimations = [
+				{ Name = "RookCannonBlastRingFx" }
+				{ Name = "RookCannonGroundScorch" }
+			]
+		}
+		{
+			Name = "Rook_Halberd_Player_WeaponAttachment"
+			GrannyModel = "Rook_Halberd_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Rook_Halberd_Player_Idle"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Halberd_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Halberd_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_Halberd_Player_Run"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Halberd_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Halberd_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_Halberd_Player_Dash"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_GreatHammer_Dash_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Halberd_Player_Idle"
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Halberd_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_Halberd_Player_Attack1"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Halberd_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Halberd_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Halberd_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_Halberd_Player_Attack2"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Halberd_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Halberd_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Halberd_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_Halberd_Player_Attack3"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Halberd_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Halberd_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Halberd_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_Halberd_Player_AttackEx"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Halberd_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Halberd_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Halberd_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_Halberd_Player_SpecialCharge"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Base_Counter_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Halberd_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_Halberd_Player_Special"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Halberd_Secondary_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Halberd_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Halberd_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_Halberd_Player_Interact"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Halberd_OpenDoor_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Halberd_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Halberd_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_Halberd_Player_KitModel"
+			GrannyModel = "Rook_Halberd_Mesh"
+		}
+		{
+			Name = "Rook_Gauntlets_Player_WeaponAttachment_R"
+			GrannyModel = "Rook_Gauntlets_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Rook_Gauntlets_Player_WeaponAttachment_L"
+			GrannyModel = "Rook_Gauntlets_L_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Rook_Gauntlets_Player_Idle"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Gauntlets_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Rook_Gauntlets_Player_Run"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Gauntlets_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Rook_Gauntlets_Player_Dash"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Gauntlets_Dash_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Gauntlets_Player_Idle"
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Rook_Gauntlets_Player_Attack1"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Gauntlets_LeftJab_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Gauntlets_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Rook_Gauntlets_Player_Attack2"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Gauntlets_RightJab_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Gauntlets_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Rook_Gauntlets_Player_Attack3"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Gauntlets_RightHook_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Gauntlets_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Rook_Gauntlets_Player_AttackEx"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Gauntlets_DashAttack_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Gauntlets_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Rook_Gauntlets_Player_SpecialCharge"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Gauntlets_HeldRightHook_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Rook_Gauntlets_Player_Special"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Gauntlets_Slam_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Gauntlets_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Rook_Gauntlets_Player_Interact"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Gauntlets_OpenDoor_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_Gauntlets_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Rook_Gauntlets_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Rook_Gauntlets_Player_KitModel"
+			GrannyModel = "Rook_Gauntlets_Mesh"
+		}
+		{
+			Name = "Rook_GreatHammer_Player_WeaponAttachment"
+			GrannyModel = "Rook_GreatHammer_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Rook_GreatHammer_Player_Idle"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_GreatHammer_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_GreatHammer_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_GreatHammer_Player_Run"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_GreatHammer_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_GreatHammer_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_GreatHammer_Player_Dash"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_GreatHammer_Dash_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_GreatHammer_Player_Idle"
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_GreatHammer_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_GreatHammer_Player_Attack1"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_GreatHammer_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_GreatHammer_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_GreatHammer_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_GreatHammer_Player_Attack2"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_GreatHammer_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_GreatHammer_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_GreatHammer_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_GreatHammer_Player_Attack3"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_GreatHammer_Attack03_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_GreatHammer_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_GreatHammer_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_GreatHammer_Player_AttackEx"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_GreatHammer_SecondaryLoop_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_GreatHammer_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_GreatHammer_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_GreatHammer_Player_SpecialCharge"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_GreatHammer_SecondaryStart_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_GreatHammer_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_GreatHammer_Player_Special"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_GreatHammer_SecondaryEnd_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_GreatHammer_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_GreatHammer_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_GreatHammer_Player_Interact"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_GreatHammer_OpenDoor_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_GreatHammer_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_GreatHammer_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_GreatHammer_Player_KitModel"
+			GrannyModel = "Rook_GreatHammer_Mesh"
+		}
+		{
+			Name = "Rook_HandCannon_Player_WeaponAttachment"
+			GrannyModel = "Rook_HandCannon_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Rook_HandCannon_Player_Idle"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_HandCannon_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_HandCannon_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_HandCannon_Player_Run"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_HandCannon_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_HandCannon_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_HandCannon_Player_Dash"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_GreatHammer_Dash_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_HandCannon_Player_Idle"
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_HandCannon_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_HandCannon_Player_Attack1"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_HandCannon_Attack_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_HandCannon_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_HandCannon_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_HandCannon_Player_Attack2"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_HandCannon_Attack_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_HandCannon_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_HandCannon_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_HandCannon_Player_Attack3"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_HandCannon_Attack_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_HandCannon_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_HandCannon_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_HandCannon_Player_AttackEx"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_HandCannon_Attack_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_HandCannon_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_HandCannon_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_HandCannon_Player_SpecialCharge"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_Base_Counter_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_HandCannon_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_HandCannon_Player_Special"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_HandCannon_Secondary_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_HandCannon_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_HandCannon_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_HandCannon_Player_Interact"
+			GrannyModel = "Rook_Mesh"
+			GrannyAnimation = "Rook_HandCannon_OpenDoor_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Rook_HandCannon_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Rook_HandCannon_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Rook_HandCannon_Player_KitModel"
+			GrannyModel = "Rook_HandCannon_Mesh"
+		}
+		{
+			Name = "SpecterIcon_ArcaneOrb"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterWeaponIcons\\T_ArcaneOrbIcon_Base"
+		}
+		{
+			Name = "SpecterIcon_Claws"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterWeaponIcons\\T_ClawsIcon_Base"
+		}
+		{
+			Name = "SpecterIcon_Scythe"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterWeaponIcons\\T_ScytheIcon_Base"
+		}
+		{
+			Name = "SpecterIcon_ArcaneBlade"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterWeaponIcons\\T_ArcaneBladeIcon_Base"
+		}
+		{
+			Name = "SpecterOrbProjFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\SpecterOrb\\SpecterOrb"
+			GroupName = "FX_Standing_Add"
+			ColorFromOwner = "Ignore"
+			StartFrame = 1
+			EndFrame = 8
+			NumFrames = 8
+			PlaySpeed = 24.0
+			Scale = 0.52
+			Loop = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SpecterOrbPulseFx"
+			InheritFrom = "SpecterOrbProjFx"
+			Scale = 0.85
+		}
+		{
+			Name = "SpecterOrbImpactFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\T_Flare_1"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.68
+			Green = 0.55
+			Blue = 1.0
+			StartScale = 0.35
+			EndScale = 0.85
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.2
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SpecterOrbNovaRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\T_Ring_15"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.62
+			Green = 0.48
+			Blue = 1.0
+			PostRotateScaleY = 0.52
+			StartScale = 0.5
+			EndScale = 1.45
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.32
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SpecterOrbNovaFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\SpecterOrbNova"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.68
+			Green = 0.52
+			Blue = 1.0
+			PostRotateScaleY = 0.55
+			StartScale = 0.65
+			EndScale = 1.35
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.28
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "SpecterOrbNovaRingFx" }
+			]
+		}
+		{
+			Name = "SpecterClawSlashFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\SpecterClawRend"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.55
+			Green = 0.88
+			Blue = 1.0
+			PostRotateScaleY = 0.65
+			StartScale = 0.85
+			EndScale = 1.05
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.16
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SpecterClawLungeFx"
+			InheritFrom = "SpecterClawSlashFx"
+			Red = 0.72
+			Green = 0.65
+			Blue = 1.0
+			StartScale = 1.05
+			EndScale = 1.25
+			Loop = true
+			Duration = 0.24
+		}
+		{
+			Name = "SpecterClawImpactFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\T_Impact_17"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.6
+			Green = 0.9
+			Blue = 1.0
+			StartScale = 0.4
+			EndScale = 0.95
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.18
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SpecterClawGroundCracks"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\T_GroundCracks6"
+			GroupName = "FX_Terrain_Dark"
+			ColorFromOwner = "Ignore"
+			PostRotateScaleY = 0.52
+			Scale = 1.0
+			StartAlpha = 0.9
+			EndAlpha = 0.0
+			Duration = 1.1
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SpecterClawBurstFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\SpecterClawBurst"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.58
+			Green = 0.86
+			Blue = 1.0
+			PostRotateScaleY = 0.55
+			StartScale = 0.65
+			EndScale = 1.35
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.28
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "SpecterClawGroundCracks" }
+			]
+		}
+		{
+			Name = "SpecterClawBurstExFx"
+			InheritFrom = "SpecterClawBurstFx"
+			StartScale = 0.9
+			EndScale = 1.85
+			Duration = 0.36
+		}
+		{
+			Name = "SpecterScytheSlashFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\SpecterScytheCrescent"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.52
+			Green = 0.95
+			Blue = 0.82
+			PostRotateScaleY = 0.65
+			StartScale = 1.05
+			EndScale = 1.25
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.22
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SpecterScytheWaveFx"
+			InheritFrom = "SpecterScytheSlashFx"
+			StartScale = 1.15
+			EndScale = 1.35
+			Loop = true
+			Duration = 0.26
+		}
+		{
+			Name = "SpecterScytheImpactFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\T_Impact_18"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.55
+			Green = 1.0
+			Blue = 0.85
+			StartScale = 0.45
+			EndScale = 1.0
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.2
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SpecterScytheExecuteRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\T_Ring_30"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.45
+			Green = 0.95
+			Blue = 0.8
+			PostRotateScaleY = 0.52
+			StartScale = 0.7
+			EndScale = 1.55
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.32
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SpecterScytheExecuteFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\SpecterScytheCrescent"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.48
+			Green = 0.98
+			Blue = 0.82
+			PostRotateScaleY = 0.55
+			StartScale = 1.0
+			EndScale = 1.5
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.3
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "SpecterScytheExecuteRingFx" }
+				{ Name = "SpecterClawGroundCracks" }
+			]
+		}
+		{
+			Name = "SpecterScytheExecuteExFx"
+			InheritFrom = "SpecterScytheExecuteFx"
+			StartScale = 1.25
+			EndScale = 1.95
+			Duration = 0.38
+		}
+		{
+			Name = "SpecterArcaneBladeFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\SpecterArcaneBlade"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.72
+			Green = 0.62
+			Blue = 1.0
+			Scale = 0.65
+			Loop = true
+			Duration = 0.25
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SpecterBladeImpactFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_SpecterWeapons\\SpecterAttackVFX\\\\T_Flare_26"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			Red = 0.75
+			Green = 0.65
+			Blue = 1.0
+			StartScale = 0.35
+			EndScale = 0.8
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.16
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Specter_ArcaneOrb_Player_WeaponAttachment"
+			GrannyModel = "Specter_ArcaneOrb_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Specter_ArcaneOrb_Player_Idle"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneOrb_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneOrb_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneOrb_Player_Run"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneOrb_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneOrb_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneOrb_Player_Dash"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Base_SwingPullIn_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneOrb_Player_Idle"
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneOrb_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneOrb_Player_Attack1"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneOrb_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneOrb_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneOrb_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneOrb_Player_Attack2"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneOrb_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneOrb_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneOrb_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneOrb_Player_Attack3"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneOrb_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneOrb_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneOrb_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneOrb_Player_AttackEx"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneOrb_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneOrb_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneOrb_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneOrb_Player_SpecialCharge"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Base_LaserStart_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneOrb_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneOrb_Player_Special"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneOrb_Secondary_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneOrb_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneOrb_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneOrb_Player_Interact"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneOrb_OpenDoor_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneOrb_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneOrb_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneOrb_Player_KitModel"
+			GrannyModel = "Specter_ArcaneOrb_Mesh"
+		}
+		{
+			Name = "Specter_Claws_Player_WeaponAttachment_R"
+			GrannyModel = "Specter_Claws_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Specter_Claws_Player_WeaponAttachment_L"
+			GrannyModel = "Specter_Claws_L_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Specter_Claws_Player_Idle"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Claws_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_Claws_Player_Run"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Claws_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_Claws_Player_Dash"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Base_SwingPullIn_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Claws_Player_Idle"
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_Claws_Player_Attack1"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Claws_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Claws_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_Claws_Player_Attack2"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Claws_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Claws_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_Claws_Player_Attack3"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Claws_Attack03_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Claws_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_Claws_Player_AttackEx"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Claws_Attack04_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Claws_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_Claws_Player_SpecialCharge"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Claws_Secondary_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_Claws_Player_Special"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Claws_SecondaryNew_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Claws_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_Claws_Player_Interact"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Claws_OpenDoor_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Claws_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_Claws_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_Claws_Player_KitModel"
+			GrannyModel = "Specter_Claws_Mesh"
+		}
+		{
+			Name = "Specter_Scythe_Player_WeaponAttachment"
+			GrannyModel = "Specter_Scythe_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Specter_Scythe_Player_Idle"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Scythe_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Scythe_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_Scythe_Player_Run"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Scythe_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Scythe_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_Scythe_Player_Dash"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Base_SwingPullIn_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Scythe_Player_Idle"
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Scythe_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_Scythe_Player_Attack1"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Scythe_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Scythe_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Scythe_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_Scythe_Player_Attack2"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Scythe_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Scythe_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Scythe_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_Scythe_Player_Attack3"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Scythe_Attack03_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Scythe_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Scythe_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_Scythe_Player_AttackEx"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Scythe_Attack03_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Scythe_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Scythe_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_Scythe_Player_SpecialCharge"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Base_LaserStart_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Scythe_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_Scythe_Player_Special"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Scythe_Secondary_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Scythe_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Scythe_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_Scythe_Player_Interact"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Scythe_OpenDoor_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_Scythe_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_Scythe_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Specter_Scythe_Player_KitModel"
+			GrannyModel = "Specter_Scythe_Mesh"
+		}
+		{
+			Name = "Specter_ArcaneBlade_Player_WeaponAttachment_R"
+			GrannyModel = "Specter_ArcaneBlade_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Specter_ArcaneBlade_Player_WeaponAttachment_L"
+			GrannyModel = "Specter_ArcaneBlade_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Specter_ArcaneBlade_Player_Idle"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneBlade_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneBlade_Player_Run"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneBlade_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneBlade_Player_Dash"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Base_SwingPullIn_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneBlade_Player_Idle"
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneBlade_Player_Attack1"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneBlade_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneBlade_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneBlade_Player_Attack2"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneBlade_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneBlade_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneBlade_Player_Attack3"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneBlade_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneBlade_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneBlade_Player_AttackEx"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneBlade_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneBlade_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneBlade_Player_SpecialCharge"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Base_LaserStart_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneBlade_Player_Special"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_Base_SwingThrow_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneBlade_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneBlade_Player_Interact"
+			GrannyModel = "Specter_Mesh"
+			GrannyAnimation = "Specter_ArcaneBlade_OpenDoor_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Specter_ArcaneBlade_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_R"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Specter_ArcaneBlade_Player_WeaponAttachment_L"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Specter_ArcaneBlade_Player_KitModel"
+			GrannyModel = "Specter_ArcaneBlade_Mesh"
+		}
+	]
+}

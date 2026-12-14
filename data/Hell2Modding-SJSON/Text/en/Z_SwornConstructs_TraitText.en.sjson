@@ -1,0 +1,469 @@
+{
+	lang = "en"
+	Texts = [
+		{
+			Id = "StaffMonkAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Monk"
+			Description = "Channel the form and magic staff of the Monk."
+		}
+		{
+			Id = "MonkAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Monk (Magic Staff)"
+		}
+		{
+			Id = "StaffMonkAspect_Shop"
+			InheritFrom = "StaffMonkAspect"
+			DisplayName = "Witch's Staff, Aspect of the Monk"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Monk {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "A heavy-hitting mystic from another realm lends his form and staff."
+		}
+		{
+			Id = "StaffMonkTomeAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Monk's Tome"
+			Description = "Channel the form and arcane tome of the Monk."
+		}
+		{
+			Id = "MonkTomeAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Monk (Tome)"
+		}
+		{
+			Id = "StaffMonkTomeAspect_Shop"
+			InheritFrom = "StaffMonkTomeAspect"
+			DisplayName = "Witch's Staff, Aspect of the Monk's Tome"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkTomeAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Monk's Tome {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkTomeAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Ancient scriptures bound in iron focus the Monk's incantations."
+		}
+		{
+			Id = "StaffMonkChimesAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Monk's Chimes"
+			Description = "Channel the form and resonant chimes of the Monk."
+		}
+		{
+			Id = "MonkChimesAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Monk (Chimes)"
+		}
+		{
+			Id = "StaffMonkChimesAspect_Shop"
+			InheritFrom = "StaffMonkChimesAspect"
+			DisplayName = "Witch's Staff, Aspect of the Monk's Chimes"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkChimesAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Monk's Chimes {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkChimesAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Sacred bells ring out with every strike, echoing across the Crossroads."
+		}
+		{
+			Id = "StaffMonkMaceAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Monk's Mace"
+			Description = "Channel the form and heavy mace of the Monk."
+		}
+		{
+			Id = "MonkMaceAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Monk (Mace)"
+		}
+		{
+			Id = "StaffMonkMaceAspect_Shop"
+			InheritFrom = "StaffMonkMaceAspect"
+			DisplayName = "Witch's Staff, Aspect of the Monk's Mace"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkMaceAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Monk's Mace {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkMaceAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "A consecrated mace forged to shatter darkness with overwhelming force."
+		}
+		{
+			Id = "DaggerVigilanteSwordAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Vigilante"
+			Description = "Channel the form and duelist sword of the Vigilante."
+		}
+		{
+			Id = "VigilanteSwordAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Vigilante (Sword)"
+		}
+		{
+			Id = "DaggerVigilanteSwordAspect_Shop"
+			InheritFrom = "DaggerVigilanteSwordAspect"
+			DisplayName = "Sister Blades, Aspect of the Vigilante"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "DaggerVigilanteSwordAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Vigilante {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "DaggerVigilanteSwordAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "A swift blade-dancer from another realm lends his form and tempered steel."
+		}
+		{
+			Id = "DaggerVigilanteBoStaffAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Vigilante's Bo Staff"
+			Description = "Channel the form and iron-shod bo staff of the Vigilante."
+		}
+		{
+			Id = "VigilanteBoStaffAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Vigilante (Bo Staff)"
+		}
+		{
+			Id = "DaggerVigilanteBoStaffAspect_Shop"
+			InheritFrom = "DaggerVigilanteBoStaffAspect"
+			DisplayName = "Sister Blades, Aspect of the Vigilante's Bo Staff"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "DaggerVigilanteBoStaffAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Vigilante's Bo Staff {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "DaggerVigilanteBoStaffAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Rapid flurries keep foes at bay before a crushing overhead slam."
+		}
+		{
+			Id = "DaggerVigilanteChakramsAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Vigilante's Chakrams"
+			Description = "Channel the form and returning chakrams of the Vigilante."
+		}
+		{
+			Id = "VigilanteChakramsAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Vigilante (Chakrams)"
+		}
+		{
+			Id = "DaggerVigilanteChakramsAspect_Shop"
+			InheritFrom = "DaggerVigilanteChakramsAspect"
+			DisplayName = "Sister Blades, Aspect of the Vigilante's Chakrams"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "DaggerVigilanteChakramsAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Vigilante's Chakrams {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "DaggerVigilanteChakramsAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Twin crescent rings carve through ranks of foes and return to the hand."
+		}
+		{
+			Id = "DaggerVigilanteBowAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Vigilante's Bomb Bow"
+			Description = "Channel the form and explosive bomb bow of the Vigilante."
+		}
+		{
+			Id = "VigilanteBowAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Vigilante (Bomb Bow)"
+		}
+		{
+			Id = "DaggerVigilanteBowAspect_Shop"
+			InheritFrom = "DaggerVigilanteBowAspect"
+			DisplayName = "Sister Blades, Aspect of the Vigilante's Bomb Bow"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "DaggerVigilanteBowAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Vigilante's Bomb Bow {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "DaggerVigilanteBowAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Black-powder charges and razor arrows turn every skirmish into a salvo."
+		}
+		{
+			Id = "AxeRookHalberdAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Rook"
+			Description = "Channel the form and heavy halberd of the Rook."
+		}
+		{
+			Id = "RookHalberdAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Rook (Halberd)"
+		}
+		{
+			Id = "AxeRookHalberdAspect_Shop"
+			InheritFrom = "AxeRookHalberdAspect"
+			DisplayName = "Moonstone Axe, Aspect of the Rook"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "AxeRookHalberdAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Rook {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "AxeRookHalberdAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "An armored sentinel lends his stalwart guard and long-hafted halberd."
+		}
+		{
+			Id = "AxeRookGauntletsAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Rook's Gauntlets"
+			Description = "Channel the form and iron gauntlets of the Rook."
+		}
+		{
+			Id = "RookGauntletsAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Rook (Gauntlets)"
+		}
+		{
+			Id = "AxeRookGauntletsAspect_Shop"
+			InheritFrom = "AxeRookGauntletsAspect"
+			DisplayName = "Moonstone Axe, Aspect of the Rook's Gauntlets"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "AxeRookGauntletsAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Rook's Gauntlets {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "AxeRookGauntletsAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Brutal uppercuts and earth-shaking slams overwhelm any line of defense."
+		}
+		{
+			Id = "AxeRookGreatHammerAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Rook's Great Hammer"
+			Description = "Channel the form and crushing great hammer of the Rook."
+		}
+		{
+			Id = "RookGreatHammerAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Rook (Great Hammer)"
+		}
+		{
+			Id = "AxeRookGreatHammerAspect_Shop"
+			InheritFrom = "AxeRookGreatHammerAspect"
+			DisplayName = "Moonstone Axe, Aspect of the Rook's Great Hammer"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "AxeRookGreatHammerAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Rook's Great Hammer {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "AxeRookGreatHammerAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Every slow, deliberate arc lands with the weight of a falling siege tower."
+		}
+		{
+			Id = "AxeRookHandCannonAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Rook's Hand Cannon"
+			Description = "Channel the form and ordnance hand cannon of the Rook."
+		}
+		{
+			Id = "RookHandCannonAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Rook (Hand Cannon)"
+		}
+		{
+			Id = "AxeRookHandCannonAspect_Shop"
+			InheritFrom = "AxeRookHandCannonAspect"
+			DisplayName = "Moonstone Axe, Aspect of the Rook's Hand Cannon"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "AxeRookHandCannonAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Rook's Hand Cannon {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "AxeRookHandCannonAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Heavy black-powder ordnance shells and mortar barrages shatter distant ranks."
+		}
+		{
+			Id = "TorchSpecterArcaneOrbAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Specter"
+			Description = "Channel the form and arcane orb of the Specter."
+		}
+		{
+			Id = "SpecterArcaneOrbAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Specter (Arcane Orb)"
+		}
+		{
+			Id = "TorchSpecterArcaneOrbAspect_Shop"
+			InheritFrom = "TorchSpecterArcaneOrbAspect"
+			DisplayName = "Umbral Flames, Aspect of the Specter"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "TorchSpecterArcaneOrbAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Specter {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "TorchSpecterArcaneOrbAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "An ethereal conjurer lends his spectral cloak and levitating focus."
+		}
+		{
+			Id = "TorchSpecterClawsAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Specter's Claws"
+			Description = "Channel the form and spectral claws of the Specter."
+		}
+		{
+			Id = "SpecterClawsAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Specter (Spectral Claws)"
+		}
+		{
+			Id = "TorchSpecterClawsAspect_Shop"
+			InheritFrom = "TorchSpecterClawsAspect"
+			DisplayName = "Umbral Flames, Aspect of the Specter's Claws"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "TorchSpecterClawsAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Specter's Claws {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "TorchSpecterClawsAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Razor-edged phantasmal talons tear through the veil at blinding speed."
+		}
+		{
+			Id = "TorchSpecterScytheAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Specter's Scythe"
+			Description = "Channel the form and reaping scythe of the Specter."
+		}
+		{
+			Id = "SpecterScytheAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Specter (Spirit Scythe)"
+		}
+		{
+			Id = "TorchSpecterScytheAspect_Shop"
+			InheritFrom = "TorchSpecterScytheAspect"
+			DisplayName = "Umbral Flames, Aspect of the Specter's Scythe"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "TorchSpecterScytheAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Specter's Scythe {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "TorchSpecterScytheAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Sweeping crescent arcs gather souls before a devastating execution."
+		}
+		{
+			Id = "TorchSpecterArcaneBladeAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Specter's Arcane Blades"
+			Description = "Channel the form and summoned blades of the Specter."
+		}
+		{
+			Id = "SpecterArcaneBladeAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Specter (Arcane Blades)"
+		}
+		{
+			Id = "TorchSpecterArcaneBladeAspect_Shop"
+			InheritFrom = "TorchSpecterArcaneBladeAspect"
+			DisplayName = "Umbral Flames, Aspect of the Specter's Arcane Blades"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "TorchSpecterArcaneBladeAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Specter's Arcane Blades {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "TorchSpecterArcaneBladeAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Spectral daggers rain forward and orbit their conjurer in a whirling storm."
+		}
+	]
+}
