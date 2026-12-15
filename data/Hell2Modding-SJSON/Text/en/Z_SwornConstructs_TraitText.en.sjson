@@ -2,6 +2,27 @@
 	lang = "en"
 	Texts = [
 		{
+			Id = "WeaponSworn"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Knightsworn Armaments"
+			Description = "Channel the storied weapons and fighting styles of the Knights of the Round Table."
+		}
+		{
+			Id = "WeaponSworn_Aspects"
+			DisplayName = "Knightsworn Armaments Aspects"
+		}
+		{
+			Id = "WeaponSworn_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Relics forged in another Arthurian nightmare, awaiting a wielder bold enough to claim their forms."
+		}
+		{
+			Id = "DummyWeaponSworn"
+			InheritFrom = "WeaponSworn"
+			DisplayName = "Aspect of the Monk"
+			Description = "Channel the form and magic staff of the Monk."
+		}
+		{
 			Id = "StaffMonkAspect"
 			InheritFrom = "BaseBoonMultiline"
 			DisplayName = "Aspect of the Monk"
@@ -16,7 +37,7 @@
 		{
 			Id = "StaffMonkAspect_Shop"
 			InheritFrom = "StaffMonkAspect"
-			DisplayName = "Witch's Staff, Aspect of the Monk"
+			DisplayName = "Knightsworn Armaments, Aspect of the Monk"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -45,7 +66,7 @@
 		{
 			Id = "StaffMonkTomeAspect_Shop"
 			InheritFrom = "StaffMonkTomeAspect"
-			DisplayName = "Witch's Staff, Aspect of the Monk's Tome"
+			DisplayName = "Knightsworn Armaments, Aspect of the Monk's Tome"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -74,7 +95,7 @@
 		{
 			Id = "StaffMonkChimesAspect_Shop"
 			InheritFrom = "StaffMonkChimesAspect"
-			DisplayName = "Witch's Staff, Aspect of the Monk's Chimes"
+			DisplayName = "Knightsworn Armaments, Aspect of the Monk's Chimes"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -103,7 +124,7 @@
 		{
 			Id = "StaffMonkMaceAspect_Shop"
 			InheritFrom = "StaffMonkMaceAspect"
-			DisplayName = "Witch's Staff, Aspect of the Monk's Mace"
+			DisplayName = "Knightsworn Armaments, Aspect of the Monk's Mace"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -132,7 +153,7 @@
 		{
 			Id = "DaggerVigilanteSwordAspect_Shop"
 			InheritFrom = "DaggerVigilanteSwordAspect"
-			DisplayName = "Sister Blades, Aspect of the Vigilante"
+			DisplayName = "Knightsworn Armaments, Aspect of the Vigilante"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -161,7 +182,7 @@
 		{
 			Id = "DaggerVigilanteBoStaffAspect_Shop"
 			InheritFrom = "DaggerVigilanteBoStaffAspect"
-			DisplayName = "Sister Blades, Aspect of the Vigilante's Bo Staff"
+			DisplayName = "Knightsworn Armaments, Aspect of the Vigilante's Bo Staff"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -190,7 +211,7 @@
 		{
 			Id = "DaggerVigilanteChakramsAspect_Shop"
 			InheritFrom = "DaggerVigilanteChakramsAspect"
-			DisplayName = "Sister Blades, Aspect of the Vigilante's Chakrams"
+			DisplayName = "Knightsworn Armaments, Aspect of the Vigilante's Chakrams"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -207,31 +228,31 @@
 		{
 			Id = "DaggerVigilanteBowAspect"
 			InheritFrom = "BaseBoonMultiline"
-			DisplayName = "Aspect of the Vigilante's Bomb Bow"
-			Description = "Channel the form and explosive bomb bow of the Vigilante."
+			DisplayName = "Aspect of the Vigilante's Bow"
+			Description = "Channel the form and swift longbow of the Vigilante."
 		}
 		{
 			Id = "VigilanteBowAspectStatDisplay1"
 			InheritFrom = "BaseStatLine"
 			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
-			Description = "{#UpgradeFormat}Vigilante (Bomb Bow)"
+			Description = "{#UpgradeFormat}Vigilante (Bow)"
 		}
 		{
 			Id = "DaggerVigilanteBowAspect_Shop"
 			InheritFrom = "DaggerVigilanteBowAspect"
-			DisplayName = "Sister Blades, Aspect of the Vigilante's Bomb Bow"
+			DisplayName = "Knightsworn Armaments, Aspect of the Vigilante's Bow"
 			DisplayNameMaxLength = 50
 		}
 		{
 			Id = "DaggerVigilanteBowAspect_Upgrade"
 			InheritFrom = "BaseBoon"
-			DisplayName = "Aspect of the Vigilante's Bomb Bow {$TooltipData.AspectRarityText}"
+			DisplayName = "Aspect of the Vigilante's Bow {$TooltipData.AspectRarityText}"
 			DisplayNameMaxLength = 50
 		}
 		{
 			Id = "DaggerVigilanteBowAspect_FlavorText"
 			InheritFrom = "BaseBoonMultiline"
-			DisplayName = "Black-powder charges and razor arrows turn every skirmish into a salvo."
+			DisplayName = "Keen arrows and black-powder volleys turn every skirmish into a salvo."
 		}
 		{
 			Id = "AxeRookHalberdAspect"
@@ -248,7 +269,7 @@
 		{
 			Id = "AxeRookHalberdAspect_Shop"
 			InheritFrom = "AxeRookHalberdAspect"
-			DisplayName = "Moonstone Axe, Aspect of the Rook"
+			DisplayName = "Knightsworn Armaments, Aspect of the Rook"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -277,7 +298,7 @@
 		{
 			Id = "AxeRookGauntletsAspect_Shop"
 			InheritFrom = "AxeRookGauntletsAspect"
-			DisplayName = "Moonstone Axe, Aspect of the Rook's Gauntlets"
+			DisplayName = "Knightsworn Armaments, Aspect of the Rook's Gauntlets"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -306,7 +327,7 @@
 		{
 			Id = "AxeRookGreatHammerAspect_Shop"
 			InheritFrom = "AxeRookGreatHammerAspect"
-			DisplayName = "Moonstone Axe, Aspect of the Rook's Great Hammer"
+			DisplayName = "Knightsworn Armaments, Aspect of the Rook's Great Hammer"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -335,7 +356,7 @@
 		{
 			Id = "AxeRookHandCannonAspect_Shop"
 			InheritFrom = "AxeRookHandCannonAspect"
-			DisplayName = "Moonstone Axe, Aspect of the Rook's Hand Cannon"
+			DisplayName = "Knightsworn Armaments, Aspect of the Rook's Hand Cannon"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -364,7 +385,7 @@
 		{
 			Id = "TorchSpecterArcaneOrbAspect_Shop"
 			InheritFrom = "TorchSpecterArcaneOrbAspect"
-			DisplayName = "Umbral Flames, Aspect of the Specter"
+			DisplayName = "Knightsworn Armaments, Aspect of the Specter"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -393,7 +414,7 @@
 		{
 			Id = "TorchSpecterClawsAspect_Shop"
 			InheritFrom = "TorchSpecterClawsAspect"
-			DisplayName = "Umbral Flames, Aspect of the Specter's Claws"
+			DisplayName = "Knightsworn Armaments, Aspect of the Specter's Claws"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -422,7 +443,7 @@
 		{
 			Id = "TorchSpecterScytheAspect_Shop"
 			InheritFrom = "TorchSpecterScytheAspect"
-			DisplayName = "Umbral Flames, Aspect of the Specter's Scythe"
+			DisplayName = "Knightsworn Armaments, Aspect of the Specter's Scythe"
 			DisplayNameMaxLength = 50
 		}
 		{
@@ -451,7 +472,7 @@
 		{
 			Id = "TorchSpecterArcaneBladeAspect_Shop"
 			InheritFrom = "TorchSpecterArcaneBladeAspect"
-			DisplayName = "Umbral Flames, Aspect of the Specter's Arcane Blades"
+			DisplayName = "Knightsworn Armaments, Aspect of the Specter's Arcane Blades"
 			DisplayNameMaxLength = 50
 		}
 		{

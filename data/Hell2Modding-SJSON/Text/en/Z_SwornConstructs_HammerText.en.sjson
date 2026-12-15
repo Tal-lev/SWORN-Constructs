@@ -1,0 +1,1037 @@
+{
+	lang = "en"
+	Texts = [
+		{
+			Id = "SwornHammer_Sword_Acceleration"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Acceleration"
+			Description = "You move +10% faster and your {#BoldFormat}Attack{#Prev} is +30% faster."
+		}
+		{
+			Id = "SwornHammer_Sword_BladeWave"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Blade Wave"
+			Description = "Your {#BoldFormat}Attack{#Prev} fire projectile waves."
+		}
+		{
+			Id = "SwornHammer_Sword_CursedBlade"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Cursed Blade"
+			Description = "All of your sword attacks deal up to 90% increased damage, based on your missing Health."
+		}
+		{
+			Id = "SwornHammer_Sword_DoubleEdge"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Double Edge"
+			Description = "Your {#BoldFormat}Special{#Prev} deals -25% damage but can be used twice in quick succession."
+		}
+		{
+			Id = "SwornHammer_Sword_FencingFoil"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Fencing Foil"
+			Description = "The third swing of your {#BoldFormat}Attack{#Prev} combo and your {#BoldFormat}Dash-Strike{#Prev} deal +50% damage."
+		}
+		{
+			Id = "SwornHammer_Sword_HonedEcho"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Honed Echo"
+			Description = "Your {#BoldFormat}Special{#Prev} now releases a damaging wave."
+		}
+		{
+			Id = "SwornHammer_Sword_Hurricane"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Hurricane"
+			Description = "Your {#BoldFormat}Special{#Prev} shoots a vortex that deals damage over time to enemies inside it."
+		}
+		{
+			Id = "SwornHammer_Sword_LongSword"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Long Sword"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals {#BoldFormat}+15%{#Prev} more damage and reaches {#BoldFormat}+20%{#Prev} further."
+		}
+		{
+			Id = "SwornHammer_Sword_Magnesis"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Magnesis"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +30% damage, has increased range, and pulls minor foes toward you."
+		}
+		{
+			Id = "SwornHammer_Sword_VengefulBlade"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Vengeful Blade"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +40% damage if you have taken damage in a Chamber."
+		}
+		{
+			Id = "SwornHammer_Sword_Whirlpool"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Whirlpool"
+			Description = "Your {#BoldFormat}Special{#Prev} has a -25% lower cooldown."
+		}
+		{
+			Id = "SwornHammer_Bow_DeepQuiver"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Deep Quiver"
+			Description = "Your {#BoldFormat}Special{#Prev} fires an additional volley."
+		}
+		{
+			Id = "SwornHammer_Bow_FocusFire"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Focus Fire"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +10 additional damage for each volley it fires."
+		}
+		{
+			Id = "SwornHammer_Bow_HeavyDraw"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Heavy Draw"
+			Description = "Your {#BoldFormat}Attack{#Prev} charges -25% slower but deals +50% damage."
+		}
+		{
+			Id = "SwornHammer_Bow_HomingVolley"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Homing Volley"
+			Description = "Your {#BoldFormat}Special{#Prev} volleys track foes."
+		}
+		{
+			Id = "SwornHammer_Bow_RainOfArrows"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Rain Of Arrows"
+			Description = "Your {#BoldFormat}Special{#Prev} fires 2 additional volleys."
+		}
+		{
+			Id = "SwornHammer_Bow_RapidFire"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Rapid Fire"
+			Description = "Your {#BoldFormat}Attack{#Prev} charges +50% faster."
+		}
+		{
+			Id = "SwornHammer_Bow_Skyfall"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Skyfall"
+			Description = "Your {#BoldFormat}Special{#Prev} volleys fire +30% faster and deal +30% more damage."
+		}
+		{
+			Id = "SwornHammer_Bow_Sniper"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Sniper"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals +5% damage for every consecutive Perfect Shot (Max of 10 Perfect Shots)."
+		}
+		{
+			Id = "SwornHammer_Bow_SteadyHand"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Steady Hand"
+			Description = "Your {#BoldFormat}Attack{#Prev} always fires at maximum range (but can still be Perfect Shot)."
+		}
+		{
+			Id = "SwornHammer_Bow_TripleShot"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Triple Shot"
+			Description = "Your {#BoldFormat}Attack{#Prev} fires 3 arrows in a spread but deals -30% damage."
+		}
+		{
+			Id = "SwornHammer_BoStaff_AboveItAll"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Above it All"
+			Description = "You are briefly invulnerable during your {#BoldFormat}Special{#Prev}."
+		}
+		{
+			Id = "SwornHammer_BoStaff_CoiledSerpent"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Coiled Serpent"
+			Description = "You can charge up your {#BoldFormat}Special{#Prev} to increase the damage it deals and the distance it carries you."
+		}
+		{
+			Id = "SwornHammer_BoStaff_CoursingRiver"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Coursing River"
+			Description = "You move +20% faster and your {#BoldFormat}Dash-Strike{#Prev} has a Sweet Spot on the edge of its range that deals +40% damage."
+		}
+		{
+			Id = "SwornHammer_BoStaff_FivefoldStrike"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Fivefold Strike"
+			Description = "If the first 4 swings of your {#BoldFormat}Attack{#Prev} combo hit enemies, the last hit deals double damage."
+		}
+		{
+			Id = "SwornHammer_BoStaff_HeavyImpact"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Heavy Impact"
+			Description = "Your {#BoldFormat}Special{#Prev} now has additional {#BoldFormat}Knockback{#Prev} and can {#BoldFormat}Wall Slam{#Prev}."
+		}
+		{
+			Id = "SwornHammer_BoStaff_HelmSplitter"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Helm Splitter"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +40% damage in the center of its impact."
+		}
+		{
+			Id = "SwornHammer_BoStaff_LightImpact"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Light Impact"
+			Description = "Your {#BoldFormat}Attack{#Prev} has a small amount of {#BoldFormat}Knockback{#Prev} and deals 25% bonus damage."
+		}
+		{
+			Id = "SwornHammer_BoStaff_RegeneratingStrike"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Regenerating Strike"
+			Description = "Gain 100% {#UpgradeFormat}Magick Regeneration{#Prev} {!Icons.Mana} for 3 seconds if you strike an enemy with your {#BoldFormat}Special{#Prev}."
+		}
+		{
+			Id = "SwornHammer_BoStaff_RisingTide"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Rising Tide"
+			Description = "Your {#BoldFormat}Attack{#Prev} reaches 50% further."
+		}
+		{
+			Id = "SwornHammer_BoStaff_UnendingTorrent"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Unending Torrent"
+			Description = "After using your {#BoldFormat}Cast{#Prev}, your {#BoldFormat}Attack{#Prev} gains 40% attack speed for 3 seconds."
+		}
+		{
+			Id = "SwornHammer_Chakrams_BladedGarb"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Bladed Garb"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +25% damage and can be used without Chakrams."
+		}
+		{
+			Id = "SwornHammer_Chakrams_GreatRazors"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Great Razors"
+			Description = "Your Chakrams are +50% larger and deal +30% more damage."
+		}
+		{
+			Id = "SwornHammer_Chakrams_Pirouette"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Pirouette"
+			Description = "You spin an extra time while using your {#BoldFormat}Special{#Prev}."
+		}
+		{
+			Id = "SwornHammer_Chakrams_RazorDance"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Razor Dance"
+			Description = "You move 50% faster and spin an extra time while using your {#BoldFormat}Special{#Prev}."
+		}
+		{
+			Id = "SwornHammer_Chakrams_RazorVortex"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Razor Vortex"
+			Description = "Your {#BoldFormat}Special{#Prev} is +50% larger and deals +30% more damage."
+		}
+		{
+			Id = "SwornHammer_Chakrams_ReboundingBlades"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Rebounding Blades"
+			Description = "Your Chakrams deal +50% damage when they are returning to you."
+		}
+		{
+			Id = "SwornHammer_Chakrams_SerratedReturn"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Serrated Return"
+			Description = "Catching your Chakrams creates a burst around you that deals 20 damage."
+		}
+		{
+			Id = "SwornHammer_Chakrams_SpareBlade"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Spare Blade"
+			Description = "Gain an extra Chakram to throw."
+		}
+		{
+			Id = "SwornHammer_Chakrams_Streamline"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Streamline"
+			Description = "You throw your Chakrams +40% further and they travel +40% faster."
+		}
+		{
+			Id = "SwornHammer_Chakrams_WhirlingSteel"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Whirling Steel"
+			Description = "When you {#BoldFormat}Special{#Prev}, spin an additional time for each Chakram you are holding."
+		}
+		{
+			Id = "SwornHammer_GreatHammer_AxisOfRotation"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Axis of Rotation"
+			Description = "Enemies take up to +50% more damage from your {#BoldFormat}Special{#Prev} the closer they are to you."
+		}
+		{
+			Id = "SwornHammer_GreatHammer_Bludgeon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Bludgeon"
+			Description = "Your {#BoldFormat}Attack{#Prev} knocks back {#BoldFormat}Minor Enemies{#Prev} further and can {#BoldFormat}Wall Slam{#Prev} them for bonus damage."
+		}
+		{
+			Id = "SwornHammer_GreatHammer_DigYourHeelsIn"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Dig Your Heels In"
+			Description = "Fully charging your {#BoldFormat}Special{#Prev} creates a ring of damaging impacts around you. These impacts deal damage proportional to the max spins of your {#BoldFormat}Special{#Prev}."
+		}
+		{
+			Id = "SwornHammer_GreatHammer_EarthShaker"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Earth Shaker"
+			Description = "The third hit of your {#BoldFormat}Attack{#Prev} combo creates a line of impacts in front of you."
+		}
+		{
+			Id = "SwornHammer_GreatHammer_FullyWound"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Fully Wound"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +30% damage and can store +1 spin charged."
+		}
+		{
+			Id = "SwornHammer_GreatHammer_InertialStrength"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Inertial Strength"
+			Description = "Your {#BoldFormat}Special{#Prev} spins +50% faster and charges +50% faster."
+		}
+		{
+			Id = "SwornHammer_GreatHammer_LetItRip"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Let It Rip"
+			Description = "Your {#BoldFormat}Special{#Prev} can be charged twice as long to spin twice as many times."
+		}
+		{
+			Id = "SwornHammer_GreatHammer_SolidFoundation"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Solid Foundation"
+			Description = "You spin +1 time when using your {#BoldFormat}Special{#Prev} whether or not you charge the attack."
+		}
+		{
+			Id = "SwornHammer_GreatHammer_SpinCycle"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Spin Cycle"
+			Description = "You move +75% faster both while charging and spinning during your {#BoldFormat}Special{#Prev}."
+		}
+		{
+			Id = "SwornHammer_GreatHammer_SpinningLunge"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Spinning Lunge"
+			Description = "Your {#BoldFormat}Dash-Strike{#Prev} is replaced with a spin attack."
+		}
+		{
+			Id = "SwornHammer_GreatHammer_SpringLoaded"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Spring Loaded"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +20% damage and can store +1 spin charged."
+		}
+		{
+			Id = "SwornHammer_GreatHammer_StarSwinger"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Star Swinger"
+			Description = "Your {#BoldFormat}Attack{#Prev} is 40% faster and deals 15% bonus damage."
+		}
+		{
+			Id = "SwornHammer_GreatHammer_TopHeavy"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Top Heavy"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals +40% more damage if you strike with the head of your hammer."
+		}
+		{
+			Id = "SwornHammer_HandCannon_AgileWindup"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Agile Windup"
+			Description = "After {#BoldFormat}Dashing{#Prev}, your {#BoldFormat}Attack{#Prev} fire rate is 20% faster for 2 seconds."
+		}
+		{
+			Id = "SwornHammer_HandCannon_AirCooling"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Air Cooling"
+			Description = "Using your {#BoldFormat}Special{#Prev} reduces your heat by 40%."
+		}
+		{
+			Id = "SwornHammer_HandCannon_DirectHit"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Direct Hit"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals +40% damage if it hits an enemy directly."
+		}
+		{
+			Id = "SwornHammer_HandCannon_HotBarrel"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Hot Barrel"
+			Description = "Your {#BoldFormat}Special{#Prev} has a sweetspot at its maximum range that deals +40% damage."
+		}
+		{
+			Id = "SwornHammer_HandCannon_HotSteel"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Hot Steel"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +60% damage while your cannon is overheated."
+		}
+		{
+			Id = "SwornHammer_HandCannon_LinedUp"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Lined Up"
+			Description = "Hitting an enemy with your {#BoldFormat}Special{#Prev} increases the damage of your {#BoldFormat}Attack{#Prev} for 2 seconds."
+		}
+		{
+			Id = "SwornHammer_HandCannon_MightyWindup"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Mighty Windup"
+			Description = "You can charge your {#BoldFormat}Special{#Prev} for up to {#BoldFormat}+100%{#Prev} more damage and knockback."
+		}
+		{
+			Id = "SwornHammer_HandCannon_Pummel"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Pummel"
+			Description = "Your {#BoldFormat}Special{#Prev} knocks back {#UpgradeFormat}Minor Foes{#Prev} further and can {#UpgradeFormat}Wall Slam{#Prev} them for bonus damage."
+		}
+		{
+			Id = "SwornHammer_HandCannon_RapidFire"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Rapid Fire"
+			Description = "Your {#BoldFormat}Attack{#Prev} has +100% attack speed but reduced damage, range, and explosion radius."
+		}
+		{
+			Id = "SwornHammer_HandCannon_SplashDamage"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Splash Damage"
+			Description = "The explosion from your {#BoldFormat}Attack{#Prev} is +50% larger and deals +20% damage."
+		}
+		{
+			Id = "SwornHammer_HandCannon_TripleBarrage"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Triple Barrage"
+			Description = "Your {#BoldFormat}Attack{#Prev} fires 3 smaller, and less powerful, projectiles in a spread."
+		}
+		{
+			Id = "SwornHammer_Halberd_Edgebreaker"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Edgebreaker"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals bonus damage the further you are from your target up to +50%."
+		}
+		{
+			Id = "SwornHammer_Halberd_Focus"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Focus"
+			Description = "Your {#BoldFormat}Attack{#Prev} charges 30% faster."
+		}
+		{
+			Id = "SwornHammer_Halberd_HeftyMomentum"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Hefty Momentum"
+			Description = "You deal +5 damage for every fully charged {#BoldFormat}Attack{#Prev} or {#BoldFormat}Special{#Prev} you land in sequence (Max of 10)."
+		}
+		{
+			Id = "SwornHammer_Halberd_LockIn"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Lock In"
+			Description = "If you {#BoldFormat}Dash{#Prev} after fully charging a {#BoldFormat}Attack{#Prev} or {#BoldFormat}Special{#Prev}, your charge is stored for your next attack."
+		}
+		{
+			Id = "SwornHammer_Halberd_ShrugItOff"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Shrug It Off"
+			Description = "Reduce all damage you take while charging your {#BoldFormat}Attack{#Prev} by 60%."
+		}
+		{
+			Id = "SwornHammer_Halberd_Stinger"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Stinger"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +20% damage and causes you to travel further."
+		}
+		{
+			Id = "SwornHammer_Halberd_ToThePoint"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "To The Point"
+			Description = "Your {#BoldFormat}Special{#Prev} releases a projectile at the end of its lunge."
+		}
+		{
+			Id = "SwornHammer_Halberd_TrueLunge"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "True Lunge"
+			Description = "Your {#BoldFormat}Special{#Prev} has a Perfect Shot that deals +50% damage."
+		}
+		{
+			Id = "SwornHammer_Halberd_TrueSlash"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "True Slash"
+			Description = "Your {#BoldFormat}Attack{#Prev} has a Perfect Shot that deals +50% damage."
+		}
+		{
+			Id = "SwornHammer_Halberd_TwinLunge"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Twin Lunge"
+			Description = "Your {#BoldFormat}Special{#Prev} deals {#BoldFormat}+35%{#Prev} bonus damage and applies on hit effects twice."
+		}
+		{
+			Id = "SwornHammer_Gauntlets_BarragingBeatdown"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Barraging Beatdown"
+			Description = "Your {#BoldFormat}Attack{#Prev} will deal +300% bonus damage for each 5th consecutive hit on a foe."
+		}
+		{
+			Id = "SwornHammer_Gauntlets_ControlledBlows"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Controlled Blows"
+			Description = "The outer edge of your {#BoldFormat}Special{#Prev} deals +60% bonus damage."
+		}
+		{
+			Id = "SwornHammer_Gauntlets_FaithfulFighter"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Faithful Fighter"
+			Description = "Your {#BoldFormat}Attack{#Prev} and {#BoldFormat}Special{#Prev} build up your Ultimate 30% faster."
+		}
+		{
+			Id = "SwornHammer_Gauntlets_FlyingFists"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Flying Fists"
+			Description = "Your {#BoldFormat}Attack{#Prev} can now be charged to do a dash attack with your fist. Release the charge at the right moment to deal bonus damage."
+		}
+		{
+			Id = "SwornHammer_Gauntlets_FuriousFists"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Furious Fists"
+			Description = "Your {#BoldFormat}Attack{#Prev} is {#BoldFormat}+25%{#Prev} faster."
+		}
+		{
+			Id = "SwornHammer_Gauntlets_Haymaker"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Haymaker"
+			Description = "Your {#BoldFormat}Dash-Special{#Prev} now deals massive knockback and can Wall Slam for bonus damage."
+		}
+		{
+			Id = "SwornHammer_Gauntlets_HeavyHanded"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Heavy Handed"
+			Description = "Your {#BoldFormat}Special{#Prev} can now be charged to do a ground slam with your fist. Release the charge at the right moment to deal bonus damage."
+		}
+		{
+			Id = "SwornHammer_Gauntlets_HeavyHitter"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Heavy Hitter"
+			Description = "Your {#BoldFormat}Special{#Prev} now has knockback and deals 30% more damage."
+		}
+		{
+			Id = "SwornHammer_Gauntlets_SoftenThemUp"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Soften Them Up"
+			Description = "Your {#BoldFormat}Attack{#Prev} causes enemies to take 30% more damage for 1 second."
+		}
+		{
+			Id = "SwornHammer_Gauntlets_SpikedKnuckles"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Spiked Knuckles"
+			Description = "The outer edge of your uncharged {#BoldFormat}Attack{#Prev} deals +60% bonus damage."
+		}
+		{
+			Id = "SwornHammer_Gauntlets_SuckerPunch"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Sucker Punch"
+			Description = "Your {#BoldFormat}Special{#Prev} does +150% bonus damage to foes with full health."
+		}
+		{
+			Id = "SwornHammer_ArcaneOrb_ArcaneBombardment"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Arcane Bombardment"
+			Description = "Your {#BoldFormat}Special{#Prev} fires 3 projectiles, but deals -25% damage."
+		}
+		{
+			Id = "SwornHammer_ArcaneOrb_ArcaneChaos"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Arcane Chaos"
+			Description = "Your {#BoldFormat}Attack{#Prev} fires 2 additional bolts but fires in a +100% larger spread."
+		}
+		{
+			Id = "SwornHammer_ArcaneOrb_AstralLensing"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Astral Lensing"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals +2 damage per bolt and fires in a -50% narrower spread."
+		}
+		{
+			Id = "SwornHammer_ArcaneOrb_GravityWell"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Gravity Well"
+			Description = "Your {#BoldFormat}Special{#Prev} pulls Minor Foes in and deals 30% bonus damage."
+		}
+		{
+			Id = "SwornHammer_ArcaneOrb_HomingBolts"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Homing Bolts"
+			Description = "Your {#BoldFormat}Attack{#Prev} is now homing and deals 20% more damage."
+		}
+		{
+			Id = "SwornHammer_ArcaneOrb_OverflowingBolts"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Overflowing Bolts"
+			Description = "Your {#BoldFormat}Attack{#Prev} fires 1 additional bolt."
+		}
+		{
+			Id = "SwornHammer_ArcaneOrb_PlentifulBolts"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Plentiful Bolts"
+			Description = "Your {#BoldFormat}Attack{#Prev} fires 1 additional bolt."
+		}
+		{
+			Id = "SwornHammer_ArcaneOrb_ScatterBolts"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Scatter Bolts"
+			Description = "Your {#BoldFormat}Special{#Prev} explodes into arcane bolts."
+		}
+		{
+			Id = "SwornHammer_ArcaneOrb_SoaringBolts"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Soaring Bolts"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals +2 damage and shoots 30% further."
+		}
+		{
+			Id = "SwornHammer_ArcaneOrb_Supernova"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Supernova"
+			Description = "Your {#BoldFormat}Special{#Prev} is +30% larger and deals +15% more damage."
+		}
+		{
+			Id = "SwornHammer_ArcaneOrb_UnstableEnergy"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Unstable Energy"
+			Description = "The projectile from your {#BoldFormat}Special{#Prev} travels faster, detonates earlier, and deals +10% more damage."
+		}
+		{
+			Id = "SwornHammer_Scythe_DeathSower"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Death Sower"
+			Description = "Hitting an enemy with your {#BoldFormat}Attack{#Prev} gives you a stack of Sow. Your {#BoldFormat}Special{#Prev} consumes your current stacks of Sow to deal up to +200% bonus damage."
+		}
+		{
+			Id = "SwornHammer_Scythe_DeathlyCaster"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Deathly Caster"
+			Description = "Casting a {#BoldFormat}Cast{#Prev} causes your next {#BoldFormat}Special{#Prev} to deal double damage."
+		}
+		{
+			Id = "SwornHammer_Scythe_EnergyDrain"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Energy Drain"
+			Description = "Killing an enemy with your {#BoldFormat}Special{#Prev} restores 25 {!Icons.Mana}."
+		}
+		{
+			Id = "SwornHammer_Scythe_Feed"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Feed"
+			Description = "Killing an enemy with your {#BoldFormat}Special{#Prev} {#UpgradeFormat}heals{#Prev} {!Icons.HealthRestore} you 1 Health for each stack of Sow you have."
+		}
+		{
+			Id = "SwornHammer_Scythe_Harvest"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Harvest"
+			Description = "You keep all stacks of Sow if your {#BoldFormat}Special{#Prev} kills a target."
+		}
+		{
+			Id = "SwornHammer_Scythe_KillingTime"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Killing Time"
+			Description = "Gain stacks of Sow over time. Your {#BoldFormat}Special{#Prev} consumes your current stacks of Sow to deal up to +200% bonus damage."
+		}
+		{
+			Id = "SwornHammer_Scythe_Malice"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Malice"
+			Description = "If your {#BoldFormat}Special{#Prev} kills an enemy, increase your attack speed by 40% for 3 seconds."
+		}
+		{
+			Id = "SwornHammer_Scythe_RazorsEdge"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Razor's Edge"
+			Description = "Your {#BoldFormat}Attack{#Prev} has a sweetspot at its max range that deals +40% damage."
+		}
+		{
+			Id = "SwornHammer_Scythe_Reaper"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Reaper"
+			Description = "Replace your {#BoldFormat}Special{#Prev} with a wide sweeping attack that deals additional damage."
+		}
+		{
+			Id = "SwornHammer_Scythe_SerratedEdge"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Serrated Edge"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals {#BoldFormat}+20%{#Prev} bonus damage and applies on hit effects twice."
+		}
+		{
+			Id = "SwornHammer_Scythe_SwiftDeath"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Swift Death"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals +20% more damage, and you can move more while using it."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_AdeptChanneler"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Adept Channeler"
+			Description = "Your {#BoldFormat}Special{#Prev} will continue even if you cancel the attack."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_ArcaneRecall"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Arcane Recall"
+			Description = "When your Arcane Blades replenish, all of your {#BoldFormat}Attack{#Prev} return to you."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_BladeMass"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Blade Mass"
+			Description = "Your {#BoldFormat}Special{#Prev} projectile is larger and deals more damage."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_BladeTorrent"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Blade Torrent"
+			Description = "Your {#BoldFormat}Special{#Prev} projectile deals damage more frequently."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_Creation"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Creation"
+			Description = "Create a damaging burst around yourself when your {#BoldFormat}Attack{#Prev} blades respawn."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_DeadlyDuo"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Deadly Duo"
+			Description = "Gain damage and extra blades for your {#BoldFormat}Attack{#Prev}."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_EmbeddingStrikes"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Embedding Strikes"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals bonus damage but no longer pierces foes."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_KnifeStorm"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Knife Storm"
+			Description = "Your {#BoldFormat}Attack{#Prev} has +2 blades."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_ManaForce"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Mana Force"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +2 damage for every 20 {!Icons.Mana} you are missing."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_MysticSmash"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Mystic Smash"
+			Description = "Your {#BoldFormat}Special{#Prev} now conjures a hammer that deals massive damage."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_SpellWeaver"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Spell Weaver"
+			Description = "Gain a stacking damage bonus on your {#BoldFormat}Special{#Prev} every time you cast your {#BoldFormat}Cast{#Prev}."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_TripleFinale"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Triple Finale"
+			Description = "The final blade of your {#BoldFormat}Attack{#Prev} fires three times."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_Unencumbered"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Unencumbered"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +1 damage for each blade you are missing."
+		}
+		{
+			Id = "SwornHammer_ArcaneBlade_WeavingSlashes"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Weaving Slashes"
+			Description = "Your {#BoldFormat}Special{#Prev} deal reduced damage but slash an additional time."
+		}
+		{
+			Id = "SwornHammer_Claws_Berserker"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Berserker"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +100% damage but costs 1 {!Icons.Health} if it hits an enemy."
+		}
+		{
+			Id = "SwornHammer_Claws_DeathLust"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Death Lust"
+			Description = "Killing a foe with your {#BoldFormat}Attack{#Prev} increases your Movement Speed and Attack Speed by +20% for 5 seconds (Stacks up to 3 times)."
+		}
+		{
+			Id = "SwornHammer_Claws_DemonicPull"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Demonic Pull"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals +35% damage and pulls enemies towards you."
+		}
+		{
+			Id = "SwornHammer_Claws_DemonicReach"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Demonic Reach"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals +20% more damage and reaches +20% further."
+		}
+		{
+			Id = "SwornHammer_Claws_DemonicRitual"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Demonic Ritual"
+			Description = "Hitting a foe with your {#BoldFormat}Special{#Prev} causes you to lose 5 {!Icons.Health}, but for 4 seconds afterwards, hitting a foe with your {#BoldFormat}Attack{#Prev} restores one {!Icons.Health}."
+		}
+		{
+			Id = "SwornHammer_Claws_GreaterDevastation"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Greater Devastation"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +20% damage and is +40% larger."
+		}
+		{
+			Id = "SwornHammer_Claws_LastingDevastation"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Lasting Devastation"
+			Description = "Your {#BoldFormat}Special{#Prev} applies a non-stacking status that deals an extra 50% of its total damage over a short time."
+		}
+		{
+			Id = "SwornHammer_Claws_OnTheProwl"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "On The Prowl"
+			Description = "Your {#BoldFormat}Special{#Prev} travels further."
+		}
+		{
+			Id = "SwornHammer_Claws_RapidDevastation"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Rapid Devastation"
+			Description = "Your {#BoldFormat}Special{#Prev} has a -25% shorter cooldown."
+		}
+		{
+			Id = "SwornHammer_Claws_SacrificialPower"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Sacrificial Power"
+			Description = "You deal more damage for every {!Icons.Health} you are missing, up to +100%."
+		}
+		{
+			Id = "SwornHammer_Claws_SpeedDemon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Speed Demon"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals +15% more damage and you can move faster while using it."
+		}
+		{
+			Id = "SwornHammer_Mace_Discharge"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Discharge"
+			Description = "Your {#BoldFormat}Dash-Strike{#Prev} creates a Bolt."
+		}
+		{
+			Id = "SwornHammer_Mace_EchoStrike"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Echo Strike"
+			Description = "Your {#BoldFormat}Special{#Prev} has a 50% chance for each bolt to strike twice."
+		}
+		{
+			Id = "SwornHammer_Mace_GreaterSmite"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Greater Smite"
+			Description = "Your Bolts are +20% larger and deal +20% more damage."
+		}
+		{
+			Id = "SwornHammer_Mace_Grounding"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Grounding"
+			Description = "The final hit of your {#BoldFormat}Attack{#Prev} combo creates a Bolt."
+		}
+		{
+			Id = "SwornHammer_Mace_HolyFervor"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Holy Fervor"
+			Description = "You take -40% damage while attacking with your {#BoldFormat}Attack{#Prev}."
+		}
+		{
+			Id = "SwornHammer_Mace_Ionization"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Ionization"
+			Description = "After hitting an enemy with a Bolt, your next {#BoldFormat}Attack{#Prev} deals +100% damage to that enemy."
+		}
+		{
+			Id = "SwornHammer_Mace_LightningFast"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Lightning Fast"
+			Description = "Your {#BoldFormat}Special{#Prev} fires all of its Bolts at once."
+		}
+		{
+			Id = "SwornHammer_Mace_LightningRod"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Lightning Rod"
+			Description = "Your Bolts automatically target nearby enemies."
+		}
+		{
+			Id = "SwornHammer_Mace_Morningstar"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Morningstar"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals +40% damage when you hit foes with the tip of your weapon."
+		}
+		{
+			Id = "SwornHammer_Mace_ThunderousCall"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Thunderous Call"
+			Description = "Any time you fire Bolts, fire an additional Bolt."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_Accelerator"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Accelerator"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals +25% damage and travels +25% faster."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_ArcaneAilment"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Arcane Ailment"
+			Description = "Your {#BoldFormat}Special{#Prev} causes foes to take +40% damage from all {#BoldFormat}Cast{#Prev} for 3 seconds."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_CubicSpread"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Cubic Spread"
+			Description = "Your {#BoldFormat}Attack{#Prev} now fires 3 projectiles in a cone, but each projectile does 40% less damage."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_MagicGuard"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Magic Guard"
+			Description = "Gain massive damage reduction while casting your {#BoldFormat}Special{#Prev}. If you are hit while attacking, the attack gains +50% damage."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_PiercingArcanery"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Piercing Arcanery"
+			Description = "Your {#BoldFormat}Attack{#Prev} pierces through foes and explodes for each foe it pierces."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_PowerCore"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Power Core"
+			Description = "Your {#BoldFormat}Attack{#Prev} projectiles are 50% larger and have 25% increased damage."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_Reckoning"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Reckoning"
+			Description = "Your {#BoldFormat}Special{#Prev} now has {#BoldFormat}+50%{#Prev} more {#BoldFormat}knockback{#Prev}, can {#BoldFormat}Wall Slam{#Prev}, and deals {#BoldFormat}+30%{#Prev} increased damage."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_SeismicStaff"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Seismic Staff"
+			Description = "Your {#BoldFormat}Special{#Prev} can now be charged for increased range and damage."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_ShapingSlam"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Shaping Slam"
+			Description = "Your {#BoldFormat}Special{#Prev} now also fires 4 of your staff projectiles."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_Singularity"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Singularity"
+			Description = "Your {#BoldFormat}Attack{#Prev} projectiles now implode into a nova that deals damage over time."
+		}
+		{
+			Id = "SwornHammer_Tome_AncientEnchantment"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Ancient Enchantment"
+			Description = "Hitting yourself with your {#BoldFormat}Special{#Prev} temporarily makes your {#BoldFormat}Attack{#Prev} +25% stronger."
+		}
+		{
+			Id = "SwornHammer_Tome_AncientKnowledge"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Ancient Knowledge"
+			Description = "Your {#BoldFormat}Special{#Prev} gets +0.5% stronger each Chamber."
+		}
+		{
+			Id = "SwornHammer_Tome_Anticipation"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Anticipation"
+			Description = "Your {#BoldFormat}Special{#Prev} constantly shoots small projectiles while you aim it."
+		}
+		{
+			Id = "SwornHammer_Tome_BookMark"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Book Mark"
+			Description = "Your {#BoldFormat}Attack{#Prev} has a Perfect Shot that deals +50% damage."
+		}
+		{
+			Id = "SwornHammer_Tome_ExtendedVolume"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Extended Volume"
+			Description = "Your {#BoldFormat}Attack{#Prev} fires 1 additional projectile."
+		}
+		{
+			Id = "SwornHammer_Tome_LeadenPages"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Leaden Pages"
+			Description = "Your {#BoldFormat}Special{#Prev} deals +25% more damage and affects a +40% larger area."
+		}
+		{
+			Id = "SwornHammer_Tome_LengthyText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Lengthy Text"
+			Description = "Your {#BoldFormat}Attack{#Prev} fires an extra projectile."
+		}
+		{
+			Id = "SwornHammer_Tome_PaperStorm"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Paper Storm"
+			Description = "Your {#BoldFormat}Special{#Prev} deals -40% damage but fires 3 projectiles."
+		}
+		{
+			Id = "SwornHammer_Tome_ReadingBackwards"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Reading Backwards"
+			Description = "Your {#BoldFormat}Attack{#Prev} starts narrow and widens as you charge it."
+		}
+		{
+			Id = "SwornHammer_Tome_ScholarlyFocus"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Scholarly Focus"
+			Description = "Your {#BoldFormat}Attack{#Prev} deals +20% damage and fires +20% further."
+		}
+		{
+			Id = "SwornHammer_Chimes_Cappriccio"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Capriccio"
+			Description = "Your {#BoldFormat}Attack{#Prev} launches an additional Note at a random nearby foe."
+		}
+		{
+			Id = "SwornHammer_Chimes_Coda"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Coda"
+			Description = "Replace the final hit of your {#BoldFormat}Attack{#Prev} with a powerful finisher."
+		}
+		{
+			Id = "SwornHammer_Chimes_EchoingNotes"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Echoing Notes"
+			Description = "After a short delay, your Notes explode a second time for reduced damage."
+		}
+		{
+			Id = "SwornHammer_Chimes_Grazioso"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Grazioso"
+			Description = "Your {#BoldFormat}Special{#Prev} homes in on the nearest foe."
+		}
+		{
+			Id = "SwornHammer_Chimes_HollowPitch"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Hollow Pitch"
+			Description = "Your Notes explode immediately and deal 25% bonus damage."
+		}
+		{
+			Id = "SwornHammer_Chimes_Jitterbug"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Jitterbug"
+			Description = "Your {#BoldFormat}Special{#Prev} fires 3 Notes in random directions when it explodes."
+		}
+		{
+			Id = "SwornHammer_Chimes_OrnamentalNote"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Ornamental Note"
+			Description = "Your {#BoldFormat}Special{#Prev} gains a third projectile."
+		}
+		{
+			Id = "SwornHammer_Chimes_ResonantBlast"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Resonant Blast"
+			Description = "Your {#BoldFormat}Attack{#Prev} also creates a Note at the position of your weapon."
+		}
+		{
+			Id = "SwornHammer_Chimes_Reverberate"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Reverberate"
+			Description = "Your {#BoldFormat}Special{#Prev} bounces and explodes a second time."
+		}
+	]
+}

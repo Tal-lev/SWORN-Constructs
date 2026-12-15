@@ -1,4 +1,7 @@
 return {
-  version = 0;
-  enabled = true;
+	version = 1;
+	enabled = true;
+	unlockAllSwornWeapons = false;
+	unlockAllSwornIncantations = false;
+	enableSwornBiomesInDreamDives = false;
 }

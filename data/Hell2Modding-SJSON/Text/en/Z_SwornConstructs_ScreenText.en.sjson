@@ -301,5 +301,9 @@
 			Id = "Sworn_LootGoblin"
 			DisplayName = "Treasure Goblin"
 		}
+		{
+			Id = "WeaponShop_SwornUpgrades"
+			DisplayName = "SWORN Armaments"
+		}
 	]
 }

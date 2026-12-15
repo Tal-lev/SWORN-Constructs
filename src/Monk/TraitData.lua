@@ -1,36 +1,12 @@
 ---@meta _
 ---@diagnostic disable: lowercase-global
 
-local ATTACK_WEAPONS = {
-	"WeaponStaffSwing",
-	"WeaponStaffSwing2",
-	"WeaponStaffSwing3",
-	"WeaponStaffDash",
-}
-
-local CHARGED_AND_SPECIAL_WEAPONS = {
-	"WeaponStaffSwing5",
-	"WeaponStaffBall",
-	"WeaponStaffBall2",
-}
-
-local function make_projectile_changes(attackProj, chargedProj)
-	local changes = {}
-	for _, weaponName in ipairs(ATTACK_WEAPONS) do
-		table.insert(changes, {
-			WeaponName = weaponName,
-			WeaponProperty = "Projectile",
-			ChangeValue = attackProj,
-		})
-	end
-	for _, weaponName in ipairs(CHARGED_AND_SPECIAL_WEAPONS) do
-		table.insert(changes, {
-			WeaponName = weaponName,
-			WeaponProperty = "Projectile",
-			ChangeValue = chargedProj,
-		})
-	end
-	return changes
+local function make_hero_speed_change(mult)
+	return {
+		UnitProperty = "Speed",
+		ChangeValue = mult,
+		ChangeType = "Multiply",
+	}
 end
 
 local MONK_ASPECTS = {
@@ -41,62 +17,99 @@ local MONK_ASPECTS = {
 		setup = "SetupMonkAspect",
 		statLine = "MonkAspectStatDisplay1",
 		propertyChanges = {
+			make_hero_speed_change(0.92),
 			{
-				WeaponName = "WeaponStaffSwing",
+				WeaponName = "WeaponSworn",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkStaffCubeProjectile",
-					SwapOnFire = "null",
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.333,
+					Cooldown = 0.08,
 					BarrelLength = 50,
 				},
 			},
 			{
-				WeaponName = "WeaponStaffDash",
+				WeaponName = "WeaponSworn2",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkStaffCubeProjectile",
 					SwapOnFire = "null",
+					ChargeTime = 0.333,
+					Cooldown = 0.12,
 					BarrelLength = 50,
 				},
 			},
 			{
-				WeaponName = "WeaponStaffSwing5",
+				WeaponName = "WeaponSwornDash",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkStaffCubeProjectile",
+					SwapOnFire = "null",
+					ChargeTime = 0.180,
+					Cooldown = 0.08,
+					BarrelLength = 50,
+				},
+			},
+			{
+				WeaponName = "WeaponSworn5",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkStaffCubeChargedProjectile",
+					ChargeTime = 0.45,
 					BarrelLength = 50,
 				},
 			},
 			{
-				WeaponName = "WeaponStaffBall",
+				WeaponName = "WeaponSwornSpecial",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkStaffSpecialNova",
+					ChargeTime = 0.267,
+					Cooldown = 0.35,
+					MinChargeToFire = 0.0,
 					BarrelLength = 0,
 					SelfVelocity = 0,
 					ShowFreeAimLine = false,
 					AutoLock = false,
+					FireAtAttackTarget = false,
+					UseTargetAngle = false,
 				},
 			},
 			{
-				WeaponName = "WeaponStaffBall2",
+				WeaponName = "WeaponSwornSpecial2",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkStaffSpecialNovaStage1",
+					ChargeTime = 0.267,
 				},
 			},
 		},
 		weaponDataOverride = {
-			WeaponStaffSwing = {
+			WeaponSworn = {
+				SwapOnFire = "WeaponSworn2",
+				ChargeTime = 0.333,
+				Cooldown = 0.08,
 				BarrelLength = 50,
 				ShowFreeAimLine = true,
 				AimLineAnimation = "AuraAimLine",
 			},
-			WeaponStaffBall = {
+			WeaponSworn2 = {
+				SwapOnFire = "null",
+				ChargeTime = 0.333,
+				Cooldown = 0.12,
+				BarrelLength = 50,
+			},
+			WeaponSwornSpecial = {
 				BarrelLength = 0,
 				SelfVelocity = 0,
 				ShowFreeAimLine = false,
 				AutoLock = false,
+				FireAtAttackTarget = false,
+				UseTargetAngle = false,
+				ChargeTime = 0.267,
+				Cooldown = 0.35,
+				MinChargeToFire = 0.0,
 				ChargeWeaponStages = {
 					{
 						ManaCost = 10,
@@ -104,35 +117,41 @@ local MONK_ASPECTS = {
 						WeaponProperties = {
 							Projectile = "MonkStaffSpecialNovaStage1",
 							AdditionalProjectileWaveChance = 0,
-							Cooldown = 0.31,
+							BarrelLength = 0,
+							FireAtAttackTarget = false,
+							AutoLock = false,
+							Cooldown = 0.35,
 							ClipRegenInterval = 0,
-							FireGraphic = "Melinoe_Staff_SpecialEx1_Fire",
+							FireGraphic = "Sworn_SpecialEx_Fire",
 							SelfVelocity = 0,
 						},
 						ProjectileProperties = {
-							DamageRadius = 330,
-							Damage = 75,
+							DamageRadius = 450,
+							Damage = 85,
 						},
-						ApplyEffects = { "Special1DisableMoveHold" },
+						ApplyEffects = { "SwornSpcDisableMoveHold" },
 						FxOnStart = "StaffBoltCharge",
 						ChannelSlowEventOnStart = true,
 					},
 					{
 						ManaCost = 20,
-						Wait = 0.90,
+						Wait = 0.45,
 						WeaponProperties = {
 							Projectile = "MonkStaffSpecialNovaStage2",
 							AdditionalProjectileWaveChance = 0,
-							Cooldown = 0.31,
+							BarrelLength = 0,
+							FireAtAttackTarget = false,
+							AutoLock = false,
+							Cooldown = 0.35,
 							ClipRegenInterval = 0,
-							FireGraphic = "Melinoe_Staff_SpecialEx1_Fire",
+							FireGraphic = "Sworn_SpecialEx_Fire",
 							SelfVelocity = 0,
 						},
 						ProjectileProperties = {
-							DamageRadius = 450,
+							DamageRadius = 580,
 							Damage = 120,
 						},
-						ApplyEffects = { "Special1DisableMoveHold" },
+						ApplyEffects = { "SwornSpcDisableMoveHold" },
 						FxOnStart = "StaffBoltCharge",
 						ChannelSlowEventOnStart = true,
 					},
@@ -146,15 +165,247 @@ local MONK_ASPECTS = {
 		icon = "MonkIcon_Tome",
 		setup = "SetupMonkTomeAspect",
 		statLine = "MonkTomeAspectStatDisplay1",
-		attackProj = "MonkTomeBolt",
-		chargedProj = "MonkTomeChargedBlast",
+		overrideWeaponFireNames = { WeaponSwornTome = "WeaponSworn" },
+		propertyChanges = {
+			make_hero_speed_change(0.92),
+			{
+				WeaponName = "WeaponSwornTome",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkTomeBolt",
+					SwapOnFire = "null",
+					AddOnFire = "null",
+					BarrelLength = 40,
+					NumProjectiles = 3,
+					ProjectileOffsetStart = "CENTER",
+					ProjectileAngleOffset = math.rad(45),
+					ProjectileInterval = 0.08,
+					LockTrigger = false,
+					LockTriggerForCharge = false,
+					CancelChargeOnRelease = false,
+					FullyAutomatic = true,
+					ForceReleaseOnFire = true,
+					AllowExternalForceRelease = true,
+					AllowExternalForceReleaseIfAnyCharged = true,
+					FireOnRelease = true,
+					ChargeTime = 0.08,
+					MinChargeToFire = 0.0,
+					Cooldown = 0.16,
+					AutoLock = false,
+					UseTargetAngle = true,
+					ShowFreeAimLine = true,
+					AimLineAnimation = "AuraAimLine",
+					AimLineCountOverride = 3,
+					AimLineAngleOffsetOverride = math.rad(45),
+				},
+			},
+			{
+				WeaponName = "WeaponSworn",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkTomeBolt",
+					SwapOnFire = "null",
+					AddOnFire = "null",
+					BarrelLength = 40,
+					NumProjectiles = 3,
+					ProjectileOffsetStart = "CENTER",
+					ProjectileAngleOffset = math.rad(45),
+					ProjectileInterval = 0.08,
+					AutoLock = false,
+					UseTargetAngle = true,
+					ShowFreeAimLine = true,
+					AimLineAnimation = "AuraAimLine",
+					AimLineCountOverride = 3,
+					AimLineAngleOffsetOverride = math.rad(45),
+				},
+			},
+			{
+				WeaponName = "WeaponSwornDash",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkTomeBolt",
+					SwapOnFire = "null",
+					AddOnFire = "null",
+					BarrelLength = 40,
+					NumProjectiles = 3,
+					ProjectileOffsetStart = "CENTER",
+					ProjectileAngleOffset = math.rad(45),
+					ProjectileInterval = 0.08,
+					AutoLock = false,
+					ChargeTime = 0.133,
+					Cooldown = 0.14,
+				},
+			},
+			{
+				WeaponName = "WeaponSworn5",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkTomeBolt",
+					NumProjectiles = 3,
+					ProjectileOffsetStart = "CENTER",
+					ProjectileAngleOffset = 0,
+					ProjectileInterval = 0.08,
+					BarrelLength = 40,
+					AutoLock = false,
+					UseTargetAngle = true,
+				},
+			},
+			{
+				WeaponName = "WeaponSwornSpecial",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkTomeChargedBlast",
+					ChargeTime = 0.250,
+					Cooldown = 1.0,
+					MinChargeToFire = 0.0,
+					BarrelLength = 260,
+					ShowFreeAimLine = true,
+					AimLineAnimation = "AuraAimLine",
+				},
+			},
+			{
+				WeaponName = "WeaponSwornSpecial2",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkTomeChargedBlast",
+					ChargeTime = 0.250,
+				},
+			},
+		},
 		weaponDataOverride = {
-			WeaponStaffSwing = {
+			WeaponSwornTome = {
 				BarrelLength = 40,
+				SwapOnFire = "null",
+				AddOnFire = "null",
 				NumProjectiles = 3,
-				ProjectileAngleOffset = 18,
+				ProjectileOffsetStart = "CENTER",
+				ProjectileAngleOffset = math.rad(45),
+				ProjectileInterval = 0.08,
+				LockTrigger = false,
+				LockTriggerForCharge = false,
+				CancelChargeOnRelease = false,
+				FullyAutomatic = true,
+				ForceReleaseOnFire = true,
+				ForceReleaseOnSwap = false,
+				AllowExternalForceRelease = true,
+				AllowExternalForceReleaseIfAnyCharged = true,
+				FireOnRelease = true,
+				ChargeTime = 0.08,
+				MinChargeToFire = 0.0,
+				Cooldown = 0.16,
+				AutoLock = false,
+				UseTargetAngle = true,
+				ShowManaIndicator = false,
+				SkipManaIndicatorIfZeroManaCost = true,
 				ShowFreeAimLine = true,
 				AimLineAnimation = "AuraAimLine",
+				AimLineCountOverride = 3,
+				AimLineAngleOffsetOverride = math.rad(45),
+				OnChargeFunctionNames = { "DoWeaponCharge" },
+				ChargeWeaponData = {
+					OnChargeStartFunctionName = "SwornStartDeferredCharge",
+					OnStageReachedFunctionName = "SwornDeferredChargeStage",
+					EmptyChargeFunctionName = "SwornEmptyDeferredCharge",
+				},
+				ChargeWeaponStages = {
+					{
+						Wait = 0.14,
+						DeferRevert = true,
+						DeferRevertDuration = 0.36,
+						WeaponProperties = {
+							Projectile = "MonkTomeBolt",
+							NumProjectiles = 3,
+							ProjectileOffsetStart = "CENTER",
+							ProjectileAngleOffset = math.rad(40),
+							ProjectileInterval = 0.08,
+							AimLineAngleOffsetOverride = math.rad(40),
+						},
+					},
+					{
+						Wait = 0.14,
+						DeferRevert = true,
+						DeferRevertDuration = 0.36,
+						WeaponProperties = {
+							Projectile = "MonkTomeBolt",
+							NumProjectiles = 3,
+							ProjectileOffsetStart = "CENTER",
+							ProjectileAngleOffset = math.rad(30),
+							ProjectileInterval = 0.08,
+							AimLineAngleOffsetOverride = math.rad(30),
+						},
+					},
+					{
+						Wait = 0.14,
+						DeferRevert = true,
+						DeferRevertDuration = 0.36,
+						WeaponProperties = {
+							Projectile = "MonkTomeBolt",
+							NumProjectiles = 3,
+							ProjectileOffsetStart = "CENTER",
+							ProjectileAngleOffset = math.rad(15),
+							ProjectileInterval = 0.08,
+							AimLineAngleOffsetOverride = math.rad(15),
+						},
+					},
+					{
+						Wait = 0.14,
+						DeferRevert = true,
+						DeferRevertDuration = 0.36,
+						WeaponProperties = {
+							Projectile = "MonkTomeBolt",
+							NumProjectiles = 3,
+							ProjectileOffsetStart = "CENTER",
+							ProjectileAngleOffset = 0,
+							ProjectileInterval = 0.08,
+							AimLineAngleOffsetOverride = 0,
+						},
+						FxOnStart = "StaffBoltCharge",
+					},
+				},
+			},
+			WeaponSworn = {
+				BarrelLength = 40,
+				SwapOnFire = "null",
+				AddOnFire = "null",
+				NumProjectiles = 3,
+				ProjectileOffsetStart = "CENTER",
+				ProjectileAngleOffset = math.rad(45),
+				ProjectileInterval = 0.08,
+				AutoLock = false,
+				UseTargetAngle = true,
+				ShowManaIndicator = false,
+				SkipManaIndicatorIfZeroManaCost = true,
+				ShowFreeAimLine = true,
+				AimLineAnimation = "AuraAimLine",
+				AimLineCountOverride = 3,
+				AimLineAngleOffsetOverride = math.rad(45),
+			},
+			WeaponSwornSpecial = {
+				ChargeTime = 0.250,
+				Cooldown = 1.0,
+				BarrelLength = 260,
+				MinChargeToFire = 0.0,
+				ChargeWeaponStages = {
+					{
+						ManaCost = 15,
+						Wait = 0.45,
+						WeaponProperties = {
+							Projectile = "MonkTomeChargedBlast",
+							NumProjectiles = 3,
+							ProjectileAngleOffset = 0,
+							ProjectileInterval = 0.06,
+							Cooldown = 1.0,
+							FireGraphic = "Sworn_SpecialEx_Fire",
+							AdditionalProjectileWaveChance = 0,
+						},
+						ProjectileProperties = {
+							Damage = 75,
+						},
+						ApplyEffects = { "SwornSpcDisableMoveHold" },
+						FxOnStart = "StaffBoltCharge",
+						ChannelSlowEventOnStart = true,
+					},
+				},
 			},
 		},
 	},
@@ -164,12 +415,122 @@ local MONK_ASPECTS = {
 		icon = "MonkIcon_Chimes",
 		setup = "SetupMonkChimesAspect",
 		statLine = "MonkChimesAspectStatDisplay1",
-		attackProj = "MonkChimesWave",
-		chargedProj = "MonkChimesResonanceNova",
+		propertyChanges = {
+			make_hero_speed_change(0.92),
+			{
+				WeaponName = "WeaponSworn",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkChimesWave",
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.167,
+					Cooldown = 0.06,
+					BarrelLength = 30,
+					AutoLockRange = 650,
+				},
+			},
+			{
+				WeaponName = "WeaponSworn2",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkChimesWave",
+					SwapOnFire = "WeaponSworn3",
+					ChargeTime = 0.133,
+					Cooldown = 0.06,
+					BarrelLength = 30,
+				},
+			},
+			{
+				WeaponName = "WeaponSworn3",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkChimesWave",
+					SwapOnFire = "null",
+					ChargeTime = 0.167,
+					Cooldown = 0.12,
+					BarrelLength = 30,
+				},
+			},
+			{
+				WeaponName = "WeaponSwornDash",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkChimesWave",
+					SwapOnFire = "null",
+					ChargeTime = 0.167,
+					Cooldown = 0.08,
+					BarrelLength = 30,
+				},
+			},
+			{
+				WeaponName = "WeaponSworn5",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkChimesResonanceNova",
+					BarrelLength = 0,
+				},
+			},
+			{
+				WeaponName = "WeaponSwornSpecial",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkChimesResonanceNova",
+					ChargeTime = 0.200,
+					Cooldown = 1.25,
+					MinChargeToFire = 0.0,
+					BarrelLength = 0,
+				},
+			},
+			{
+				WeaponName = "WeaponSwornSpecial2",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "MonkChimesResonanceNova",
+					ChargeTime = 0.200,
+				},
+			},
+		},
 		weaponDataOverride = {
-			WeaponStaffSwing = {
+			WeaponSworn = {
+				SwapOnFire = "WeaponSworn2",
+				ChargeTime = 0.167,
+				Cooldown = 0.06,
 				BarrelLength = 30,
-				AutoLockRange = 600,
+				AutoLockRange = 650,
+			},
+			WeaponSworn2 = {
+				SwapOnFire = "WeaponSworn3",
+				ChargeTime = 0.133,
+				Cooldown = 0.06,
+			},
+			WeaponSworn3 = {
+				SwapOnFire = "null",
+				ChargeTime = 0.167,
+				Cooldown = 0.12,
+			},
+			WeaponSwornSpecial = {
+				ChargeTime = 0.200,
+				Cooldown = 1.25,
+				MinChargeToFire = 0.0,
+				ChargeWeaponStages = {
+					{
+						ManaCost = 15,
+						Wait = 0.45,
+						WeaponProperties = {
+							Projectile = "MonkChimesResonanceNova",
+							Cooldown = 1.25,
+							FireGraphic = "Sworn_SpecialEx_Fire",
+							AdditionalProjectileWaveChance = 0,
+						},
+						ProjectileProperties = {
+							Damage = 110,
+							DamageRadius = 460,
+						},
+						ApplyEffects = { "SwornSpcDisableMoveHold" },
+						FxOnStart = "StaffBoltCharge",
+						ChannelSlowEventOnStart = true,
+					},
+				},
 			},
 		},
 	},
@@ -180,67 +541,103 @@ local MONK_ASPECTS = {
 		setup = "SetupMonkMaceAspect",
 		statLine = "MonkMaceAspectStatDisplay1",
 		propertyChanges = {
+			make_hero_speed_change(0.92),
 			{
-				WeaponName = "WeaponStaffSwing",
+				WeaponName = "WeaponSworn",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkMaceSwing1",
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.167,
+					Cooldown = 0.12,
 					BarrelLength = 60,
 				},
 			},
 			{
-				WeaponName = "WeaponStaffSwing2",
+				WeaponName = "WeaponSworn2",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkMaceSwing2",
+					SwapOnFire = "WeaponSworn3",
+					ChargeTime = 0.167,
+					Cooldown = 0.12,
 					BarrelLength = 60,
 				},
 			},
 			{
-				WeaponName = "WeaponStaffSwing3",
+				WeaponName = "WeaponSworn3",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkMaceSwing3Slam",
-					BarrelLength = 120,
+					SwapOnFire = "null",
+					ChargeTime = 0.267,
+					Cooldown = 0.22,
+					BarrelLength = 150,
 				},
 			},
 			{
-				WeaponName = "WeaponStaffDash",
+				WeaponName = "WeaponSwornDash",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkMaceSwing1",
-					BarrelLength = 60,
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.200,
+					Cooldown = 0.10,
+					BarrelLength = 100,
 				},
 			},
 			{
-				WeaponName = "WeaponStaffSwing5",
+				WeaponName = "WeaponSworn5",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkMaceHeavySlam",
-					BarrelLength = 120,
+					ChargeTime = 0.45,
+					BarrelLength = 140,
 				},
 			},
 			{
-				WeaponName = "WeaponStaffBall",
+				WeaponName = "WeaponSwornSpecial",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkMaceSpecialThunderLine",
-					BarrelLength = 40,
-					ShowFreeAimLine = true,
-					AimLineAnimation = "AuraAimLine",
+					ChargeTime = 0.267,
+					Cooldown = 1.20,
+					MinChargeToFire = 0.0,
+					NumProjectiles = 3,
+					ProjectileOffsetStart = "LEFT",
+					ProjectileAngleStartOffset = math.rad(90),
+					ProjectileAngleOffset = 0,
+					BarrelLength = 380,
+					ProjectileSpacing = 190,
+					ProjectileIntervalStart = 0.01,
+					ProjectileInterval = 0.20,
+					AutoLock = false,
+					ShowFreeAimLine = false,
 				},
 			},
 			{
-				WeaponName = "WeaponStaffBall2",
+				WeaponName = "WeaponSwornSpecial2",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "MonkMaceOmegaSpecialThunderLine",
-					BarrelLength = 40,
+					NumProjectiles = 6,
+					ProjectileOffsetStart = "LEFT",
+					ProjectileAngleStartOffset = math.rad(90),
+					ProjectileAngleOffset = 0,
+					BarrelLength = 665,
+					ProjectileSpacing = 190,
+					ProjectileIntervalStart = 0.01,
+					ProjectileInterval = 0.19,
+					AutoLock = false,
+					ShowFreeAimLine = false,
 				},
 			},
 		},
 		weaponDataOverride = {
-			WeaponStaffSwing = {
+			WeaponSworn = {
+				SwapOnFire = "WeaponSworn2",
+				ChargeTime = 0.167,
+				Cooldown = 0.12,
 				BarrelLength = 60,
 				FireScreenshake = {
 					Distance = 6,
@@ -250,11 +647,17 @@ local MONK_ASPECTS = {
 					Angle = 90,
 				},
 			},
-			WeaponStaffSwing2 = {
+			WeaponSworn2 = {
+				SwapOnFire = "WeaponSworn3",
+				ChargeTime = 0.167,
+				Cooldown = 0.12,
 				BarrelLength = 60,
 			},
-			WeaponStaffSwing3 = {
-				BarrelLength = 120,
+			WeaponSworn3 = {
+				SwapOnFire = "null",
+				ChargeTime = 0.267,
+				Cooldown = 0.22,
+				BarrelLength = 150,
 				FireScreenshake = {
 					Distance = 10,
 					Speed = 450,
@@ -263,27 +666,53 @@ local MONK_ASPECTS = {
 					Angle = 90,
 				},
 			},
-			WeaponStaffBall = {
-				BarrelLength = 40,
+			WeaponSwornSpecial = {
+				NumProjectiles = 3,
+				ProjectileOffsetStart = "LEFT",
+				ProjectileAngleStartOffset = math.rad(90),
+				ProjectileAngleOffset = 0,
+				BarrelLength = 380,
+				ProjectileSpacing = 190,
+				ProjectileIntervalStart = 0.01,
+				ProjectileInterval = 0.20,
+				AutoLock = false,
+				ChargeTime = 0.267,
+				Cooldown = 1.20,
+				MinChargeToFire = 0.0,
 				ShowFreeAimLine = true,
 				AimLineAnimation = "AuraAimLine",
+				ChargeWeaponData = {
+					OnChargeStartFunctionName = "SwornStartDeferredCharge",
+					OnStageReachedFunctionName = "SwornDeferredChargeStage",
+					EmptyChargeFunctionName = "SwornEmptyDeferredCharge",
+				},
 				ChargeWeaponStages = {
 					{
 						ManaCost = 15,
-						Wait = 0.55,
+						Wait = 0.45,
+						DeferRevert = true,
+						DeferRevertDuration = 1.35,
 						WeaponProperties = {
 							Projectile = "MonkMaceOmegaSpecialThunderLine",
+							NumProjectiles = 6,
+							ProjectileOffsetStart = "LEFT",
+							ProjectileAngleStartOffset = math.rad(90),
+							ProjectileAngleOffset = 0,
+							BarrelLength = 665,
+							ProjectileSpacing = 190,
+							ProjectileIntervalStart = 0.01,
+							ProjectileInterval = 0.19,
 							AdditionalProjectileWaveChance = 0,
-							Cooldown = 0.31,
+							Cooldown = 1.20,
 							ClipRegenInterval = 0,
-							FireGraphic = "Melinoe_Staff_SpecialEx1_Fire",
+							FireGraphic = "Sworn_SpecialEx_Fire",
 							SelfVelocity = 0,
 						},
 						ProjectileProperties = {
-							DamageRadius = 260,
+							DamageRadius = 165,
 							Damage = 95,
 						},
-						ApplyEffects = { "Special1DisableMoveHold" },
+						ApplyEffects = { "SwornSpcDisableMoveHold" },
 						FxOnStart = "StaffBoltCharge",
 						ChannelSlowEventOnStart = true,
 					},
@@ -293,7 +722,53 @@ local MONK_ASPECTS = {
 	},
 }
 
+local MONK_SOUND_CONFIGS = {
+	StaffMonkAspect = {
+		heroClass = "Monk",
+		primaryFire = "MagicStaff_Throw",
+		exFire = "MagicStaff_Throw",
+		specialCharge = "MagicStaff_Charge_Prepare",
+		specialFire = "MagicStaff_Charge_Release_Small",
+		specialExFire = "MagicStaff_Charge_Release_Large",
+		impactSmall = "Impact_Bludgeoning_Small",
+		impactBig = "Impact_Bludgeoning_Big",
+	},
+	StaffMonkTomeAspect = {
+		heroClass = "Monk",
+		primaryCharge = "Tome_Primary_Prepare",
+		primaryFire = "Tome_Primary_Fire",
+		exFire = "Tome_Primary_Fire",
+		specialCharge = "Tome_Secondary_Prepare",
+		specialFire = "Tome_Secondary_Fire",
+		specialExFire = "Tome_Secondary_Fire",
+		impactSmall = "Impact_Piercing_Small",
+		impactBig = "Impact_Explosive_Big",
+	},
+	StaffMonkChimesAspect = {
+		heroClass = "Monk",
+		primaryFire = "Chimes_Primary_Throw",
+		exFire = "Chimes_Primary_Throw",
+		specialFire = "Chimes_Secondary_Throw",
+		specialExFire = "Chimes_Secondary_Throw",
+		impactSmall = "Impact_Explosive_Small",
+		impactBig = "Impact_Explosive_Big",
+	},
+	StaffMonkMaceAspect = {
+		heroClass = "Monk",
+		primaryFire = "Mace_Primary_Swing",
+		primary3Fire = "Mace_Primary_Slam",
+		exFire = "Mace_Primary_Slam",
+		specialFire = "Mace_Secondary_Summon",
+		specialExFire = "Mace_Secondary_Lightning",
+		impactSmall = "Impact_Bludgeoning_Small",
+		impactBig = "Impact_Bludgeoning_Big",
+	},
+}
+
 for _, spec in ipairs(MONK_ASPECTS) do
+	if game.SwornMergeAspectSounds and MONK_SOUND_CONFIGS[spec.name] then
+		game.SwornMergeAspectSounds(spec, MONK_SOUND_CONFIGS[spec.name])
+	end
 	local aspectData = {
 		Name = spec.name,
 		InheritFrom = { "WeaponEnchantmentTrait" },
@@ -303,10 +778,11 @@ for _, spec in ipairs(MONK_ASPECTS) do
 		HideInHUD = true,
 		HideInRunHistory = true,
 		Icon = spec.icon,
-		RequiredWeapon = "WeaponStaffSwing",
+		RequiredWeapon = "WeaponSworn",
 		WeaponKitGrannyModel = spec.mesh,
-		PropertyChanges = spec.propertyChanges or make_projectile_changes(spec.attackProj, spec.chargedProj),
+		PropertyChanges = spec.propertyChanges,
 		WeaponDataOverride = spec.weaponDataOverride,
+		OverrideWeaponFireNames = spec.overrideWeaponFireNames,
 		SetupFunction = {
 			Threaded = true,
 			Name = spec.setup,
@@ -332,19 +808,22 @@ for _, spec in ipairs(MONK_ASPECTS) do
 	if game.TraitData then
 		game.TraitData[spec.name] = aspectData
 	end
+	if game.SwornExpandTraitPropertyChanges then
+		game.SwornExpandTraitPropertyChanges(aspectData)
+	end
 
 	if game.ScreenData and game.ScreenData.WeaponUpgradeScreen and game.ScreenData.WeaponUpgradeScreen.DisplayOrder then
-		local staffOrder = game.ScreenData.WeaponUpgradeScreen.DisplayOrder.WeaponStaffSwing
-		if staffOrder then
+		local swornOrder = game.ScreenData.WeaponUpgradeScreen.DisplayOrder.WeaponSworn
+		if swornOrder then
 			local found = false
-			for _, name in ipairs(staffOrder) do
+			for _, name in ipairs(swornOrder) do
 				if name == spec.name then
 					found = true
 					break
 				end
 			end
 			if not found then
-				table.insert(staffOrder, spec.name)
+				table.insert(swornOrder, spec.name)
 			end
 		end
 	end

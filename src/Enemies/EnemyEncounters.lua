@@ -1088,6 +1088,17 @@ local SWORN_ENCOUNTERS = {
 	},
 }
 
+for _, biomeKey in ipairs({ "R", "S", "T", "U" }) do
+	local cocoonEnc = SWORN_ENCOUNTERS["ChallengeSwornCocoons" .. biomeKey]
+	if cocoonEnc and cocoonEnc.GameStateRequirements then
+		table.insert(cocoonEnc.GameStateRequirements, { FunctionName = "SwornIsCocoonsUnlocked" })
+	end
+	local goblinEnc = SWORN_ENCOUNTERS["ChallengeSwornLootGoblin" .. biomeKey]
+	if goblinEnc and goblinEnc.GameStateRequirements then
+		table.insert(goblinEnc.GameStateRequirements, { FunctionName = "SwornIsGoblinUnlocked" })
+	end
+end
+
 game.OverwriteTableKeys(game.EncounterData, SWORN_ENCOUNTERS)
 for encounterName, _ in pairs(SWORN_ENCOUNTERS) do
 	if game.EncounterData[encounterName] then

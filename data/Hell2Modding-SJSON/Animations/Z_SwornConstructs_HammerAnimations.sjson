@@ -1,0 +1,819 @@
+{
+	Animations = [
+		{
+			Name = "SwornHammerIcon_BoStaff_Blessing_1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\BoStaff_Blessing_1"
+		}
+		{
+			Name = "SwornHammerIcon_BoStaff_Blessing_2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\BoStaff_Blessing_2"
+		}
+		{
+			Name = "SwornHammerIcon_BoStaff_Blessing_3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\BoStaff_Blessing_3"
+		}
+		{
+			Name = "SwornHammerIcon_BoStaff_Blessing_4"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\BoStaff_Blessing_4"
+		}
+		{
+			Name = "SwornHammerIcon_BoStaff_Blessing_6"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\BoStaff_Blessing_6"
+		}
+		{
+			Name = "SwornHammerIcon_BoStaff_Blessing_7"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\BoStaff_Blessing_7"
+		}
+		{
+			Name = "SwornHammerIcon_BoStaff_Blessing_8"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\BoStaff_Blessing_8"
+		}
+		{
+			Name = "SwornHammerIcon_BoStaff_Blessing_Gen1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\BoStaff_Blessing_Gen1"
+		}
+		{
+			Name = "SwornHammerIcon_BoStaff_Blessing_Gen2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\BoStaff_Blessing_Gen2"
+		}
+		{
+			Name = "SwornHammerIcon_BoStaff_Blessing_Gen3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\BoStaff_Blessing_Gen3"
+		}
+		{
+			Name = "SwornHammerIcon_Bow_Blessing_1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Bow_Blessing_1"
+		}
+		{
+			Name = "SwornHammerIcon_Bow_Blessing_10"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Bow_Blessing_10"
+		}
+		{
+			Name = "SwornHammerIcon_Bow_Blessing_2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Bow_Blessing_2"
+		}
+		{
+			Name = "SwornHammerIcon_Bow_Blessing_3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Bow_Blessing_3"
+		}
+		{
+			Name = "SwornHammerIcon_Bow_Blessing_4"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Bow_Blessing_4"
+		}
+		{
+			Name = "SwornHammerIcon_Bow_Blessing_5"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Bow_Blessing_5"
+		}
+		{
+			Name = "SwornHammerIcon_Bow_Blessing_6"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Bow_Blessing_6"
+		}
+		{
+			Name = "SwornHammerIcon_Bow_Blessing_7"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Bow_Blessing_7"
+		}
+		{
+			Name = "SwornHammerIcon_Bow_Blessing_8"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Bow_Blessing_8"
+		}
+		{
+			Name = "SwornHammerIcon_Bow_Blessing_9"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Bow_Blessing_9"
+		}
+		{
+			Name = "SwornHammerIcon_Cannon_Blessing_AgileWindup"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Cannon_Blessing_AgileWindup"
+		}
+		{
+			Name = "SwornHammerIcon_Cannon_Blessing_DirectHit"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Cannon_Blessing_DirectHit"
+		}
+		{
+			Name = "SwornHammerIcon_Cannon_Blessing_Gen1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Cannon_Blessing_Gen1"
+		}
+		{
+			Name = "SwornHammerIcon_Cannon_Blessing_Gen2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Cannon_Blessing_Gen2"
+		}
+		{
+			Name = "SwornHammerIcon_Cannon_Blessing_HotBarrel"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Cannon_Blessing_HotBarrel"
+		}
+		{
+			Name = "SwornHammerIcon_Cannon_Blessing_LinedUp"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Cannon_Blessing_LinedUp"
+		}
+		{
+			Name = "SwornHammerIcon_Cannon_Blessing_MightyWindup"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Cannon_Blessing_MightyWindup"
+		}
+		{
+			Name = "SwornHammerIcon_Cannon_Blessing_Pummel"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Cannon_Blessing_Pummel"
+		}
+		{
+			Name = "SwornHammerIcon_Cannon_Blessing_SplashDamage"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Cannon_Blessing_SplashDamage"
+		}
+		{
+			Name = "SwornHammerIcon_Cannon_Blessing_TripleBarrage"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Cannon_Blessing_TripleBarrage"
+		}
+		{
+			Name = "SwornHammerIcon_Chakram_Blessing_1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chakram_Blessing_1"
+		}
+		{
+			Name = "SwornHammerIcon_Chakram_Blessing_10"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chakram_Blessing_10"
+		}
+		{
+			Name = "SwornHammerIcon_Chakram_Blessing_2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chakram_Blessing_2"
+		}
+		{
+			Name = "SwornHammerIcon_Chakram_Blessing_3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chakram_Blessing_3"
+		}
+		{
+			Name = "SwornHammerIcon_Chakram_Blessing_4"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chakram_Blessing_4"
+		}
+		{
+			Name = "SwornHammerIcon_Chakram_Blessing_5"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chakram_Blessing_5"
+		}
+		{
+			Name = "SwornHammerIcon_Chakram_Blessing_6"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chakram_Blessing_6"
+		}
+		{
+			Name = "SwornHammerIcon_Chakram_Blessing_7"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chakram_Blessing_7"
+		}
+		{
+			Name = "SwornHammerIcon_Chakram_Blessing_8"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chakram_Blessing_8"
+		}
+		{
+			Name = "SwornHammerIcon_Chakram_Blessing_9"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chakram_Blessing_9"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_Capriccio"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chimes_Blessing_Capriccio"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_Coda"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chimes_Blessing_Coda"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_EchoingNotes"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chimes_Blessing_EchoingNotes"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_Grazioso"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chimes_Blessing_Grazioso"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_HollowPitch"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chimes_Blessing_HollowPitch"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_Jitterbug"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chimes_Blessing_Jitterbug"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_OrnamentalNote"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chimes_Blessing_OrnamentalNote"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_ResonantBlast"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chimes_Blessing_ResonantBlast"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_Reverberate"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Chimes_Blessing_Reverberate"
+		}
+		{
+			Name = "SwornHammerIcon_Claws_Blessing_1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Claws_Blessing_1"
+		}
+		{
+			Name = "SwornHammerIcon_Claws_Blessing_2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Claws_Blessing_2"
+		}
+		{
+			Name = "SwornHammerIcon_Claws_Blessing_3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Claws_Blessing_3"
+		}
+		{
+			Name = "SwornHammerIcon_Claws_Blessing_4"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Claws_Blessing_4"
+		}
+		{
+			Name = "SwornHammerIcon_Claws_Blessing_5"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Claws_Blessing_5"
+		}
+		{
+			Name = "SwornHammerIcon_Claws_Blessing_6"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Claws_Blessing_6"
+		}
+		{
+			Name = "SwornHammerIcon_Claws_Blessing_7"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Claws_Blessing_7"
+		}
+		{
+			Name = "SwornHammerIcon_Claws_Blessing_8"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Claws_Blessing_8"
+		}
+		{
+			Name = "SwornHammerIcon_Claws_Blessing_9"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Claws_Blessing_9"
+		}
+		{
+			Name = "SwornHammerIcon_Claws_Blessing_Gen1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Claws_Blessing_Gen1"
+		}
+		{
+			Name = "SwornHammerIcon_Claws_blessing_Gen2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Claws_blessing_Gen2"
+		}
+		{
+			Name = "SwornHammerIcon_Daggers_Blessing_1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Daggers_Blessing_1"
+		}
+		{
+			Name = "SwornHammerIcon_Daggers_Blessing_10"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Daggers_Blessing_10"
+		}
+		{
+			Name = "SwornHammerIcon_Daggers_Blessing_2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Daggers_Blessing_2"
+		}
+		{
+			Name = "SwornHammerIcon_Daggers_Blessing_3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Daggers_Blessing_3"
+		}
+		{
+			Name = "SwornHammerIcon_Daggers_Blessing_4"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Daggers_Blessing_4"
+		}
+		{
+			Name = "SwornHammerIcon_Daggers_Blessing_5"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Daggers_Blessing_5"
+		}
+		{
+			Name = "SwornHammerIcon_Daggers_Blessing_6"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Daggers_Blessing_6"
+		}
+		{
+			Name = "SwornHammerIcon_Daggers_Blessing_7"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Daggers_Blessing_7"
+		}
+		{
+			Name = "SwornHammerIcon_Daggers_Blessing_8"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Daggers_Blessing_8"
+		}
+		{
+			Name = "SwornHammerIcon_Daggers_Blessing_9"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Daggers_Blessing_9"
+		}
+		{
+			Name = "SwornHammerIcon_Daggers_Blessing_Gen1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Daggers_Blessing_Gen1"
+		}
+		{
+			Name = "SwornHammerIcon_Gauntlet_Blessing_FlyingFists"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Gauntlet_Blessing_FlyingFists"
+		}
+		{
+			Name = "SwornHammerIcon_Gauntlet_Blessing_FuriousFists"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Gauntlet_Blessing_FuriousFists"
+		}
+		{
+			Name = "SwornHammerIcon_Gauntlet_Blessing_Gen2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Gauntlet_Blessing_Gen2"
+		}
+		{
+			Name = "SwornHammerIcon_Gauntlet_Blessing_Gen3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Gauntlet_Blessing_Gen3"
+		}
+		{
+			Name = "SwornHammerIcon_Gauntlet_Blessing_Haymaker"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Gauntlet_Blessing_Haymaker"
+		}
+		{
+			Name = "SwornHammerIcon_Gauntlet_Blessing_HeavyHanded"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Gauntlet_Blessing_HeavyHanded"
+		}
+		{
+			Name = "SwornHammerIcon_Gauntlet_Blessing_HeavyHitter"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Gauntlet_Blessing_HeavyHitter"
+		}
+		{
+			Name = "SwornHammerIcon_Gauntlet_Blessing_SpikedKnuckles"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Gauntlet_Blessing_SpikedKnuckles"
+		}
+		{
+			Name = "SwornHammerIcon_Gauntlet_Blessing_SuckerPunch"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Gauntlet_Blessing_SuckerPunch"
+		}
+		{
+			Name = "SwornHammerIcon_Gauntlet_blessing_Gen1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Gauntlet_blessing_Gen1"
+		}
+		{
+			Name = "SwornHammerIcon_Halberd_Blessing_1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Halberd_Blessing_1"
+		}
+		{
+			Name = "SwornHammerIcon_Halberd_Blessing_10"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Halberd_Blessing_10"
+		}
+		{
+			Name = "SwornHammerIcon_Halberd_Blessing_12"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Halberd_Blessing_12"
+		}
+		{
+			Name = "SwornHammerIcon_Halberd_Blessing_13"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Halberd_Blessing_13"
+		}
+		{
+			Name = "SwornHammerIcon_Halberd_Blessing_2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Halberd_Blessing_2"
+		}
+		{
+			Name = "SwornHammerIcon_Halberd_Blessing_4"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Halberd_Blessing_4"
+		}
+		{
+			Name = "SwornHammerIcon_Halberd_Blessing_5"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Halberd_Blessing_5"
+		}
+		{
+			Name = "SwornHammerIcon_Halberd_Blessing_6"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Halberd_Blessing_6"
+		}
+		{
+			Name = "SwornHammerIcon_Halberd_Blessing_7"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Halberd_Blessing_7"
+		}
+		{
+			Name = "SwornHammerIcon_Halberd_Blessing_9"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Halberd_Blessing_9"
+		}
+		{
+			Name = "SwornHammerIcon_Hammer_Blessing_1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Hammer_Blessing_1"
+		}
+		{
+			Name = "SwornHammerIcon_Hammer_Blessing_11"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Hammer_Blessing_11"
+		}
+		{
+			Name = "SwornHammerIcon_Hammer_Blessing_12"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Hammer_Blessing_12"
+		}
+		{
+			Name = "SwornHammerIcon_Hammer_Blessing_2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Hammer_Blessing_2"
+		}
+		{
+			Name = "SwornHammerIcon_Hammer_Blessing_3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Hammer_Blessing_3"
+		}
+		{
+			Name = "SwornHammerIcon_Hammer_Blessing_4"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Hammer_Blessing_4"
+		}
+		{
+			Name = "SwornHammerIcon_Hammer_Blessing_5"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Hammer_Blessing_5"
+		}
+		{
+			Name = "SwornHammerIcon_Hammer_Blessing_6"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Hammer_Blessing_6"
+		}
+		{
+			Name = "SwornHammerIcon_Hammer_Blessing_7"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Hammer_Blessing_7"
+		}
+		{
+			Name = "SwornHammerIcon_Hammer_Blessing_8"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Hammer_Blessing_8"
+		}
+		{
+			Name = "SwornHammerIcon_Hammer_Blessing_9"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Hammer_Blessing_9"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_Discharge"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Mace_Blessing_Discharge"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_Gen1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Mace_Blessing_Gen1"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_Gen2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Mace_Blessing_Gen2"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_Gen3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Mace_Blessing_Gen3"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_GreaterSmite"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Mace_Blessing_GreaterSmite"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_Grounding"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Mace_Blessing_Grounding"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_HolyFervor"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Mace_Blessing_HolyFervor"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_Ionization"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Mace_Blessing_Ionization"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_MorningStar"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Mace_Blessing_MorningStar"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_ThunderousCall"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Mace_Blessing_ThunderousCall"
+		}
+		{
+			Name = "SwornHammerIcon_Orb_Blessing_1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Orb_Blessing_1"
+		}
+		{
+			Name = "SwornHammerIcon_Orb_Blessing_2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Orb_Blessing_2"
+		}
+		{
+			Name = "SwornHammerIcon_Orb_Blessing_3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Orb_Blessing_3"
+		}
+		{
+			Name = "SwornHammerIcon_Orb_Blessing_4"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Orb_Blessing_4"
+		}
+		{
+			Name = "SwornHammerIcon_Orb_Blessing_5"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Orb_Blessing_5"
+		}
+		{
+			Name = "SwornHammerIcon_Orb_Blessing_6"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Orb_Blessing_6"
+		}
+		{
+			Name = "SwornHammerIcon_Orb_Blessing_7"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Orb_Blessing_7"
+		}
+		{
+			Name = "SwornHammerIcon_Orb_Blessing_Gen1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Orb_Blessing_Gen1"
+		}
+		{
+			Name = "SwornHammerIcon_Orb_Blessing_Gen2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Orb_Blessing_Gen2"
+		}
+		{
+			Name = "SwornHammerIcon_Orb_Blessing_Gen3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Orb_Blessing_Gen3"
+		}
+		{
+			Name = "SwornHammerIcon_Rook_Gauntlets_Icon"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Rook_Gauntlets_Icon"
+		}
+		{
+			Name = "SwornHammerIcon_Scythe_Blessing_1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Scythe_Blessing_1"
+		}
+		{
+			Name = "SwornHammerIcon_Scythe_Blessing_10"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Scythe_Blessing_10"
+		}
+		{
+			Name = "SwornHammerIcon_Scythe_Blessing_2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Scythe_Blessing_2"
+		}
+		{
+			Name = "SwornHammerIcon_Scythe_Blessing_3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Scythe_Blessing_3"
+		}
+		{
+			Name = "SwornHammerIcon_Scythe_Blessing_4"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Scythe_Blessing_4"
+		}
+		{
+			Name = "SwornHammerIcon_Scythe_Blessing_6"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Scythe_Blessing_6"
+		}
+		{
+			Name = "SwornHammerIcon_Scythe_Blessing_7"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Scythe_Blessing_7"
+		}
+		{
+			Name = "SwornHammerIcon_Scythe_Blessing_8"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Scythe_Blessing_8"
+		}
+		{
+			Name = "SwornHammerIcon_Scythe_Blessing_9"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Scythe_Blessing_9"
+		}
+		{
+			Name = "SwornHammerIcon_Scythe_Blessing_Gen1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Scythe_Blessing_Gen1"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_CubicSpread"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Staff_Blessing_CubicSpread"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_Gen1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Staff_Blessing_Gen1"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_Gen2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Staff_Blessing_Gen2"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_Gen3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Staff_Blessing_Gen3"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_MagicGuard"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Staff_Blessing_MagicGuard"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_PowerCore"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Staff_Blessing_PowerCore"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_Reckoning"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Staff_Blessing_Reckoning"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_SeismicStaff"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Staff_Blessing_SeismicStaff"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_ShapingSlam"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Staff_Blessing_ShapingSlam"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_Singularity"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Staff_Blessing_Singularity"
+		}
+		{
+			Name = "SwornHammerIcon_Sword_Blessing_1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Sword_Blessing_1"
+		}
+		{
+			Name = "SwornHammerIcon_Sword_Blessing_10"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Sword_Blessing_10"
+		}
+		{
+			Name = "SwornHammerIcon_Sword_Blessing_2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Sword_Blessing_2"
+		}
+		{
+			Name = "SwornHammerIcon_Sword_Blessing_3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Sword_Blessing_3"
+		}
+		{
+			Name = "SwornHammerIcon_Sword_Blessing_4"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Sword_Blessing_4"
+		}
+		{
+			Name = "SwornHammerIcon_Sword_Blessing_5"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Sword_Blessing_5"
+		}
+		{
+			Name = "SwornHammerIcon_Sword_Blessing_6"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Sword_Blessing_6"
+		}
+		{
+			Name = "SwornHammerIcon_Sword_Blessing_7"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Sword_Blessing_7"
+		}
+		{
+			Name = "SwornHammerIcon_Sword_Blessing_8"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Sword_Blessing_8"
+		}
+		{
+			Name = "SwornHammerIcon_Sword_Blessing_9"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Sword_Blessing_9"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_AncientKnowledge"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Tome_Blessing_AncientKnowledge"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_Anticipation"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Tome_Blessing_Anticipation"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_Enchantment"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Tome_Blessing_Enchantment"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_Gen_1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Tome_Blessing_Gen_1"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_Gen_2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Tome_Blessing_Gen_2"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_LeadenPages"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Tome_Blessing_LeadenPages"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_LengthyText"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Tome_Blessing_LengthyText"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_PaperStorm"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Tome_Blessing_PaperStorm"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_ReadingBackwards"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Tome_Blessing_ReadingBackwards"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_ScholarlyFocus"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_SwornHammers\\Tome_Blessing_ScholarlyFocus"
+		}
+	]
+}

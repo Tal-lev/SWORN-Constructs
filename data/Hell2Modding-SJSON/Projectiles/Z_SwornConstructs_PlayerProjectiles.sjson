@@ -5,20 +5,27 @@
 			InheritFrom = "ProjectileStaffBall"
 			Type = "STRAIGHT"
 			StartDelay = 0.0
-			Speed = 1300
-			Range = 750
-			Damage = 35
-			DamageRadius = 210
+			Speed = 1350
+			Range = 760
+			Damage = 28
+			DamageRadius = 150
 			DamageRadiusScaleY = 0.6
 			UnlimitedUnitPenetration = false
 			DetonateAtVictimLocation = false
 			UseRadialImpact = true
 			DetonateFx = "MonkStaffCubeDetonateFx"
-			DetonateSound = "/SFX/Player Sounds/StaffRangedDetonateLarge"
+			DetonateSound = "{446d8d64-0929-50db-8e82-7e9d507aebb9}"
 			Thing = {
 				Graphic = "MonkStaffCubeProjectileFx"
 				OffsetZ = 65
 				RotateGeometry = false
+				Grip = 999999
+				Points = [
+					{ X = 50, Y = 50 }
+					{ X = 50, Y = -50 }
+					{ X = -50, Y = -50 }
+					{ X = -50, Y = 50 }
+				]
 			}
 		}
 		{
@@ -32,100 +39,181 @@
 				Graphic = "MonkStaffCubeChargedProjectileFx"
 				OffsetZ = 65
 				RotateGeometry = false
+				Grip = 999999
+				Points = [
+					{ X = 65, Y = 65 }
+					{ X = 65, Y = -65 }
+					{ X = -65, Y = -65 }
+					{ X = -65, Y = 65 }
+				]
 			}
+			DetonateSound = "{446d8d64-0929-50db-8e82-7e9d507aebb9}"
 		}
 		{
 			Name = "MonkStaffSpecialNova"
-			InheritFrom = "ProjectileStaffBallCharged"
-			Type = "STRAIGHT"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "INSTANT"
 			Speed = 0
 			Range = 0
-			Fuse = 0.05
-			Damage = 40
-			DamageRadius = 220
+			Fuse = 0.01
+			AttachToOwner = true
+			UseStartLocation = true
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			Damage = 50
+			DamageRadius = 325
 			DamageRadiusScaleY = 0.6
 			UnlimitedUnitPenetration = true
 			DetonateAtVictimLocation = false
 			UseRadialImpact = true
 			DetonateFx = "MonkStaffSpecialDetonateFx"
-			DetonateSound = "/SFX/Player Sounds/StaffRangedDetonateLarge"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
 			Thing = {
 				Graphic = "null"
 				OffsetZ = 0
+				Grip = 999999
 			}
 		}
 		{
 			Name = "MonkStaffSpecialNovaStage1"
 			InheritFrom = "MonkStaffSpecialNova"
-			Damage = 75
-			DamageRadius = 330
+			Damage = 85
+			DamageRadius = 450
 			DetonateFx = "MonkStaffSpecialDetonateFxStage1"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
 		}
 		{
 			Name = "MonkStaffSpecialNovaStage2"
 			InheritFrom = "MonkStaffSpecialNova"
 			Damage = 120
-			DamageRadius = 450
+			DamageRadius = 580
 			DetonateFx = "MonkStaffSpecialDetonateFxStage2"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
 		}
 		{
 			Name = "MonkTomeBolt"
-			InheritFrom = "ProjectileStaffBolt"
-			Speed = 1800
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "HOMING"
+			MaxAdjustRate = 0
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = true
+			CheckObstacleImpact = true
+			ObstacleCollisionCheck = "PolygonContainsPoint"
+			UnlimitedUnitPenetration = false
+			UseRadialImpact = false
+			DetonateOnImpact = false
+			UseArmor = true
+			UseVulnerability = true
+			Speed = 1900
 			Acceleration = 0
-			Range = 900
-			Damage = 28
-			DamageRadius = 120
-			DamageRadiusScaleY = 0.6
+			Range = 750
+			Damage = 20
+			DamageRadius = 0
 			StartFx = "null"
 			DissipateFx = "null"
 			DeathFx = "null"
-			DetonateFx = "MonkTomeDetonateFx"
+			ImpactFx = "QuickFlashEnemy"
+			DetonateFx = "null"
+			DetonateSound = "{11302736-610e-573b-841a-203265e081c9}"
 			Thing = {
 				Graphic = "MonkTomeBoltFx"
 				OffsetZ = 65
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 42, Y = 35 }
+					{ X = 42, Y = -35 }
+					{ X = -35, Y = -35 }
+					{ X = -35, Y = 35 }
+				]
 			}
 		}
 		{
 			Name = "MonkTomeChargedBlast"
 			InheritFrom = "MonkTomeBolt"
-			Damage = 75
-			DamageRadius = 260
+			Type = "HOMING"
+			MaxAdjustRate = 0
+			Damage = 35
+			DamageRadius = 0
+			Range = 850
 			Speed = 2400
-			DetonateFx = "MonkTomeDetonateFx"
+			UnlimitedUnitPenetration = true
+			NumPenetrations = 9999
+			UseRadialImpact = false
+			DetonateOnImpact = false
+			UseArmor = true
+			UseVulnerability = true
+			ImpactFx = "QuickFlashEnemy"
+			DetonateFx = "null"
 			Thing = {
 				Graphic = "MonkTomeChargedCardFx"
 				OffsetZ = 65
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 50, Y = 38 }
+					{ X = 50, Y = -38 }
+					{ X = -38, Y = -38 }
+					{ X = -38, Y = 38 }
+				]
 			}
+			DetonateSound = "{2e319952-e34b-5d18-8d47-4f47a9f12e3f}"
 		}
 		{
 			Name = "MonkChimesWave"
-			InheritFrom = "ProjectileStaffSwing1"
-			Speed = 1400
-			Range = 600
-			Damage = 32
-			DamageRadius = 220
-			DamageRadiusScaleY = 0.6
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "HOMING"
+			MaxAdjustRate = 0
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = true
+			CheckObstacleImpact = true
+			ObstacleCollisionCheck = "PolygonContainsPoint"
 			UnlimitedUnitPenetration = true
-			UseRadialImpact = true
+			NumPenetrations = 9999
+			UseRadialImpact = false
+			DetonateOnImpact = false
+			UseArmor = true
+			UseVulnerability = true
+			Speed = 1350
+			Range = 700
+			Damage = 25
+			DamageRadius = 0
+			ImmunityDuration = 0.25
 			StartFx = "null"
 			DissipateFx = "null"
 			DeathFx = "null"
-			DetonateFx = "MonkChimesDetonateFx"
+			ImpactFx = "QuickFlashEnemy"
+			DetonateFx = "null"
 			Thing = {
 				Graphic = "MonkChimesNoteFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 55, Y = 55 }
+					{ X = 55, Y = -55 }
+					{ X = -55, Y = -55 }
+					{ X = -55, Y = 55 }
+				]
 			}
+			DetonateSound = "{bba382fc-1aa5-5d40-aacc-197f05ccc055}"
 		}
 		{
 			Name = "MonkChimesResonanceNova"
-			InheritFrom = "ProjectileStaffBallCharged"
+			InheritFrom = "MonkStaffSpecialNova"
 			Speed = 0
 			Range = 0
 			Fuse = 0.05
+			AttachToOwner = true
+			UseStartLocation = true
+			DetonateAtVictimLocation = false
 			Damage = 90
 			DamageRadius = 350
 			DamageRadiusScaleY = 0.6
@@ -137,14 +225,20 @@
 			Thing = {
 				Graphic = "null"
 				OffsetZ = 0
+				Grip = 999999
 			}
+			DetonateSound = "{403759d3-0908-57db-8e33-cb58dcfd3a25}"
 		}
 		{
 			Name = "MonkMaceSwing1"
 			InheritFrom = "ProjectileStaffSwing1"
-			Speed = 400
-			Range = 80
-			Fuse = 0.2
+			Type = "STRAIGHT"
+			Speed = 280
+			Range = 75
+			Fuse = 0.20
+			AttachToOwner = true
+			CheckUnitImpact = true
+			UnlimitedUnitPenetration = true
 			Damage = 45
 			DamageRadius = 180
 			DamageRadiusScaleY = 0.6
@@ -157,6 +251,12 @@
 				Graphic = "MonkMaceSwing1Fx"
 				OffsetZ = 55
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 210, Y = 150 }
+					{ X = 210, Y = -150 }
+				]
 			}
 		}
 		{
@@ -167,6 +267,12 @@
 				Graphic = "MonkMaceSwing2Fx"
 				OffsetZ = 55
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 210, Y = 150 }
+					{ X = 210, Y = -150 }
+				]
 			}
 		}
 		{
@@ -185,6 +291,7 @@
 			DetonateFx = "MonkMaceSwing3SlamFx"
 			Thing = {
 				Graphic = "null"
+				Grip = 999999
 			}
 		}
 		{
@@ -197,52 +304,70 @@
 		{
 			Name = "MonkMaceSpecialThunderLine"
 			InheritFrom = "1_BaseDamagingProjectile"
-			Type = "STRAIGHT"
-			Speed = 1600
-			Range = 640
-			Damage = 55
-			DamageRadius = 175
-			DamageRadiusScaleY = 0.6
+			Type = "INSTANT"
+			StartDelay = 0.04
+			Fuse = 0.01
+			Range = 1.0
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			AttachToOwner = false
+			UseStartLocation = true
 			CheckUnitImpact = false
 			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			MultiDetonate = false
+			Damage = 55
+			DamageRadius = 135
+			DamageRadiusScaleY = 0.6
 			UseRadialImpact = true
-			MultiDetonate = true
-			FuseStart = 0.06
-			Fuse = 0.12
-			TotalFuse = 0.42
 			StartFx = "null"
 			DissipateFx = "null"
 			DeathFx = "null"
 			DetonateFx = "MonkMaceThunderExplosionFx"
-			DetonateSound = "/SFX/Player Sounds/ZeusLightningImpact"
+			DetonateSound = "{a3a8cbdd-1b5a-5440-90c2-7d3b0958e4e4}"
 			Thing = {
 				Graphic = "null"
+				OffsetZ = 0
+				Grip = 999999
 			}
 		}
 		{
 			Name = "MonkMaceOmegaSpecialThunderLine"
 			InheritFrom = "MonkMaceSpecialThunderLine"
-			Speed = 1650
-			Range = 1100
 			Damage = 95
-			DamageRadius = 260
-			FuseStart = 0.05
-			Fuse = 0.1
-			TotalFuse = 0.62
+			DamageRadius = 165
 			DetonateFx = "MonkMaceOmegaThunderExplosionFx"
+			DetonateSound = "{a3a8cbdd-1b5a-5440-90c2-7d3b0958e4e4}"
 		}
 		{
 			Name = "VigilanteSwordSlash1"
-			InheritFrom = "ProjectileDaggerSliceLeft"
+			InheritFrom = "ProjectileStaffSwing1"
+			Type = "STRAIGHT"
+			Speed = 280
+			Range = 65
+			Fuse = 0.18
+			AttachToOwner = true
+			CheckUnitImpact = true
+			UnlimitedUnitPenetration = true
 			Damage = 35
 			DamageRadius = 210
 			DamageRadiusScaleY = 0.6
 			UseRadialImpact = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
 			DetonateFx = "null"
 			Thing = {
 				Graphic = "VigilanteSwordSlash1Fx"
 				OffsetZ = 55
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 230, Y = 140 }
+					{ X = 230, Y = -140 }
+				]
 			}
 		}
 		{
@@ -253,11 +378,18 @@
 				Graphic = "VigilanteSwordSlash2Fx"
 				OffsetZ = 55
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 230, Y = 140 }
+					{ X = 230, Y = -140 }
+				]
 			}
 		}
 		{
 			Name = "VigilanteSwordSlash3"
-			InheritFrom = "ProjectileDaggerSliceDouble"
+			InheritFrom = "VigilanteSwordSlash1"
+			Fuse = 0.22
 			Damage = 65
 			DamageRadius = 260
 			DamageRadiusScaleY = 0.6
@@ -267,11 +399,18 @@
 				Graphic = "VigilanteSwordSlash3Fx"
 				OffsetZ = 55
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 260, Y = 160 }
+					{ X = 260, Y = -160 }
+				]
 			}
 		}
 		{
 			Name = "VigilanteSwordHeavyCleave"
 			InheritFrom = "VigilanteSwordSlash3"
+			Fuse = 0.22
 			Damage = 110
 			DamageRadius = 310
 			DetonateFx = "VigilanteSwordSpinFx"
@@ -280,7 +419,15 @@
 			Name = "VigilanteSwordSpin"
 			InheritFrom = "1_BaseDamagingProjectile"
 			Type = "INSTANT"
+			Speed = 0
 			Range = 0
+			AttachToOwner = true
+			UseStartLocation = true
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			UnlimitedUnitPenetration = true
+			DetonateAtVictimLocation = false
 			Damage = 45
 			DamageRadius = 250
 			DamageRadiusScaleY = 0.6
@@ -292,9 +439,10 @@
 			Fuse = 0.12
 			TotalFuse = 0.25
 			DetonateFx = "VigilanteSwordSpinFx"
-			DetonateSound = "/SFX/Player Sounds/DaggerSwipe"
+			DetonateSound = "{8fcb0388-efb8-553e-9bb9-99fe96a628c3}"
 			Thing = {
 				Graphic = "null"
+				Grip = 999999
 			}
 		}
 		{
@@ -306,19 +454,36 @@
 			Fuse = 0.1
 			TotalFuse = 0.42
 			DetonateFx = "VigilanteSwordSpinChargedFx"
+			DetonateSound = "{8fcb0388-efb8-553e-9bb9-99fe96a628c3}"
 		}
 		{
 			Name = "VigilanteBoStaffStrike1"
-			InheritFrom = "ProjectileDaggerSliceLeft"
+			InheritFrom = "ProjectileStaffSwing1"
+			Type = "STRAIGHT"
+			Speed = 280
+			Range = 75
+			Fuse = 0.18
+			AttachToOwner = true
+			CheckUnitImpact = true
+			UnlimitedUnitPenetration = true
 			Damage = 30
 			DamageRadius = 240
 			DamageRadiusScaleY = 0.6
 			UseRadialImpact = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
 			DetonateFx = "null"
 			Thing = {
 				Graphic = "VigilanteBoStaffSlash1Fx"
 				OffsetZ = 55
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 250, Y = 140 }
+					{ X = 250, Y = -140 }
+				]
 			}
 		}
 		{
@@ -329,11 +494,18 @@
 				Graphic = "VigilanteBoStaffSlash2Fx"
 				OffsetZ = 55
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 250, Y = 140 }
+					{ X = 250, Y = -140 }
+				]
 			}
 		}
 		{
 			Name = "VigilanteBoStaffFlurry"
-			InheritFrom = "ProjectileDagger"
+			InheritFrom = "VigilanteBoStaffStrike1"
+			Fuse = 0.16
 			Damage = 22
 			DamageRadius = 250
 			DamageRadiusScaleY = 0.6
@@ -343,11 +515,18 @@
 				Graphic = "VigilanteBoStaffFlurryFx"
 				OffsetZ = 55
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 260, Y = 120 }
+					{ X = 260, Y = -120 }
+				]
 			}
 		}
 		{
 			Name = "VigilanteBoStaffFinisher"
-			InheritFrom = "ProjectileDaggerSliceDouble"
+			InheritFrom = "VigilanteBoStaffStrike1"
+			Fuse = 0.22
 			Damage = 70
 			DamageRadius = 280
 			DamageRadiusScaleY = 0.6
@@ -357,14 +536,28 @@
 				Graphic = "VigilanteBoStaffSlash1Fx"
 				OffsetZ = 55
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 270, Y = 150 }
+					{ X = 270, Y = -150 }
+				]
 			}
 		}
 		{
 			Name = "VigilanteBoStaffHeavySlam"
 			InheritFrom = "1_BaseDamagingProjectile"
 			Type = "INSTANT"
+			Speed = 0
 			Range = 0
 			Fuse = 0.05
+			AttachToOwner = false
+			UseStartLocation = true
+			DetonateAtVictimLocation = false
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			UnlimitedUnitPenetration = true
 			Damage = 65
 			DamageRadius = 280
 			DamageRadiusScaleY = 0.6
@@ -372,9 +565,10 @@
 			CheckObstacleImpact = false
 			UseRadialImpact = true
 			DetonateFx = "VigilanteBoStaffSlamFx"
-			DetonateSound = "/SFX/Player Sounds/StaffRangedDetonateLarge"
+			DetonateSound = "{58c95070-0e7f-52f3-a29b-e6233b34ced5}"
 			Thing = {
 				Graphic = "null"
+				Grip = 999999
 			}
 		}
 		{
@@ -387,26 +581,49 @@
 			Fuse = 0.14
 			TotalFuse = 0.28
 			DetonateFx = "VigilanteBoStaffChargedSlamFx"
+			DetonateSound = "{58c95070-0e7f-52f3-a29b-e6233b34ced5}"
 		}
 		{
 			Name = "VigilanteChakramThrow"
 			InheritFrom = "ProjectileDaggerThrow"
 			Type = "HOMING"
+			MaxAdjustRate = 0
 			Speed = 2000
 			Range = 760
+			Fuse = 1.5
+			StartDelay = 0.02
 			Damage = 32
-			DamageRadius = 85
+			DamageRadius = 0
+			UseRadialImpact = false
+			DetonateOnImpact = false
+			CheckUnitImpact = true
+			CheckObstacleImpact = false
 			UnlimitedUnitPenetration = true
+			UnlimitedObstaclePenetration = true
 			NumPenetrations = 9999
 			RepeatHitOnReturn = true
-			ReturnToOwnerAfterInactiveSeconds = 0.3
+			MultipleUnitCollisions = true
+			ImmunityDuration = 0.12
+			ReturnToOwnerAfterInactiveSeconds = 0.30
+			UseArmor = true
+			UseVulnerability = true
 			ImpactFx = "VigilanteChakramImpactFx"
-			DetonateFx = "VigilanteChakramImpactFx"
+			DetonateFx = "null"
+			DeathFx = "null"
+			DissipateFx = "null"
 			Thing = {
 				Graphic = "VigilanteChakramProjFx"
 				OffsetZ = 65
-				RotateGeometry = false
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 52, Y = 52 }
+					{ X = 52, Y = -52 }
+					{ X = -52, Y = -52 }
+					{ X = -52, Y = 52 }
+				]
 			}
+			DetonateSound = "{0f7c783b-cebd-58f0-9800-25da2be839db}"
 		}
 		{
 			Name = "VigilanteChakramHeavy"
@@ -414,12 +631,23 @@
 			Speed = 2300
 			Range = 900
 			Damage = 60
-			DamageRadius = 110
+			DamageRadius = 0
+			UseRadialImpact = false
+			DetonateOnImpact = false
+			UnlimitedUnitPenetration = true
+			NumPenetrations = 9999
 			ReturnToOwnerAfterInactiveSeconds = 0.36
 			Thing = {
 				Graphic = "VigilanteChakramHeavyFx"
 				OffsetZ = 65
-				RotateGeometry = false
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 62, Y = 62 }
+					{ X = 62, Y = -62 }
+					{ X = -62, Y = -62 }
+					{ X = -62, Y = 62 }
+				]
 			}
 		}
 		{
@@ -428,85 +656,170 @@
 			Speed = 1900
 			Range = 650
 			Damage = 38
+			DamageRadius = 0
+			UseRadialImpact = false
+			DetonateOnImpact = false
+			UnlimitedUnitPenetration = true
+			NumPenetrations = 9999
 			ReturnToOwnerAfterInactiveSeconds = 0.28
 		}
 		{
 			Name = "VigilanteBowArrow"
-			InheritFrom = "ProjectileStaffBolt"
-			Type = "STRAIGHT"
-			Speed = 2600
-			Range = 980
-			Damage = 42
-			DamageRadius = 70
-			ImpactFx = "VigilanteBowBombExplodeFx"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "HOMING"
+			MaxAdjustRate = 0
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = true
+			CheckObstacleImpact = true
+			ObstacleCollisionCheck = "PolygonContainsPoint"
+			UnlimitedUnitPenetration = true
+			NumPenetrations = 9999
+			UseRadialImpact = false
+			DetonateOnImpact = false
+			UseArmor = true
+			UseVulnerability = true
+			Speed = 2200
+			Range = 420
+			Damage = 22
+			DamageRadius = 0
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			ImpactFx = "QuickFlashEnemy"
+			DetonateFx = "null"
 			Thing = {
 				Graphic = "VigilanteBowArrowFx"
 				OffsetZ = 65
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 48, Y = 28 }
+					{ X = 48, Y = -28 }
+					{ X = -32, Y = -28 }
+					{ X = -32, Y = 28 }
+				]
 			}
+			DetonateSound = "{04c97e29-1253-5212-a2bb-113213a97083}"
 		}
 		{
 			Name = "VigilanteBowChargedArrow"
 			InheritFrom = "VigilanteBowArrow"
-			Speed = 3200
-			Range = 1200
-			Damage = 115
-			DamageRadius = 110
+			Speed = 2500
+			Range = 460
+			Damage = 32
+			DamageRadius = 0
 			UnlimitedUnitPenetration = true
 			NumPenetrations = 9999
+			UseRadialImpact = false
+			DetonateOnImpact = false
+			UseArmor = true
+			UseVulnerability = true
+			ImpactFx = "QuickFlashEnemy"
+			DetonateFx = "null"
 			Thing = {
 				Graphic = "VigilanteBowChargedArrowFx"
 				OffsetZ = 65
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 60, Y = 32 }
+					{ X = 60, Y = -32 }
+					{ X = -35, Y = -32 }
+					{ X = -35, Y = 32 }
+				]
 			}
+			DetonateSound = "{04c97e29-1253-5212-a2bb-113213a97083}"
 		}
 		{
 			Name = "VigilanteBowBomb"
-			InheritFrom = "ProjectileCastLob"
-			Type = "LOB"
-			Speed = 1400
-			Gravity = 2400
-			Range = 700
-			LaunchAngle = 35
+			InheritFrom = "1_BaseProjectile"
+			Type = "INSTANT"
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			ImpactVelocity = 250
+			NumPenetrations = 9999
+			CheckUnitImpact = true
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			MultipleUnitCollisions = false
+			MultipleObstacleCollisions = false
+			CanBeProjectileDefenseDestroyed = false
+			SilentImpactOnInvulnerable = true
 			Damage = 75
-			DamageRadius = 240
-			DamageRadiusScaleY = 0.55
-			DetonateAtTarget = true
-			CheckUnitImpact = false
-			CheckObstacleImpact = true
+			Fuse = 0.0
+			Range = 0
+			DamageRadius = 260
+			DamageRadiusScaleY = 0.6
+			BlastSpeed = 3000
+			BlastDuration = 0.02
+			ImpactLineOfSight = false
+			ImmunityDuration = 0.15
+			UseRadialImpact = true
+			UseArmor = true
+			UseVulnerability = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
 			DetonateFx = "VigilanteBowBombExplodeFx"
-			DetonateSound = "/SFX/Player Sounds/StaffRangedDetonateLarge"
+			DetonateSound = "{6bb0190b-9493-51d2-96dd-619eab8ef6be}"
+			GroupName = "FX_Standing_Add"
 			Thing = {
-				Graphic = "VigilanteBowBombFx"
-				OffsetZ = 65
-				RotateGeometry = false
+				Graphic = "null"
+				OffsetZ = 0
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 48, Y = 48 }
+					{ X = 48, Y = -48 }
+					{ X = -48, Y = -48 }
+					{ X = -48, Y = 48 }
+				]
 			}
 		}
 		{
 			Name = "VigilanteBowVolleyBomb"
 			InheritFrom = "VigilanteBowBomb"
-			Range = 800
-			Damage = 95
-			DamageRadius = 310
+			Damage = 120
+			DamageRadius = 340
 			DetonateFx = "VigilanteBowVolleyExplodeFx"
+			DetonateSound = "{6bb0190b-9493-51d2-96dd-619eab8ef6be}"
 		}
 		{
 			Name = "RookHalberdSweep1"
-			InheritFrom = "ProjectileAxe"
+			InheritFrom = "ProjectileStaffSwing1"
+			Type = "STRAIGHT"
+			Speed = 280
+			Range = 80
+			Fuse = 0.20
+			AttachToOwner = true
+			CheckUnitImpact = true
+			UnlimitedUnitPenetration = true
 			Damage = 65
 			DamageRadius = 290
 			DamageRadiusScaleY = 0.62
 			UseRadialImpact = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
 			DetonateFx = "null"
 			Thing = {
 				Graphic = "RookHalberdSweep1Fx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 300, Y = 170 }
+					{ X = 300, Y = -170 }
+				]
 			}
 		}
 		{
 			Name = "RookHalberdSweep2"
-			InheritFrom = "ProjectileAxe2"
+			InheritFrom = "RookHalberdSweep1"
 			Damage = 95
 			DamageRadius = 330
 			DamageRadiusScaleY = 0.62
@@ -516,6 +829,12 @@
 				Graphic = "RookHalberdSweep2Fx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 320, Y = 180 }
+					{ X = 320, Y = -180 }
+				]
 			}
 		}
 		{
@@ -527,50 +846,83 @@
 		}
 		{
 			Name = "RookHalberdLunge"
-			InheritFrom = "1_BaseDamagingProjectile"
+			InheritFrom = "ProjectileThrowBlink"
 			Type = "STRAIGHT"
-			Range = 650
-			Speed = 2200
+			Fuse = 0.01
+			TotalFuse = 0.24
+			Range = 180
 			Damage = 80
-			DamageRadius = 150
-			DamageRadiusScaleY = 0.7
-			MaxPierces = 10
+			DamageRadius = 115
+			DamageRadiusScaleY = 0.65
+			UseRadialImpact = true
+			AttachToOwner = true
+			NumPenetrations = 999
 			ImpactVelocity = 350
 			DetonateFx = "RookHalberdLungeImpactFx"
 			Thing = {
 				Graphic = "RookHalberdLungeFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 80, Y = 42 }
+					{ X = 80, Y = -42 }
+					{ X = -35, Y = -42 }
+					{ X = -35, Y = 42 }
+				]
 			}
 		}
 		{
 			Name = "RookHalberdLungeCharged"
 			InheritFrom = "RookHalberdLunge"
-			Range = 950
-			Speed = 2600
+			TotalFuse = 0.30
+			Range = 210
 			Damage = 180
-			DamageRadius = 190
-			MaxPierces = 20
+			DamageRadius = 145
+			MaxPierces = 999
 			ImpactVelocity = 550
 			DetonateFx = "RookHalberdLungeChargedImpactFx"
 			Thing = {
 				Graphic = "RookHalberdLungeChargedFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 100, Y = 52 }
+					{ X = 100, Y = -52 }
+					{ X = -35, Y = -52 }
+					{ X = -35, Y = 52 }
+				]
 			}
 		}
 		{
 			Name = "RookGauntletJab1"
-			InheritFrom = "ProjectileAxe"
+			InheritFrom = "ProjectileStaffSwing1"
+			Type = "STRAIGHT"
+			Speed = 280
+			Range = 60
+			Fuse = 0.16
+			AttachToOwner = true
+			CheckUnitImpact = true
+			UnlimitedUnitPenetration = true
 			Damage = 40
 			DamageRadius = 180
 			DamageRadiusScaleY = 0.65
 			UseRadialImpact = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
 			DetonateFx = "null"
 			Thing = {
 				Graphic = "RookGauntletJab1Fx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 190, Y = 110 }
+					{ X = 190, Y = -110 }
+				]
 			}
 		}
 		{
@@ -582,11 +934,18 @@
 				Graphic = "RookGauntletJab2Fx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 190, Y = 110 }
+					{ X = 190, Y = -110 }
+				]
 			}
 		}
 		{
 			Name = "RookGauntletHook"
-			InheritFrom = "ProjectileAxe3"
+			InheritFrom = "RookGauntletJab1"
+			Fuse = 0.20
 			Damage = 105
 			DamageRadius = 240
 			DamageRadiusScaleY = 0.65
@@ -597,6 +956,12 @@
 				Graphic = "RookGauntletHookFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 230, Y = 130 }
+					{ X = 230, Y = -130 }
+				]
 			}
 		}
 		{
@@ -612,6 +977,9 @@
 			Type = "INSTANT"
 			Fuse = 0.05
 			Range = 0
+			AttachToOwner = true
+			UseStartLocation = true
+			DetonateAtVictimLocation = false
 			Damage = 95
 			DamageRadius = 300
 			DamageRadiusScaleY = 0.6
@@ -620,6 +988,7 @@
 			DetonateFx = "RookGauntletSlamFx"
 			Thing = {
 				Graphic = "null"
+				Grip = 999999
 			}
 		}
 		{
@@ -633,21 +1002,37 @@
 		}
 		{
 			Name = "RookHammerSwing1"
-			InheritFrom = "ProjectileAxe"
+			InheritFrom = "ProjectileStaffSwing1"
+			Type = "STRAIGHT"
+			Speed = 280
+			Range = 80
+			Fuse = 0.22
+			AttachToOwner = true
+			CheckUnitImpact = true
+			UnlimitedUnitPenetration = true
 			Damage = 75
 			DamageRadius = 270
 			DamageRadiusScaleY = 0.62
 			UseRadialImpact = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
 			DetonateFx = "null"
 			Thing = {
 				Graphic = "RookHammerSwing1Fx"
 				OffsetZ = 65
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 290, Y = 170 }
+					{ X = 290, Y = -170 }
+				]
 			}
 		}
 		{
 			Name = "RookHammerSwing2"
-			InheritFrom = "ProjectileAxe2"
+			InheritFrom = "RookHammerSwing1"
 			Damage = 100
 			DamageRadius = 290
 			DamageRadiusScaleY = 0.62
@@ -657,6 +1042,12 @@
 				Graphic = "RookHammerSwing2Fx"
 				OffsetZ = 65
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 300, Y = 180 }
+					{ X = 300, Y = -180 }
+				]
 			}
 		}
 		{
@@ -678,9 +1069,12 @@
 			Name = "RookHammerShockwave"
 			InheritFrom = "1_BaseDamagingProjectile"
 			Type = "INSTANT"
-			Fuse = 0.08
+			Fuse = 0.01
 			Range = 0
-			Damage = 110
+			AttachToOwner = true
+			UseStartLocation = true
+			DetonateAtVictimLocation = false
+			Damage = 100
 			DamageRadius = 340
 			DamageRadiusScaleY = 0.58
 			ImpactVelocity = 550
@@ -688,7 +1082,9 @@
 			DetonateFx = "RookHammerShockwaveFx"
 			Thing = {
 				Graphic = "null"
+				Grip = 999999
 			}
+			DetonateSound = "{41283818-73f9-519a-adb9-b8a387b78883}"
 		}
 		{
 			Name = "RookHammerQuake"
@@ -698,15 +1094,21 @@
 			DamageRadius = 430
 			ImpactVelocity = 750
 			DetonateFx = "RookHammerQuakeFx"
+			DetonateSound = "{41283818-73f9-519a-adb9-b8a387b78883}"
 		}
 		{
 			Name = "RookCannonShot"
 			InheritFrom = "1_BaseDamagingProjectile"
 			Type = "STRAIGHT"
-			Range = 1100
-			Speed = 1900
-			Damage = 90
-			DamageRadius = 160
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = true
+			CheckObstacleImpact = true
+			Range = 680
+			Speed = 2200
+			Damage = 80
+			DamageRadius = 225
 			DamageRadiusScaleY = 0.65
 			ImpactVelocity = 400
 			UseRadialImpact = true
@@ -715,7 +1117,15 @@
 				Graphic = "RookCannonballFx"
 				OffsetZ = 65
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 45, Y = 35 }
+					{ X = 45, Y = -35 }
+					{ X = -35, Y = -35 }
+					{ X = -35, Y = 35 }
+				]
 			}
+			DetonateSound = "{1e0f6a25-6fe1-583b-8a34-c5295f82d9a7}"
 		}
 		{
 			Name = "RookCannonHeavyBlast"
@@ -727,31 +1137,68 @@
 			MaxPierces = 3
 			ImpactVelocity = 600
 			DetonateFx = "RookCannonBlastLargeFx"
+			DetonateSound = "{1e0f6a25-6fe1-583b-8a34-c5295f82d9a7}"
 		}
 		{
 			Name = "RookCannonBarrage"
-			InheritFrom = "1_BaseDamagingProjectile"
-			Type = "LOB"
-			Range = 950
-			Speed = 1200
-			Damage = 120
-			DamageRadius = 280
-			DamageRadiusScaleY = 0.6
-			ImpactVelocity = 550
+			InheritFrom = "ProjectileStaffSwing1"
+			Type = "STRAIGHT"
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			Speed = 240
+			Range = 70
+			Fuse = 0.20
+			AttachToOwner = true
+			CheckUnitImpact = true
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			NumPenetrations = 9999
+			Damage = 95
+			DamageRadius = 250
+			DamageRadiusScaleY = 0.62
+			ImpactVelocity = 1150
+			ImpactVelocityCap = 1400
 			UseRadialImpact = true
-			DetonateFx = "RookCannonBlastLargeFx"
+			UseArmor = true
+			UseVulnerability = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "null"
+			ImpactFx = "RookCannonSparksFx"
 			Thing = {
-				Graphic = "RookCannonballFx"
+				Graphic = "RookCannonSwingFx"
 				OffsetZ = 65
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 240, Y = 180 }
+					{ X = 240, Y = -180 }
+				]
 			}
+			DetonateSound = "{1e0f6a25-6fe1-583b-8a34-c5295f82d9a7}"
 		}
 		{
 			Name = "RookCannonBarrageVolley"
 			InheritFrom = "RookCannonBarrage"
-			Damage = 155
-			DamageRadius = 330
-			DetonateFx = "RookCannonBlastLargeFx"
+			Damage = 165
+			DamageRadius = 310
+			ImpactVelocity = 1550
+			ImpactVelocityCap = 1800
+			Thing = {
+				Graphic = "RookCannonSwingChargedFx"
+				OffsetZ = 65
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 300, Y = 230 }
+					{ X = 300, Y = -230 }
+				]
+			}
+			DetonateSound = "{1e0f6a25-6fe1-583b-8a34-c5295f82d9a7}"
 		}
 		{
 			Name = "SpecterOrbBolt"
@@ -765,7 +1212,15 @@
 				Graphic = "SpecterOrbProjFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 40, Y = 35 }
+					{ X = 40, Y = -35 }
+					{ X = -35, Y = -35 }
+					{ X = -35, Y = 35 }
+				]
 			}
+			DetonateSound = "{7f9f2565-c1a9-574c-a24d-b1ef7a48d2c1}"
 		}
 		{
 			Name = "SpecterOrbPulse"
@@ -779,6 +1234,13 @@
 				Graphic = "SpecterOrbPulseFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 50, Y = 45 }
+					{ X = 50, Y = -45 }
+					{ X = -45, Y = -45 }
+					{ X = -45, Y = 45 }
+				]
 			}
 		}
 		{
@@ -787,6 +1249,9 @@
 			Type = "INSTANT"
 			Fuse = 0.01
 			Range = 0
+			AttachToOwner = true
+			UseStartLocation = true
+			DetonateAtVictimLocation = false
 			Damage = 70
 			DamageRadius = 290
 			DamageRadiusScaleY = 0.6
@@ -794,7 +1259,9 @@
 			DetonateFx = "SpecterOrbNovaFx"
 			Thing = {
 				Graphic = "null"
+				Grip = 999999
 			}
+			DetonateSound = "{3faa25bb-68bf-5ea4-b5dd-b754cd20c9b4}"
 		}
 		{
 			Name = "SpecterOrbOrbitEx"
@@ -805,41 +1272,75 @@
 				Graphic = "SpecterOrbProjFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 40, Y = 35 }
+					{ X = 40, Y = -35 }
+					{ X = -35, Y = -35 }
+					{ X = -35, Y = 35 }
+				]
 			}
+			DetonateSound = "{7f9f2565-c1a9-574c-a24d-b1ef7a48d2c1}"
 		}
 		{
 			Name = "SpecterClawSlash"
-			InheritFrom = "1_BaseDamagingProjectile"
-			Type = "INSTANT"
-			Fuse = 0.01
-			Range = 0
+			InheritFrom = "ProjectileStaffSwing1"
+			Type = "STRAIGHT"
+			Speed = 280
+			Range = 65
+			Fuse = 0.16
+			AttachToOwner = true
+			CheckUnitImpact = true
+			UnlimitedUnitPenetration = true
 			Damage = 35
 			DamageRadius = 200
 			DamageRadiusScaleY = 0.65
 			UseRadialImpact = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
 			DetonateFx = "null"
 			Thing = {
 				Graphic = "SpecterClawSlashFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 210, Y = 130 }
+					{ X = 210, Y = -130 }
+				]
 			}
 		}
 		{
 			Name = "SpecterClawLunge"
 			InheritFrom = "1_BaseDamagingProjectile"
 			Type = "STRAIGHT"
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = true
+			CheckObstacleImpact = true
 			Range = 550
 			Speed = 2400
 			MaxPierces = 12
 			Damage = 85
 			DamageRadius = 170
 			DamageRadiusScaleY = 0.65
+			UseRadialImpact = true
 			ImpactVelocity = 350
 			DetonateFx = "SpecterClawImpactFx"
 			Thing = {
 				Graphic = "SpecterClawLungeFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 90, Y = 65 }
+					{ X = 90, Y = -65 }
+					{ X = -40, Y = -65 }
+					{ X = -40, Y = 65 }
+				]
 			}
 		}
 		{
@@ -848,6 +1349,9 @@
 			Type = "INSTANT"
 			Fuse = 0.01
 			Range = 0
+			AttachToOwner = true
+			UseStartLocation = true
+			DetonateAtVictimLocation = false
 			Damage = 75
 			DamageRadius = 280
 			DamageRadiusScaleY = 0.62
@@ -856,6 +1360,7 @@
 			DetonateFx = "SpecterClawBurstFx"
 			Thing = {
 				Graphic = "null"
+				Grip = 999999
 			}
 		}
 		{
@@ -868,45 +1373,74 @@
 		}
 		{
 			Name = "SpecterScytheSlash"
-			InheritFrom = "1_BaseDamagingProjectile"
-			Type = "INSTANT"
-			Fuse = 0.01
-			Range = 0
+			InheritFrom = "ProjectileStaffSwing1"
+			Type = "STRAIGHT"
+			Speed = 280
+			Range = 80
+			Fuse = 0.22
+			AttachToOwner = true
+			CheckUnitImpact = true
+			UnlimitedUnitPenetration = true
 			Damage = 65
 			DamageRadius = 285
 			DamageRadiusScaleY = 0.62
 			UseRadialImpact = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
 			DetonateFx = "null"
 			Thing = {
 				Graphic = "SpecterScytheSlashFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 290, Y = 170 }
+					{ X = 290, Y = -170 }
+				]
 			}
 		}
 		{
 			Name = "SpecterScytheWave"
 			InheritFrom = "1_BaseDamagingProjectile"
 			Type = "STRAIGHT"
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = true
+			CheckObstacleImpact = true
 			Range = 850
 			Speed = 1950
 			MaxPierces = 15
 			Damage = 115
 			DamageRadius = 220
 			DamageRadiusScaleY = 0.65
+			UseRadialImpact = true
 			ImpactVelocity = 400
 			DetonateFx = "SpecterScytheImpactFx"
 			Thing = {
 				Graphic = "SpecterScytheWaveFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 80, Y = 80 }
+					{ X = 80, Y = -80 }
+					{ X = -40, Y = -80 }
+					{ X = -40, Y = 80 }
+				]
 			}
 		}
 		{
 			Name = "SpecterScytheExecute"
 			InheritFrom = "1_BaseDamagingProjectile"
 			Type = "INSTANT"
-			Fuse = 0.12
+			Fuse = 0.01
 			Range = 0
+			AttachToOwner = false
+			UseStartLocation = true
+			DetonateAtVictimLocation = false
 			Damage = 135
 			DamageRadius = 330
 			DamageRadiusScaleY = 0.6
@@ -915,34 +1449,51 @@
 			DetonateFx = "SpecterScytheExecuteFx"
 			Thing = {
 				Graphic = "null"
+				Grip = 999999
 			}
+			DetonateSound = "{fa9c517b-e3d4-5fcb-ab38-8b04dfd8e1e0}"
 		}
 		{
 			Name = "SpecterScytheExecuteEx"
 			InheritFrom = "SpecterScytheExecute"
-			Fuse = 0.05
+			Fuse = 0.01
 			Damage = 195
 			DamageRadius = 420
 			ImpactVelocity = 750
 			DetonateFx = "SpecterScytheExecuteExFx"
+			DetonateSound = "{fa9c517b-e3d4-5fcb-ab38-8b04dfd8e1e0}"
 		}
 		{
 			Name = "SpecterBladeThrow"
 			InheritFrom = "1_BaseDamagingProjectile"
 			Type = "STRAIGHT"
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = true
+			CheckObstacleImpact = true
 			Range = 1050
 			Speed = 2300
 			MaxPierces = 2
 			Damage = 36
 			DamageRadius = 85
 			DamageRadiusScaleY = 0.7
+			UseRadialImpact = true
 			ImpactVelocity = 200
 			DetonateFx = "SpecterBladeImpactFx"
 			Thing = {
 				Graphic = "SpecterArcaneBladeFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 60, Y = 30 }
+					{ X = 60, Y = -30 }
+					{ X = -30, Y = -30 }
+					{ X = -30, Y = 30 }
+				]
 			}
+			DetonateSound = "{ea75dae3-c261-5971-9735-7550bb7e03ef}"
 		}
 		{
 			Name = "SpecterBladeFan"
@@ -962,7 +1513,15 @@
 				Graphic = "SpecterArcaneBladeFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 60, Y = 30 }
+					{ X = 60, Y = -30 }
+					{ X = -30, Y = -30 }
+					{ X = -30, Y = 30 }
+				]
 			}
+			DetonateSound = "{ea75dae3-c261-5971-9735-7550bb7e03ef}"
 		}
 		{
 			Name = "SpecterBladeStormEx"
@@ -976,7 +1535,225 @@
 				Graphic = "SpecterArcaneBladeFx"
 				OffsetZ = 60
 				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 60, Y = 30 }
+					{ X = 60, Y = -30 }
+					{ X = -30, Y = -30 }
+					{ X = -30, Y = 30 }
+				]
 			}
+			DetonateSound = "{ea75dae3-c261-5971-9735-7550bb7e03ef}"
+		}
+		// === SWORN Hammer Helper Projectiles ===
+		{
+			Name = "SwornHammerSwordWave"
+			InheritFrom = "MonkChimesWave"
+			Type = "STRAIGHT"
+			Speed = 1400
+			Range = 620
+			Damage = 25
+			DamageRadius = 160
+			DamageRadiusScaleY = 0.6
+			UnlimitedUnitPenetration = true
+			DetonateFx = "null"
+			DetonateSound = "{9c7db9d7-1da7-59bf-b2e5-3410b9fde4d9}"
+			Thing = {
+				Graphic = "VigilanteSwordSlash1Fx"
+				OffsetZ = 60
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 140, Y = 110 }
+					{ X = 140, Y = -110 }
+				]
+			}
+		}
+		{
+			Name = "SwornHammerSwordVortex"
+			InheritFrom = "MonkStaffSpecialNova"
+			Type = "INSTANT"
+			Fuse = 0.01
+			Range = 0
+			Damage = 18
+			DamageRadius = 240
+			DamageRadiusScaleY = 0.62
+			ImpactVelocity = -280
+			UseRadialImpact = true
+			DetonateFx = "VigilanteSwordSpinFx"
+			DetonateSound = "{8fcb0388-efb8-553e-9bb9-99fe96a628c3}"
+			Thing = { Graphic = "null" }
+		}
+		{
+			Name = "SwornHammerBowSplitArrow"
+			InheritFrom = "VigilanteBowArrow"
+			Damage = 32
+			Speed = 2400
+			Range = 940
+		}
+		{
+			Name = "SwornHammerHalberdWave"
+			InheritFrom = "SwornHammerSwordWave"
+			Damage = 28
+			Speed = 1350
+			Range = 600
+			DamageRadius = 175
+			DetonateSound = "{578dc8b4-528d-59c8-9997-548889a53447}"
+			Thing = {
+				Graphic = "RookHalberdSweep1Fx"
+				OffsetZ = 60
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = 0 }
+					{ X = 150, Y = 115 }
+					{ X = 150, Y = -115 }
+				]
+			}
+		}
+		{
+			Name = "SwornHammerBoStaffShockwave"
+			InheritFrom = "VigilanteBoStaffHeavySlam"
+			Damage = 45
+			DamageRadius = 230
+			ImpactVelocity = 780
+		}
+		{
+			Name = "SwornHammerChakramMini"
+			InheritFrom = "VigilanteChakramThrow"
+			Damage = 24
+			Speed = 1300
+			Range = 680
+		}
+		{
+			Name = "SwornHammerHammerShockwave"
+			InheritFrom = "RookHammerShockwave"
+			Damage = 38
+			DamageRadius = 235
+			ImpactVelocity = 620
+		}
+		{
+			Name = "SwornHammerCannonShrapnel"
+			InheritFrom = "RookCannonShot"
+			Damage = 24
+			Speed = 1400
+			Range = 540
+			DamageRadius = 145
+		}
+		{
+			Name = "SwornHammerGauntletShockwave"
+			InheritFrom = "RookGauntletSlam"
+			Damage = 55
+			DamageRadius = 230
+			ImpactVelocity = 920
+			DetonateSound = "{f762d55f-4fe8-560e-96e7-edcd2de1ed21}"
+		}
+		{
+			Name = "SwornHammerOrbScatterBolt"
+			InheritFrom = "SpecterOrbBolt"
+			Damage = 18
+			Speed = 1150
+			Range = 640
+			TotalFuse = 0.7
+		}
+		{
+			Name = "SwornHammerOrbHomingBolt"
+			InheritFrom = "SpecterOrbBolt"
+			Damage = 46
+			Speed = 1400
+			Range = 1800
+			AutoAdjustForTarget = true
+			UseTargetLocation = true
+			TurnRate = 240
+		}
+		{
+			Name = "SwornHammerScytheSweep"
+			InheritFrom = "SpecterScytheSlash"
+			Damage = 105
+			DamageRadius = 350
+			DamageRadiusScaleY = 0.64
+			ImpactVelocity = 420
+			DetonateFx = "SpecterScytheExecuteFx"
+			DetonateSound = "{fa9c517b-e3d4-5fcb-ab38-8b04dfd8e1e0}"
+		}
+		{
+			Name = "SwornHammerBladeSmash"
+			InheritFrom = "RookHammerShockwave"
+			Damage = 120
+			DamageRadius = 320
+			DamageRadiusScaleY = 0.62
+			ImpactVelocity = 680
+			DetonateFx = "SpecterScytheExecuteFx"
+			DetonateSound = "{79ad7062-8ce9-5a50-a2e1-d43f1db3d4b2}"
+		}
+		{
+			Name = "SwornHammerBladeBurst"
+			InheritFrom = "SpecterOrbNova"
+			Damage = 40
+			DamageRadius = 250
+			DamageRadiusScaleY = 0.62
+			DetonateFx = "SpecterOrbNovaFx"
+			DetonateSound = "{12d4cec9-0afc-563f-8e80-3487de40b44f}"
+		}
+		{
+			Name = "SwornHammerMaceLightningBolt"
+			InheritFrom = "MonkMaceSpecialThunderLine"
+			Type = "INSTANT"
+			Fuse = 0.01
+			Range = 0
+			Damage = 48
+			DamageRadius = 195
+			DamageRadiusScaleY = 0.65
+			UseRadialImpact = true
+			DetonateFx = "MonkMaceThunderExplosionFx"
+			DetonateSound = "{a3a8cbdd-1b5a-5440-90c2-7d3b0958e4e4}"
+			Thing = { Graphic = "null" }
+		}
+		{
+			Name = "SwornHammerStaffSingularity"
+			InheritFrom = "MonkStaffSpecialNova"
+			Damage = 14
+			DamageRadius = 210
+			DamageRadiusScaleY = 0.62
+			ImpactVelocity = -240
+			DetonateFx = "MonkStaffCubeDetonateFx"
+			DetonateSound = "{446d8d64-0929-50db-8e82-7e9d507aebb9}"
+		}
+		{
+			Name = "SwornHammerStaffExplode"
+			InheritFrom = "MonkStaffSpecialNova"
+			Damage = 28
+			DamageRadius = 190
+			DamageRadiusScaleY = 0.62
+			DetonateFx = "MonkStaffCubeDetonateFx"
+			DetonateSound = "{446d8d64-0929-50db-8e82-7e9d507aebb9}"
+		}
+		{
+			Name = "SwornHammerTomePrefireBolt"
+			InheritFrom = "MonkTomeBolt"
+			Damage = 14
+			Speed = 1400
+			Range = 640
+			DamageRadius = 0
+			UseRadialImpact = false
+		}
+		{
+			Name = "SwornHammerChimesNote"
+			InheritFrom = "MonkChimesWave"
+			Damage = 22
+			Speed = 1350
+			Range = 680
+			DamageRadius = 0
+			UseRadialImpact = false
+		}
+		{
+			Name = "SwornHammerChimesCoda"
+			InheritFrom = "MonkChimesResonanceNova"
+			Damage = 75
+			DamageRadius = 280
+			DetonateFx = "MonkChimesDetonateFx"
+			DetonateSound = "{403759d3-0908-57db-8e33-cb58dcfd3a25}"
 		}
 	]
 }

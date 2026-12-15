@@ -1,6 +1,14 @@
 ---@meta _
 ---@diagnostic disable: lowercase-global
 
+local function make_hero_speed_change(mult)
+	return {
+		UnitProperty = "Speed",
+		ChangeValue = mult,
+		ChangeType = "Multiply",
+	}
+end
+
 local VIGILANTE_ASPECTS = {
 	{
 		name = "DaggerVigilanteSwordAspect",
@@ -9,43 +17,53 @@ local VIGILANTE_ASPECTS = {
 		setup = "SetupVigilanteSwordAspect",
 		statLine = "VigilanteSwordAspectStatDisplay1",
 		propertyChanges = {
+			make_hero_speed_change(1.08),
 			{
-				WeaponName = "WeaponDagger",
+				WeaponName = "WeaponSworn",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteSwordSlash1",
-					SwapOnFire = "WeaponDagger2",
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.100,
+					Cooldown = 0.05,
 					BarrelLength = 25,
 				},
 			},
 			{
-				WeaponName = "WeaponDagger2",
+				WeaponName = "WeaponSworn2",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteSwordSlash2",
-					SwapOnFire = "WeaponDaggerDouble",
+					SwapOnFire = "WeaponSworn3",
+					ChargeTime = 0.100,
+					Cooldown = 0.05,
 					BarrelLength = 25,
 				},
 			},
 			{
-				WeaponName = "WeaponDaggerDouble",
+				WeaponName = "WeaponSworn3",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteSwordSlash3",
 					SwapOnFire = "null",
+					ChargeTime = 0.250,
+					Cooldown = 0.12,
 					BarrelLength = 35,
 				},
 			},
 			{
-				WeaponName = "WeaponDaggerDash",
+				WeaponName = "WeaponSwornDash",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteSwordSlash1",
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.067,
+					Cooldown = 0.05,
 					BarrelLength = 25,
 				},
 			},
 			{
-				WeaponName = "WeaponDagger5",
+				WeaponName = "WeaponSworn5",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteSwordHeavyCleave",
@@ -53,42 +71,62 @@ local VIGILANTE_ASPECTS = {
 				},
 			},
 			{
-				WeaponName = "WeaponDaggerThrow",
+				WeaponName = "WeaponSwornSpecial",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteSwordSpin",
+					ChargeTime = 0.12,
+					Cooldown = 0.90,
+					MinChargeToFire = 0.0,
 					BarrelLength = 0,
 					ShowFreeAimLine = false,
 					AutoLock = false,
+					FireAtAttackTarget = false,
+					UseTargetAngle = false,
 					NumProjectiles = 1,
 				},
 			},
 		},
 		weaponDataOverride = {
-			WeaponDagger = {
-				SwapOnFire = "WeaponDagger2",
+			WeaponSworn = {
+				SwapOnFire = "WeaponSworn2",
+				ChargeTime = 0.100,
+				Cooldown = 0.05,
 				BarrelLength = 25,
 			},
-			WeaponDagger2 = {
-				SwapOnFire = "WeaponDaggerDouble",
+			WeaponSworn2 = {
+				SwapOnFire = "WeaponSworn3",
+				ChargeTime = 0.100,
+				Cooldown = 0.05,
 				BarrelLength = 25,
 			},
-			WeaponDaggerDouble = {
+			WeaponSworn3 = {
 				SwapOnFire = "null",
+				ChargeTime = 0.250,
+				Cooldown = 0.12,
 				BarrelLength = 35,
 			},
-			WeaponDaggerThrow = {
+			WeaponSwornSpecial = {
 				BarrelLength = 0,
+				ChargeTime = 0.12,
+				Cooldown = 0.90,
+				MinChargeToFire = 0.0,
 				ShowFreeAimLine = false,
 				AutoLock = false,
+				FireAtAttackTarget = false,
+				UseTargetAngle = false,
 				ChargeWeaponStages = {
 					{
 						ManaCost = 15,
 						Wait = 0.45,
 						WeaponProperties = {
 							Projectile = "VigilanteSwordSpinCharged",
-							FireGraphic = "Melinoe_Dagger_SpecialEx_Fire",
+							FireGraphic = "Sworn_SpecialEx_Fire",
+							BarrelLength = 0,
+							FireAtAttackTarget = false,
+							AutoLock = false,
 							NumProjectiles = 1,
+							Cooldown = 0.90,
 							AdditionalProjectileWaveChance = 0,
 						},
 						ProjectileProperties = {
@@ -96,9 +134,9 @@ local VIGILANTE_ASPECTS = {
 							DamageRadius = 340,
 						},
 						ApplyEffects = {
-							"WeaponDaggerThrowEXDisable",
-							"WeaponDaggerThrowEXDisableCancellable",
-							"WeaponDaggerThrowEXDisableMoveHold",
+							"SwornSpcDisable",
+							"SwornSpcDisableCancellable",
+							"SwornSpcDisableMoveHold",
 						},
 						ChannelSlowEventOnEnter = true,
 					},
@@ -113,69 +151,97 @@ local VIGILANTE_ASPECTS = {
 		setup = "SetupVigilanteBoStaffAspect",
 		statLine = "VigilanteBoStaffAspectStatDisplay1",
 		propertyChanges = {
+			make_hero_speed_change(1.08),
 			{
-				WeaponName = "WeaponDagger",
+				WeaponName = "WeaponSworn",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteBoStaffStrike1",
-					SwapOnFire = "WeaponDagger2",
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.050,
+					Cooldown = 0.04,
 					BarrelLength = 40,
 					AutoLockRange = 280,
 				},
 			},
 			{
-				WeaponName = "WeaponDagger2",
+				WeaponName = "WeaponSworn2",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteBoStaffStrike2",
-					SwapOnFire = "WeaponDaggerMultiStab",
+					SwapOnFire = "WeaponSworn3",
+					ChargeTime = 0.050,
+					Cooldown = 0.04,
 					BarrelLength = 40,
 					AutoLockRange = 280,
 				},
 			},
 			{
-				WeaponName = "WeaponDaggerMultiStab",
+				WeaponName = "WeaponSworn3",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteBoStaffFlurry",
-					SwapOnFire = "WeaponDaggerDouble",
+					SwapOnFire = "WeaponSworn4",
 					NumProjectiles = 3,
-					ProjectileInterval = 0.05,
+					ProjectileInterval = 0.04,
+					ChargeTime = 0.067,
+					Cooldown = 0.04,
 					BarrelLength = 40,
 					AutoLockRange = 300,
 				},
 			},
 			{
-				WeaponName = "WeaponDaggerDouble",
+				WeaponName = "WeaponSworn4",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "VigilanteBoStaffStrike2",
+					SwapOnFire = "WeaponSwornCombo5",
+					ChargeTime = 0.050,
+					Cooldown = 0.04,
+					BarrelLength = 40,
+					AutoLockRange = 280,
+				},
+			},
+			{
+				WeaponName = "WeaponSwornCombo5",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteBoStaffFinisher",
 					SwapOnFire = "null",
+					ChargeTime = 0.150,
+					Cooldown = 0.14,
 					BarrelLength = 45,
+					AutoLockRange = 300,
 				},
 			},
 			{
-				WeaponName = "WeaponDaggerDash",
+				WeaponName = "WeaponSworn5",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "VigilanteBoStaffHeavySlam",
+					BarrelLength = 150,
+				},
+			},
+			{
+				WeaponName = "WeaponSwornDash",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteBoStaffStrike1",
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.050,
+					Cooldown = 0.04,
 					BarrelLength = 40,
 				},
 			},
 			{
-				WeaponName = "WeaponDagger5",
-				ExcludeLinked = true,
-				WeaponProperties = {
-					Projectile = "VigilanteBoStaffChargedSlam",
-					BarrelLength = 0,
-				},
-			},
-			{
-				WeaponName = "WeaponDaggerThrow",
+				WeaponName = "WeaponSwornSpecial",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteBoStaffHeavySlam",
-					BarrelLength = 0,
+					ChargeTime = 0.433,
+					Cooldown = 0.75,
+					MinChargeToFire = 0.0,
+					BarrelLength = 150,
 					ShowFreeAimLine = false,
 					AutoLock = false,
 					NumProjectiles = 1,
@@ -183,28 +249,48 @@ local VIGILANTE_ASPECTS = {
 			},
 		},
 		weaponDataOverride = {
-			WeaponDagger = {
-				SwapOnFire = "WeaponDagger2",
+			WeaponSworn = {
+				SwapOnFire = "WeaponSworn2",
+				ChargeTime = 0.050,
+				Cooldown = 0.04,
 				BarrelLength = 40,
 				AutoLockRange = 280,
 			},
-			WeaponDagger2 = {
-				SwapOnFire = "WeaponDaggerMultiStab",
+			WeaponSworn2 = {
+				SwapOnFire = "WeaponSworn3",
+				ChargeTime = 0.050,
+				Cooldown = 0.04,
 				BarrelLength = 40,
 				AutoLockRange = 280,
 			},
-			WeaponDaggerMultiStab = {
-				SwapOnFire = "WeaponDaggerDouble",
+			WeaponSworn3 = {
+				SwapOnFire = "WeaponSworn4",
 				NumProjectiles = 3,
-				ProjectileInterval = 0.05,
+				ProjectileInterval = 0.04,
+				ChargeTime = 0.067,
+				Cooldown = 0.04,
 				BarrelLength = 40,
 			},
-			WeaponDaggerDouble = {
+			WeaponSworn4 = {
+				SwapOnFire = "WeaponSwornCombo5",
+				ChargeTime = 0.050,
+				Cooldown = 0.04,
+				BarrelLength = 40,
+			},
+			WeaponSwornCombo5 = {
 				SwapOnFire = "null",
+				ChargeTime = 0.150,
+				Cooldown = 0.14,
 				BarrelLength = 45,
 			},
-			WeaponDaggerThrow = {
-				BarrelLength = 0,
+			WeaponSworn5 = {
+				BarrelLength = 150,
+			},
+			WeaponSwornSpecial = {
+				BarrelLength = 150,
+				ChargeTime = 0.433,
+				Cooldown = 0.75,
+				MinChargeToFire = 0.0,
 				ShowFreeAimLine = false,
 				AutoLock = false,
 				ChargeWeaponStages = {
@@ -213,8 +299,9 @@ local VIGILANTE_ASPECTS = {
 						Wait = 0.50,
 						WeaponProperties = {
 							Projectile = "VigilanteBoStaffChargedSlam",
-							FireGraphic = "Melinoe_Dagger_SpecialEx_Fire",
+							FireGraphic = "Sworn_SpecialEx_Fire",
 							NumProjectiles = 1,
+							Cooldown = 0.75,
 							AdditionalProjectileWaveChance = 0,
 						},
 						ProjectileProperties = {
@@ -222,9 +309,9 @@ local VIGILANTE_ASPECTS = {
 							DamageRadius = 380,
 						},
 						ApplyEffects = {
-							"WeaponDaggerThrowEXDisable",
-							"WeaponDaggerThrowEXDisableCancellable",
-							"WeaponDaggerThrowEXDisableMoveHold",
+							"SwornSpcDisable",
+							"SwornSpcDisableCancellable",
+							"SwornSpcDisableMoveHold",
 						},
 						ChannelSlowEventOnEnter = true,
 					},
@@ -239,12 +326,15 @@ local VIGILANTE_ASPECTS = {
 		setup = "SetupVigilanteChakramsAspect",
 		statLine = "VigilanteChakramsAspectStatDisplay1",
 		propertyChanges = {
+			make_hero_speed_change(1.08),
 			{
-				WeaponName = "WeaponDagger",
+				WeaponName = "WeaponSworn",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteChakramThrow",
-					SwapOnFire = "WeaponDagger2",
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.067,
+					Cooldown = 0.06,
 					BarrelLength = 40,
 					ShowFreeAimLine = true,
 					AimLineAnimation = "AuraAimLine",
@@ -252,40 +342,51 @@ local VIGILANTE_ASPECTS = {
 				},
 			},
 			{
-				WeaponName = "WeaponDagger2",
+				WeaponName = "WeaponSworn2",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteChakramThrow",
 					SwapOnFire = "null",
+					ChargeTime = 0.067,
+					Cooldown = 0.08,
 					BarrelLength = 40,
 					AutoLockRange = 760,
 				},
 			},
 			{
-				WeaponName = "WeaponDaggerDash",
+				WeaponName = "WeaponSwornDash",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteChakramThrow",
+					ChargeTime = 0.067,
+					Cooldown = 0.06,
 					BarrelLength = 40,
 				},
 			},
 			{
-				WeaponName = "WeaponDagger5",
+				WeaponName = "WeaponSworn5",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteChakramHeavy",
 					NumProjectiles = 2,
-					ProjectileAngleOffset = 18,
+					ProjectileOffsetStart = "CENTER",
+					ProjectileAngleStartOffset = 0,
+					ProjectileAngleOffset = math.rad(18),
 					BarrelLength = 40,
 				},
 			},
 			{
-				WeaponName = "WeaponDaggerThrow",
+				WeaponName = "WeaponSwornSpecial",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteChakramSpin",
 					NumProjectiles = 3,
-					ProjectileAngleOffset = 20,
+					ProjectileOffsetStart = "CENTER",
+					ProjectileAngleStartOffset = 0,
+					ProjectileAngleOffset = math.rad(20),
+					ChargeTime = 0.067,
+					Cooldown = 1.25,
+					MinChargeToFire = 0.0,
 					BarrelLength = 40,
 					ShowFreeAimLine = true,
 					AimLineAnimation = "AuraAimLine",
@@ -293,41 +394,55 @@ local VIGILANTE_ASPECTS = {
 			},
 		},
 		weaponDataOverride = {
-			WeaponDagger = {
-				SwapOnFire = "WeaponDagger2",
+			WeaponSworn = {
+				SwapOnFire = "WeaponSworn2",
+				ChargeTime = 0.067,
+				Cooldown = 0.06,
 				BarrelLength = 40,
 				ShowFreeAimLine = true,
 				AimLineAnimation = "AuraAimLine",
 				AutoLockRange = 760,
 			},
-			WeaponDagger2 = {
+			WeaponSworn2 = {
 				SwapOnFire = "null",
+				ChargeTime = 0.067,
+				Cooldown = 0.08,
 				BarrelLength = 40,
 			},
-			WeaponDagger5 = {
+			WeaponSworn5 = {
 				NumProjectiles = 2,
-				ProjectileAngleOffset = 18,
+				ProjectileOffsetStart = "CENTER",
+				ProjectileAngleStartOffset = 0,
+				ProjectileAngleOffset = math.rad(18),
 				BarrelLength = 40,
 			},
-			WeaponDaggerThrow = {
+			WeaponSwornSpecial = {
 				BarrelLength = 40,
+				ChargeTime = 0.067,
+				Cooldown = 1.25,
+				MinChargeToFire = 0.0,
 				NumProjectiles = 3,
-				ProjectileAngleOffset = 20,
+				ProjectileOffsetStart = "CENTER",
+				ProjectileAngleStartOffset = 0,
+				ProjectileAngleOffset = math.rad(20),
 				ChargeWeaponStages = {
 					{
 						ManaCost = 12,
 						Wait = 0.38,
 						WeaponProperties = {
 							Projectile = "VigilanteChakramSpin",
-							FireGraphic = "Melinoe_Dagger_SpecialEx_Fire",
+							FireGraphic = "Sworn_SpecialEx_Fire",
 							NumProjectiles = 6,
-							ProjectileAngleOffset = 60,
+							ProjectileOffsetStart = "CENTER",
+							ProjectileAngleStartOffset = 0,
+							ProjectileAngleOffset = math.rad(60),
+							Cooldown = 1.25,
 							AdditionalProjectileWaveChance = 0,
 						},
 						ApplyEffects = {
-							"WeaponDaggerThrowEXDisable",
-							"WeaponDaggerThrowEXDisableCancellable",
-							"WeaponDaggerThrowEXDisableMoveHold",
+							"SwornSpcDisable",
+							"SwornSpcDisableCancellable",
+							"SwornSpcDisableMoveHold",
 						},
 						ChannelSlowEventOnEnter = true,
 					},
@@ -341,79 +456,259 @@ local VIGILANTE_ASPECTS = {
 		icon = "VigilanteIcon_Bow",
 		setup = "SetupVigilanteBowAspect",
 		statLine = "VigilanteBowAspectStatDisplay1",
+		overrideWeaponFireNames = {
+			WeaponSwornBow = "WeaponSworn",
+			WeaponSwornAnywhereSpecial = "WeaponSwornSpecial",
+		},
 		propertyChanges = {
+			make_hero_speed_change(1.08),
 			{
-				WeaponName = "WeaponDagger",
+				WeaponName = "WeaponSwornBow",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteBowArrow",
 					SwapOnFire = "null",
+					AddOnFire = "null",
+					LockTrigger = false,
+					LockTriggerForCharge = false,
+					CancelChargeOnRelease = false,
+					FullyAutomatic = true,
+					ForceReleaseOnFire = true,
+					ChargeTime = 0.60,
+					MinChargeToFire = 0.20,
+					Cooldown = 0.12,
+					FireOnRelease = true,
+					ChargeDamageMultiplier = 5.0,
+					ChargeRangeMultiplier = 3.0,
+					ChargeSpeedMultiplier = 1.45,
 					BarrelLength = 50,
 					ShowFreeAimLine = true,
 					AimLineAnimation = "AuraAimLine",
-					AutoLockRange = 900,
+					AutoLock = true,
+					AutoLockRange = 1100,
+					AutoLockArcDistance = 110,
 				},
 			},
 			{
-				WeaponName = "WeaponDaggerDash",
+				WeaponName = "WeaponSworn",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteBowArrow",
+					SwapOnFire = "null",
+					AddOnFire = "null",
+					ChargeTime = 0.60,
+					MinChargeToFire = 0.20,
+					Cooldown = 0.12,
+					FireOnRelease = true,
+					ChargeDamageMultiplier = 5.0,
+					ChargeRangeMultiplier = 3.0,
+					ChargeSpeedMultiplier = 1.45,
 					BarrelLength = 50,
+					ShowFreeAimLine = true,
+					AimLineAnimation = "AuraAimLine",
+					AutoLock = true,
+					AutoLockRange = 1100,
 				},
 			},
 			{
-				WeaponName = "WeaponDagger5",
+				WeaponName = "WeaponSwornDash",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "VigilanteBowArrow",
+					SwapOnFire = "null",
+					AddOnFire = "null",
+					FireOnRelease = true,
+					MinChargeToFire = 0.15,
+					ChargeTime = 0.35,
+					Cooldown = 0.08,
+					ChargeDamageMultiplier = 4.0,
+					ChargeRangeMultiplier = 2.6,
+					BarrelLength = 50,
+					ShowFreeAimLine = true,
+					AimLineAnimation = "AuraAimLine",
+					AutoLock = true,
+					AutoLockRange = 1000,
+				},
+			},
+			{
+				WeaponName = "WeaponSworn5",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "VigilanteBowChargedArrow",
 					BarrelLength = 50,
-				},
-			},
-			{
-				WeaponName = "WeaponDaggerThrow",
-				ExcludeLinked = true,
-				WeaponProperties = {
-					Projectile = "VigilanteBowBomb",
-					BarrelLength = 40,
-					NumProjectiles = 1,
+					ChargeTime = 0.48,
+					MinChargeToFire = 0.5,
+					FireOnRelease = true,
+					ForceMaxChargeRelease = false,
+					AutoLock = true,
+					AutoLockRange = 1100,
 					ShowFreeAimLine = true,
 					AimLineAnimation = "AuraAimLine",
 				},
 			},
+			{
+				WeaponName = "WeaponSwornAnywhereSpecial",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "VigilanteBowBomb",
+					WeaponRange = 650,
+					ManualAiming = true,
+					ManualAimingInitialOffset = 420,
+					TargetReticleAnimation = "CastProjectileReticle",
+					ShowFreeAimLine = true,
+					AutoLock = false,
+					FireOnRelease = true,
+					LockTriggerForCharge = false,
+					CancelChargeOnRelease = false,
+					MinChargeToFire = 0.0,
+					ChargeTime = 0.22,
+					Cooldown = 0.85,
+					ChargeRangeMultiplier = 1.0,
+					ChargeSpeedMultiplier = 1.0,
+					BarrelLength = 32,
+					NumProjectiles = 1,
+				},
+			},
+			{
+				WeaponName = "WeaponSwornSpecial",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "VigilanteBowBomb",
+					ChargeTime = 0.22,
+					Cooldown = 0.85,
+					MinChargeToFire = 0.0,
+					BarrelLength = 32,
+					NumProjectiles = 1,
+					ShowFreeAimLine = true,
+					TargetReticleAnimation = "CastProjectileReticle",
+				},
+			},
 		},
 		weaponDataOverride = {
-			WeaponDagger = {
+			WeaponSwornBow = {
 				SwapOnFire = "null",
+				AddOnFire = "null",
+				LockTrigger = false,
+				LockTriggerForCharge = false,
+				CancelChargeOnRelease = false,
+				FullyAutomatic = true,
+				ForceReleaseOnFire = true,
+				ChargeTime = 0.60,
+				MinChargeToFire = 0.20,
+				Cooldown = 0.12,
+				FireOnRelease = true,
+				ChargeDamageMultiplier = 5.0,
+				ChargeRangeMultiplier = 3.0,
+				ChargeSpeedMultiplier = 1.45,
+				ShowManaIndicator = false,
+				SkipManaIndicatorIfZeroManaCost = true,
 				BarrelLength = 50,
 				ShowFreeAimLine = true,
 				AimLineAnimation = "AuraAimLine",
-				AutoLockRange = 900,
+				AutoLock = true,
+				AutoLockRange = 1100,
+				AutoLockArcDistance = 110,
+				OnChargeFunctionNames = { "DoWeaponCharge" },
+				ChargeWeaponData = {
+					OnChargeStartFunctionName = "SwornStartDeferredCharge",
+					OnStageReachedFunctionName = "SwornDeferredChargeStage",
+					EmptyChargeFunctionName = "SwornEmptyDeferredCharge",
+				},
+				ChargeWeaponStages = {
+					{
+						Wait = 0.46,
+						DeferRevert = true,
+						DeferRevertDuration = 0.25,
+						WeaponProperties = {
+							Projectile = "VigilanteBowChargedArrow",
+						},
+						FxOnStart = "StaffBoltCharge",
+					},
+					{
+						Wait = 0.24,
+						DeferRevert = true,
+						DeferRevertDuration = 0.25,
+						WeaponProperties = {
+							Projectile = "VigilanteBowArrow",
+						},
+					},
+				},
 			},
-			WeaponDaggerThrow = {
-				BarrelLength = 40,
+			WeaponSworn = {
+				SwapOnFire = "null",
+				AddOnFire = "null",
+				ShowManaIndicator = false,
+				SkipManaIndicatorIfZeroManaCost = true,
+				BarrelLength = 50,
+			},
+			WeaponSwornAnywhereSpecial = {
+				Projectile = "VigilanteBowBomb",
+				WeaponRange = 650,
+				ManualAiming = true,
+				ManualAimingInitialOffset = 420,
+				TargetReticleAnimation = "CastProjectileReticle",
+				ShowFreeAimLine = true,
+				AutoLock = false,
+				FireOnRelease = true,
+				LockTriggerForCharge = false,
+				CancelChargeOnRelease = false,
+				MinChargeToFire = 0.0,
+				ChargeTime = 0.22,
+				Cooldown = 0.85,
+				ChargeRangeMultiplier = 1.0,
+				ChargeSpeedMultiplier = 1.0,
+				BarrelLength = 32,
+				NumProjectiles = 1,
+				OnChargeFunctionNames = { "DoWeaponCharge" },
+				ChargeWeaponData = {
+					OnChargeStartFunctionName = "SwornStartDeferredCharge",
+					OnStageReachedFunctionName = "SwornDeferredChargeStage",
+					EmptyChargeFunctionName = "SwornEmptyDeferredCharge",
+				},
+				ChargeWeaponStages = {
+					{
+						ManaCost = 15,
+						Wait = 0.45,
+						DeferRevert = true,
+						DeferRevertDuration = 0.25,
+						WeaponProperties = {
+							Projectile = "VigilanteBowVolleyBomb",
+							FireGraphic = "Sworn_SpecialEx_Fire",
+							Cooldown = 0.85,
+							AdditionalProjectileWaveChance = 0,
+						},
+						ApplyEffects = {
+							"SwornSpcDisable",
+							"SwornSpcDisableCancellable",
+							"SwornSpcDisableMoveHold",
+						},
+						FxOnStart = "StaffBoltCharge",
+						ChannelSlowEventOnEnter = true,
+					},
+				},
+			},
+			WeaponSwornSpecial = {
+				BarrelLength = 32,
+				ChargeTime = 0.22,
+				Cooldown = 0.85,
+				MinChargeToFire = 0.0,
 				NumProjectiles = 1,
 				ShowFreeAimLine = true,
 				AimLineAnimation = "AuraAimLine",
 				ChargeWeaponStages = {
 					{
 						ManaCost = 15,
-						Wait = 0.50,
+						Wait = 0.45,
 						WeaponProperties = {
 							Projectile = "VigilanteBowVolleyBomb",
-							FireGraphic = "Melinoe_Dagger_SpecialEx_Fire",
-							NumProjectiles = 3,
-							ProjectileAngleOffset = 18,
+							FireGraphic = "Sworn_SpecialEx_Fire",
+							Cooldown = 0.85,
 							AdditionalProjectileWaveChance = 0,
 						},
-						ProjectileProperties = {
-							Damage = 95,
-							DamageRadius = 310,
-						},
 						ApplyEffects = {
-							"WeaponDaggerThrowEXDisable",
-							"WeaponDaggerThrowEXDisableCancellable",
-							"WeaponDaggerThrowEXDisableMoveHold",
+							"SwornSpcDisable",
+							"SwornSpcDisableCancellable",
+							"SwornSpcDisableMoveHold",
 						},
 						ChannelSlowEventOnEnter = true,
 					},
@@ -423,7 +718,57 @@ local VIGILANTE_ASPECTS = {
 	},
 }
 
+local VIGILANTE_SOUND_CONFIGS = {
+	DaggerVigilanteSwordAspect = {
+		heroClass = "Vigilante",
+		primaryFire = "Sword_Slash",
+		primary3Fire = "Sword_Lunge",
+		dashFire = "Sword_Lunge",
+		exFire = "Sword_Spin",
+		specialFire = "Sword_Spin",
+		specialExFire = "Sword_Spin",
+		impactSmall = "Impact_Slicing_Small",
+		impactBig = "Impact_Slicing_Big",
+	},
+	DaggerVigilanteBoStaffAspect = {
+		heroClass = "Vigilante",
+		primaryFire = "BoStaff_Swing",
+		primary3Fire = "BoStaff_Spin",
+		dashFire = "BoStaff_Lunge",
+		exFire = "BoStaff_Slam",
+		specialFire = "BoStaff_Slam",
+		specialExFire = "BoStaff_Slam",
+		impactSmall = "Impact_Bludgeoning_Small",
+		impactBig = "Impact_Bludgeoning_Big",
+	},
+	DaggerVigilanteChakramsAspect = {
+		heroClass = "Vigilante",
+		primaryFire = "Chakrams_Throw",
+		dashFire = "Chakrams_Throw",
+		exFire = "Chakrams_Catch_Burst",
+		specialFire = "Chakrams_Spin",
+		specialExFire = "Chakrams_Spin",
+		impactSmall = "Impact_Slicing_Small",
+		impactBig = "Impact_Slicing_Big",
+	},
+	DaggerVigilanteBowAspect = {
+		heroClass = "Vigilante",
+		primaryCharge = "Bow_Primary_Prepare",
+		primaryFire = "Bow_Primary_Fire",
+		exCharge = "Bow_Primary_Prepare",
+		exFire = "Bow_Primary_Fire",
+		specialCharge = "Bow_Secondary_Prepare",
+		specialFire = "Bow_Secondary_Fire",
+		specialExFire = "Bow_Secondary_Fire",
+		impactSmall = "Impact_Piercing_Small",
+		impactBig = "Impact_Explosive_Big",
+	},
+}
+
 for _, spec in ipairs(VIGILANTE_ASPECTS) do
+	if game.SwornMergeAspectSounds and VIGILANTE_SOUND_CONFIGS[spec.name] then
+		game.SwornMergeAspectSounds(spec, VIGILANTE_SOUND_CONFIGS[spec.name])
+	end
 	local aspectData = {
 		Name = spec.name,
 		InheritFrom = { "WeaponEnchantmentTrait" },
@@ -433,10 +778,11 @@ for _, spec in ipairs(VIGILANTE_ASPECTS) do
 		HideInHUD = true,
 		HideInRunHistory = true,
 		Icon = spec.icon,
-		RequiredWeapon = "WeaponDagger",
+		RequiredWeapon = "WeaponSworn",
 		WeaponKitGrannyModel = spec.mesh,
 		PropertyChanges = spec.propertyChanges,
 		WeaponDataOverride = spec.weaponDataOverride,
+		OverrideWeaponFireNames = spec.overrideWeaponFireNames,
 		SetupFunction = {
 			Threaded = true,
 			Name = spec.setup,
@@ -462,19 +808,22 @@ for _, spec in ipairs(VIGILANTE_ASPECTS) do
 	if game.TraitData then
 		game.TraitData[spec.name] = aspectData
 	end
+	if game.SwornExpandTraitPropertyChanges then
+		game.SwornExpandTraitPropertyChanges(aspectData)
+	end
 
 	if game.ScreenData and game.ScreenData.WeaponUpgradeScreen and game.ScreenData.WeaponUpgradeScreen.DisplayOrder then
-		local daggerOrder = game.ScreenData.WeaponUpgradeScreen.DisplayOrder.WeaponDagger
-		if daggerOrder then
+		local swornOrder = game.ScreenData.WeaponUpgradeScreen.DisplayOrder.WeaponSworn
+		if swornOrder then
 			local found = false
-			for _, name in ipairs(daggerOrder) do
+			for _, name in ipairs(swornOrder) do
 				if name == spec.name then
 					found = true
 					break
 				end
 			end
 			if not found then
-				table.insert(daggerOrder, spec.name)
+				table.insert(swornOrder, spec.name)
 			end
 		end
 	end

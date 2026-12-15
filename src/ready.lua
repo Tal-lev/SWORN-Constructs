@@ -2,420 +2,123 @@
 -- globals we define are private to our plugin!
 ---@diagnostic disable: lowercase-global
 
-local MONK_ANIM_TARGETS = {
-	["MelinoeIdle"] = "_Idle",
-	["MelinoeActionIdle"] = "_Idle",
-	["Melinoe_Staff_Idle"] = "_Idle",
-	["MelinoeStart"] = "_Run",
-	["Melinoe_Staff_Run_Start"] = "_Run",
-	["MelinoeRun"] = "_Run",
-	["Melinoe_Staff_Run_FireLoop"] = "_Run",
-	["MelinoeSprint"] = "_Run",
-	["Melinoe_Staff_Sprint_FireLoop"] = "_Run",
-	["MelinoeStop"] = "_Idle",
-	["Melinoe_Staff_Run_End"] = "_Idle",
-	["MelinoeDashStart"] = "_Run",
-	["Melinoe_Staff_Dash_Start"] = "_Run",
-	["MelinoeDash"] = "_Run",
-	["Melinoe_Staff_Dash_Fire"] = "_Run",
-	["MelinoeGetHit"] = "_Idle",
-	["Melinoe_GetHit_LastStand"] = "_Idle",
-	["Melinoe_Staff_GetHit"] = "_Idle",
-	["Melinoe_Staff_GetHit_LastStand"] = "_Idle",
-	["Melinoe_Staff_Attack1_Start"] = "_Idle",
-	["Melinoe_Staff_Attack1_Fire"] = "_Attack1",
-	["Melinoe_Staff_Attack1_End"] = "_Idle",
-	["Melinoe_Staff_Attack2_Start"] = "_Idle",
-	["Melinoe_Staff_Attack2_Fire"] = "_Attack2",
-	["Melinoe_Staff_Attack2_End"] = "_Idle",
-	["Melinoe_Staff_Attack3_Start"] = "_Idle",
-	["Melinoe_Staff_Attack3_Fire"] = "_Attack3",
-	["Melinoe_Staff_Attack3_End"] = "_Idle",
-	["Melinoe_Staff_AttackDash1_Start"] = "_Idle",
-	["Melinoe_Staff_AttackDash1_Fire"] = "_Attack1",
-	["Melinoe_Staff_AttackDash1_End"] = "_Idle",
-	["Melinoe_Staff_AttackEx1_Start"] = "_SpecialCharge",
-	["Melinoe_Staff_AttackEx1_Start_Fast"] = "_SpecialCharge",
-	["Melinoe_Staff_AttackEx1_StartLoop"] = "_SpecialCharge",
-	["Melinoe_Staff_AttackEx1_Fire"] = "_SpecialSlam",
-	["Melinoe_Staff_AttackEx1_End"] = "_Idle",
-	["Melinoe_Staff_Special1_Start"] = "_SpecialCharge",
-	["Melinoe_Staff_Special1_StartLoop"] = "_SpecialCharge",
-	["Melinoe_Staff_Special1_Fire"] = "_SpecialSlam",
-	["Melinoe_Staff_SpecialEx1_Fire"] = "_SpecialSlam",
-	["Melinoe_Staff_Special1_End"] = "_Idle",
-	["Melinoe_Staff_SpecialEx1_End"] = "_Idle",
-	["Melinoe_Cast_Start"] = "_SpecialCharge",
-	["Melinoe_Staff_Cast_Start"] = "_SpecialCharge",
-	["Melinoe_Cast_StartLoop"] = "_SpecialCharge",
-	["Melinoe_Staff_Cast_StartLoop"] = "_SpecialCharge",
-	["Melinoe_Cast_Fire"] = "_SpecialSlam",
-	["Melinoe_Staff_Cast_Fire"] = "_SpecialSlam",
-	["Melinoe_Cast_Fire_Quick"] = "_SpecialSlam",
-	["Melinoe_Staff_Cast_Fire_Quick"] = "_SpecialSlam",
-	["Melinoe_Cast_End"] = "_Idle",
-	["Melinoe_Staff_Cast_End"] = "_Idle",
-	["Melinoe_CrossCast_Start"] = "_SpecialSlam",
-	["Melinoe_Staff_CrossCast_Start"] = "_SpecialSlam",
-	["Melinoe_ForwardCast_Unequip"] = "_Idle",
-	["Melinoe_Staff_ForwardCast_Unequip"] = "_Idle",
-	["MelinoeInteract"] = "_Interact",
-	["MelinoeInteractWeaponless"] = "_Interact",
-	["Melinoe_Staff_Interact"] = "_Interact",
-	["Melinoe_Staff_InteractUnequip"] = "_Interact",
-	["Melinoe_Staff_Equip"] = "_Interact",
-	["Melinoe_Staff_Unequip"] = "_Idle",
-	["Melinoe_InteractToEquip"] = "_Interact",
-	["MelinoeBoonPreInteract"] = "_Interact",
-	["MelinoeBoonInteract"] = "_Interact",
-	["MelinoeBoonInteractLoop"] = "_Idle",
-	["MelinoeBoonInteractPowerUp"] = "_Interact",
-	["MelinoeBoonInteractPowerUpCancellable"] = "_Interact",
-	["MelinoeIdlePostInteract"] = "_Idle",
-	["MelinoeDeathReEnter"] = "_Idle",
-	["MelinoeDeathReEnterHeadUp"] = "_Idle",
-	["MelinoeDeathReEnterToIdle"] = "_Idle",
-	["MelinoeDeathReEnterToIdleCancelable"] = "_Idle",
-	["Melinoe_DeathHover_Start"] = "_Idle",
-	["MelinoeCrossCastAnticReverse"] = "_Idle",
-	["MelinoeEquip"] = "_Interact",
-	["Melinoe_Drop_Exit_Start"] = "_SpecialCharge",
-	["Melinoe_Drop_Exit_FireLoop"] = "_SpecialCharge",
-	["Melinoe_Drop_Exit_End"] = "_Idle",
-	["Melinoe_Drop_Entrance_Fire"] = "_SpecialSlam",
-	["Melinoe_Drop_Entrance_Fire_NoEquip"] = "_SpecialSlam",
-	["Melinoe_HeroLanding"] = "_Idle",
-	["Melinoe_Combat_Return_ReEnter"] = "_Idle",
-	["Melinoe_Witchcraft_Start"] = "_SpecialCharge",
-	["Melinoe_Witchcraft_End"] = "_Idle",
-	["MelinoeSpellCharge"] = "_SpecialCharge",
-	["MelinoeSpellMovingCharge"] = "_SpecialCharge",
-	["MelinoeSpellFire"] = "_SpecialSlam",
-	["MelinoeSpellFireHold"] = "_SpecialCharge",
-	["MelinoeSpellFireHoldFrame"] = "_SpecialCharge",
-	["MelinoeSpellFireCancellable"] = "_SpecialSlam",
-	["MelinoeSpellMovingFire"] = "_SpecialSlam",
-	["MelinoeSpellFireReturn"] = "_Idle",
-	["MelinoeSpellMovingReturnToIdle"] = "_Idle",
-	["MelinoeSpellStanding"] = "_Idle",
-}
+local function build_sworn_anim_targets(dashSuffix, specialSuffix)
+	local targets = {
+		-- Locomotion & Base Idle/Run/GetHit
+		["MelinoeIdle"] = "_Idle",
+		["MelinoeActionIdle"] = "_Idle",
+		["Melinoe_Staff_Idle"] = "_Idle",
+		["MelinoeStart"] = "_Run",
+		["Melinoe_Staff_Run_Start"] = "_Run",
+		["MelinoeRun"] = "_Run",
+		["Melinoe_Staff_Run_FireLoop"] = "_Run",
+		["MelinoeSprint"] = "_Run",
+		["Melinoe_Staff_Sprint_FireLoop"] = "_Run",
+		["MelinoeStop"] = "_Idle",
+		["Melinoe_Staff_Run_End"] = "_Idle",
+		["MelinoeDashStart"] = dashSuffix,
+		["Melinoe_Staff_Dash_Start"] = dashSuffix,
+		["MelinoeDash"] = dashSuffix,
+		["Melinoe_Staff_Dash_Fire"] = dashSuffix,
+		["MelinoeGetHit"] = "_Idle",
+		["Melinoe_GetHit_LastStand"] = "_Idle",
+		["Melinoe_Staff_GetHit"] = "_Idle",
+		["Melinoe_Staff_GetHit_LastStand"] = "_Idle",
+		-- WeaponSworn Attack / Dash / Special States (Start = windup, Fire = mid-swing / slam contact)
+		["Sworn_Attack1_Start"] = "_Attack1_Start",
+		["Sworn_Attack1_Fire"] = "_Attack1_Fire",
+		["Sworn_Attack1_End"] = "_Idle",
+		["Sworn_Attack2_Start"] = "_Attack2_Start",
+		["Sworn_Attack2_Fire"] = "_Attack2_Fire",
+		["Sworn_Attack2_End"] = "_Idle",
+		["Sworn_Attack3_Start"] = "_Attack3_Start",
+		["Sworn_Attack3_Fire"] = "_Attack3_Fire",
+		["Sworn_Attack3_End"] = "_Idle",
+		["Sworn_Attack4_Start"] = "_Attack4_Start",
+		["Sworn_Attack4_Fire"] = "_Attack4_Fire",
+		["Sworn_Attack4_End"] = "_Idle",
+		["Sworn_Attack5_Start"] = "_Attack5_Start",
+		["Sworn_Attack5_Fire"] = "_Attack5_Fire",
+		["Sworn_Attack5_End"] = "_Idle",
+		["Sworn_AttackDash_Start"] = "_AttackDash_Start",
+		["Sworn_AttackDash_Fire"] = "_AttackDash_Fire",
+		["Sworn_AttackDash_End"] = "_Idle",
+		["Sworn_AttackEx_Start"] = "_AttackEx_Start",
+		["Sworn_AttackEx_Fire"] = "_AttackEx_Fire",
+		["Sworn_AttackEx_End"] = "_Idle",
+		["Sworn_Special_Start"] = "_Special_Start",
+		["Sworn_Special_StartLoop"] = "_Special_StartLoop",
+		["Sworn_Special_Fire"] = "_Special_Fire",
+		["Sworn_Special_End"] = "_Idle",
+		["Sworn_Special2_Start"] = "_Special2_Start",
+		["Sworn_Special2_Fire"] = "_Special2_Fire",
+		["Sworn_Special2_End"] = "_Idle",
+		["Sworn_SpecialEx_Start"] = "_SpecialEx_Start",
+		["Sworn_SpecialEx_Fire"] = "_SpecialEx_Fire",
+		["Sworn_SpecialEx_End"] = "_Idle",
+		-- Cast & Spells
+		["Melinoe_Cast_Start"] = "_SpecialCharge",
+		["Melinoe_Staff_Cast_Start"] = "_SpecialCharge",
+		["Melinoe_Cast_StartLoop"] = "_SpecialCharge",
+		["Melinoe_Staff_Cast_StartLoop"] = "_SpecialCharge",
+		["Melinoe_Cast_Fire"] = specialSuffix,
+		["Melinoe_Staff_Cast_Fire"] = specialSuffix,
+		["Melinoe_Cast_Fire_Quick"] = specialSuffix,
+		["Melinoe_Staff_Cast_Fire_Quick"] = specialSuffix,
+		["Melinoe_Cast_End"] = "_Idle",
+		["Melinoe_Staff_Cast_End"] = "_Idle",
+		["Melinoe_CrossCast_Start"] = specialSuffix,
+		["Melinoe_Staff_CrossCast_Start"] = specialSuffix,
+		["Melinoe_ForwardCast_Unequip"] = "_Idle",
+		["Melinoe_Staff_ForwardCast_Unequip"] = "_Idle",
+		-- Interactions & Transitions
+		["MelinoeInteract"] = "_Interact",
+		["MelinoeInteractWeaponless"] = "_Interact",
+		["Melinoe_Staff_Interact"] = "_Interact",
+		["Melinoe_Staff_InteractUnequip"] = "_Interact",
+		["Melinoe_Staff_Equip"] = "_Interact",
+		["Melinoe_Staff_Unequip"] = "_Idle",
+		["Melinoe_InteractToEquip"] = "_Interact",
+		["MelinoeBoonPreInteract"] = "_Interact",
+		["MelinoeBoonInteract"] = "_Interact",
+		["MelinoeBoonInteractLoop"] = "_Idle",
+		["MelinoeBoonInteractPowerUp"] = "_Interact",
+		["MelinoeBoonInteractPowerUpCancellable"] = "_Interact",
+		["MelinoeIdlePostInteract"] = "_Idle",
+		["MelinoeDeathReEnter"] = "_Idle",
+		["MelinoeDeathReEnterHeadUp"] = "_Idle",
+		["MelinoeDeathReEnterToIdle"] = "_Idle",
+		["MelinoeDeathReEnterToIdleCancelable"] = "_Idle",
+		["Melinoe_DeathHover_Start"] = "_Idle",
+		["MelinoeCrossCastAnticReverse"] = "_Idle",
+		["MelinoeEquip"] = "_Interact",
+		["Melinoe_Drop_Exit_Start"] = "_SpecialCharge",
+		["Melinoe_Drop_Exit_FireLoop"] = "_SpecialCharge",
+		["Melinoe_Drop_Exit_End"] = "_Idle",
+		["Melinoe_Drop_Entrance_Fire"] = specialSuffix,
+		["Melinoe_Drop_Entrance_Fire_NoEquip"] = specialSuffix,
+		["Melinoe_HeroLanding"] = "_Idle",
+		["Melinoe_Combat_Return_ReEnter"] = "_Idle",
+		["Melinoe_Witchcraft_Start"] = "_SpecialCharge",
+		["Melinoe_Witchcraft_End"] = "_Idle",
+		["MelinoeSpellCharge"] = "_SpecialCharge",
+		["MelinoeSpellMovingCharge"] = "_SpecialCharge",
+		["MelinoeSpellFire"] = specialSuffix,
+		["MelinoeSpellFireHold"] = "_SpecialCharge",
+		["MelinoeSpellFireHoldFrame"] = "_SpecialCharge",
+		["MelinoeSpellFireCancellable"] = specialSuffix,
+		["MelinoeSpellMovingFire"] = specialSuffix,
+		["MelinoeSpellFireReturn"] = "_Idle",
+		["MelinoeSpellMovingReturnToIdle"] = "_Idle",
+		["MelinoeSpellStanding"] = "_Idle",
+	}
+	return targets
+end
 
-local VIGILANTE_ANIM_TARGETS = {
-	["MelinoeIdle"] = "_Idle",
-	["MelinoeActionIdle"] = "_Idle",
-	["Melinoe_Dagger_Idle"] = "_Idle",
-	["MelinoeStart"] = "_Run",
-	["Melinoe_Dagger_Run_Start"] = "_Run",
-	["MelinoeRun"] = "_Run",
-	["Melinoe_Dagger_Run_FireLoop"] = "_Run",
-	["MelinoeSprint"] = "_Run",
-	["Melinoe_Dagger_Sprint_FireLoop"] = "_Run",
-	["MelinoeStop"] = "_Idle",
-	["Melinoe_Dagger_Run_End"] = "_Idle",
-	["MelinoeDashStart"] = "_Dash",
-	["Melinoe_Dagger_Dash_Start"] = "_Dash",
-	["MelinoeDash"] = "_Dash",
-	["Melinoe_Dagger_Dash_Fire"] = "_Dash",
-	["MelinoeGetHit"] = "_Idle",
-	["Melinoe_GetHit_LastStand"] = "_Idle",
-	["Melinoe_Dagger_GetHit"] = "_Idle",
-	["Melinoe_Dagger_GetHit_LastStand"] = "_Idle",
-	["Melinoe_Dagger_AttackLeft_Start"] = "_Idle",
-	["Melinoe_Dagger_AttackLeft_Fire"] = "_Attack1",
-	["Melinoe_Dagger_AttackLeft_End"] = "_Idle",
-	["Melinoe_Dagger_AttackRight_Start"] = "_Idle",
-	["Melinoe_Dagger_AttackRight_Fire"] = "_Attack2",
-	["Melinoe_Dagger_AttackRight_End"] = "_Idle",
-	["Melinoe_Dagger_AttackSpin_Start"] = "_Idle",
-	["Melinoe_Dagger_AttackSpin_Fire"] = "_Attack3",
-	["Melinoe_Dagger_AttackStabs_Start"] = "_Idle",
-	["Melinoe_Dagger_AttackStabs_Fire"] = "_Attack3",
-	["Melinoe_Dagger_AttackStabs_FireLoop"] = "_Attack3",
-	["Melinoe_Dagger_AttackStabs_End"] = "_Idle",
-	["Melinoe_Dagger_AttackDouble_Start"] = "_Idle",
-	["Melinoe_Dagger_AttackDouble_StartLoop"] = "_SpecialCharge",
-	["Melinoe_Dagger_AttackDouble_Fire"] = "_Attack4",
-	["Melinoe_Dagger_AttackDouble_End"] = "_Idle",
-	["Melinoe_Dagger_AttackEx1_Start"] = "_SpecialCharge",
-	["Melinoe_Dagger_AttackEx1_Fire"] = "_Special",
-	["Melinoe_Dagger_AttackEx1_End"] = "_Idle",
-	["Melinoe_Dagger_Special_Start"] = "_SpecialCharge",
-	["Melinoe_Dagger_Special_StartLoop"] = "_SpecialCharge",
-	["Melinoe_Dagger_Special_Fire"] = "_Special",
-	["Melinoe_Dagger_Special_End"] = "_Idle",
-	["Melinoe_Dagger_SpecialEx_Fire"] = "_Special",
-	["Melinoe_Cast_Start"] = "_SpecialCharge",
-	["Melinoe_Dagger_Cast_Start"] = "_SpecialCharge",
-	["Melinoe_Cast_StartLoop"] = "_SpecialCharge",
-	["Melinoe_Dagger_Cast_StartLoop"] = "_SpecialCharge",
-	["Melinoe_Cast_Fire"] = "_Special",
-	["Melinoe_Dagger_Cast_Fire"] = "_Special",
-	["Melinoe_Dagger_Cast_Fire2"] = "_Special",
-	["Melinoe_Cast_Fire_Quick"] = "_Special",
-	["Melinoe_Dagger_Cast_Fire_Quick"] = "_Special",
-	["Melinoe_Dagger_Cast_QuickCompleteFire"] = "_Special",
-	["Melinoe_Cast_End"] = "_Idle",
-	["Melinoe_Dagger_Cast_End"] = "_Idle",
-	["Melinoe_CrossCast_Start"] = "_Special",
-	["Melinoe_Dagger_CrossCast_Start"] = "_Special",
-	["Melinoe_ForwardCast_Unequip"] = "_Idle",
-	["Melinoe_Dagger_ForwardCast_Unequip"] = "_Idle",
-	["MelinoeInteract"] = "_Interact",
-	["MelinoeInteractWeaponless"] = "_Interact",
-	["Melinoe_Dagger_Interact"] = "_Interact",
-	["Melinoe_Dagger_InteractUnequip"] = "_Interact",
-	["Melinoe_Dagger_Equip"] = "_Interact",
-	["Melinoe_Dagger_Unequip"] = "_Idle",
-	["Melinoe_InteractToEquip"] = "_Interact",
-	["MelinoeBoonPreInteract"] = "_Interact",
-	["MelinoeBoonInteract"] = "_Interact",
-	["MelinoeBoonInteractLoop"] = "_Idle",
-	["MelinoeBoonInteractPowerUp"] = "_Interact",
-	["MelinoeBoonInteractPowerUpCancellable"] = "_Interact",
-	["MelinoeIdlePostInteract"] = "_Idle",
-	["MelinoeDeathReEnter"] = "_Idle",
-	["MelinoeDeathReEnterHeadUp"] = "_Idle",
-	["MelinoeDeathReEnterToIdle"] = "_Idle",
-	["MelinoeDeathReEnterToIdleCancelable"] = "_Idle",
-	["Melinoe_DeathHover_Start"] = "_Idle",
-	["MelinoeCrossCastAnticReverse"] = "_Idle",
-	["MelinoeEquip"] = "_Interact",
-	["Melinoe_Drop_Exit_Start"] = "_SpecialCharge",
-	["Melinoe_Drop_Exit_FireLoop"] = "_SpecialCharge",
-	["Melinoe_Drop_Exit_End"] = "_Idle",
-	["Melinoe_Drop_Entrance_Fire"] = "_Special",
-	["Melinoe_Drop_Entrance_Fire_NoEquip"] = "_Special",
-	["Melinoe_HeroLanding"] = "_Idle",
-	["Melinoe_Combat_Return_ReEnter"] = "_Idle",
-	["Melinoe_Witchcraft_Start"] = "_SpecialCharge",
-	["Melinoe_Witchcraft_End"] = "_Idle",
-	["MelinoeSpellCharge"] = "_SpecialCharge",
-	["MelinoeSpellMovingCharge"] = "_SpecialCharge",
-	["MelinoeSpellFire"] = "_Special",
-	["MelinoeSpellFireHold"] = "_SpecialCharge",
-	["MelinoeSpellFireHoldFrame"] = "_SpecialCharge",
-	["MelinoeSpellFireCancellable"] = "_Special",
-	["MelinoeSpellMovingFire"] = "_Special",
-	["MelinoeSpellFireReturn"] = "_Idle",
-	["MelinoeSpellMovingReturnToIdle"] = "_Idle",
-	["MelinoeSpellStanding"] = "_Idle",
-}
-
-local ROOK_ANIM_TARGETS = {
-	["MelinoeIdle"] = "_Idle",
-	["MelinoeActionIdle"] = "_Idle",
-	["Melinoe_Axe_Idle"] = "_Idle",
-	["MelinoeStart"] = "_Run",
-	["Melinoe_Axe_Run_Start"] = "_Run",
-	["MelinoeRun"] = "_Run",
-	["Melinoe_Axe_Run_FireLoop"] = "_Run",
-	["MelinoeSprint"] = "_Run",
-	["Melinoe_Axe_Sprint_FireLoop"] = "_Run",
-	["MelinoeStop"] = "_Idle",
-	["Melinoe_Axe_Run_End"] = "_Idle",
-	["MelinoeDashStart"] = "_Dash",
-	["Melinoe_Axe_Dash_Start"] = "_Dash",
-	["MelinoeDash"] = "_Dash",
-	["Melinoe_Axe_Dash_Fire"] = "_Dash",
-	["Melinoe_Axe_Dash_End1"] = "_Idle",
-	["Melinoe_Axe_Dash_End2"] = "_Idle",
-	["MelinoeGetHit"] = "_Idle",
-	["Melinoe_GetHit_LastStand"] = "_Idle",
-	["Melinoe_Axe_Turn_180"] = "_Run",
-	["Melinoe_Axe_Turn_E90"] = "_Run",
-	["Melinoe_Axe_Turn_W90"] = "_Run",
-	["Melinoe_Axe_SprintTurn_180"] = "_Run",
-	["Melinoe_Axe_SprintTurn_E90"] = "_Run",
-	["Melinoe_Axe_SprintTurn_W90"] = "_Run",
-	["Melinoe_Axe_Attack1_Start"] = "_Idle",
-	["Melinoe_Axe_Attack1_Fire"] = "_Attack1",
-	["Melinoe_Axe_Attack1_End"] = "_Idle",
-	["Melinoe_Axe_Attack2_Start"] = "_Idle",
-	["Melinoe_Axe_Attack2_Fire"] = "_Attack2",
-	["Melinoe_Axe_Attack2_End"] = "_Idle",
-	["Melinoe_Axe_Attack3_Start"] = "_Idle",
-	["Melinoe_Axe_Attack3_Fire"] = "_Attack1",
-	["Melinoe_Axe_Attack3_End"] = "_Idle",
-	["Melinoe_Axe_Attack4_Start"] = "_Idle",
-	["Melinoe_Axe_Attack4_Fire"] = "_Attack3",
-	["Melinoe_Axe_Attack4_End"] = "_Idle",
-	["Melinoe_Axe_AttackEx1_Start"] = "_SpecialCharge",
-	["Melinoe_Axe_AttackEx1_Fire"] = "_AttackEx",
-	["Melinoe_Axe_AttackEx1_FireLoop"] = "_AttackEx",
-	["Melinoe_Axe_AttackEx1_Fire_Slow"] = "_AttackEx",
-	["Melinoe_Axe_AttackEx1_FireLoop_Slow"] = "_AttackEx",
-	["Melinoe_Axe_AttackEx1_Cancel"] = "_Idle",
-	["Melinoe_Axe_AttackEx1_End"] = "_Idle",
-	["Melinoe_Axe_Special1_Start"] = "_SpecialCharge",
-	["Melinoe_Axe_Special1_Fire"] = "_Special",
-	["Melinoe_Axe_Special1_FireLoop"] = "_Special",
-	["Melinoe_Axe_Special1_End"] = "_Idle",
-	["Melinoe_Axe_SpecialEx1_Start"] = "_SpecialCharge",
-	["Melinoe_Axe_SpecialEx1_Start_Fast"] = "_SpecialCharge",
-	["Melinoe_Axe_SpecialEx1_Fire"] = "_Special",
-	["Melinoe_Axe_SpecialEx1_Fire_Fast"] = "_Special",
-	["Melinoe_Cast_Start"] = "_SpecialCharge",
-	["Melinoe_Axe_Cast_Start"] = "_SpecialCharge",
-	["Melinoe_Cast_StartLoop"] = "_SpecialCharge",
-	["Melinoe_Axe_Cast_StartLoop"] = "_SpecialCharge",
-	["Melinoe_Cast_Fire"] = "_Special",
-	["Melinoe_Axe_Cast_Fire"] = "_Special",
-	["Melinoe_Axe_Cast_Fire2"] = "_Special",
-	["Melinoe_Cast_Fire_Quick"] = "_Special",
-	["Melinoe_Axe_Cast_Fire_Quick"] = "_Special",
-	["Melinoe_Axe_Cast_QuickCompleteFire"] = "_Special",
-	["Melinoe_Cast_End"] = "_Idle",
-	["Melinoe_Axe_Cast_End"] = "_Idle",
-	["Melinoe_CrossCast_Start"] = "_Special",
-	["Melinoe_Axe_CrossCast_Start"] = "_Special",
-	["Melinoe_ForwardCast_Unequip"] = "_Idle",
-	["Melinoe_Axe_ForwardCast_Unequip"] = "_Idle",
-	["MelinoeInteract"] = "_Interact",
-	["MelinoeInteractWeaponless"] = "_Interact",
-	["Melinoe_Axe_Interact"] = "_Interact",
-	["Melinoe_Axe_InteractUnequip"] = "_Interact",
-	["Melinoe_Axe_Equip"] = "_Interact",
-	["Melinoe_Axe_Unequip"] = "_Idle",
-	["Melinoe_Axe_GetHit"] = "_Idle",
-	["Melinoe_Axe_GetHit_LastStand"] = "_Idle",
-	["Melinoe_InteractToEquip"] = "_Interact",
-	["MelinoeBoonPreInteract"] = "_Interact",
-	["MelinoeBoonInteract"] = "_Interact",
-	["MelinoeBoonInteractLoop"] = "_Idle",
-	["MelinoeBoonInteractPowerUp"] = "_Interact",
-	["MelinoeBoonInteractPowerUpCancellable"] = "_Interact",
-	["MelinoeIdlePostInteract"] = "_Idle",
-	["MelinoeDeathReEnter"] = "_Idle",
-	["MelinoeDeathReEnterHeadUp"] = "_Idle",
-	["MelinoeDeathReEnterToIdle"] = "_Idle",
-	["MelinoeDeathReEnterToIdleCancelable"] = "_Idle",
-	["Melinoe_DeathHover_Start"] = "_Idle",
-	["MelinoeCrossCastAnticReverse"] = "_Idle",
-	["MelinoeEquip"] = "_Interact",
-	["Melinoe_Drop_Exit_Start"] = "_SpecialCharge",
-	["Melinoe_Drop_Exit_FireLoop"] = "_SpecialCharge",
-	["Melinoe_Drop_Exit_End"] = "_Idle",
-	["Melinoe_Drop_Entrance_Fire"] = "_Special",
-	["Melinoe_Drop_Entrance_Fire_NoEquip"] = "_Special",
-	["Melinoe_HeroLanding"] = "_Idle",
-	["Melinoe_Combat_Return_ReEnter"] = "_Idle",
-	["Melinoe_Witchcraft_Start"] = "_SpecialCharge",
-	["Melinoe_Witchcraft_End"] = "_Idle",
-	["MelinoeSpellCharge"] = "_SpecialCharge",
-	["MelinoeSpellMovingCharge"] = "_SpecialCharge",
-	["MelinoeSpellFire"] = "_Special",
-	["MelinoeSpellFireHold"] = "_SpecialCharge",
-	["MelinoeSpellFireHoldFrame"] = "_SpecialCharge",
-	["MelinoeSpellFireCancellable"] = "_Special",
-	["MelinoeSpellMovingFire"] = "_Special",
-	["MelinoeSpellFireReturn"] = "_Idle",
-	["MelinoeSpellMovingReturnToIdle"] = "_Idle",
-	["MelinoeSpellStanding"] = "_Idle",
-}
-
-local SPECTER_ANIM_TARGETS = {
-	["MelinoeIdle"] = "_Idle",
-	["MelinoeActionIdle"] = "_Idle",
-	["Melinoe_Torch_Idle"] = "_Idle",
-	["MelinoeStart"] = "_Run",
-	["Melinoe_Torch_Run_Start"] = "_Run",
-	["MelinoeRun"] = "_Run",
-	["Melinoe_Torch_Run_FireLoop"] = "_Run",
-	["MelinoeSprint"] = "_Run",
-	["Melinoe_Torch_Sprint_FireLoop"] = "_Run",
-	["MelinoeStop"] = "_Idle",
-	["Melinoe_Torch_Run_End"] = "_Idle",
-	["MelinoeDashStart"] = "_Dash",
-	["Melinoe_Torch_Dash_Start"] = "_Dash",
-	["MelinoeDash"] = "_Dash",
-	["Melinoe_Torch_Dash_Fire"] = "_Dash",
-	["Melinoe_Torch_Dash_End1"] = "_Idle",
-	["Melinoe_Torch_Dash_End2"] = "_Idle",
-	["MelinoeGetHit"] = "_Idle",
-	["Melinoe_GetHit_LastStand"] = "_Idle",
-	["Melinoe_Torch_Turn_180"] = "_Run",
-	["Melinoe_Torch_Turn_E90"] = "_Run",
-	["Melinoe_Torch_Turn_W90"] = "_Run",
-	["Melinoe_Torch_SprintTurn_180"] = "_Run",
-	["Melinoe_Torch_SprintTurn_E90"] = "_Run",
-	["Melinoe_Torch_SprintTurn_W90"] = "_Run",
-	["Melinoe_Torch_Attack1_StartSequence"] = "_Idle",
-	["Melinoe_Torch_Attack1_Start"] = "_Idle",
-	["Melinoe_Torch_Attack1_Fire"] = "_Attack1",
-	["Melinoe_Torch_Attack2_Start"] = "_Idle",
-	["Melinoe_Torch_Attack2_Fire"] = "_Attack2",
-	["Melinoe_Torch_Attack3_Start"] = "_Idle",
-	["Melinoe_Torch_Attack3_Fire"] = "_Attack3",
-	["Melinoe_Torch_Attack4_Start"] = "_SpecialCharge",
-	["Melinoe_Torch_Attack4_Fire"] = "_AttackEx",
-	["Melinoe_Torch_Attack4_FireSingle"] = "_AttackEx",
-	["Melinoe_Torch_Attack5_Start"] = "_Idle",
-	["Melinoe_Torch_Attack5_Fire"] = "_Attack1",
-	["Melinoe_Torch_Attack_EndSequence"] = "_Idle",
-	["Melinoe_Torch_Special1_Start"] = "_SpecialCharge",
-	["Melinoe_Torch_Special1_StartLoop"] = "_SpecialCharge",
-	["Melinoe_Torch_Special1_Fire"] = "_Special",
-	["Melinoe_Torch_Special1_End"] = "_Idle",
-	["Melinoe_Torch_Special1Ex_Fire"] = "_Special",
-	["Melinoe_Torch_Special1Ex_End"] = "_Idle",
-	["Melinoe_Cast_Start"] = "_SpecialCharge",
-	["Melinoe_Torch_Cast_Start"] = "_SpecialCharge",
-	["Melinoe_Cast_StartLoop"] = "_SpecialCharge",
-	["Melinoe_Torch_Cast_StartLoop"] = "_SpecialCharge",
-	["Melinoe_Cast_Fire"] = "_Special",
-	["Melinoe_Torch_Cast_Fire"] = "_Special",
-	["Melinoe_Torch_Cast_Fire2"] = "_Special",
-	["Melinoe_Cast_Fire_Quick"] = "_Special",
-	["Melinoe_Torch_Cast_Fire_Quick"] = "_Special",
-	["Melinoe_Torch_Cast_QuickCompleteFire"] = "_Special",
-	["Melinoe_Cast_End"] = "_Idle",
-	["Melinoe_Torch_Cast_End"] = "_Idle",
-	["Melinoe_CrossCast_Start"] = "_Special",
-	["Melinoe_Torch_CrossCast_Start"] = "_Special",
-	["Melinoe_ForwardCast_Unequip"] = "_Idle",
-	["Melinoe_Torch_ForwardCast_Unequip"] = "_Idle",
-	["MelinoeInteract"] = "_Interact",
-	["MelinoeInteractWeaponless"] = "_Interact",
-	["Melinoe_Torch_Interact"] = "_Interact",
-	["Melinoe_Torch_InteractUnequip"] = "_Interact",
-	["Melinoe_Torch_Equip"] = "_Interact",
-	["Melinoe_Torch_Unequip"] = "_Idle",
-	["Melinoe_Torch_GetHit"] = "_Idle",
-	["Melinoe_Torch_GetHit_LastStand"] = "_Idle",
-	["Melinoe_InteractToEquip"] = "_Interact",
-	["MelinoeBoonPreInteract"] = "_Interact",
-	["MelinoeBoonInteract"] = "_Interact",
-	["MelinoeBoonInteractLoop"] = "_Idle",
-	["MelinoeBoonInteractPowerUp"] = "_Interact",
-	["MelinoeBoonInteractPowerUpCancellable"] = "_Interact",
-	["MelinoeIdlePostInteract"] = "_Idle",
-	["MelinoeDeathReEnter"] = "_Idle",
-	["MelinoeDeathReEnterHeadUp"] = "_Idle",
-	["MelinoeDeathReEnterToIdle"] = "_Idle",
-	["MelinoeDeathReEnterToIdleCancelable"] = "_Idle",
-	["Melinoe_DeathHover_Start"] = "_Idle",
-	["MelinoeCrossCastAnticReverse"] = "_Idle",
-	["MelinoeEquip"] = "_Interact",
-	["Melinoe_Drop_Exit_Start"] = "_SpecialCharge",
-	["Melinoe_Drop_Exit_FireLoop"] = "_SpecialCharge",
-	["Melinoe_Drop_Exit_End"] = "_Idle",
-	["Melinoe_Drop_Entrance_Fire"] = "_Special",
-	["Melinoe_Drop_Entrance_Fire_NoEquip"] = "_Special",
-	["Melinoe_HeroLanding"] = "_Idle",
-	["Melinoe_Combat_Return_ReEnter"] = "_Idle",
-	["Melinoe_Witchcraft_Start"] = "_SpecialCharge",
-	["Melinoe_Witchcraft_End"] = "_Idle",
-	["MelinoeSpellCharge"] = "_SpecialCharge",
-	["MelinoeSpellMovingCharge"] = "_SpecialCharge",
-	["MelinoeSpellFire"] = "_Special",
-	["MelinoeSpellFireHold"] = "_SpecialCharge",
-	["MelinoeSpellFireHoldFrame"] = "_SpecialCharge",
-	["MelinoeSpellFireCancellable"] = "_Special",
-	["MelinoeSpellMovingFire"] = "_Special",
-	["MelinoeSpellFireReturn"] = "_Idle",
-	["MelinoeSpellMovingReturnToIdle"] = "_Idle",
-	["MelinoeSpellStanding"] = "_Idle",
-}
+local MONK_ANIM_TARGETS = build_sworn_anim_targets("_Run", "_SpecialSlam")
+local VIGILANTE_ANIM_TARGETS = build_sworn_anim_targets("_Dash", "_Special")
+local ROOK_ANIM_TARGETS = build_sworn_anim_targets("_Dash", "_Special")
+local SPECTER_ANIM_TARGETS = build_sworn_anim_targets("_Dash", "_Special")
 
 local ASPECT_TO_PREFIX = {
 	StaffMonkAspect = "Monk_Player",
@@ -446,20 +149,69 @@ local SPECTER_ASPECT_TO_PREFIX = {
 }
 
 local SWORN_ASPECTS = {}
-local function register_sworn_aspects(prefixMap, modelName, targetTable)
+local function register_sworn_aspects(prefixMap, modelName, targetTable, heroClass)
 	for aspectName, prefix in pairs(prefixMap) do
 		SWORN_ASPECTS[aspectName] = {
 			name = aspectName,
 			prefix = prefix,
 			model = modelName,
 			targets = targetTable,
+			heroClass = heroClass,
 		}
 	end
 end
-register_sworn_aspects(ASPECT_TO_PREFIX, "Monk_Mesh", MONK_ANIM_TARGETS)
-register_sworn_aspects(VIGILANTE_ASPECT_TO_PREFIX, "Vigilante_Mesh", VIGILANTE_ANIM_TARGETS)
-register_sworn_aspects(ROOK_ASPECT_TO_PREFIX, "Rook_Mesh", ROOK_ANIM_TARGETS)
-register_sworn_aspects(SPECTER_ASPECT_TO_PREFIX, "Specter_Mesh", SPECTER_ANIM_TARGETS)
+register_sworn_aspects(ASPECT_TO_PREFIX, "Monk_Mesh", MONK_ANIM_TARGETS, "Monk")
+register_sworn_aspects(VIGILANTE_ASPECT_TO_PREFIX, "Vigilante_Mesh", VIGILANTE_ANIM_TARGETS, "Vigilante")
+register_sworn_aspects(ROOK_ASPECT_TO_PREFIX, "Rook_Mesh", ROOK_ANIM_TARGETS, "Rook")
+register_sworn_aspects(SPECTER_ASPECT_TO_PREFIX, "Specter_Mesh", SPECTER_ANIM_TARGETS, "Specter")
+
+local swornAudioBankLoaded = false
+local function ensure_sworn_audio_bank_loaded()
+	if swornAudioBankLoaded then
+		return
+	end
+	if rom and rom.audio and rom.audio.load_bank and _PLUGIN and _PLUGIN.plugins_data_mod_folder_path then
+		local bankPath = rom.path.combine(_PLUGIN.plugins_data_mod_folder_path, "Audio\\SwornWeaponsAudio.bank")
+		local ok = pcall(rom.audio.load_bank, bankPath)
+		if ok then
+			swornAudioBankLoaded = true
+		end
+	end
+end
+-- Note: Do not call rom.audio.load_bank during InitLua (before AudioManager initializes FMOD).
+-- Bank loading happens inside AudioStateInit / apply_sworn_spec once FMOD is ready.
+
+local function get_sworn_class_sounds(heroClass)
+	local a = game.SwornAudio or {}
+	if heroClass == "Vigilante" then
+		return {
+			DamagedSound = a.Vigilante_Hurt,
+			FrozenSound = a.Vigilante_Hurt,
+			ChokingSound = a.Vigilante_Hurt,
+			UnFrozenSound = a.Vigilante_Exertion_Light,
+		}
+	elseif heroClass == "Rook" then
+		return {
+			DamagedSound = a.Rook_Hurt,
+			FrozenSound = a.Rook_Hurt,
+			ChokingSound = a.Rook_Hurt,
+			UnFrozenSound = a.Rook_Exertion_Light,
+		}
+	elseif heroClass == "Specter" then
+		return {
+			DamagedSound = a.Specter_Hurt,
+			FrozenSound = a.Specter_Hurt,
+			ChokingSound = a.Specter_Hurt,
+			UnFrozenSound = a.Specter_Exertion_Light,
+		}
+	end
+	return {
+		DamagedSound = a.Monk_Hurt,
+		FrozenSound = a.Monk_Hurt,
+		ChokingSound = a.Monk_Hurt,
+		UnFrozenSound = a.Monk_Exertion_Light,
+	}
+end
 
 local activeSworn = nil
 local isApplyingSworn = false
@@ -477,6 +229,7 @@ end
 local function load_monk_packages()
 	game.LoadPackages({
 		Names = {
+			"Sworn_Pedestal_Albedo",
 			"JarlUlsfark-SWORNConstructs_MonkWeapons",
 			"JarlUlsfark-SWORNConstructs_VigilanteWeapons",
 			"JarlUlsfark-SWORNConstructs_RookWeapons",
@@ -495,6 +248,7 @@ local function load_monk_packages()
 			"JarlUlsfark-SWORNConstructs_BossBedivere",
 			"JarlUlsfark-SWORNConstructs_BossAgravain",
 			"JarlUlsfark-SWORNConstructs_Challenges",
+			"JarlUlsfark-SWORNConstructs_SwornHammers",
 			"Monk_Base_Albedo",
 			"Monk_MagicStaff_Albedo",
 			"Monk_Tome_Albedo",
@@ -558,6 +312,94 @@ local function is_other_custom_hero_active()
 	return game.HeroHasTrait("ChronosAspect") or game.HeroHasTrait("NemesisAspect")
 end
 
+local SWORN_ASPECT_PRIMARY_WEAPON = {
+	DaggerVigilanteBowAspect = "WeaponSwornBow",
+	StaffMonkTomeAspect = "WeaponSwornTome",
+}
+
+local SWORN_ASPECT_SPECIAL_WEAPON = {
+	AxeRookHalberdAspect = "WeaponSwornBlinkSpecial",
+	DaggerVigilanteBowAspect = "WeaponSwornAnywhereSpecial",
+}
+
+local function sync_sworn_subweapon_swaps(heroId, targetPrimary, targetSpecial)
+	if not game.SwapWeapon or not heroId or not game.IdExists({ Id = heroId }) then
+		return
+	end
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	local weapons = hero and hero.Weapons
+	if not weapons then
+		return
+	end
+	for _, w in ipairs({ "WeaponSworn", "WeaponSwornBow", "WeaponSwornTome" }) do
+		if w ~= targetPrimary and weapons[w] then
+			game.SwapWeapon({ Name = w, SwapWeaponName = targetPrimary, DestinationId = heroId, StompOriginalWeapon = true })
+		end
+	end
+	for _, w in ipairs({ "WeaponSwornSpecial", "WeaponSwornBlinkSpecial", "WeaponSwornAnywhereSpecial" }) do
+		if w ~= targetSpecial and weapons[w] then
+			game.SwapWeapon({ Name = w, SwapWeaponName = targetSpecial, DestinationId = heroId, StompOriginalWeapon = true })
+		end
+	end
+	if game.MapState and game.MapState.EquippedWeapons then
+		game.MapState.EquippedWeapons[targetPrimary] = true
+		game.MapState.EquippedWeapons[targetSpecial] = true
+	end
+end
+
+local function apply_sworn_dash_mode(heroId, forceProps)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or not heroId or not game.IdExists({ Id = heroId }) then
+		return
+	end
+	local didUnequip = false
+	if hero.Weapons and hero.Weapons["WeaponSprint"] then
+		hero.SwornUnequippedSprint = true
+		didUnequip = true
+		if game.UnequipWeapon then
+			game.UnequipWeapon({ Name = "WeaponSprint", DestinationId = heroId, UnloadPackages = false })
+		end
+		hero.Weapons["WeaponSprint"] = nil
+	end
+	if (forceProps or didUnequip) and game.SetWeaponProperty then
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "ClipSize", Value = 2 })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "ChargeTime", Value = 0 })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "BlinkDuration", Value = 0.21 })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "BlinkEaseOut", Value = 0.8 })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "WeaponRange", Value = 300 })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "BlinkMaxRange", Value = 400 })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "BlockMoveInput", Value = true })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "SwapOnFire", Value = "null" })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "FullyAutomatic", Value = false })
+	end
+end
+
+local function restore_vanilla_dash_mode(heroId)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or not heroId or not game.IdExists({ Id = heroId }) then
+		return
+	end
+	if hero.SwornUnequippedSprint or (hero.Weapons and not hero.Weapons["WeaponSprint"]) then
+		hero.SwornUnequippedSprint = nil
+		hero.Weapons = hero.Weapons or {}
+		hero.Weapons["WeaponSprint"] = true
+		if game.EquipWeapon then
+			game.EquipWeapon({ Name = "WeaponSprint", DestinationId = heroId })
+		end
+	end
+	if game.SetWeaponProperty then
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "ClipSize", Value = 1 })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "ChargeTime", Value = 0.05 })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "BlinkDuration", Value = 0.20 })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "BlinkEaseOut", Value = 0 })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "WeaponRange", Value = 320 })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "BlinkMaxRange", Value = 450 })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "BlockMoveInput", Value = false })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "SwapOnFire", Value = "WeaponSprint" })
+		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "FullyAutomatic", Value = true })
+	end
+end
+
 local function clear_sworn_variant(fallbackTargets, skipSetIdle)
 	isApplyingSworn = true
 	local targetsToReverse = (activeSworn and activeSworn.targets) or fallbackTargets
@@ -567,8 +409,18 @@ local function clear_sworn_variant(fallbackTargets, skipSetIdle)
 	activeSworn = nil
 	if game.CurrentRun and game.CurrentRun.Hero and game.CurrentRun.Hero.ObjectId then
 		local heroId = game.CurrentRun.Hero.ObjectId
+		sync_sworn_subweapon_swaps(heroId, "WeaponSworn", "WeaponSwornSpecial")
+		restore_vanilla_dash_mode(heroId)
 		restore_base_weapon_swaps()
+		if game.SwornSyncCannonHeatUI then
+			game.SwornSyncCannonHeatUI()
+		end
 		if not is_other_custom_hero_active() then
+			game.CurrentRun.Hero.SilenceMelinoe = nil
+			game.CurrentRun.Hero.DamagedSound = "/VO/MelinoeEmotes/EmoteHurt"
+			game.CurrentRun.Hero.FrozenSound = "/VO/MelinoeEmotes/EmoteHurt"
+			game.CurrentRun.Hero.ChokingSound = "/VO/MelinoeEmotes/EmoteStunned"
+			game.CurrentRun.Hero.UnFrozenSound = "/VO/MelinoeEmotes/EmoteGasping"
 			game.SetThingProperty({ Property = "GrannyModel", Value = "Melinoe_Mesh", DestinationId = heroId })
 			game.SetThingProperty({ Property = "Graphic", Value = "LaurelCindersSpawner", DestinationId = heroId })
 			game.SetUnitProperty({ Property = "StartGraphic", Value = "MelinoeStart", DestinationId = heroId })
@@ -591,18 +443,25 @@ local function get_active_sworn_spec()
 			return spec
 		end
 	end
+	if game.CurrentRun.Hero.Weapons and game.CurrentRun.Hero.Weapons["WeaponSworn"] then
+		local lastAspect = game.GameState and game.GameState.LastWeaponUpgradeName and game.GameState.LastWeaponUpgradeName["WeaponSworn"]
+		if lastAspect and SWORN_ASPECTS[lastAspect] then
+			return SWORN_ASPECTS[lastAspect]
+		end
+		return SWORN_ASPECTS["StaffMonkAspect"]
+	end
 	return nil
 end
 
 local function get_weapon_last_sworn_spec(weaponName)
-	if not weaponName or not game.GameState or not game.GameState.LastWeaponUpgradeName then
+	if weaponName ~= "WeaponSworn" then
 		return nil
 	end
-	local lastAspect = game.GameState.LastWeaponUpgradeName[weaponName]
-	if lastAspect ~= nil then
+	local lastAspect = game.GameState and game.GameState.LastWeaponUpgradeName and game.GameState.LastWeaponUpgradeName["WeaponSworn"]
+	if lastAspect ~= nil and SWORN_ASPECTS[lastAspect] then
 		return SWORN_ASPECTS[lastAspect]
 	end
-	return nil
+	return SWORN_ASPECTS["StaffMonkAspect"]
 end
 
 local apply_sworn_spec
@@ -631,6 +490,7 @@ apply_sworn_spec = function(spec, opts)
 	end
 	opts = opts or {}
 	local heroId = game.CurrentRun.Hero.ObjectId
+	ensure_sworn_audio_bank_loaded()
 	ensure_monk_packages_loaded(false)
 	isApplyingSworn = true
 	if activeSworn ~= nil and activeSworn.targets ~= spec.targets then
@@ -638,6 +498,20 @@ apply_sworn_spec = function(spec, opts)
 	end
 	for fromAnim, suffix in pairs(spec.targets) do
 		game.SwapAnimation({ Name = fromAnim, DestinationName = spec.prefix .. suffix })
+	end
+	game.CurrentRun.Hero.SilenceMelinoe = true
+	local clsSounds = get_sworn_class_sounds(spec.heroClass)
+	if clsSounds.DamagedSound then
+		game.CurrentRun.Hero.DamagedSound = clsSounds.DamagedSound
+	end
+	if clsSounds.FrozenSound then
+		game.CurrentRun.Hero.FrozenSound = clsSounds.FrozenSound
+	end
+	if clsSounds.ChokingSound then
+		game.CurrentRun.Hero.ChokingSound = clsSounds.ChokingSound
+	end
+	if clsSounds.UnFrozenSound then
+		game.CurrentRun.Hero.UnFrozenSound = clsSounds.UnFrozenSound
 	end
 	if not opts.swapsOnly then
 		-- Always re-apply model, graphics, and idle because other hero mods
@@ -651,11 +525,23 @@ apply_sworn_spec = function(spec, opts)
 		schedule_swap_reassert(spec.prefix)
 	end
 	activeSworn = {
+		name = spec.name,
 		heroId = heroId,
 		prefix = spec.prefix,
 		model = spec.model,
 		targets = spec.targets,
+		heroClass = spec.heroClass,
 	}
+	local targetPrimary = SWORN_ASPECT_PRIMARY_WEAPON[spec.name] or "WeaponSworn"
+	local targetSpecial = SWORN_ASPECT_SPECIAL_WEAPON[spec.name] or "WeaponSwornSpecial"
+	sync_sworn_subweapon_swaps(heroId, targetPrimary, targetSpecial)
+	apply_sworn_dash_mode(heroId, not opts.swapsOnly)
+	if game.SwornSyncCannonHeatUI then
+		game.SwornSyncCannonHeatUI()
+	end
+	if game.SwornApplyActiveGodBoonVFX then
+		game.SwornApplyActiveGodBoonVFX()
+	end
 	isApplyingSworn = false
 end
 
@@ -766,49 +652,63 @@ function game.EndSpecterAspect()
 end
 
 modutil.mod.Path.Wrap("OpenWeaponUpgradeScreen", function(base, args)
+	if game.ApplySwornConfigUnlocks then
+		game.ApplySwornConfigUnlocks()
+	end
 	ensure_monk_packages_loaded(false)
 	return base(args)
 end)
 
 modutil.mod.Path.Wrap("OpenWeaponShopScreen", function(base, args)
+	if game.ApplySwornConfigUnlocks then
+		game.ApplySwornConfigUnlocks()
+	end
 	ensure_monk_packages_loaded(false)
 	return base(args)
 end)
 
 modutil.mod.Path.Wrap("SetupMap", function(base, ...)
 	packagesLoadedRoom = nil
+	swornAudioBankLoaded = false
 	activeSworn = nil
 	pendingWeaponKitName = nil
 	isSelectingAspect = false
+	if game.ApplySwornConfigUnlocks then
+		game.ApplySwornConfigUnlocks({ skipKitRefresh = true })
+	end
 	ensure_monk_packages_loaded(true)
 	return base(...)
 end)
 
+modutil.mod.Path.Wrap("AudioStateInit", function(base, triggerArgs)
+	ensure_sworn_audio_bank_loaded()
+	return base(triggerArgs)
+end)
+
 modutil.mod.Path.Wrap("StartNewRun", function(base, prevRun, args)
+	if game.ApplySwornConfigUnlocks then
+		game.ApplySwornConfigUnlocks({ skipKitRefresh = true })
+	end
 	local run = base(prevRun, args)
-	if run and run.Hero and run.Hero.Weapons then
-		local restoreSets = {
-			{ weapon = "WeaponStaffSwing", map = ASPECT_TO_PREFIX },
-			{ weapon = "WeaponDagger", map = VIGILANTE_ASPECT_TO_PREFIX },
-			{ weapon = "WeaponAxe", map = ROOK_ASPECT_TO_PREFIX },
-			{ weapon = "WeaponTorch", map = SPECTER_ASPECT_TO_PREFIX },
-		}
-		for _, entry in ipairs(restoreSets) do
-			if entry.map and run.Hero.Weapons[entry.weapon] then
-				local lastAspect = game.GameState and game.GameState.LastWeaponUpgradeName and game.GameState.LastWeaponUpgradeName[entry.weapon]
-				if lastAspect and entry.map[lastAspect] and not game.HeroHasTrait(lastAspect) then
-					local numRanks = game.GetWeaponUpgradeLevel(lastAspect)
-					local rarity = game.TraitRarityData.WeaponRarityUpgradeOrder[numRanks]
-					game.AddTraitToHero({
-						SkipNewTraitHighlight = true,
-						SkipUIUpdate = true,
-						TraitName = lastAspect,
-						Rarity = rarity,
-					})
-					if game.WeaponData and game.WeaponData[entry.weapon] and game.WeaponData[entry.weapon].DummyTraitName then
-						game.RemoveTrait(run.Hero, game.WeaponData[entry.weapon].DummyTraitName)
-					end
-				end
+	if run and run.Hero and run.Hero.Weapons and run.Hero.Weapons["WeaponSworn"] then
+		local lastAspect = game.GameState and game.GameState.LastWeaponUpgradeName and game.GameState.LastWeaponUpgradeName["WeaponSworn"]
+		if not lastAspect or not SWORN_ASPECTS[lastAspect] then
+			lastAspect = "StaffMonkAspect"
+		end
+		if not game.HeroHasTrait(lastAspect) then
+			local numRanks = game.GetWeaponUpgradeLevel(lastAspect)
+			if numRanks < 1 then
+				numRanks = 1
+			end
+			local rarity = game.TraitRarityData.WeaponRarityUpgradeOrder[numRanks]
+			game.AddTraitToHero({
+				SkipNewTraitHighlight = true,
+				SkipUIUpdate = true,
+				TraitName = lastAspect,
+				Rarity = rarity,
+			})
+			if game.WeaponData and game.WeaponData["WeaponSworn"] and game.WeaponData["WeaponSworn"].DummyTraitName then
+				game.RemoveTrait(run.Hero, game.WeaponData["WeaponSworn"].DummyTraitName)
 			end
 		end
 	end
@@ -822,6 +722,40 @@ function RegisterSwornLateWraps()
 		return
 	end
 	lateWrapsRegistered = true
+
+	modutil.mod.Path.Wrap("PlaySound", function(base, args)
+		if args and args.Name then
+			local name = args.Name
+			if activeSworn ~= nil and game.SwornAudio then
+				if name == "/VO/MelinoeEmotes/EmoteLastStand" then
+					name = game.SwornAudio.LocalPlayer_Revive or name
+				elseif name == "/VO/MelinoeEmotes/EmoteDying" or name == "/SFX/Player Sounds/MelDeath" or string.find(name, "/VO/MelinoeEmotes/EmoteDying", 1, true) then
+					name = game.SwornAudio.LocalPlayer_Death or name
+				end
+			end
+			local pools = game.SwornAudioPools
+			local pool = pools and pools[name]
+			if pool and #pool > 1 then
+				name = pool[math.random(#pool)]
+			end
+			if name ~= args.Name then
+				local copy = game.ShallowCopyTable(args)
+				copy.Name = name
+				return base(copy)
+			end
+		end
+		return base(args)
+	end)
+
+	modutil.mod.Path.Wrap("OpenRunClearScreen", function(base, ...)
+		ensure_monk_packages_loaded(false)
+		return base(...)
+	end)
+
+	modutil.mod.Path.Wrap("OpenRunHistoryScreen", function(base, ...)
+		ensure_monk_packages_loaded(false)
+		return base(...)
+	end)
 
 	modutil.mod.Path.Wrap("PickupWeaponKit", function(base, weaponKit, args)
 		pendingWeaponKitName = weaponKit and weaponKit.Name
@@ -875,6 +809,76 @@ function RegisterSwornLateWraps()
 			local spec = get_active_sworn_spec()
 			if spec ~= nil then
 				apply_sworn_spec(spec, { swapsOnly = true })
+			end
+		end
+		return ret
+	end)
+
+	modutil.mod.Path.Wrap("SelectNextDreamBiome", function(base, source, args)
+		local ret = base(source, args)
+		if not (config and config.enableSwornBiomesInDreamDives == true) then
+			return ret
+		end
+		local run = game.CurrentRun
+		if not run or not run.CurrentRoom then
+			return ret
+		end
+		local swornBiomes = { "R", "S", "T", "U" }
+
+		-- Support zerp-DreamDiveTweaks pre-rolled route when present
+		local ddRoute = run["zerp-DreamDiveTweaksGeneratedRoute"]
+		if type(ddRoute) == "table" and #ddRoute > 0 and not run.SwornDreamRouteInjected then
+			run.SwornDreamRouteInjected = true
+			local alreadyHasSworn = false
+			for _, b in ipairs(ddRoute) do
+				if b == "R" or b == "S" or b == "T" or b == "U" then
+					alreadyHasSworn = true
+					break
+				end
+			end
+			if not alreadyHasSworn then
+				local candidates = {}
+				for i = 1, #ddRoute do
+					table.insert(candidates, i)
+				end
+				game.FYShuffle(candidates)
+				local swornShuffled = game.ShallowCopyTable(swornBiomes)
+				game.FYShuffle(swornShuffled)
+				local injectCount = math.min(2, #swornShuffled, #candidates)
+				for idx = 1, injectCount do
+					local slot = candidates[idx]
+					ddRoute[slot] = swornShuffled[idx]
+				end
+				if run.CurrentRoom and (run.EnteredBiomes or 0) == 0 then
+					run.CurrentRoom.NextRoomSet = { ddRoute[1] }
+					run.DreamBiomePool = game.DeepCopyTable(ddRoute)
+					game.RemoveValueAndCollapse(run.DreamBiomePool, ddRoute[1])
+				end
+			end
+			return ret
+		end
+
+		-- Support vanilla DreamRunLogic pool
+		if not run.SwornDreamPoolInjected and type(run.DreamBiomePool) == "table" then
+			run.SwornDreamPoolInjected = true
+			for _, sb in ipairs(swornBiomes) do
+				if not game.Contains(run.DreamBiomePool, sb) then
+					table.insert(run.DreamBiomePool, sb)
+				end
+			end
+			-- Give SWORN biomes an equal chance as first biome too
+			if (run.EnteredBiomes or 0) == 0 and run.CurrentRoom.NextRoomSet and run.CurrentRoom.NextRoomSet[1] then
+				local total = #run.DreamBiomePool + 1
+				if game.RandomInt(1, total) <= #swornBiomes then
+					local chosen = swornBiomes[game.RandomInt(1, #swornBiomes)]
+					local prevFirst = run.CurrentRoom.NextRoomSet[1]
+					game.RemoveValueAndCollapse(run.DreamBiomePool, chosen)
+					table.insert(run.DreamBiomePool, prevFirst)
+					run.CurrentRoom.NextRoomSet = { chosen }
+					if game.GameState then
+						game.GameState.LastDreamStartingBiome = chosen
+					end
+				end
 			end
 		end
 		return ret

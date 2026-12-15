@@ -35,6 +35,9 @@ function game.SwornCleanupTemplateMapUnits(source, args)
 end
 
 function game.SwornCamelotVictoryExit(currentRun, exitDoor)
+	if currentRun and currentRun.IsDreamRun and game.CheckDreamBiomeCompletion and game.CheckDreamBiomeCompletion() then
+		return
+	end
 	game.AddInputBlock({ Name = "SwornCamelotVictoryExit" })
 	game.SetPlayerInvulnerable("SwornCamelotVictoryExit")
 
@@ -390,6 +393,8 @@ local function build_sworn_biome_rooms(biome, meta)
 		ExitPreviewAnim = "ExitDownPreview",
 		LegalEncounters = meta.BossEncounters,
 		ForcedReward = meta.BossForcedReward,
+		SkipTimedDropResourceInDream = true,
+		CanSpawnDreamReward = true,
 		IgnoreForRewardStoreCount = true,
 		NoReroll = true,
 		SecretSpawnChance = 0.0,
@@ -441,13 +446,32 @@ local function build_sworn_biome_rooms(biome, meta)
 	return set
 end
 
--- Register RoomSetData, RoomData, RoomSets, NextRoomSets, and RoomSetIcons
+-- Register RoomSetData, RoomData, RoomSets, NextRoomSets, IconData, and RoomSetIcons
+local SWORN_DREAM_BIOME_ICONS = {
+	R = { key = "BiomeSwornWirralIcon", path = "JarlUlsfark-SWORNConstructs_SwornHammers\\Icon-BiomeSwornR" },
+	S = { key = "BiomeSwornCornwallIcon", path = "JarlUlsfark-SWORNConstructs_SwornHammers\\Icon-BiomeSwornS" },
+	T = { key = "BiomeSwornDeepHarborIcon", path = "JarlUlsfark-SWORNConstructs_SwornHammers\\Icon-BiomeSwornT" },
+	U = { key = "BiomeSwornCamelotIcon", path = "JarlUlsfark-SWORNConstructs_SwornHammers\\Icon-BiomeSwornU" },
+}
+local SWORN_DREAM_BOSS_MAP = {
+	R = { Encounter = "BossSwornSirGawain", OnlyRequireSeen = true },
+	S = { Encounter = "BossSwornSirPercival", OnlyRequireSeen = true },
+	T = { Encounter = "BossSwornLadyBedivere", OnlyRequireSeen = true },
+	U = { Encounter = "BossSwornKingArthur", OnlyRequireSeen = true },
+}
 for _, biome in ipairs({ "R", "S", "T", "U" }) do
 	local meta = SWORN_BIOME_META[biome]
 	local roomSetData = build_sworn_biome_rooms(biome, meta)
 	game.RoomSetData[biome] = roomSetData
 	game.RoomSets[biome] = {}
-	game.RoomSetIcons[biome] = meta.Icon
+	local dIcon = SWORN_DREAM_BIOME_ICONS[biome]
+	if game.IconData then
+		game.IconData[dIcon.key] = { TexturePath = dIcon.path }
+	end
+	game.RoomSetIcons[biome] = dIcon.key
+	if game.BossDifficultyShrineEncounterBiomeMap and not game.BossDifficultyShrineEncounterBiomeMap[biome] then
+		game.BossDifficultyShrineEncounterBiomeMap[biome] = SWORN_DREAM_BOSS_MAP[biome]
+	end
 	if meta.NextBiome then
 		game.NextRoomSets[biome] = meta.NextBiome
 	end
@@ -476,6 +500,9 @@ for _, biome in ipairs({ "R", "S", "T", "U" }) do
 		baseData.LoadPackages = baseData.LoadPackages or {}
 		if not game.Contains(baseData.LoadPackages, "JarlUlsfark-SWORNConstructs_Challenges") then
 			table.insert(baseData.LoadPackages, "JarlUlsfark-SWORNConstructs_Challenges")
+		end
+		if not game.Contains(baseData.LoadPackages, "JarlUlsfark-SWORNConstructs_SwornHammers") then
+			table.insert(baseData.LoadPackages, "JarlUlsfark-SWORNConstructs_SwornHammers")
 		end
 	end
 end
@@ -571,6 +598,12 @@ function game.UseSwornHubGate(usee, args)
 end
 
 function game.SwornSpawnHubDescendingGate(source, args)
+	if not game.MapState or not game.CurrentRun or not game.CurrentRun.Hero or not game.CurrentRun.Hero.ObjectId then
+		return
+	end
+	if game.SwornIsRouteUnlocked and not game.SwornIsRouteUnlocked() then
+		return
+	end
 	if game.MapState and game.MapState.SwornHubGateId and game.IdExists({ Id = game.MapState.SwornHubGateId }) then
 		return
 	end

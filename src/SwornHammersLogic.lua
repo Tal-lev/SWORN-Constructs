@@ -1,0 +1,1396 @@
+---@meta _
+---@diagnostic disable: lowercase-global
+
+-- =============================================================================
+-- SWORN Weapon Hammers Runtime Mechanics (All 16 Aspects / 172 Unique Hammers)
+-- Converts SWORN Unity hammer mechanics faithfully into Hades II systems:
+--   * Sweetspot / distance scaling (CalculateDamageMultipliers)
+--   * Flat & scaling resource bonuses (CalculateDamageAdditions)
+--   * Bonus / replacement projectiles, waves, bolts, novas (OnWeaponFired)
+--   * On-hit statuses, heals, mana, pulls, double triggers, Sow stacks (DamageEnemy)
+--   * On-kill mana/heal/speed buffs (Kill wrap)
+--   * Wall Slam bonus damage via native OnCollisionReaction + ImpactVelocity
+-- =============================================================================
+
+local SWORN_LIGHT_WEAPONS = {
+	WeaponSworn = true,
+	WeaponSworn2 = true,
+	WeaponSworn3 = true,
+	WeaponSworn4 = true,
+	WeaponSwornCombo5 = true,
+	WeaponSworn5 = true,
+	WeaponSwornDash = true,
+	WeaponSwornBow = true,
+	WeaponSwornTome = true,
+}
+
+local SWORN_SPECIAL_WEAPONS = {
+	WeaponSwornSpecial = true,
+	WeaponSwornSpecial2 = true,
+	WeaponSwornBlinkSpecial = true,
+	WeaponSwornAnywhereSpecial = true,
+}
+
+local SWORN_PRIMARY_ATTACK_LIST = {
+	"WeaponSworn",
+	"WeaponSworn2",
+	"WeaponSworn3",
+	"WeaponSworn4",
+	"WeaponSwornCombo5",
+	"WeaponSworn5",
+	"WeaponSwornDash",
+	"WeaponSwornBow",
+	"WeaponSwornTome",
+}
+
+-- Register custom SWORN hammer status effects safely in EffectData
+if game.EffectData then
+	game.OverwriteTableKeys(game.EffectData, {
+		SwornSoftenVulnerable = {
+			InheritFrom = { "BaseDebuff" },
+			DisplaySuffix = "Softened",
+			DataProperties = {
+				Type = "DAMAGE_TAKEN",
+				Duration = 1.0,
+				Modifier = 1.30,
+				Active = true,
+			},
+		},
+		SwornArcaneAilment = {
+			InheritFrom = { "BaseDebuff" },
+			DisplaySuffix = "ArcaneAilment",
+			DataProperties = {
+				Type = "SPEED",
+				Duration = 3.0,
+				Modifier = 0.90,
+				Active = true,
+			},
+		},
+		SwornClawBleedDoT = {
+			InheritFrom = { "NoSlowFrameEffect", "NoShakeEffect" },
+			DisplaySuffix = "Bleed",
+			DataProperties = {
+				Type = "DAMAGE_OVER_TIME",
+				Duration = 2.0,
+				Cooldown = 0.5,
+				Amount = 15,
+				CanAffectInvulnerable = true,
+			},
+		},
+		SwornIonizedMark = {
+			InheritFrom = { "BaseDebuff" },
+			DisplaySuffix = "Ionized",
+			DataProperties = {
+				Type = "SPEED",
+				Duration = 8.0,
+				Modifier = 0.95,
+				Active = true,
+			},
+		},
+	})
+end
+
+local function has_trait(name)
+	return game.HeroHasTrait and game.HeroHasTrait(name)
+end
+
+local function get_hammer_state()
+	if not game.CurrentRun then
+		return {}
+	end
+	game.CurrentRun.SwornHammerState = game.CurrentRun.SwornHammerState or {
+		buffs = {},
+		roomDamaged = false,
+		sowStacks = 0,
+		lastHeavySow = 0,
+		heftyChain = 0,
+		sniperStacks = 0,
+		fivefoldHits = 0,
+		fivefoldEmpowered = false,
+		gauntletHitCount = {},
+		cannonHeat = 0,
+		cannonOverheated = false,
+		cannonLastShotTime = 0,
+		cannonCoolLoopToken = 0,
+		bladesRemaining = 6,
+		bladesMax = 6,
+		halberdWasCharged = false,
+		halberdStoredCharge = false,
+		magicGuardHitDuringHeavy = false,
+		magicGuardCharging = false,
+		doubleEdgeReady = true,
+		tomeChamberBonus = 0,
+		killTimeRunning = false,
+		anticipationRunning = false,
+	}
+	return game.CurrentRun.SwornHammerState
+end
+
+local function set_timed_buff(key, duration, maxStacks)
+	local st = get_hammer_state()
+	local now = game._worldTimeUnmodified or os.clock()
+	local cur = st.buffs[key]
+	if maxStacks and maxStacks > 1 and cur and cur.expires > now then
+		cur.stacks = math.min(maxStacks, (cur.stacks or 1) + 1)
+		cur.expires = now + duration
+	else
+		st.buffs[key] = { stacks = 1, expires = now + duration }
+	end
+end
+
+local function get_buff_stacks(key)
+	local st = get_hammer_state()
+	local b = st.buffs and st.buffs[key]
+	if not b then
+		return 0
+	end
+	local now = game._worldTimeUnmodified or os.clock()
+	if b.expires <= now then
+		st.buffs[key] = nil
+		return 0
+	end
+	return b.stacks or 1
+end
+
+local function get_active_enemy_list(maxDist, originId)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or not game.ActiveEnemies then
+		return {}
+	end
+	local refId = originId or hero.ObjectId
+	local out = {}
+	for _, enemy in pairs(game.ActiveEnemies) do
+		if enemy and enemy.ObjectId and not enemy.IsDead and not enemy.SkipModifiers and game.IdExists({ Id = enemy.ObjectId }) then
+			local d = game.GetDistance({ Id = refId, DestinationId = enemy.ObjectId }) or 99999
+			if not maxDist or d <= maxDist then
+				table.insert(out, { enemy = enemy, dist = d })
+			end
+		end
+	end
+	table.sort(out, function(a, b) return a.dist < b.dist end)
+	return out
+end
+
+local function spawn_hammer_proj(projName, opts)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or not hero.ObjectId then
+		return
+	end
+	opts = opts or {}
+	local angle = opts.angleDeg or game.GetAngle({ Id = hero.ObjectId })
+	game.CreateProjectileFromUnit({
+		Name = projName,
+		Id = hero.ObjectId,
+		DestinationId = opts.destId or hero.ObjectId,
+		FireFromTarget = opts.fromTarget or false,
+		Angle = angle,
+		DamageMultiplier = opts.mult or 1.0,
+		ScaleMultiplier = opts.scaleMult,
+		BlastRadiusModifier = opts.radiusMult,
+		Range = opts.range,
+	})
+end
+
+local function trigger_temp_speed_buff(key, duration, maxStacks, atkSpeedBonus, moveSpeedBonus)
+	local prev = get_buff_stacks(key)
+	set_timed_buff(key, duration, maxStacks)
+	local cur = get_buff_stacks(key)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or not hero.ObjectId or not (game.thread and game.wait) then
+		return
+	end
+	if maxStacks == 1 and prev > 0 then
+		return
+	end
+	if maxStacks and cur > maxStacks then
+		return
+	end
+
+	if moveSpeedBonus and moveSpeedBonus > 0 then
+		local mMult = 1.0 + moveSpeedBonus
+		game.SetUnitProperty({ Property = "Speed", Value = mMult, ValueChangeType = "Multiply", DestinationId = hero.ObjectId })
+		game.thread(function()
+			game.wait(duration)
+			if hero.ObjectId and game.IdExists({ Id = hero.ObjectId }) then
+				game.SetUnitProperty({ Property = "Speed", Value = 1.0 / mMult, ValueChangeType = "Multiply", DestinationId = hero.ObjectId })
+			end
+		end)
+	end
+	if atkSpeedBonus and atkSpeedBonus > 0 then
+		local ctMult = 1.0 / (1.0 + atkSpeedBonus)
+		for _, wn in ipairs(SWORN_PRIMARY_ATTACK_LIST) do
+			game.SetWeaponProperty({ WeaponName = wn, DestinationId = hero.ObjectId, Property = "ChargeTime", Value = ctMult, ValueChangeType = "Multiply" })
+			game.SetWeaponProperty({ WeaponName = wn, DestinationId = hero.ObjectId, Property = "Cooldown", Value = ctMult, ValueChangeType = "Multiply" })
+		end
+		game.thread(function()
+			game.wait(duration)
+			if hero.ObjectId and game.IdExists({ Id = hero.ObjectId }) then
+				local inv = 1.0 / ctMult
+				for _, wn in ipairs(SWORN_PRIMARY_ATTACK_LIST) do
+					game.SetWeaponProperty({ WeaponName = wn, DestinationId = hero.ObjectId, Property = "ChargeTime", Value = inv, ValueChangeType = "Multiply" })
+					game.SetWeaponProperty({ WeaponName = wn, DestinationId = hero.ObjectId, Property = "Cooldown", Value = inv, ValueChangeType = "Multiply" })
+				end
+			end
+		end)
+	end
+end
+
+local function flag_wall_slam_victim(victim, bonusDamage)
+	if not victim then
+		return
+	end
+	local now = game._worldTimeUnmodified or os.clock()
+	victim.SwornWallSlamUntil = now + 0.50
+	victim.SwornWallSlamDamage = math.max(victim.SwornWallSlamDamage or 0, bonusDamage or 60)
+end
+
+local function spawn_mace_bolt(mult)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or not hero.ObjectId then
+		return
+	end
+	local boltMult = (has_trait("SwornHammer_Mace_GreaterSmite") and 1.20 or 1.0) * (mult or 1.0)
+	local count = has_trait("SwornHammer_Mace_ThunderousCall") and 2 or 1
+	local list = get_active_enemy_list(has_trait("SwornHammer_Mace_LightningRod") and 720 or 560)
+	for i = 1, count do
+		local target = list[((i - 1) % math.max(1, #list)) + 1]
+		if target then
+			spawn_hammer_proj("SwornHammerMaceLightningBolt", {
+				destId = target.enemy.ObjectId,
+				fromTarget = true,
+				mult = boltMult,
+			})
+		else
+			local ang = game.GetAngle({ Id = hero.ObjectId }) + (i - 1) * 25
+			spawn_hammer_proj("SwornHammerMaceLightningBolt", { angleDeg = ang, mult = boltMult })
+		end
+	end
+end
+
+local function start_scythe_killing_time_loop()
+	local st = get_hammer_state()
+	if st.killTimeRunning or not (game.thread and game.wait) then
+		return
+	end
+	st.killTimeRunning = true
+	game.thread(function()
+		while game.CurrentRun and game.CurrentRun.Hero and has_trait("SwornHammer_Scythe_KillingTime") do
+			game.wait(1.5)
+			if not (game.CurrentRun and game.CurrentRun.Hero and has_trait("SwornHammer_Scythe_KillingTime")) then
+				break
+			end
+			local curSt = get_hammer_state()
+			curSt.sowStacks = math.min(20, (curSt.sowStacks or 0) + 1)
+		end
+		if game.CurrentRun and game.CurrentRun.SwornHammerState then
+			game.CurrentRun.SwornHammerState.killTimeRunning = false
+		end
+	end)
+end
+
+-- =============================================================================
+-- Rook Hand Cannon Overheating Mechanic + HUD Gauge UI
+-- =============================================================================
+local CANNON_HEAT_PER_SHOT = 20
+local CANNON_HEAT_EX_SHOT = 30
+local CANNON_COOL_DELAY = 0.45
+local CANNON_COOL_RATE = 26
+local CANNON_OVERHEAT_COOL_RATE = 34
+local CANNON_LOCKED_WEAPONS = { "WeaponSworn", "WeaponSwornDash", "WeaponSworn5" }
+
+local function set_cannon_primary_enabled(enabled)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or not hero.ObjectId or not game.IdExists({ Id = hero.ObjectId }) then
+		return
+	end
+	if enabled and game.SessionMapState and game.SessionMapState.WeaponsDisabled then
+		return
+	end
+	for _, wn in ipairs(CANNON_LOCKED_WEAPONS) do
+		if hero.Weapons and hero.Weapons[wn] then
+			game.SetWeaponProperty({ WeaponName = wn, DestinationId = hero.ObjectId, Property = "Enabled", Value = enabled })
+		end
+	end
+end
+
+local function destroy_cannon_heat_ui()
+	if not game.ScreenAnchors then
+		return
+	end
+	local ids = {}
+	if game.ScreenAnchors.SwornCannonHeatBack then
+		table.insert(ids, game.ScreenAnchors.SwornCannonHeatBack)
+		game.ScreenAnchors.SwornCannonHeatBack = nil
+	end
+	if game.ScreenAnchors.SwornCannonHeatFill then
+		table.insert(ids, game.ScreenAnchors.SwornCannonHeatFill)
+		game.ScreenAnchors.SwornCannonHeatFill = nil
+	end
+	if #ids > 0 and game.Destroy then
+		game.Destroy({ Ids = ids })
+	end
+end
+
+local function update_cannon_heat_ui(forceShow)
+	if not game.CurrentRun or not game.CurrentRun.Hero or not has_trait("AxeRookHandCannonAspect") then
+		destroy_cannon_heat_ui()
+		return
+	end
+	if not (game.ShowingCombatUI or forceShow) then
+		return
+	end
+	if not (game.ScreenAnchors and game.CreateScreenObstacle) then
+		return
+	end
+	local anchors = game.ScreenAnchors
+	local backId = anchors.SwornCannonHeatBack
+	local fillId = anchors.SwornCannonHeatFill
+	local barX = 325
+	local barY = (game.ScreenHeight or 1080) - 142
+	if not backId or not game.IdExists({ Id = backId }) then
+		backId = game.CreateScreenObstacle({
+			Name = "BlankObstacle",
+			Group = "HUD_Main",
+			X = barX,
+			Y = barY,
+		})
+		anchors.SwornCannonHeatBack = backId
+		game.SetScale({ Id = backId, Fraction = 0.5 })
+		game.SetAnimation({ Name = "HealthBarFill", DestinationId = backId })
+		game.SetAnimationFrameTarget({ Name = "HealthBarFill", Fraction = 0, DestinationId = backId, Instant = true })
+		game.SetColor({ Id = backId, Color = { 24, 18, 20, 220 } })
+		game.CreateTextBox({
+			Id = backId,
+			Text = "HEAT 0%",
+			Font = "NumericP22UndergroundSCHeavy",
+			FontSize = 20,
+			OffsetX = 0,
+			OffsetY = -1,
+			Color = { 255, 240, 215, 255 },
+			OutlineColor = { 18, 14, 14, 255 },
+			OutlineThickness = 2,
+			ShadowRed = 0.1,
+			ShadowGreen = 0.1,
+			ShadowBlue = 0.1,
+			ShadowAlpha = 1.0,
+			ShadowBlur = 1,
+			ShadowOffset = { 0, 2 },
+			Justification = "Center",
+		})
+	end
+	if not fillId or not game.IdExists({ Id = fillId }) then
+		fillId = game.CreateScreenObstacle({
+			Name = "BlankObstacle",
+			Group = "HUD_Main",
+			X = barX,
+			Y = barY,
+		})
+		anchors.SwornCannonHeatFill = fillId
+		game.SetScale({ Id = fillId, Fraction = 0.5 })
+		game.SetAnimation({ Name = "HealthBarFill", DestinationId = fillId })
+	end
+
+	local st = get_hammer_state()
+	local heat = math.max(0, math.min(100, st.cannonHeat or 0))
+	local frac = heat / 100.0
+	local alpha = (game.ConfigOptionCache and game.ConfigOptionCache.HUDOpacity) or 1.0
+	game.SetAlpha({ Ids = { backId, fillId }, Fraction = alpha, Duration = 0 })
+	game.SetAnimationFrameTarget({ Name = "HealthBarFill", Fraction = 1.0 - frac, DestinationId = fillId, Instant = true })
+
+	local barColor
+	local label
+	if st.cannonOverheated then
+		local pulse = 0.5 + 0.5 * math.sin((game._worldTimeUnmodified or 0) * 14)
+		barColor = { 255, math.floor(30 + 60 * pulse), 25, 255 }
+		label = string.format("OVERHEATED! %d%%", math.ceil(heat))
+	elseif heat >= 60 then
+		barColor = { 255, 92, 24, 255 }
+		label = string.format("HEAT %d%%", math.floor(heat + 0.5))
+	else
+		barColor = { 255, 175, 50, 255 }
+		label = string.format("HEAT %d%%", math.floor(heat + 0.5))
+	end
+	game.SetColor({ Id = fillId, Color = barColor })
+	game.ModifyTextBox({ Id = backId, Text = label })
+end
+
+local function hide_cannon_heat_ui()
+	if not game.ScreenAnchors then
+		return
+	end
+	local ids = {}
+	if game.ScreenAnchors.SwornCannonHeatBack and game.IdExists({ Id = game.ScreenAnchors.SwornCannonHeatBack }) then
+		table.insert(ids, game.ScreenAnchors.SwornCannonHeatBack)
+	end
+	if game.ScreenAnchors.SwornCannonHeatFill and game.IdExists({ Id = game.ScreenAnchors.SwornCannonHeatFill }) then
+		table.insert(ids, game.ScreenAnchors.SwornCannonHeatFill)
+	end
+	if #ids > 0 and game.SetAlpha then
+		game.SetAlpha({ Ids = ids, Fraction = 0, Duration = 0.15 })
+	end
+end
+
+local function ensure_cannon_cool_loop()
+	if not (game.thread and game.wait) then
+		return
+	end
+	local st = get_hammer_state()
+	if st.cannonCoolRunning then
+		return
+	end
+	st.cannonCoolLoopToken = (st.cannonCoolLoopToken or 0) + 1
+	local myToken = st.cannonCoolLoopToken
+	st.cannonCoolRunning = true
+	game.thread(function()
+		local dt = 0.05
+		while game.CurrentRun and game.CurrentRun.Hero and has_trait("AxeRookHandCannonAspect") do
+			game.wait(dt)
+			local curSt = get_hammer_state()
+			if curSt.cannonCoolLoopToken ~= myToken or not has_trait("AxeRookHandCannonAspect") then
+				break
+			end
+			local now = game._worldTimeUnmodified or os.clock()
+			if curSt.cannonOverheated then
+				curSt.cannonHeat = math.max(0, (curSt.cannonHeat or 0) - CANNON_OVERHEAT_COOL_RATE * dt)
+				if curSt.cannonHeat <= 0 then
+					curSt.cannonHeat = 0
+					curSt.cannonOverheated = false
+					set_cannon_primary_enabled(true)
+					local hero = game.CurrentRun and game.CurrentRun.Hero
+					if hero and hero.ObjectId and game.PlaySound then
+						game.PlaySound({ Name = "/SFX/Player Sounds/ZagreusGunReloadComplete", Id = hero.ObjectId })
+					end
+				end
+				update_cannon_heat_ui(false)
+			elseif (curSt.cannonHeat or 0) > 0 then
+				if (now - (curSt.cannonLastShotTime or 0)) >= CANNON_COOL_DELAY then
+					curSt.cannonHeat = math.max(0, (curSt.cannonHeat or 0) - CANNON_COOL_RATE * dt)
+					update_cannon_heat_ui(false)
+				end
+			else
+				break
+			end
+		end
+		if game.CurrentRun and game.CurrentRun.SwornHammerState and game.CurrentRun.SwornHammerState.cannonCoolLoopToken == myToken then
+			game.CurrentRun.SwornHammerState.cannonCoolRunning = false
+		end
+	end)
+end
+
+function game.SwornSyncCannonHeatUI()
+	local st = get_hammer_state()
+	if has_trait("AxeRookHandCannonAspect") then
+		if st.cannonOverheated then
+			set_cannon_primary_enabled(false)
+		else
+			set_cannon_primary_enabled(true)
+		end
+		update_cannon_heat_ui(true)
+		if (st.cannonHeat or 0) > 0 or st.cannonOverheated then
+			ensure_cannon_cool_loop()
+		end
+	else
+		st.cannonHeat = 0
+		st.cannonOverheated = false
+		st.cannonCoolLoopToken = (st.cannonCoolLoopToken or 0) + 1
+		st.cannonCoolRunning = false
+		set_cannon_primary_enabled(true)
+		destroy_cannon_heat_ui()
+	end
+end
+
+function game.SwornOnAnywhereSpecialFired(owner, weaponData, functionArgs, triggerArgs)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or not hero.ObjectId or not (hero.Weapons and hero.Weapons.WeaponSworn) then
+		return
+	end
+	if not triggerArgs or not triggerArgs.ProjectileX or not triggerArgs.ProjectileY then
+		return
+	end
+	local tx = triggerArgs.ProjectileX
+	local ty = triggerArgs.ProjectileY
+	local function drop_bomb_at(x, y, mult)
+		local marker = game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = x, LocationY = y })
+		if marker and marker > 0 then
+			game.CreateProjectileFromUnit({
+				Name = "VigilanteBowBomb",
+				Id = hero.ObjectId,
+				DestinationId = marker,
+				FireFromTarget = true,
+				DamageMultiplier = mult or 1.0,
+			})
+			game.Destroy({ Id = marker })
+		end
+	end
+	if has_trait("SwornHammer_Bow_DeepQuiver") then
+		drop_bomb_at(tx + 95, ty, 0.85)
+	end
+	if has_trait("SwornHammer_Bow_RainOfArrows") then
+		drop_bomb_at(tx - 110, ty + 45, 0.85)
+		drop_bomb_at(tx + 110, ty - 45, 0.85)
+	end
+end
+
+local function handle_sworn_weapon_fired(weaponName)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or not hero.ObjectId or not (hero.Weapons and hero.Weapons.WeaponSworn) then
+		return
+	end
+	local st = get_hammer_state()
+	local angle = game.GetAngle({ Id = hero.ObjectId })
+	local isLight = SWORN_LIGHT_WEAPONS[weaponName] == true
+	local isSpecial = SWORN_SPECIAL_WEAPONS[weaponName] == true
+
+	if weaponName == "WeaponCast" then
+		if has_trait("SwornHammer_Scythe_DeathlyCaster") then
+			set_timed_buff("deathly_caster", 8.0, 1)
+		end
+		if has_trait("SwornHammer_ArcaneBlade_SpellWeaver") then
+			set_timed_buff("spell_weaver", 8.0, 5)
+		end
+		if has_trait("SwornHammer_BoStaff_UnendingTorrent") then
+			trigger_temp_speed_buff("unending_torrent", 3.0, 1, 0.40, 0)
+		end
+		return
+	end
+
+	if weaponName == "WeaponBlink" then
+		if has_trait("SwornHammer_HandCannon_AgileWindup") then
+			trigger_temp_speed_buff("agile_windup", 2.0, 1, 0.25, 0)
+		end
+		if has_trait("SwornHammer_Halberd_LockIn") and st.halberdWasCharged then
+			st.halberdStoredCharge = true
+			st.halberdWasCharged = false
+		end
+		return
+	end
+
+	if not isLight and not isSpecial then
+		return
+	end
+
+	-- === VIGILANTE SWORD ===
+	if isLight and has_trait("SwornHammer_Sword_BladeWave") then
+		spawn_hammer_proj("SwornHammerSwordWave", { angleDeg = angle })
+	end
+	if isSpecial and has_trait("SwornHammer_Sword_HonedEcho") then
+		spawn_hammer_proj("SwornHammerSwordWave", { angleDeg = angle, mult = 1.4 })
+	end
+	if isSpecial and has_trait("SwornHammer_Sword_Hurricane") then
+		spawn_hammer_proj("SwornHammerSwordVortex", { angleDeg = angle })
+		if game.thread and game.wait then
+			game.thread(function()
+				for _ = 1, 3 do
+					game.wait(0.45)
+					if hero.ObjectId and game.IdExists({ Id = hero.ObjectId }) then
+						spawn_hammer_proj("SwornHammerSwordVortex", { angleDeg = game.GetAngle({ Id = hero.ObjectId }), mult = 0.85 })
+					end
+				end
+			end)
+		end
+	end
+	if isSpecial and has_trait("SwornHammer_Sword_Magnesis") then
+		for _, item in ipairs(get_active_enemy_list(540)) do
+			local pullAng = game.GetAngleBetween({ Id = item.enemy.ObjectId, DestinationId = hero.ObjectId })
+			game.ApplyForce({ Id = item.enemy.ObjectId, Speed = 580, Angle = pullAng })
+		end
+	end
+	if isSpecial and has_trait("SwornHammer_Sword_DoubleEdge") then
+		if st.doubleEdgeReady then
+			st.doubleEdgeReady = false
+			game.SetWeaponProperty({ WeaponName = "WeaponSwornSpecial", DestinationId = hero.ObjectId, Property = "Cooldown", Value = 0.08 })
+			if game.thread and game.wait then
+				game.thread(function()
+					game.wait(0.75)
+					if game.CurrentRun and game.CurrentRun.SwornHammerState then
+						game.CurrentRun.SwornHammerState.doubleEdgeReady = true
+					end
+				end)
+			end
+		else
+			game.SetWeaponProperty({ WeaponName = "WeaponSwornSpecial", DestinationId = hero.ObjectId, Property = "Cooldown", Value = 0.75 })
+		end
+	end
+
+	-- === VIGILANTE BOW ===
+	if isSpecial and weaponName ~= "WeaponSwornAnywhereSpecial" and has_trait("SwornHammer_Bow_DeepQuiver") then
+		spawn_hammer_proj("VigilanteBowBomb", { angleDeg = angle + 10 })
+	end
+	if isSpecial and weaponName ~= "WeaponSwornAnywhereSpecial" and has_trait("SwornHammer_Bow_RainOfArrows") then
+		spawn_hammer_proj("VigilanteBowBomb", { angleDeg = angle - 12 })
+		spawn_hammer_proj("VigilanteBowBomb", { angleDeg = angle + 12 })
+	end
+
+	-- === VIGILANTE BOSTAFF ===
+	if weaponName == "WeaponSwornCombo5" and has_trait("SwornHammer_BoStaff_CoiledSerpent") then
+		game.ApplyForce({ Id = hero.ObjectId, Speed = 520, Angle = angle })
+	end
+	if isSpecial and has_trait("SwornHammer_BoStaff_AboveItAll") then
+		game.SetPlayerInvulnerable("SwornBoStaffAboveItAll")
+		if game.thread and game.wait then
+			game.thread(function()
+				game.wait(0.45)
+				game.SetPlayerVulnerable("SwornBoStaffAboveItAll")
+			end)
+		end
+	end
+
+	-- === VIGILANTE CHAKRAMS ===
+	if isLight and has_trait("SwornHammer_Chakrams_SpareBlade") then
+		spawn_hammer_proj("SwornHammerChakramMini", { angleDeg = angle + 12, mult = 0.9 })
+	end
+	if isLight and has_trait("SwornHammer_Chakrams_SerratedReturn") and game.thread and game.wait then
+		game.thread(function()
+			game.wait(0.42)
+			if hero.ObjectId and game.IdExists({ Id = hero.ObjectId }) then
+				spawn_hammer_proj("SwornHammerBladeBurst", { mult = 0.50 })
+			end
+		end)
+	end
+	if isSpecial and (has_trait("SwornHammer_Chakrams_Pirouette") or has_trait("SwornHammer_Chakrams_RazorDance") or has_trait("SwornHammer_Chakrams_WhirlingSteel")) then
+		local extra = 0
+		if has_trait("SwornHammer_Chakrams_Pirouette") then extra = extra + 1 end
+		if has_trait("SwornHammer_Chakrams_RazorDance") then extra = extra + 1 end
+		if has_trait("SwornHammer_Chakrams_WhirlingSteel") then extra = extra + 2 end
+		if game.thread and game.wait then
+			game.thread(function()
+				for _ = 1, extra do
+					game.wait(0.16)
+					if hero.ObjectId and game.IdExists({ Id = hero.ObjectId }) then
+						spawn_hammer_proj("VigilanteChakramSpin", { angleDeg = game.GetAngle({ Id = hero.ObjectId }), mult = 0.85 })
+					end
+				end
+			end)
+		end
+	end
+
+	-- === ROOK GREATHAMMER ===
+	if weaponName == "WeaponSworn3" and has_trait("SwornHammer_GreatHammer_EarthShaker") then
+		for step = 1, 3 do
+			spawn_hammer_proj("SwornHammerHammerShockwave", { angleDeg = angle, range = step * 160 })
+		end
+	end
+	if weaponName == "WeaponSwornDash" and has_trait("SwornHammer_GreatHammer_SpinningLunge") then
+		spawn_hammer_proj("RookHammerSpin", { angleDeg = angle })
+	end
+	if isSpecial then
+		local extraSpins = 0
+		if has_trait("SwornHammer_GreatHammer_SolidFoundation") then extraSpins = extraSpins + 1 end
+		if has_trait("SwornHammer_GreatHammer_FullyWound") then extraSpins = extraSpins + 1 end
+		if has_trait("SwornHammer_GreatHammer_SpringLoaded") then extraSpins = extraSpins + 1 end
+		if has_trait("SwornHammer_GreatHammer_LetItRip") then extraSpins = extraSpins + 2 end
+		if extraSpins > 0 and game.thread and game.wait then
+			local speedDelay = has_trait("SwornHammer_GreatHammer_InertialStrength") and 0.12 or 0.18
+			game.thread(function()
+				for _ = 1, extraSpins do
+					game.wait(speedDelay)
+					if hero.ObjectId and game.IdExists({ Id = hero.ObjectId }) then
+						spawn_hammer_proj("RookHammerSpin", { angleDeg = game.GetAngle({ Id = hero.ObjectId }) })
+					end
+				end
+				if has_trait("SwornHammer_GreatHammer_DigYourHeelsIn") and hero.ObjectId and game.IdExists({ Id = hero.ObjectId }) then
+					for i = 0, 7 do
+						spawn_hammer_proj("SwornHammerHammerShockwave", { angleDeg = i * 45, mult = 0.5 + 0.25 * extraSpins })
+					end
+				end
+			end)
+		elseif has_trait("SwornHammer_GreatHammer_DigYourHeelsIn") then
+			for i = 0, 7 do
+				spawn_hammer_proj("SwornHammerHammerShockwave", { angleDeg = i * 45, mult = 0.65 })
+			end
+		end
+	end
+
+	-- === ROOK HANDCANNON ===
+	if isLight and has_trait("AxeRookHandCannonAspect") then
+		local now = game._worldTimeUnmodified or os.clock()
+		local delta = (weaponName == "WeaponSworn5") and CANNON_HEAT_EX_SHOT or CANNON_HEAT_PER_SHOT
+		st.cannonHeat = math.min(100, (st.cannonHeat or 0) + delta)
+		st.cannonLastShotTime = now
+		if st.cannonHeat >= 100 and not st.cannonOverheated then
+			st.cannonOverheated = true
+			set_cannon_primary_enabled(false)
+			if game.PlaySound then
+				game.PlaySound({ Name = "/SFX/Player Sounds/ZagreusGunReloadStart", Id = hero.ObjectId })
+			end
+			if game.InCombatTextArgs then
+				game.thread(game.InCombatTextArgs, { TargetId = hero.ObjectId, Text = "OVERHEATED!", Duration = 1.1, OffsetY = -120, Color = { 255, 65, 35, 255 } })
+			end
+		end
+		update_cannon_heat_ui(true)
+		ensure_cannon_cool_loop()
+	end
+	if isLight and has_trait("SwornHammer_HandCannon_TripleBarrage") then
+		spawn_hammer_proj("SwornHammerCannonShrapnel", { angleDeg = angle - 16, mult = 0.5 })
+		spawn_hammer_proj("SwornHammerCannonShrapnel", { angleDeg = angle + 16, mult = 0.5 })
+	end
+	if isSpecial and has_trait("SwornHammer_HandCannon_AirCooling") and has_trait("AxeRookHandCannonAspect") then
+		st.cannonHeat = math.max(0, (st.cannonHeat or 0) * 0.6)
+		if st.cannonOverheated and st.cannonHeat <= 0 then
+			st.cannonOverheated = false
+			set_cannon_primary_enabled(true)
+		end
+		update_cannon_heat_ui(true)
+	end
+
+	-- === ROOK HALBERD ===
+	if weaponName == "WeaponSworn5" and has_trait("SwornHammer_Halberd_LockIn") then
+		st.halberdWasCharged = true
+	end
+	if isSpecial and has_trait("SwornHammer_Halberd_ToThePoint") then
+		spawn_hammer_proj("SwornHammerHalberdWave", { angleDeg = angle, mult = 0.85 })
+	end
+	if isSpecial and has_trait("SwornHammer_Halberd_Stinger") then
+		game.ApplyForce({ Id = hero.ObjectId, Speed = 500, Angle = angle })
+	end
+
+	-- === ROOK GAUNTLETS ===
+	if weaponName == "WeaponSworn5" and has_trait("SwornHammer_Gauntlets_FlyingFists") then
+		game.ApplyForce({ Id = hero.ObjectId, Speed = 640, Angle = angle })
+		spawn_hammer_proj("SwornHammerGauntletShockwave", { angleDeg = angle, mult = 1.25 })
+	end
+	if isSpecial and has_trait("SwornHammer_Gauntlets_HeavyHanded") then
+		spawn_hammer_proj("SwornHammerGauntletShockwave", { angleDeg = angle, mult = 1.35 })
+	end
+
+	-- === SPECTER ARCANE ORB ===
+	if isSpecial and has_trait("SwornHammer_ArcaneOrb_ScatterBolts") then
+		for i = 0, 9 do
+			spawn_hammer_proj("SwornHammerOrbScatterBolt", { angleDeg = i * 36, mult = 0.55 })
+		end
+	end
+	if isSpecial and has_trait("SwornHammer_ArcaneOrb_ArcaneBombardment") then
+		spawn_hammer_proj("SpecterOrbNova", { angleDeg = angle - 22, mult = 0.75 })
+		spawn_hammer_proj("SpecterOrbNova", { angleDeg = angle + 22, mult = 0.75 })
+	end
+	if isSpecial and has_trait("SwornHammer_ArcaneOrb_GravityWell") then
+		for _, item in ipairs(get_active_enemy_list(520)) do
+			local pullAng = game.GetAngleBetween({ Id = item.enemy.ObjectId, DestinationId = hero.ObjectId })
+			game.ApplyForce({ Id = item.enemy.ObjectId, Speed = 520, Angle = pullAng })
+		end
+	end
+	if isLight and has_trait("SwornHammer_ArcaneOrb_HomingBolts") then
+		spawn_hammer_proj("SwornHammerOrbHomingBolt", { angleDeg = angle, mult = 0.35 })
+	end
+
+	-- === SPECTER SCYTHE ===
+	if isSpecial and has_trait("SwornHammer_Scythe_Reaper") then
+		spawn_hammer_proj("SwornHammerScytheSweep", { angleDeg = angle })
+	end
+	if isSpecial and not has_trait("SwornHammer_Scythe_Harvest") then
+		st.lastHeavySow = st.sowStacks or 0
+		st.sowStacks = 0
+	elseif isSpecial then
+		st.lastHeavySow = st.sowStacks or 0
+	end
+
+	-- === SPECTER ARCANE BLADE ===
+	if isLight then
+		st.bladesRemaining = (st.bladesRemaining or st.bladesMax) - 1
+		if st.bladesRemaining <= 0 then
+			if has_trait("SwornHammer_ArcaneBlade_TripleFinale") then
+				spawn_hammer_proj("SpecterBladeThrow", { angleDeg = angle - 8 })
+				spawn_hammer_proj("SpecterBladeThrow", { angleDeg = angle + 8 })
+			end
+			if has_trait("SwornHammer_ArcaneBlade_Creation") then
+				spawn_hammer_proj("SwornHammerBladeBurst", { mult = 1.0 })
+			end
+			if has_trait("SwornHammer_ArcaneBlade_ArcaneRecall") then
+				for _, item in ipairs(get_active_enemy_list(700)) do
+					spawn_hammer_proj("SpecterBladeThrow", {
+						destId = item.enemy.ObjectId,
+						fromTarget = true,
+						angleDeg = game.GetAngleBetween({ Id = item.enemy.ObjectId, DestinationId = hero.ObjectId }),
+						mult = 0.75,
+					})
+				end
+			end
+			local extraB = (has_trait("SwornHammer_ArcaneBlade_DeadlyDuo") and 2 or 0) + (has_trait("SwornHammer_ArcaneBlade_KnifeStorm") and 2 or 0)
+			st.bladesMax = 6 + extraB
+			st.bladesRemaining = st.bladesMax
+		end
+	end
+	if isSpecial then
+		if has_trait("SwornHammer_ArcaneBlade_MysticSmash") then
+			spawn_hammer_proj("SwornHammerBladeSmash", { angleDeg = angle })
+		elseif has_trait("SwornHammer_ArcaneBlade_WeavingSlashes") and game.thread and game.wait then
+			game.thread(function()
+				game.wait(0.14)
+				if hero.ObjectId and game.IdExists({ Id = hero.ObjectId }) then
+					spawn_hammer_proj("SpecterBladeStorm", { angleDeg = game.GetAngle({ Id = hero.ObjectId }), mult = 0.75 })
+				end
+			end)
+		end
+		if has_trait("SwornHammer_ArcaneBlade_AdeptChanneler") and game.thread and game.wait then
+			game.thread(function()
+				for _ = 1, 2 do
+					game.wait(0.25)
+					if hero.ObjectId and game.IdExists({ Id = hero.ObjectId }) then
+						spawn_hammer_proj("SpecterBladeThrow", { angleDeg = game.GetAngle({ Id = hero.ObjectId }), mult = 0.8 })
+					end
+				end
+			end)
+		end
+	end
+
+	-- === MONK MACE ===
+	if weaponName == "WeaponSwornDash" and has_trait("SwornHammer_Mace_Discharge") then
+		spawn_mace_bolt(1.0)
+	end
+	if weaponName == "WeaponSworn3" and has_trait("SwornHammer_Mace_Grounding") then
+		spawn_mace_bolt(1.0)
+	end
+	if isSpecial and (has_trait("SwornHammer_Mace_ThunderousCall") or has_trait("SwornHammer_Mace_EchoStrike") or has_trait("SwornHammer_Mace_LightningRod")) then
+		spawn_mace_bolt(1.0)
+		if has_trait("SwornHammer_Mace_EchoStrike") and game.RandomChance(0.55) and game.thread and game.wait then
+			game.thread(function()
+				game.wait(0.18)
+				spawn_mace_bolt(0.85)
+			end)
+		end
+	end
+
+	-- === MONK MAGIC STAFF ===
+	if isLight and has_trait("SwornHammer_MagicStaff_CubicSpread") then
+		spawn_hammer_proj("MonkStaffCubeProjectile", { angleDeg = angle - 22, mult = 0.60 })
+		spawn_hammer_proj("MonkStaffCubeProjectile", { angleDeg = angle + 22, mult = 0.60 })
+	end
+	if isSpecial and has_trait("SwornHammer_MagicStaff_ShapingSlam") then
+		for _, dAng in ipairs({ -30, -10, 10, 30 }) do
+			spawn_hammer_proj("MonkStaffCubeProjectile", { angleDeg = angle + dAng, mult = 1.0 })
+		end
+	end
+
+	-- === MONK TOME ===
+	if isSpecial and has_trait("SwornHammer_Tome_PaperStorm") then
+		spawn_hammer_proj("MonkTomeChargedBlast", { angleDeg = angle - 16, mult = 0.60 })
+		spawn_hammer_proj("MonkTomeChargedBlast", { angleDeg = angle + 16, mult = 0.60 })
+	end
+	if isSpecial and has_trait("SwornHammer_Tome_AncientEnchantment") then
+		set_timed_buff("ancient_enchantment", 5.0, 1)
+	end
+
+	-- === MONK CHIMES ===
+	if isLight and has_trait("SwornHammer_Chimes_Cappriccio") then
+		local list = get_active_enemy_list(700)
+		if #list > 0 then
+			local pick = list[game.RandomInt(1, #list)]
+			local angTo = game.GetAngleBetween({ Id = hero.ObjectId, DestinationId = pick.enemy.ObjectId })
+			spawn_hammer_proj("SwornHammerChimesNote", { angleDeg = angTo })
+		end
+	end
+	if isLight and has_trait("SwornHammer_Chimes_ResonantBlast") then
+		spawn_hammer_proj("SwornHammerChimesNote", { angleDeg = angle, range = 120 })
+	end
+	if weaponName == "WeaponSworn3" and has_trait("SwornHammer_Chimes_Coda") then
+		spawn_hammer_proj("SwornHammerChimesCoda", { angleDeg = angle })
+	end
+	if isSpecial and has_trait("SwornHammer_Chimes_OrnamentalNote") then
+		spawn_hammer_proj("MonkChimesResonanceNova", { angleDeg = angle + 25 })
+	end
+	if isSpecial and has_trait("SwornHammer_Chimes_Jitterbug") then
+		for _ = 1, 3 do
+			spawn_hammer_proj("SwornHammerChimesNote", { angleDeg = game.RandomInt(0, 359) })
+		end
+	end
+	if isSpecial and has_trait("SwornHammer_Chimes_Reverberate") and game.thread and game.wait then
+		game.thread(function()
+			game.wait(0.35)
+			if hero.ObjectId and game.IdExists({ Id = hero.ObjectId }) then
+				spawn_hammer_proj("MonkChimesResonanceNova", { angleDeg = angle + 12, mult = 0.80 })
+			end
+		end)
+	end
+	if isSpecial and has_trait("SwornHammer_Chimes_Grazioso") then
+		local list = get_active_enemy_list(750)
+		if #list > 0 then
+			local angTo = game.GetAngleBetween({ Id = hero.ObjectId, DestinationId = list[1].enemy.ObjectId })
+			spawn_hammer_proj("MonkChimesResonanceNova", { angleDeg = angTo, mult = 0.65 })
+		end
+	end
+end
+
+-- Native engine OnWeaponFired subscription for ALL SWORN weapon events
+if game.OnWeaponFired then
+	game.OnWeaponFired({
+		{
+			"WeaponSworn", "WeaponSworn2", "WeaponSworn3", "WeaponSworn4", "WeaponSwornCombo5",
+			"WeaponSworn5", "WeaponSwornDash", "WeaponSwornBow", "WeaponSwornTome",
+			"WeaponSwornSpecial", "WeaponSwornSpecial2", "WeaponSwornBlinkSpecial", "WeaponSwornAnywhereSpecial",
+			"WeaponCast", "WeaponBlink",
+		},
+		function(triggerArgs)
+			if triggerArgs and triggerArgs.name then
+				handle_sworn_weapon_fired(triggerArgs.name)
+			end
+		end,
+	})
+end
+
+-- Native engine OnCollisionReaction for Wall Slam bonus damage
+if game.OnCollisionReaction then
+	game.OnCollisionReaction({
+		function(triggerArgs)
+			local collider = triggerArgs and triggerArgs.TriggeredByTable
+			local collidee = triggerArgs and triggerArgs.CollideeTable
+			if not collider or not collider.ObjectId or collider.IsDead or collider == game.CurrentRun.Hero then
+				return
+			end
+			if collidee and collidee == game.CurrentRun.Hero then
+				return
+			end
+			local now = game._worldTimeUnmodified or os.clock()
+			if collider.SwornWallSlamUntil and collider.SwornWallSlamUntil >= now then
+				local slamDmg = collider.SwornWallSlamDamage or 60
+				collider.SwornWallSlamUntil = nil
+				if game.DamageEnemy and game.CurrentRun and game.CurrentRun.Hero then
+					game.thread(game.DamageEnemy, collider, {
+						AttackerTable = game.CurrentRun.Hero,
+						AttackerId = game.CurrentRun.Hero.ObjectId,
+						SourceWeapon = "WeaponSwornSpecial",
+						SourceProjectile = "SwornHammerHammerShockwave",
+						DamageAmount = slamDmg,
+						IsWallSlam = true,
+					})
+				end
+			end
+		end,
+	})
+end
+
+if modutil and modutil.mod and modutil.mod.Path then
+	modutil.mod.Path.Wrap("SetupMap", function(base, ...)
+		destroy_cannon_heat_ui()
+		return base(...)
+	end)
+
+	modutil.mod.Path.Wrap("StartNewRun", function(base, prevRun, args)
+		destroy_cannon_heat_ui()
+		local run = base(prevRun, args)
+		if run then
+			run.SwornHammerState = nil
+		end
+		return run
+	end)
+
+	modutil.mod.Path.Wrap("StartRoom", function(base, currentRun, currentRoom)
+		local st = get_hammer_state()
+		st.roomDamaged = false
+		st.fivefoldHits = 0
+		st.fivefoldEmpowered = false
+		st.gauntletHitCount = {}
+		st.cannonHeat = 0
+		st.cannonOverheated = false
+		st.cannonCoolLoopToken = (st.cannonCoolLoopToken or 0) + 1
+		st.cannonCoolRunning = false
+		if has_trait("SwornHammer_Tome_AncientKnowledge") and currentRun and currentRun.RoomHistory then
+			st.tomeChamberBonus = #currentRun.RoomHistory * 0.005
+		end
+		if has_trait("SwornHammer_Scythe_KillingTime") then
+			start_scythe_killing_time_loop()
+		end
+		local ret = base(currentRun, currentRoom)
+		if game.SwornSyncCannonHeatUI then
+			game.SwornSyncCannonHeatUI()
+		end
+		return ret
+	end)
+
+	if game.ShowCombatUI then
+		modutil.mod.Path.Wrap("ShowCombatUI", function(base, flag, args)
+			local ret = base(flag, args)
+			if has_trait("AxeRookHandCannonAspect") then
+				update_cannon_heat_ui(false)
+			end
+			return ret
+		end)
+	end
+
+	if game.HideCombatUI then
+		modutil.mod.Path.Wrap("HideCombatUI", function(base, flag, args)
+			local ret = base(flag, args)
+			hide_cannon_heat_ui()
+			return ret
+		end)
+	end
+
+	if game.DoWeaponCharge then
+		modutil.mod.Path.Wrap("DoWeaponCharge", function(base, triggerArgs, weaponData, args)
+			local wname = (weaponData and weaponData.Name) or ""
+			if SWORN_SPECIAL_WEAPONS[wname] then
+				local st = get_hammer_state()
+				if has_trait("SwornHammer_MagicStaff_MagicGuard") then
+					st.magicGuardCharging = true
+					if game.thread and game.wait then
+						game.thread(function()
+							game.wait(0.70)
+							st.magicGuardCharging = false
+						end)
+					end
+				end
+				if has_trait("SwornHammer_Tome_Anticipation") and not st.anticipationRunning and game.thread and game.wait then
+					st.anticipationRunning = true
+					game.thread(function()
+						for _ = 1, 3 do
+							game.wait(0.35)
+							local hero = game.CurrentRun and game.CurrentRun.Hero
+							if not hero or not hero.ObjectId or not game.IdExists({ Id = hero.ObjectId }) then
+								break
+							end
+							spawn_hammer_proj("SwornHammerTomePrefireBolt", { angleDeg = game.GetAngle({ Id = hero.ObjectId }) })
+						end
+						st.anticipationRunning = false
+					end)
+				end
+			elseif SWORN_LIGHT_WEAPONS[wname] and has_trait("SwornHammer_Tome_ReadingBackwards") then
+				local hero = game.CurrentRun and game.CurrentRun.Hero
+				if hero and hero.ObjectId then
+					for _, tw in ipairs({ "WeaponSworn", "WeaponSwornTome", "WeaponSworn5" }) do
+						game.SetWeaponProperty({ WeaponName = tw, DestinationId = hero.ObjectId, Property = "ProjectileOffsetStart", Value = "CENTER" })
+						game.SetWeaponProperty({ WeaponName = tw, DestinationId = hero.ObjectId, Property = "ProjectileAngleStartOffset", Value = 0 })
+						game.SetWeaponProperty({ WeaponName = tw, DestinationId = hero.ObjectId, Property = "ProjectileAngleOffset", Value = math.rad(42) })
+						game.SetWeaponProperty({ WeaponName = tw, DestinationId = hero.ObjectId, Property = "AimLineAngleOffsetOverride", Value = math.rad(42) })
+					end
+				end
+			end
+			return base(triggerArgs, weaponData, args)
+		end)
+	end
+
+	modutil.mod.Path.Wrap("CalculateDamageMultipliers", function(base, attacker, victim, weaponData, triggerArgs)
+		local mult = base(attacker, victim, weaponData, triggerArgs)
+		local hero = game.CurrentRun and game.CurrentRun.Hero
+		if not hero or not (hero.Weapons and hero.Weapons.WeaponSworn) then
+			return mult
+		end
+		local st = get_hammer_state()
+		local wname = triggerArgs and triggerArgs.SourceWeapon or (weaponData and weaponData.Name)
+		local isLight = SWORN_LIGHT_WEAPONS[wname] == true
+		local isSpecial = SWORN_SPECIAL_WEAPONS[wname] == true
+
+		if victim == hero and attacker ~= hero then
+			if has_trait("SwornHammer_Mace_HolyFervor") and hero.ActiveWeapon and SWORN_LIGHT_WEAPONS[hero.ActiveWeapon] then
+				mult = mult * 0.60
+			end
+			if has_trait("SwornHammer_MagicStaff_MagicGuard") and st.magicGuardCharging then
+				mult = mult * 0.10
+				st.magicGuardHitDuringHeavy = true
+			end
+			if has_trait("SwornHammer_Halberd_ShrugItOff") and hero.ActiveWeapon and SWORN_LIGHT_WEAPONS[hero.ActiveWeapon] then
+				mult = mult * 0.40
+			end
+			return mult
+		end
+
+		if attacker ~= hero or not victim or not victim.ObjectId then
+			return mult
+		end
+
+		local dist = game.GetDistance({ Id = hero.ObjectId, DestinationId = victim.ObjectId }) or 0
+
+		if (isLight or isSpecial) and has_trait("SwornHammer_Sword_CursedBlade") and hero.Health and hero.MaxHealth and hero.MaxHealth > 0 then
+			mult = mult * (1 + math.min(0.90, (1 - hero.Health / hero.MaxHealth) * 0.90))
+		end
+		if isSpecial and has_trait("SwornHammer_Sword_VengefulBlade") and st.roomDamaged then
+			mult = mult * 1.40
+		end
+		if (wname == "WeaponSworn3" or wname == "WeaponSwornDash") and has_trait("SwornHammer_Sword_FencingFoil") then
+			mult = mult * 1.50
+		end
+
+		if (wname == "WeaponSworn5" or wname == "WeaponSwornBow") and has_trait("SwornHammer_Bow_Sniper") then
+			if triggerArgs and (triggerArgs.SourceProjectile == "VigilanteBowChargedArrow" or wname == "WeaponSworn5") then
+				mult = mult * (1 + math.min(10, st.sniperStacks or 0) * 0.05)
+			end
+		end
+
+		if isSpecial and has_trait("SwornHammer_BoStaff_HelmSplitter") and dist <= 220 then
+			mult = mult * 1.40
+		end
+		if wname == "WeaponSwornDash" and has_trait("SwornHammer_BoStaff_CoursingRiver") and dist >= 180 then
+			mult = mult * 1.40
+		end
+		if wname == "WeaponSworn3" and has_trait("SwornHammer_BoStaff_FivefoldStrike") and st.fivefoldEmpowered then
+			mult = mult * 2.0
+		end
+
+		if (isLight or isSpecial) and has_trait("SwornHammer_Chakrams_ReboundingBlades") and dist <= 260 then
+			mult = mult * 1.50
+		end
+
+		if isSpecial and has_trait("SwornHammer_GreatHammer_AxisOfRotation") then
+			local frac = math.max(0, math.min(1, 1 - (dist - 100) / 180))
+			mult = mult * (1 + 0.50 * frac)
+		end
+		if isLight and has_trait("SwornHammer_GreatHammer_TopHeavy") and dist >= 190 then
+			mult = mult * 1.40
+		end
+
+		if isLight and has_trait("SwornHammer_HandCannon_DirectHit") and dist <= 200 then
+			mult = mult * 1.40
+		end
+		if isSpecial and has_trait("SwornHammer_HandCannon_HotBarrel") and dist >= 150 then
+			mult = mult * 1.40
+		end
+		if isSpecial and has_trait("SwornHammer_HandCannon_HotSteel") and (st.cannonHeat or 0) >= 60 then
+			mult = mult * 1.60
+		end
+		if isLight and has_trait("SwornHammer_HandCannon_LinedUp") and get_buff_stacks("lined_up") > 0 then
+			mult = mult * 1.40
+		end
+
+		if isLight and has_trait("SwornHammer_Halberd_Edgebreaker") then
+			local frac = math.max(0, math.min(1, dist / 380))
+			mult = mult * (1 + 0.50 * frac)
+		end
+		if (wname == "WeaponSworn5" or st.halberdStoredCharge) and (wname == "WeaponSworn5" and has_trait("SwornHammer_Halberd_TrueSlash") or st.halberdStoredCharge) then
+			mult = mult * 1.50
+			if st.halberdStoredCharge then
+				st.halberdStoredCharge = false
+			end
+		end
+		if isSpecial and has_trait("SwornHammer_Halberd_TrueLunge") then
+			mult = mult * 1.50
+		end
+
+		if (wname == "WeaponSworn" or wname == "WeaponSworn2" or wname == "WeaponSworn3") and has_trait("SwornHammer_Gauntlets_SpikedKnuckles") and dist >= 150 then
+			mult = mult * 1.60
+		end
+		if isSpecial and has_trait("SwornHammer_Gauntlets_ControlledBlows") and dist >= 165 then
+			mult = mult * 1.60
+		end
+		if isSpecial and has_trait("SwornHammer_Gauntlets_SuckerPunch") and victim.Health and victim.MaxHealth and victim.Health >= victim.MaxHealth * 0.99 then
+			mult = mult * 2.50
+		end
+		if isLight and has_trait("SwornHammer_Gauntlets_BarragingBeatdown") then
+			local c = st.gauntletHitCount[victim.ObjectId] or 0
+			if c > 0 and c % 5 == 0 then
+				mult = mult * 4.0
+			end
+		end
+
+		if isSpecial and (has_trait("SwornHammer_Scythe_DeathSower") or has_trait("SwornHammer_Scythe_KillingTime")) then
+			local sow = st.lastHeavySow or st.sowStacks or 0
+			mult = mult * (1 + math.min(2.0, sow * 0.15))
+		end
+		if isSpecial and has_trait("SwornHammer_Scythe_DeathlyCaster") and get_buff_stacks("deathly_caster") > 0 then
+			mult = mult * 2.0
+		end
+		if isLight and has_trait("SwornHammer_Scythe_RazorsEdge") and dist >= 200 then
+			mult = mult * 1.40
+		end
+
+		if isSpecial and has_trait("SwornHammer_ArcaneBlade_SpellWeaver") then
+			local swStacks = get_buff_stacks("spell_weaver")
+			if swStacks > 0 then
+				mult = mult * (1 + 0.20 * swStacks)
+			end
+		end
+
+		if (isLight or isSpecial) and has_trait("SwornHammer_Claws_SacrificialPower") and hero.Health and hero.MaxHealth and hero.MaxHealth > 0 then
+			mult = mult * (1 + math.min(1.0, (1 - hero.Health / hero.MaxHealth)))
+		end
+		if isSpecial and has_trait("SwornHammer_Claws_Berserker") then
+			mult = mult * 2.0
+		end
+
+		if isLight and has_trait("SwornHammer_Mace_Morningstar") and dist >= 180 then
+			mult = mult * 1.40
+		end
+		if isLight and has_trait("SwornHammer_Mace_Ionization") and victim.ActiveEffects and victim.ActiveEffects.SwornIonizedMark then
+			mult = mult * 2.0
+		end
+
+		if isSpecial and has_trait("SwornHammer_MagicStaff_MagicGuard") and st.magicGuardHitDuringHeavy then
+			mult = mult * 1.50
+		end
+		if wname == "WeaponCast" and has_trait("SwornHammer_MagicStaff_ArcaneAilment") and victim.ActiveEffects and victim.ActiveEffects.SwornArcaneAilment then
+			mult = mult * 1.40
+		end
+
+		if wname == "WeaponSworn5" and has_trait("SwornHammer_Tome_BookMark") then
+			mult = mult * 1.50
+		end
+		if isLight and has_trait("SwornHammer_Tome_AncientEnchantment") and get_buff_stacks("ancient_enchantment") > 0 then
+			mult = mult * 1.25
+		end
+		if isSpecial and has_trait("SwornHammer_Tome_AncientKnowledge") and (st.tomeChamberBonus or 0) > 0 then
+			mult = mult * (1 + st.tomeChamberBonus)
+		end
+
+		if isSpecial and has_trait("SwornHammer_Chimes_Grazioso") then
+			mult = mult * 1.50
+		end
+
+		return mult
+	end)
+
+	modutil.mod.Path.Wrap("CalculateDamageAdditions", function(base, attacker, victim, weaponData, triggerArgs)
+		local add = base(attacker, victim, weaponData, triggerArgs)
+		local hero = game.CurrentRun and game.CurrentRun.Hero
+		if attacker ~= hero or not (hero and hero.Weapons and hero.Weapons.WeaponSworn) then
+			return add
+		end
+		local st = get_hammer_state()
+		local wname = triggerArgs and triggerArgs.SourceWeapon or (weaponData and weaponData.Name)
+		local isLight = SWORN_LIGHT_WEAPONS[wname] == true
+		local isSpecial = SWORN_SPECIAL_WEAPONS[wname] == true
+
+		if (isLight or isSpecial) and has_trait("SwornHammer_Halberd_HeftyMomentum") then
+			add = add + math.min(10, st.heftyChain or 0) * 5
+		end
+		if isSpecial and has_trait("SwornHammer_ArcaneBlade_ManaForce") and hero.Mana and hero.MaxMana then
+			local missingCharges = math.max(0, math.floor((hero.MaxMana - hero.Mana) / 20))
+			add = add + missingCharges * 2
+		end
+		if isSpecial and has_trait("SwornHammer_ArcaneBlade_Unencumbered") then
+			local missingBlades = math.max(0, (st.bladesMax or 6) - (st.bladesRemaining or 6))
+			add = add + missingBlades * 2
+		end
+		return add
+	end)
+
+	modutil.mod.Path.Wrap("DamageEnemy", function(base, victim, triggerArgs)
+		local hero = game.CurrentRun and game.CurrentRun.Hero
+		if hero and victim == hero and triggerArgs and (triggerArgs.DamageAmount or 0) > 0 and hero.Weapons and hero.Weapons.WeaponSworn then
+			get_hammer_state().roomDamaged = true
+		end
+		local ret = base(victim, triggerArgs)
+		if not hero or not (hero.Weapons and hero.Weapons.WeaponSworn) then
+			return ret
+		end
+		if not triggerArgs or triggerArgs.AttackerTable ~= hero or not victim or not victim.ObjectId or victim == hero or victim.IsDead then
+			return ret
+		end
+		local st = get_hammer_state()
+		local wname = triggerArgs.SourceWeapon
+		local pname = triggerArgs.SourceProjectile
+		local isLight = SWORN_LIGHT_WEAPONS[wname] == true
+		local isSpecial = SWORN_SPECIAL_WEAPONS[wname] == true
+
+		if isSpecial and (has_trait("SwornHammer_Gauntlets_Haymaker") or has_trait("SwornHammer_MagicStaff_Reckoning") or has_trait("SwornHammer_HandCannon_Pummel") or has_trait("SwornHammer_BoStaff_HeavyImpact")) then
+			flag_wall_slam_victim(victim, 60)
+		end
+		if isLight and has_trait("SwornHammer_GreatHammer_Bludgeon") then
+			flag_wall_slam_victim(victim, 60)
+		end
+
+		if (wname == "WeaponSworn5" or isSpecial) and has_trait("SwornHammer_Halberd_HeftyMomentum") then
+			st.heftyChain = math.min(10, (st.heftyChain or 0) + 1)
+		end
+		if (wname == "WeaponSworn5" or wname == "WeaponSwornBow") and has_trait("SwornHammer_Bow_Sniper") then
+			if triggerArgs and (triggerArgs.SourceProjectile == "VigilanteBowChargedArrow" or wname == "WeaponSworn5") then
+				st.sniperStacks = math.min(10, (st.sniperStacks or 0) + 1)
+			end
+		end
+
+		if isLight and has_trait("SwornHammer_Gauntlets_BarragingBeatdown") then
+			st.gauntletHitCount[victim.ObjectId] = (st.gauntletHitCount[victim.ObjectId] or 0) + 1
+		end
+		if isLight and has_trait("SwornHammer_Gauntlets_SoftenThemUp") and game.EffectData.SwornSoftenVulnerable then
+			game.ApplyEffect({ DestinationId = victim.ObjectId, Id = hero.ObjectId, EffectName = "SwornSoftenVulnerable", DataProperties = game.EffectData.SwornSoftenVulnerable.DataProperties })
+		end
+
+		if isLight and has_trait("SwornHammer_BoStaff_FivefoldStrike") then
+			st.fivefoldHits = (st.fivefoldHits or 0) + 1
+			st.fivefoldEmpowered = (st.fivefoldHits >= 4)
+			if wname == "WeaponSworn3" then
+				st.fivefoldHits = 0
+				st.fivefoldEmpowered = false
+			end
+		end
+		if isSpecial and has_trait("SwornHammer_BoStaff_RegeneratingStrike") then
+			game.ManaDelta(18)
+		end
+
+		if isSpecial and has_trait("SwornHammer_HandCannon_LinedUp") then
+			set_timed_buff("lined_up", 2.0, 1)
+		end
+
+		if isLight and has_trait("SwornHammer_Scythe_DeathSower") then
+			st.sowStacks = math.min(20, (st.sowStacks or 0) + 1)
+		end
+		if isSpecial and st.buffs and st.buffs.deathly_caster then
+			st.buffs.deathly_caster = nil
+		end
+
+		if isLight and has_trait("SwornHammer_Claws_DemonicPull") then
+			local pullAng = game.GetAngleBetween({ Id = victim.ObjectId, DestinationId = hero.ObjectId })
+			game.ApplyForce({ Id = victim.ObjectId, Speed = 380, Angle = pullAng })
+		end
+		if isSpecial and has_trait("SwornHammer_Claws_Berserker") then
+			game.SacrificeHealth({ SacrificeHealth = 1, MinHealth = 1, Silent = true, DeductHealth = true, NotDamageTaken = true })
+		end
+		if isSpecial and has_trait("SwornHammer_Claws_DemonicRitual") then
+			game.SacrificeHealth({ SacrificeHealth = 5, MinHealth = 1, Silent = true, DeductHealth = true, NotDamageTaken = true })
+			set_timed_buff("demonic_ritual", 4.0, 1)
+		end
+		if isLight and get_buff_stacks("demonic_ritual") > 0 and game.Heal then
+			game.Heal(hero, { HealAmount = 1, SourceName = "SwornHammer_Claws_DemonicRitual", Silent = true })
+		end
+		if isSpecial and has_trait("SwornHammer_Claws_LastingDevastation") and game.EffectData.SwornClawBleedDoT then
+			local props = game.ShallowCopyTable(game.EffectData.SwornClawBleedDoT.DataProperties)
+			props.Amount = math.max(5, math.floor((triggerArgs.DamageAmount or 40) * 0.125))
+			game.ApplyEffect({ DestinationId = victim.ObjectId, Id = hero.ObjectId, EffectName = "SwornClawBleedDoT", DataProperties = props })
+		end
+
+		if pname == "MonkMaceSpecialThunderLine" or pname == "MonkMaceOmegaSpecialThunderLine" or pname == "SwornHammerMaceLightningBolt" then
+			if has_trait("SwornHammer_Mace_Ionization") and game.EffectData.SwornIonizedMark then
+				game.ApplyEffect({ DestinationId = victim.ObjectId, Id = hero.ObjectId, EffectName = "SwornIonizedMark", DataProperties = game.EffectData.SwornIonizedMark.DataProperties })
+			end
+		elseif isLight and victim.ActiveEffects and victim.ActiveEffects.SwornIonizedMark and game.ClearEffect then
+			game.ClearEffect({ Id = victim.ObjectId, Name = "SwornIonizedMark" })
+		end
+
+		if isSpecial and has_trait("SwornHammer_MagicStaff_ArcaneAilment") and game.EffectData.SwornArcaneAilment then
+			game.ApplyEffect({ DestinationId = victim.ObjectId, Id = hero.ObjectId, EffectName = "SwornArcaneAilment", DataProperties = game.EffectData.SwornArcaneAilment.DataProperties })
+		end
+		if isLight and pname == "MonkStaffCubeProjectile" then
+			if has_trait("SwornHammer_MagicStaff_PiercingArcanery") then
+				spawn_hammer_proj("SwornHammerStaffExplode", { destId = victim.ObjectId, fromTarget = true })
+			end
+			if has_trait("SwornHammer_MagicStaff_Singularity") then
+				spawn_hammer_proj("SwornHammerStaffSingularity", { destId = victim.ObjectId, fromTarget = true })
+			end
+		end
+
+		if isLight and pname == "MonkChimesWave" and has_trait("SwornHammer_Chimes_EchoingNotes") and game.thread and game.wait then
+			local vId = victim.ObjectId
+			game.thread(function()
+				game.wait(0.32)
+				if game.IdExists({ Id = vId }) and not victim.IsDead then
+					spawn_hammer_proj("SwornHammerChimesNote", { destId = vId, fromTarget = true, mult = 0.65 })
+				end
+			end)
+		end
+
+		return ret
+	end)
+
+	modutil.mod.Path.Wrap("Kill", function(base, victim, triggerArgs)
+		local hero = game.CurrentRun and game.CurrentRun.Hero
+		if hero and (hero.Weapons and hero.Weapons.WeaponSworn) and victim and victim ~= hero and triggerArgs and triggerArgs.AttackerTable == hero then
+			local st = get_hammer_state()
+			local wname = triggerArgs.SourceWeapon
+			local isLight = SWORN_LIGHT_WEAPONS[wname] == true
+			local isSpecial = SWORN_SPECIAL_WEAPONS[wname] == true
+			if isSpecial and has_trait("SwornHammer_Scythe_EnergyDrain") then
+				game.ManaDelta(25)
+			end
+			if isSpecial and has_trait("SwornHammer_Scythe_Feed") and (st.lastHeavySow or st.sowStacks or 0) > 0 and game.Heal then
+				local healAmt = math.min(10, st.lastHeavySow or st.sowStacks or 0)
+				game.Heal(hero, { HealAmount = healAmt, SourceName = "SwornHammer_Scythe_Feed" })
+			end
+			if isSpecial and has_trait("SwornHammer_Scythe_Harvest") then
+				st.sowStacks = math.max(st.sowStacks or 0, st.lastHeavySow or 0)
+			end
+			if isSpecial and has_trait("SwornHammer_Scythe_Malice") then
+				trigger_temp_speed_buff("malice", 3.0, 1, 0.40, 0)
+			end
+			if isLight and has_trait("SwornHammer_Claws_DeathLust") then
+				trigger_temp_speed_buff("death_lust", 5.0, 3, 0.20, 0.20)
+			end
+		end
+		return base(victim, triggerArgs)
+	end)
+end

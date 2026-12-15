@@ -1,6 +1,14 @@
 ---@meta _
 ---@diagnostic disable: lowercase-global
 
+local function make_hero_speed_change(mult)
+	return {
+		UnitProperty = "Speed",
+		ChangeValue = mult,
+		ChangeType = "Multiply",
+	}
+end
+
 local ROOK_ASPECTS = {
 	{
 		name = "AxeRookHalberdAspect",
@@ -8,36 +16,56 @@ local ROOK_ASPECTS = {
 		icon = "RookIcon_Halberd",
 		setup = "SetupRookHalberdAspect",
 		statLine = "RookHalberdAspectStatDisplay1",
+		overrideWeaponFireNames = { WeaponSwornBlinkSpecial = "WeaponSwornSpecial" },
 		propertyChanges = {
+			make_hero_speed_change(0.90),
 			{
-				WeaponName = "WeaponAxe",
+				WeaponName = "WeaponSworn",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookHalberdSweep1",
-					SwapOnFire = "WeaponAxe2",
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.167,
+					Cooldown = 0.12,
+					FireOnRelease = false,
+					LockTrigger = true,
+					LockTriggerForCharge = true,
+					LockTriggerTransferFromOnSwap = true,
+					CancelChargeOnRelease = true,
+					MinChargeToFire = 1.0,
 					BarrelLength = 0,
 				},
 			},
 			{
-				WeaponName = "WeaponAxe2",
+				WeaponName = "WeaponSworn2",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookHalberdSweep2",
 					SwapOnFire = "null",
+					ChargeTime = 0.167,
+					Cooldown = 0.18,
+					FireOnRelease = false,
+					LockTrigger = true,
+					LockTriggerForCharge = true,
+					LockTriggerTransferFromOnSwap = true,
+					CancelChargeOnRelease = true,
+					MinChargeToFire = 1.0,
 					BarrelLength = 0,
 				},
 			},
 			{
-				WeaponName = "WeaponAxeDash",
+				WeaponName = "WeaponSwornDash",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookHalberdSweep1",
-					SwapOnFire = "WeaponAxe2",
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.150,
+					Cooldown = 0.10,
 					BarrelLength = 0,
 				},
 			},
 			{
-				WeaponName = "WeaponAxeSpin",
+				WeaponName = "WeaponSworn5",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookHalberdCleaveSpin",
@@ -45,18 +73,41 @@ local ROOK_ASPECTS = {
 				},
 			},
 			{
-				WeaponName = "WeaponAxeSpecial",
+				WeaponName = "WeaponSwornSpecial",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookHalberdLunge",
+					ChargeTime = 0.167,
+					Cooldown = 0.70,
+					MinChargeToFire = 0.0,
 					BarrelLength = 120,
 					ShowFreeAimLine = true,
 					AutoLock = true,
-					Cooldown = 0.55,
 				},
 			},
 			{
-				WeaponName = "WeaponAxeSpecialSwing",
+				WeaponName = "WeaponSwornBlinkSpecial",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "RookHalberdLunge",
+					BarrelLength = 100,
+					WeaponRange = 460,
+					BlinkMaxRange = 460,
+					BlinkSpeed = 1850,
+					BlinkDetonateOnInterval = 220,
+					BlinkDetonateAtEndpoint = false,
+					BlinkDetonateAtOrigin = true,
+					ChargeTime = 0.85,
+					Cooldown = 0.15,
+					ClipRegenInterval = 0.55,
+					MinChargeToFire = 0.0,
+					ShowFreeAimLine = true,
+					AimLineAnimation = "AuraAimLine",
+					AutoLock = false,
+				},
+			},
+			{
+				WeaponName = "WeaponSwornSpecial2",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookHalberdLungeCharged",
@@ -70,21 +121,95 @@ local ROOK_ASPECTS = {
 			},
 		},
 		weaponDataOverride = {
-			WeaponAxe = {
-				SwapOnFire = "WeaponAxe2",
+			WeaponSworn = {
+				SwapOnFire = "WeaponSworn2",
+				ChargeTime = 0.167,
+				Cooldown = 0.12,
+				FireOnRelease = false,
+				LockTrigger = true,
+				LockTriggerForCharge = true,
+				LockTriggerTransferFromOnSwap = true,
+				CancelChargeOnRelease = true,
+				MinChargeToFire = 1.0,
+				ShowManaIndicator = false,
+				SkipManaIndicatorIfZeroManaCost = true,
 				BarrelLength = 0,
 			},
-			WeaponAxe2 = {
+			WeaponSworn2 = {
 				SwapOnFire = "null",
+				ChargeTime = 0.167,
+				Cooldown = 0.18,
+				FireOnRelease = false,
+				LockTrigger = true,
+				LockTriggerForCharge = true,
+				LockTriggerTransferFromOnSwap = true,
+				CancelChargeOnRelease = true,
+				MinChargeToFire = 1.0,
 				BarrelLength = 0,
 			},
-			WeaponAxeSpecial = {
+			WeaponSwornSpecial = {
 				BarrelLength = 120,
-				Cooldown = 0.55,
+				ChargeTime = 0.167,
+				Cooldown = 0.70,
+				MinChargeToFire = 0.0,
 				ShowFreeAimLine = true,
 				AutoLock = true,
+				ChargeWeaponStages = {
+					{
+						ManaCost = 20,
+						Wait = 0.40,
+						WeaponProperties = {
+							Projectile = "RookHalberdLungeCharged",
+							FireGraphic = "Sworn_SpecialEx_Fire",
+							Cooldown = 0.70,
+							AdditionalProjectileWaveChance = 0,
+						},
+						ProjectileProperties = {
+							Damage = 180,
+							DamageRadius = 230,
+						},
+						ApplyEffects = { "SwornSpcDisableMoveHold" },
+						FxOnStart = "StaffBoltCharge",
+						ChannelSlowEventOnStart = true,
+					},
+				},
 			},
-			WeaponAxeSpecialSwing = {
+			WeaponSwornBlinkSpecial = {
+				BarrelLength = 100,
+				WeaponRange = 460,
+				BlinkMaxRange = 460,
+				BlinkSpeed = 1850,
+				BlinkDetonateOnInterval = 220,
+				BlinkDetonateAtEndpoint = false,
+				BlinkDetonateAtOrigin = true,
+				ChargeTime = 0.85,
+				Cooldown = 0.15,
+				ClipRegenInterval = 0.55,
+				MinChargeToFire = 0.0,
+				ShowFreeAimLine = true,
+				AimLineAnimation = "AuraAimLine",
+				AutoLock = false,
+				ChargeWeaponStages = {
+					{
+						ManaCost = 20,
+						Wait = 0.45,
+						WeaponProperties = {
+							Projectile = "RookHalberdLungeCharged",
+							BlinkMaxRange = 780,
+							FireGraphic = "Sworn_SpecialEx_Fire",
+							AdditionalProjectileWaveChance = 0,
+						},
+						ProjectileProperties = {
+							Damage = 180,
+							DamageRadius = 145,
+						},
+						ApplyEffects = { "SwornSpcDisableMoveHold" },
+						FxOnStart = "StaffBoltCharge",
+						ChannelSlowEventOnStart = true,
+					},
+				},
+			},
+			WeaponSwornSpecial2 = {
 				ManaCost = 20,
 				BarrelLength = 140,
 				NumProjectiles = 1,
@@ -102,43 +227,61 @@ local ROOK_ASPECTS = {
 		setup = "SetupRookGauntletsAspect",
 		statLine = "RookGauntletsAspectStatDisplay1",
 		propertyChanges = {
+			make_hero_speed_change(0.90),
 			{
-				WeaponName = "WeaponAxe",
+				WeaponName = "WeaponSworn",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookGauntletJab1",
-					SwapOnFire = "WeaponAxe2",
-					BarrelLength = 20,
-				},
-			},
-			{
-				WeaponName = "WeaponAxe2",
-				ExcludeLinked = true,
-				WeaponProperties = {
-					Projectile = "RookGauntletJab2",
-					SwapOnFire = "WeaponAxe3",
+					SwapOnFire = "WeaponSworn2",
+					FullyAutomatic = false,
+					LockTrigger = true,
+					LockTriggerTransferFromOnSwap = true,
+					CancelChargeOnRelease = true,
+					ChargeTime = 0.067,
+					Cooldown = 0.04,
 					BarrelLength = 25,
 				},
 			},
 			{
-				WeaponName = "WeaponAxe3",
+				WeaponName = "WeaponSworn2",
+				ExcludeLinked = true,
+				WeaponProperties = {
+					Projectile = "RookGauntletJab2",
+					SwapOnFire = "WeaponSworn",
+					FullyAutomatic = false,
+					LockTrigger = true,
+					LockTriggerTransferFromOnSwap = true,
+					CancelChargeOnRelease = true,
+					ControlWindow = 0.45,
+					ChargeTime = 0.067,
+					Cooldown = 0.04,
+					BarrelLength = 25,
+				},
+			},
+			{
+				WeaponName = "WeaponSworn3",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookGauntletHook",
+					SwapOnFire = "null",
+					ChargeTime = 0.083,
 					BarrelLength = 35,
 				},
 			},
 			{
-				WeaponName = "WeaponAxeDash",
+				WeaponName = "WeaponSwornDash",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookGauntletJab1",
-					SwapOnFire = "WeaponAxe2",
-					BarrelLength = 20,
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.067,
+					Cooldown = 0.05,
+					BarrelLength = 25,
 				},
 			},
 			{
-				WeaponName = "WeaponAxeSpin",
+				WeaponName = "WeaponSworn5",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookGauntletRush",
@@ -146,48 +289,107 @@ local ROOK_ASPECTS = {
 				},
 			},
 			{
-				WeaponName = "WeaponAxeSpecial",
+				WeaponName = "WeaponSwornSpecial",
 				ExcludeLinked = true,
 				WeaponProperties = {
-					Projectile = "RookGauntletSlam",
-					BarrelLength = 90,
-					Cooldown = 0.6,
+					Projectile = "RookGauntletHook",
+					SwapOnFire = "WeaponSwornSpecial2",
+					LockTrigger = true,
+					LockTriggerTransferFromOnSwap = true,
+					FullyAutomatic = false,
+					ChargeTime = 0.083,
+					Cooldown = 0.25,
+					MinChargeToFire = 0.0,
+					BarrelLength = 50,
 				},
 			},
 			{
-				WeaponName = "WeaponAxeSpecialSwing",
+				WeaponName = "WeaponSwornSpecial2",
 				ExcludeLinked = true,
 				WeaponProperties = {
-					Projectile = "RookGauntletSlamCharged",
-					BarrelLength = 110,
-					NumProjectiles = 3,
-					ProjectileSpacing = 180,
+					Projectile = "RookGauntletHook",
+					SwapOnFire = "WeaponSwornSpecial",
+					LockTrigger = true,
+					LockTriggerTransferFromOnSwap = true,
+					FullyAutomatic = false,
+					ChargeTime = 0.083,
+					Cooldown = 0.25,
+					MinChargeToFire = 0.0,
+					BarrelLength = 50,
 				},
 			},
 		},
 		weaponDataOverride = {
-			WeaponAxe = {
-				SwapOnFire = "WeaponAxe2",
-				BarrelLength = 20,
-			},
-			WeaponAxe2 = {
-				SwapOnFire = "WeaponAxe3",
+			WeaponSworn = {
+				SwapOnFire = "WeaponSworn2",
+				FullyAutomatic = false,
+				LockTrigger = true,
+				LockTriggerTransferFromOnSwap = true,
+				CancelChargeOnRelease = true,
+				ChargeTime = 0.067,
+				Cooldown = 0.04,
 				BarrelLength = 25,
-				ControlWindow = 0.4,
 			},
-			WeaponAxe3 = {
-				BarrelLength = 35,
-				ControlWindow = 0.5,
+			WeaponSworn2 = {
+				SwapOnFire = "WeaponSworn",
+				FullyAutomatic = false,
+				LockTrigger = true,
+				LockTriggerTransferFromOnSwap = true,
+				CancelChargeOnRelease = true,
+				ChargeTime = 0.067,
+				Cooldown = 0.04,
+				BarrelLength = 25,
+				ControlWindow = 0.45,
 			},
-			WeaponAxeSpecial = {
-				BarrelLength = 90,
-				Cooldown = 0.6,
+			WeaponSwornSpecial = {
+				SwapOnFire = "WeaponSwornSpecial2",
+				BarrelLength = 50,
+				ChargeTime = 0.083,
+				Cooldown = 0.25,
+				MinChargeToFire = 0.0,
+				ChargeWeaponStages = {
+					{
+						ManaCost = 20,
+						Wait = 0.45,
+						WeaponProperties = {
+							Projectile = "RookGauntletSlamCharged",
+							FireGraphic = "Sworn_SpecialEx_Fire",
+							NumProjectiles = 3,
+							ProjectileSpacing = 180,
+							Cooldown = 0.55,
+							AdditionalProjectileWaveChance = 0,
+						},
+						ApplyEffects = { "SwornSpcDisableMoveHold" },
+						FxOnStart = "StaffBoltCharge",
+						ChannelSlowEventOnStart = true,
+					},
+				},
 			},
-			WeaponAxeSpecialSwing = {
-				ManaCost = 25,
-				BarrelLength = 110,
-				NumProjectiles = 3,
-				ProjectileSpacing = 180,
+			WeaponSwornSpecial2 = {
+				SwapOnFire = "WeaponSwornSpecial",
+				BarrelLength = 50,
+				ChargeTime = 0.083,
+				Cooldown = 0.25,
+				MinChargeToFire = 0.0,
+				ControlWindow = 0.55,
+				ShowManaIndicator = true,
+				ChargeWeaponStages = {
+					{
+						ManaCost = 20,
+						Wait = 0.45,
+						WeaponProperties = {
+							Projectile = "RookGauntletSlamCharged",
+							FireGraphic = "Sworn_SpecialEx_Fire",
+							NumProjectiles = 3,
+							ProjectileSpacing = 180,
+							Cooldown = 0.55,
+							AdditionalProjectileWaveChance = 0,
+						},
+						ApplyEffects = { "SwornSpcDisableMoveHold" },
+						FxOnStart = "StaffBoltCharge",
+						ChannelSlowEventOnStart = true,
+					},
+				},
 			},
 		},
 	},
@@ -198,43 +400,53 @@ local ROOK_ASPECTS = {
 		setup = "SetupRookGreatHammerAspect",
 		statLine = "RookGreatHammerAspectStatDisplay1",
 		propertyChanges = {
+			make_hero_speed_change(0.90),
 			{
-				WeaponName = "WeaponAxe",
+				WeaponName = "WeaponSworn",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookHammerSwing1",
-					SwapOnFire = "WeaponAxe2",
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.267,
+					Cooldown = 0.14,
 					BarrelLength = 0,
 				},
 			},
 			{
-				WeaponName = "WeaponAxe2",
+				WeaponName = "WeaponSworn2",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookHammerSwing2",
-					SwapOnFire = "WeaponAxe3",
+					SwapOnFire = "WeaponSworn3",
+					ChargeTime = 0.283,
+					Cooldown = 0.14,
 					BarrelLength = 0,
 				},
 			},
 			{
-				WeaponName = "WeaponAxe3",
+				WeaponName = "WeaponSworn3",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookHammerSmash3",
+					SwapOnFire = "null",
+					ChargeTime = 0.517,
+					Cooldown = 0.30,
 					BarrelLength = 220,
 				},
 			},
 			{
-				WeaponName = "WeaponAxeDash",
+				WeaponName = "WeaponSwornDash",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookHammerSwing1",
-					SwapOnFire = "WeaponAxe2",
+					SwapOnFire = "WeaponSworn2",
+					ChargeTime = 0.167,
+					Cooldown = 0.12,
 					BarrelLength = 0,
 				},
 			},
 			{
-				WeaponName = "WeaponAxeSpin",
+				WeaponName = "WeaponSworn5",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookHammerSpin",
@@ -242,16 +454,18 @@ local ROOK_ASPECTS = {
 				},
 			},
 			{
-				WeaponName = "WeaponAxeSpecial",
+				WeaponName = "WeaponSwornSpecial",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookHammerShockwave",
-					BarrelLength = 120,
+					ChargeTime = 0.250,
 					Cooldown = 0.75,
+					MinChargeToFire = 0.0,
+					BarrelLength = 0,
 				},
 			},
 			{
-				WeaponName = "WeaponAxeSpecialSwing",
+				WeaponName = "WeaponSwornSpecial2",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookHammerQuake",
@@ -262,22 +476,63 @@ local ROOK_ASPECTS = {
 			},
 		},
 		weaponDataOverride = {
-			WeaponAxe = {
-				SwapOnFire = "WeaponAxe2",
+			WeaponSworn = {
+				SwapOnFire = "WeaponSworn2",
+				ChargeTime = 0.267,
+				Cooldown = 0.14,
 				BarrelLength = 0,
 			},
-			WeaponAxe2 = {
-				SwapOnFire = "WeaponAxe3",
+			WeaponSworn2 = {
+				SwapOnFire = "WeaponSworn3",
+				ChargeTime = 0.283,
+				Cooldown = 0.14,
 				BarrelLength = 0,
 			},
-			WeaponAxe3 = {
+			WeaponSworn3 = {
+				SwapOnFire = "null",
+				ChargeTime = 0.517,
+				Cooldown = 0.30,
 				BarrelLength = 220,
 			},
-			WeaponAxeSpecial = {
-				BarrelLength = 120,
+			WeaponSwornSpecial = {
+				BarrelLength = 0,
+				ChargeTime = 0.250,
 				Cooldown = 0.75,
+				MinChargeToFire = 0.0,
+				ChargeWeaponStages = {
+					{
+						ManaCost = 10,
+						Wait = 0.40,
+						WeaponProperties = {
+							Projectile = "RookHammerSpin",
+							NumProjectiles = 2,
+							ProjectileInterval = 0.20,
+							FireGraphic = "Sworn_SpecialEx_Fire",
+							Cooldown = 0.75,
+							AdditionalProjectileWaveChance = 0,
+						},
+						ApplyEffects = { "SwornSpcDisableMoveHold" },
+						FxOnStart = "StaffBoltCharge",
+						ChannelSlowEventOnStart = true,
+					},
+					{
+						ManaCost = 25,
+						Wait = 0.65,
+						WeaponProperties = {
+							Projectile = "RookHammerQuake",
+							NumProjectiles = 3,
+							ProjectileInterval = 0.18,
+							FireGraphic = "Sworn_SpecialEx_Fire",
+							Cooldown = 0.75,
+							AdditionalProjectileWaveChance = 0,
+						},
+						ApplyEffects = { "SwornSpcDisableMoveHold" },
+						FxOnStart = "StaffBoltCharge",
+						ChannelSlowEventOnStart = true,
+					},
+				},
 			},
-			WeaponAxeSpecialSwing = {
+			WeaponSwornSpecial2 = {
 				ManaCost = 30,
 				BarrelLength = 140,
 				NumProjectiles = 3,
@@ -292,38 +547,30 @@ local ROOK_ASPECTS = {
 		setup = "SetupRookHandCannonAspect",
 		statLine = "RookHandCannonAspectStatDisplay1",
 		propertyChanges = {
+			make_hero_speed_change(0.90),
 			{
-				WeaponName = "WeaponAxe",
+				WeaponName = "WeaponSworn",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookCannonShot",
 					SwapOnFire = "null",
+					ChargeTime = 0.350,
+					Cooldown = 0.18,
 					BarrelLength = 80,
 					AutoLock = true,
-					AutoLockRange = 950,
+					AutoLockRange = 750,
 					ShowFreeAimLine = true,
 					AimLineAnimation = "AuraAimLine",
 				},
 			},
 			{
-				WeaponName = "WeaponAxe2",
+				WeaponName = "WeaponSwornDash",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookCannonShot",
 					SwapOnFire = "null",
-					BarrelLength = 80,
-					AutoLock = true,
-					AutoLockRange = 950,
-					ShowFreeAimLine = true,
-					AimLineAnimation = "AuraAimLine",
-				},
-			},
-			{
-				WeaponName = "WeaponAxeDash",
-				ExcludeLinked = true,
-				WeaponProperties = {
-					Projectile = "RookCannonShot",
-					SwapOnFire = "null",
+					ChargeTime = 0.250,
+					Cooldown = 0.15,
 					BarrelLength = 80,
 					AutoLock = true,
 					ShowFreeAimLine = true,
@@ -331,7 +578,7 @@ local ROOK_ASPECTS = {
 				},
 			},
 			{
-				WeaponName = "WeaponAxeSpin",
+				WeaponName = "WeaponSworn5",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookCannonHeavyBlast",
@@ -343,84 +590,162 @@ local ROOK_ASPECTS = {
 				},
 			},
 			{
-				WeaponName = "WeaponAxeSpecial",
+				WeaponName = "WeaponSwornSpecial",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookCannonBarrage",
-					BarrelLength = 80,
+					ChargeTime = 0.240,
+					Cooldown = 0.45,
+					MinChargeToFire = 0.0,
+					BarrelLength = 25,
+					NumProjectiles = 1,
+					Spread = 0,
+					ProjectileSpacing = 0,
+					ProjectileInterval = 0,
 					AutoLock = true,
-					AutoLockRange = 900,
-					ShowFreeAimLine = true,
-					AimLineAnimation = "AuraAimLine",
-					Cooldown = 0.65,
+					AutoLockRange = 280,
+					ShowFreeAimLine = false,
 				},
 			},
 			{
-				WeaponName = "WeaponAxeSpecialSwing",
+				WeaponName = "WeaponSwornSpecial2",
 				ExcludeLinked = true,
 				WeaponProperties = {
 					Projectile = "RookCannonBarrageVolley",
-					BarrelLength = 80,
-					NumProjectiles = 3,
-					Spread = 24,
+					BarrelLength = 25,
+					NumProjectiles = 1,
+					Spread = 0,
 					ProjectileSpacing = 0,
-					ProjectileInterval = 0.05,
+					ProjectileInterval = 0,
 					AutoLock = true,
-					AutoLockRange = 900,
-					ShowFreeAimLine = true,
-					AimLineAnimation = "AuraAimLine",
+					AutoLockRange = 320,
+					ShowFreeAimLine = false,
 				},
 			},
 		},
 		weaponDataOverride = {
-			WeaponAxe = {
+			WeaponSworn = {
 				SwapOnFire = "null",
+				ChargeTime = 0.350,
+				Cooldown = 0.18,
+				BarrelLength = 80,
+				AutoLock = true,
+				AutoLockRange = 750,
+				ShowFreeAimLine = true,
+				AimLineAnimation = "AuraAimLine",
+			},
+			WeaponSworn5 = {
 				BarrelLength = 80,
 				AutoLock = true,
 				AutoLockRange = 950,
 				ShowFreeAimLine = true,
 				AimLineAnimation = "AuraAimLine",
 			},
-			WeaponAxe2 = {
-				SwapOnFire = "null",
-				BarrelLength = 80,
-				AutoLock = true,
-				AutoLockRange = 950,
-				ShowFreeAimLine = true,
-				AimLineAnimation = "AuraAimLine",
-			},
-			WeaponAxeSpin = {
-				BarrelLength = 80,
-				AutoLock = true,
-				AutoLockRange = 950,
-				ShowFreeAimLine = true,
-				AimLineAnimation = "AuraAimLine",
-			},
-			WeaponAxeSpecial = {
-				BarrelLength = 80,
-				Cooldown = 0.65,
-				AutoLock = true,
-				AutoLockRange = 900,
-				ShowFreeAimLine = true,
-				AimLineAnimation = "AuraAimLine",
-			},
-			WeaponAxeSpecialSwing = {
-				ManaCost = 25,
-				BarrelLength = 80,
-				NumProjectiles = 3,
-				Spread = 24,
+			WeaponSwornSpecial = {
+				BarrelLength = 25,
+				ChargeTime = 0.240,
+				Cooldown = 0.45,
+				MinChargeToFire = 0.0,
+				NumProjectiles = 1,
+				Spread = 0,
 				ProjectileSpacing = 0,
-				ProjectileInterval = 0.05,
+				ProjectileInterval = 0,
 				AutoLock = true,
-				AutoLockRange = 900,
-				ShowFreeAimLine = true,
-				AimLineAnimation = "AuraAimLine",
+				AutoLockRange = 280,
+				ShowFreeAimLine = false,
+				DefaultKnockbackForce = 1200,
+				DefaultKnockbackScale = 1.4,
+				ChargeWeaponStages = {
+					{
+						ManaCost = 20,
+						Wait = 0.40,
+						WeaponProperties = {
+							Projectile = "RookCannonBarrageVolley",
+							FireGraphic = "Sworn_SpecialEx_Fire",
+							NumProjectiles = 1,
+							Spread = 0,
+							ProjectileSpacing = 0,
+							ProjectileInterval = 0,
+							Cooldown = 0.55,
+							AdditionalProjectileWaveChance = 0,
+						},
+						ApplyEffects = { "SwornSpcDisableMoveHold" },
+						FxOnStart = "StaffBoltCharge",
+						ChannelSlowEventOnStart = true,
+					},
+				},
+			},
+			WeaponSwornSpecial2 = {
+				ManaCost = 25,
+				BarrelLength = 25,
+				NumProjectiles = 1,
+				Spread = 0,
+				ProjectileSpacing = 0,
+				ProjectileInterval = 0,
+				AutoLock = true,
+				AutoLockRange = 320,
+				ShowFreeAimLine = false,
 			},
 		},
 	},
 }
 
+local ROOK_SOUND_CONFIGS = {
+	AxeRookHalberdAspect = {
+		heroClass = "Rook",
+		primaryFire = "Halberd_Swing",
+		primary3Fire = "Halberd_Lunge",
+		dashFire = "Halberd_Lunge",
+		exCharge = "Halberd_Charge_Prepare",
+		exFire = "Halberd_Lunge",
+		specialCharge = "Halberd_Charge_Prepare",
+		specialFire = "Halberd_Lunge",
+		specialExFire = "Halberd_Lunge",
+		impactSmall = "Impact_Slicing_Small",
+		impactBig = "Impact_Slicing_Big",
+	},
+	AxeRookGauntletsAspect = {
+		heroClass = "Rook",
+		primaryFire = "Gauntlets_Punch",
+		primary3Fire = "Gauntlets_Swing",
+		dashFire = "Gauntlets_Uppercut",
+		exCharge = "Gauntlets_Primary_Prepare",
+		exFire = "Gauntlets_Primary_Release",
+		specialCharge = "Gauntlets_Secondary_Prepare",
+		specialFire = "Gauntlets_Uppercut",
+		specialExFire = "Gauntlets_Secondary_Release",
+		impactSmall = "Impact_Bludgeoning_Small",
+		impactBig = "Impact_Bludgeoning_Big",
+	},
+	AxeRookGreatHammerAspect = {
+		heroClass = "Rook",
+		primaryFire = "GreatHammer_Swing",
+		primary3Fire = "GreatHammer_Slam",
+		dashFire = "GreatHammer_Swing",
+		exCharge = "GreatHammer_Spin_Prepare",
+		exFire = "GreatHammer_Spin_Release",
+		specialCharge = "GreatHammer_Spin_Prepare",
+		specialFire = "GreatHammer_Slam_Single",
+		specialExFire = "GreatHammer_Slam",
+		impactSmall = "Impact_Bludgeoning_Small",
+		impactBig = "Impact_Bludgeoning_Big",
+	},
+	AxeRookHandCannonAspect = {
+		heroClass = "Rook",
+		primaryFire = "HandCannon_Fire",
+		exCharge = "HandCannon_Charge_Prepare",
+		exFire = "HandCannon_Charge_Swing",
+		specialFire = "HandCannon_Secondary_Swing",
+		specialExFire = "HandCannon_Fire",
+		impactSmall = "Impact_Explosive_Small",
+		impactBig = "Impact_Explosive_Big",
+	},
+}
+
 for _, spec in ipairs(ROOK_ASPECTS) do
+	if game.SwornMergeAspectSounds and ROOK_SOUND_CONFIGS[spec.name] then
+		game.SwornMergeAspectSounds(spec, ROOK_SOUND_CONFIGS[spec.name])
+	end
 	local aspectData = {
 		Name = spec.name,
 		InheritFrom = { "WeaponEnchantmentTrait" },
@@ -430,10 +755,11 @@ for _, spec in ipairs(ROOK_ASPECTS) do
 		HideInHUD = true,
 		HideInRunHistory = true,
 		Icon = spec.icon,
-		RequiredWeapon = "WeaponAxe",
+		RequiredWeapon = "WeaponSworn",
 		WeaponKitGrannyModel = spec.mesh,
 		PropertyChanges = spec.propertyChanges,
 		WeaponDataOverride = spec.weaponDataOverride,
+		OverrideWeaponFireNames = spec.overrideWeaponFireNames,
 		SetupFunction = {
 			Threaded = true,
 			Name = spec.setup,
@@ -459,19 +785,22 @@ for _, spec in ipairs(ROOK_ASPECTS) do
 	if game.TraitData then
 		game.TraitData[spec.name] = aspectData
 	end
+	if game.SwornExpandTraitPropertyChanges then
+		game.SwornExpandTraitPropertyChanges(aspectData)
+	end
 
 	if game.ScreenData and game.ScreenData.WeaponUpgradeScreen and game.ScreenData.WeaponUpgradeScreen.DisplayOrder then
-		local axeOrder = game.ScreenData.WeaponUpgradeScreen.DisplayOrder.WeaponAxe
-		if axeOrder then
+		local swornOrder = game.ScreenData.WeaponUpgradeScreen.DisplayOrder.WeaponSworn
+		if swornOrder then
 			local found = false
-			for _, name in ipairs(axeOrder) do
+			for _, name in ipairs(swornOrder) do
 				if name == spec.name then
 					found = true
 					break
 				end
 			end
 			if not found then
-				table.insert(axeOrder, spec.name)
+				table.insert(swornOrder, spec.name)
 			end
 		end
 	end

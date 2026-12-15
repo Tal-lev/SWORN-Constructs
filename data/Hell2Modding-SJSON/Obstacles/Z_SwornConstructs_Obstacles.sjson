@@ -136,5 +136,25 @@
 				]
 			}
 		}
+		{
+			Name = "SwornWeaponKitPedestal"
+			InheritFrom = "1_BaseGameplayStanding"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "Sworn_Pedestal_Idle"
+				GrannyModel = "Sworn_Pedestal_Mesh"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				Tallness = 100
+				Points = [
+					{ X = 0, Y = 30 }
+					{ X = 45, Y = 0 }
+					{ X = 0, Y = -30 }
+					{ X = -45, Y = 0 }
+				]
+			}
+		}
 	]
 }

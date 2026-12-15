@@ -43,10 +43,16 @@ local function on_ready()
 	if config.enabled == false then return end
 	mod = modutil.mod.Mod.Register(_PLUGIN.guid)
 
+	import 'SwornAudioIds.lua'
+	import 'SwornIncantations.lua'
+	import 'SwornWeaponData.lua'
 	import 'Monk/TraitData.lua'
 	import 'Vigilante/TraitData.lua'
 	import 'Rook/TraitData.lua'
 	import 'Specter/TraitData.lua'
+	import 'SwornGodBoonVFX.lua'
+	import 'SwornHammersLogic.lua'
+	import 'SwornHammersData.lua'
 	import 'Enemies/EnemyProjectiles.lua'
 	import 'Enemies/EnemyWeapons.lua'
 	import 'Enemies/EnemyUnits.lua'
