@@ -1171,6 +1171,7 @@ if game.WeaponData then
 			OutOfManaFunctionName = "WeaponCooldownOutOfMana",
 			SkipAttackNotReadySounds = true,
 			ShowManaIndicator = true,
+			HideChargeDuration = 0.25,
 		},
 		WeaponSwornDash = {
 			InheritFrom = { "WeaponSworn" },

@@ -386,6 +386,9 @@ local function restore_vanilla_dash_mode(heroId)
 		if game.EquipWeapon then
 			game.EquipWeapon({ Name = "WeaponSprint", DestinationId = heroId })
 		end
+		if game.SessionMapState and game.SessionMapState.WeaponsDisabled and game.SetWeaponProperty then
+			game.SetWeaponProperty({ WeaponName = "WeaponSprint", DestinationId = heroId, Property = "Enabled", Value = false })
+		end
 	end
 	if game.SetWeaponProperty then
 		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "ClipSize", Value = 1 })
@@ -400,8 +403,35 @@ local function restore_vanilla_dash_mode(heroId)
 	end
 end
 
+local SWORN_CHARGE_INDICATOR_WEAPONS = {
+	"WeaponSworn", "WeaponSwornBow", "WeaponSwornTome", "WeaponSworn5",
+	"WeaponSwornSpecial", "WeaponSwornSpecial2", "WeaponSwornBlinkSpecial", "WeaponSwornAnywhereSpecial",
+}
+
+local function clear_sworn_mana_indicator(specificWeapon)
+	if not game.MapState then
+		return
+	end
+	local list = specificWeapon and { specificWeapon } or SWORN_CHARGE_INDICATOR_WEAPONS
+	for _, wn in ipairs(list) do
+		if game.killWaitUntilThreads then
+			game.killWaitUntilThreads(wn .. "IndicatorFire")
+		end
+		if game.MapState.ChargedManaWeapons then
+			game.MapState.ChargedManaWeapons[wn] = nil
+		end
+	end
+	if game.killTaggedThreads then
+		game.killTaggedThreads("ManaChargeComplete")
+	end
+	if game.MapState.ShowManaChargeIndicator and game.ClearManaChargeIndicator then
+		game.ClearManaChargeIndicator(specificWeapon or "WeaponSwornSpecial")
+	end
+end
+
 local function clear_sworn_variant(fallbackTargets, skipSetIdle)
 	isApplyingSworn = true
+	clear_sworn_mana_indicator()
 	local targetsToReverse = (activeSworn and activeSworn.targets) or fallbackTargets
 	if targetsToReverse ~= nil then
 		reverse_sworn_swaps(targetsToReverse)
@@ -464,6 +494,42 @@ local function get_weapon_last_sworn_spec(weaponName)
 	return SWORN_ASPECTS["StaffMonkAspect"]
 end
 
+local SWORN_PLAYABLE_CUTSCENE_ROOMS = {
+	I_DeathAreaRestored = true,
+	E_Intro = true,
+	E_Story01 = true,
+	Return01 = true,
+	Return02 = true,
+	Return03 = true,
+	Return04 = true,
+	Return05 = true,
+	Return06 = true,
+	I_PostBoss01 = true,
+}
+
+local function is_sworn_blocked()
+	if game.SessionMapState and game.SessionMapState.WeaponsDisabled then
+		return true
+	end
+	local room = game.CurrentRun and game.CurrentRun.CurrentRoom
+	if room then
+		if room.Name and SWORN_PLAYABLE_CUTSCENE_ROOMS[room.Name] then
+			return true
+		end
+		if room.HeroOverwrites ~= nil then
+			return true
+		end
+		local roomData = game.RoomData and game.RoomData[room.Name]
+		if roomData and roomData.BlockCombat then
+			return true
+		end
+	end
+	if game.CurrentHubRoom and game.CurrentHubRoom.BlockCombat then
+		return true
+	end
+	return false
+end
+
 local apply_sworn_spec
 local reassertToken = 0
 
@@ -473,7 +539,7 @@ local function schedule_swap_reassert(expectedPrefix)
 	if game.thread and game.wait then
 		game.thread(function()
 			game.wait(0.25)
-			if myToken ~= reassertToken or isApplyingSworn or isSelectingAspect then
+			if myToken ~= reassertToken or isApplyingSworn or isSelectingAspect or is_sworn_blocked() then
 				return
 			end
 			local spec = get_active_sworn_spec()
@@ -485,6 +551,12 @@ local function schedule_swap_reassert(expectedPrefix)
 end
 
 apply_sworn_spec = function(spec, opts)
+	if is_sworn_blocked() then
+		if activeSworn ~= nil then
+			clear_sworn_variant(nil, false)
+		end
+		return
+	end
 	if not spec or not game.CurrentRun or not game.CurrentRun.Hero or not game.CurrentRun.Hero.ObjectId then
 		return
 	end
@@ -542,11 +614,20 @@ apply_sworn_spec = function(spec, opts)
 	if game.SwornApplyActiveGodBoonVFX then
 		game.SwornApplyActiveGodBoonVFX()
 	end
+	if not opts.swapsOnly then
+		clear_sworn_mana_indicator()
+	end
 	isApplyingSworn = false
 end
 
 local function sync_sworn_variant(opts)
 	if isApplyingSworn then
+		return
+	end
+	if is_sworn_blocked() then
+		if activeSworn ~= nil then
+			clear_sworn_variant(nil, false)
+		end
 		return
 	end
 	local spec = get_active_sworn_spec()
@@ -723,6 +804,14 @@ function RegisterSwornLateWraps()
 	end
 	lateWrapsRegistered = true
 
+	modutil.mod.Path.Wrap("EmptyWeaponCharge", function(base, weaponData, stageReached, stageData, args)
+		local ret = base(weaponData, stageReached, stageData, args)
+		if weaponData and weaponData.Name and string.sub(weaponData.Name, 1, 11) == "WeaponSworn" then
+			clear_sworn_mana_indicator(weaponData.Name)
+		end
+		return ret
+	end)
+
 	modutil.mod.Path.Wrap("PlaySound", function(base, args)
 		if args and args.Name then
 			local name = args.Name
@@ -793,9 +882,29 @@ function RegisterSwornLateWraps()
 		return ret
 	end)
 
+	modutil.mod.Path.Wrap("DisableWeapons", function(base, ...)
+		local ret = base(...)
+		if activeSworn ~= nil and not isApplyingSworn then
+			clear_sworn_variant(nil, false)
+		end
+		return ret
+	end)
+
+	modutil.mod.Path.Wrap("HecatePolymorphClear", function(base, triggerArgs)
+		local ret = base(triggerArgs)
+		sync_sworn_variant({})
+		return ret
+	end)
+
 	modutil.mod.Path.Wrap("HandleWeaponAnimSwaps", function(base, ...)
 		local ret = base(...)
 		if isApplyingSworn or isSelectingAspect then
+			return ret
+		end
+		if is_sworn_blocked() then
+			if activeSworn ~= nil then
+				clear_sworn_variant(nil, false)
+			end
 			return ret
 		end
 		if pendingWeaponKitName ~= nil then
