@@ -2,7 +2,7 @@
 
 This mod aims to bring aspects from the game SWORN into Hades 2. 
 
-Sworn is an isometric rouge-lite when you play as the constructs of Merlin and set off through the ruined Avalon to defeat Arthur. 
+SWORN is a 1-4 player co-op action rogue-like. Explore and reclaim a fallen Camelot from the reign of a corrupted Arthur and his Knights of the Round Table.
 
 https://store.steampowered.com/app/1763250/SWORN/
 
