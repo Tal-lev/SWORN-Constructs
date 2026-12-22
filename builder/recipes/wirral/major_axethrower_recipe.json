@@ -1,0 +1,85 @@
+{
+  "out_name": "MajorAxeThrower",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "MajorAxeThrower",
+    "bundle": "base_mob_axethrower_assets_all.bundle",
+    "tex_bundle": "base_mob_axethrower_texture_assets_all.bundle",
+    "parent_filter": "Major_Axe_Thrower_Rig",
+    "smr_filter": "AxeThrower",
+    "min_verts": 3000,
+    "tex_asset": "Axe_Thrower_Major_Textures",
+    "emissive_asset": "AxeThrower_Elite_Emissive",
+    "bake_emissive": 0.7,
+    "tex_name": "MajorAxeThrower_Albedo",
+    "shadow_target": 250
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_mob_axethrower_assets_all.bundle",
+      "clip_map": {
+        "root|Axe Throw": "MajorAxeThrower_AxeThrow_C_00",
+        "root|Idle": "MajorAxeThrower_Idle_C_00",
+        "root|Roar": "MajorAxeThrower_Roar_C_00",
+        "root|Stun": "MajorAxeThrower_Stun_C_00",
+        "root|Walk Forward": "MajorAxeThrower_Move_C_00"
+      }
+    }
+  ],
+  "attachments": [
+    {
+      "out_name": "MajorAxeThrower_AxeR",
+      "kind": "rigid",
+      "bundle": "base_mob_axethrower_assets_all.bundle",
+      "tex_bundle": "base_mob_axethrower_texture_assets_all.bundle",
+      "mesh": "Blade",
+      "tex_asset": "AxeThrower_Axe_Albedo",
+      "emissive_asset": "AxeThrower_Axe_Emissive",
+      "bake_emissive": 0.6,
+      "tex_name": "AxeThrower_Axe_Albedo",
+      "pos": [
+        0.1088678240776062,
+        0.1748989224433899,
+        0.06264370679855347
+      ],
+      "euler": [
+        -77.34039306640625,
+        -167.30474853515625,
+        69.9207763671875
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "shadow_target": 80
+    },
+    {
+      "out_name": "MajorAxeThrower_AxeL",
+      "kind": "rigid",
+      "bundle": "base_mob_axethrower_assets_all.bundle",
+      "tex_bundle": "base_mob_axethrower_texture_assets_all.bundle",
+      "mesh": "Blade",
+      "tex_asset": "AxeThrower_Axe_Albedo",
+      "emissive_asset": "AxeThrower_Axe_Emissive",
+      "bake_emissive": 0.6,
+      "tex_name": "AxeThrower_Axe_Albedo",
+      "pos": [
+        -0.09575825929641724,
+        0.21912556886672974,
+        0.08726894855499268
+      ],
+      "euler": [
+        -76.52661895751953,
+        55.07242202758789,
+        41.42378616333008
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "shadow_target": 80
+    }
+  ]
+}

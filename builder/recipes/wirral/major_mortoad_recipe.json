@@ -1,0 +1,31 @@
+{
+  "out_name": "MajorMortoad",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "MajorMortoad",
+    "bundle": "base_mob_mortoad_assets_all.bundle",
+    "tex_bundle": "base_mob_mortoad_texture_assets_all.bundle",
+    "parent_filter": "Major_Mortoad_Anim",
+    "smr_filter": "Mortoad",
+    "min_verts": 5000,
+    "max_verts": 6000,
+    "tex_asset": "Mortoad_Major_Textures",
+    "emissive_asset": "MajorMortoad_Emissive",
+    "bake_emissive": 0.7,
+    "tex_name": "MajorMortoad_Albedo",
+    "shadow_target": 250
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_mob_mortoad_assets_all.bundle",
+      "clip_map": {
+        "RIG-Mortoad|Attack": "MajorMortoad_Attack_C_00",
+        "RIG-Mortoad|Idle": "MajorMortoad_Idle_C_00",
+        "RIG-Mortoad|Roar": "MajorMortoad_Roar_C_00",
+        "RIG-Mortoad|Stun": "MajorMortoad_Stun_C_00",
+        "RIG-Mortoad|Stun Mirror": "MajorMortoad_StunMirror_C_00",
+        "RIG-Mortoad|Walk": "MajorMortoad_Move_C_00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "out_name": "SirGawain",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "SirGawain",
+    "bundle": "base_mob_gawain_assets_all.bundle",
+    "tex_bundle": "base_mob_gawain_texture_assets_all.bundle",
+    "parent_filter": "SK_Gawain_Anim",
+    "smr_filter": "Sir Gawain",
+    "tex_asset": "Sir Gawain_Texture",
+    "tex_name": "SirGawain_Albedo",
+    "use_bindpose": "full",
+    "shadow_target": 250
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_mob_gawain_assets_all.bundle",
+      "name_prefix": "RIG-Gawain|",
+      "clip_map": {
+        "RIG-Gawain|Idle": "SirGawain_Idle",
+        "RIG-Gawain|Walk": "SirGawain_Walk",
+        "RIG-Gawain|Run": "SirGawain_Run",
+        "RIG-Gawain|Axe Rise Cutscene": "SirGawain_Intro",
+        "RIG-Gawain|Taunt": "SirGawain_Taunt",
+        "RIG-Gawain|Catch Breath": "SirGawain_CatchBreath",
+        "RIG-Gawain|Death": "SirGawain_Death",
+        "RIG-Gawain|Wild Swing Start": "SirGawain_WildSwingStart",
+        "RIG-Gawain|Wild Swing Loop": "SirGawain_WildSwingLoop",
+        "RIG-Gawain|Wild Left Swing": "SirGawain_WildLeftSwing",
+        "RIG-Gawain|Wild Right Swing": "SirGawain_WildRightSwing",
+        "RIG-Gawain|Wild Swing End": "SirGawain_WildSwingEnd",
+        "RIG-Gawain|Leaping Axe Start": "SirGawain_LeapingAxeStart",
+        "RIG-Gawain|Leaping Axe Loop": "SirGawain_LeapingAxeLoop",
+        "RIG-Gawain|Leaping Axe Revert": "SirGawain_LeapingAxeRevert",
+        "RIG-Gawain|Wave Slam Jump": "SirGawain_WaveSlamJump",
+        "RIG-Gawain|Wave Slam Attack": "SirGawain_WaveSlamAttack",
+        "RIG-Gawain|Homing Wave": "SirGawain_HomingWave",
+        "RIG-Gawain|Projectile Attack ": "SirGawain_ProjectileAttack",
+        "RIG-Gawain|Room Mortar ": "SirGawain_RoomMortarStart",
+        "RIG-Gawain|Room Mortar Loop": "SirGawain_RoomMortarLoop",
+        "RIG-Gawain|Room Mortar Revert": "SirGawain_RoomMortarRevert",
+        "RIG-Gawain|Summon": "SirGawain_Summon"
+      }
+    }
+  ],
+  "attachments": [
+    {
+      "out_name": "SirGawain_Axe",
+      "kind": "rigid",
+      "bundle": "base_mob_gawain_assets_all.bundle",
+      "tex_bundle": "base_mob_gawain_texture_assets_all.bundle",
+      "mesh": "Green_Knight_Axe.001",
+      "tex_asset": "SirGawain_Axe_Albedo",
+      "tex_name": "SirGawain_Axe_Albedo",
+      "pre_euler": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "pos": [
+        2.434641,
+        -1.419448,
+        0.0
+      ],
+      "shadow_target": 80
+    }
+  ]
+}

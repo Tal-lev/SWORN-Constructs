@@ -1,0 +1,1149 @@
+{
+	Animations = [
+		{
+			Name = "Sworn_AxeThrowerTrailFx"
+			FilePath = "SwornEnemyVFX\\Sworn_AxeTrail"
+			Material = "Unlit"
+			GroupName = "FX_Standing"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.55
+			Green = 0.04
+			Blue = 0.06
+			StartScale = 0.42
+			EndScale = 0.16
+			StartAlpha = 0.45
+			EndAlpha = 0.0
+			Duration = 0.14
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_AxeThrowerAxeFx"
+			FilePath = "SwornEnemyVFX\\Sworn_ThrownAxe\\Sworn_ThrownAxe"
+			Material = "Unlit"
+			GroupName = "FX_Standing"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			NumFrames = 16
+			StartFrame = 1
+			EndFrame = 16
+			PlaySpeed = 54.0
+			Loop = true
+			Scale = 1.05
+			VisualFx = "Sworn_AxeThrowerTrailFx"
+			VisualFxDistanceMin = 32
+			VisualFxDistanceMax = 32
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_AxeThrowerRingFx"
+			FilePath = "SwornEnemyVFX\\T_Ring_21"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.9
+			Green = 0.12
+			Blue = 0.1
+			PostRotateScaleY = 0.5
+			StartScale = 0.2
+			EndScale = 0.75
+			StartAlpha = 0.9
+			EndAlpha = 0.0
+			Duration = 0.3
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_AxeThrowerImpactFx"
+			FilePath = "SwornEnemyVFX\\T_Particle_0"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 0.35
+			Blue = 0.25
+			StartScale = 0.35
+			EndScale = 0.9
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.25
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "Sworn_AxeThrowerRingFx" }
+			]
+		}
+		{
+			Name = "Sworn_BoarChargeWispRedFx"
+			FilePath = "SwornEnemyVFX\\Sworn_BoarChargeCone"
+			Material = "Unlit"
+			GroupName = "FX_Dark"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.0
+			Green = 0.0
+			Blue = 0.0
+			Scale = 0.92
+			Alpha = 0.7
+			Loop = true
+			Duration = 0.3
+			DieWithOwner = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_BoarChargeTrailFx"
+			FilePath = "SwornEnemyVFX\\Sworn_ChargeStreak"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.85
+			Green = 0.14
+			Blue = 0.08
+			PostRotateScaleY = 0.5
+			StartScale = 0.7
+			EndScale = 0.35
+			StartAlpha = 0.75
+			EndAlpha = 0.0
+			Duration = 0.28
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_BoarChargeShieldFx"
+			FilePath = "SwornEnemyVFX\\Sworn_BoarChargeCone"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 0.28
+			Blue = 0.14
+			Scale = 0.85
+			Alpha = 0.9
+			Loop = true
+			Duration = 0.3
+			DieWithOwner = true
+			ChildAnimation = "Sworn_BoarChargeWispRedFx"
+			VisualFx = "Sworn_BoarChargeTrailFx"
+			VisualFxDistanceMin = 45
+			VisualFxDistanceMax = 45
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_BoarStompCracksFx"
+			FilePath = "SwornEnemyVFX\\T_GroundCracks20"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.78
+			Green = 0.03
+			Blue = 0.03
+			PostRotateScaleY = 0.5
+			StartScale = 0.6
+			EndScale = 1.25
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 1.2
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "Sworn_AxeThrowerRingFx" }
+			]
+		}
+		{
+			Name = "Sworn_HammerMobGroundCracksFx"
+			FilePath = "SwornEnemyVFX\\T_GroundCracks14"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.78
+			Green = 0.03
+			Blue = 0.03
+			PostRotateScaleY = 0.5
+			StartScale = 0.6
+			EndScale = 1.2
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 1.2
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "Sworn_AxeThrowerImpactFx" }
+			]
+		}
+		{
+			Name = "Sworn_MajorHammerMobShockwaveRingFx"
+			FilePath = "SwornEnemyVFX\\T_Ring_21"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			StartRed = 1.0
+			StartGreen = 0.28
+			StartBlue = 0.12
+			EndRed = 0.78
+			EndGreen = 0.05
+			EndBlue = 0.05
+			PostRotateScaleY = 0.54
+			StartScale = 0.25
+			EndScale = 0.78
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.34
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_MajorHammerMobShockwaveImpactFx"
+			FilePath = "SwornEnemyVFX\\T_GroundCracks14"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			StartRed = 1.0
+			StartGreen = 0.22
+			StartBlue = 0.10
+			EndRed = 0.72
+			EndGreen = 0.03
+			EndBlue = 0.03
+			PostRotateScaleY = 0.54
+			StartScale = 0.45
+			EndScale = 0.85
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.75
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "Sworn_MajorHammerMobShockwaveRingFx" }
+				{ Name = "Sworn_AxeThrowerImpactFx" }
+			]
+		}
+		{
+			Name = "Sworn_HammerMobShockwaveWaveFx"
+			FilePath = "SwornEnemyVFX\\Sworn_BoarChargeCone"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.85
+			Green = 0.12
+			Blue = 0.08
+			PostRotateScaleY = 0.5
+			Scale = 0.65
+			Alpha = 0.9
+			Loop = true
+			Duration = 0.35
+			DieWithOwner = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_HammerMobShockwaveFx"
+			FilePath = "SwornEnemyVFX\\T_Ring_21"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.85
+			Green = 0.12
+			Blue = 0.08
+			PostRotateScaleY = 0.5
+			Scale = 0.55
+			Alpha = 0.9
+			Loop = true
+			Duration = 0.35
+			ChildAnimation = "Sworn_HammerMobShockwaveWaveFx"
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_MortoadShadowFx"
+			FilePath = "SwornEnemyVFX\\T_Particle_0"
+			Material = "Unlit"
+			GroupName = "Shadows"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			LocationZFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.0
+			Green = 0.0
+			Blue = 0.0
+			Alpha = 0.65
+			Scale = 0.36
+			PostRotateScaleY = 0.5
+			Loop = true
+			Duration = 0.35
+			DieWithOwner = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_MortoadProjectileNoiseFx"
+			FilePath = "SwornEnemyVFX\\T_Particle_0"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 0.62
+			Blue = 0.58
+			Scale = 0.34
+			Alpha = 1.0
+			Loop = true
+			Duration = 0.3
+			DieWithOwner = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_MortoadTrailFx"
+			FilePath = "SwornEnemyVFX\\Sworn_AxeTrail"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			LocationZFromOwner = "Take"
+			LocationFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.92
+			Green = 0.14
+			Blue = 0.16
+			StartScale = 0.58
+			EndScale = 0.16
+			StartAlpha = 0.85
+			EndAlpha = 0.0
+			Duration = 0.26
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_MortoadProjectileFx"
+			FilePath = "SwornEnemyVFX\\T_Particle_1"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 0.22
+			Blue = 0.20
+			Scale = 0.55
+			Alpha = 1.0
+			Loop = true
+			Duration = 0.35
+			ChildAnimation = "Sworn_MortoadProjectileNoiseFx"
+			VisualFx = "Sworn_MortoadTrailFx"
+			VisualFxDistanceMin = 22
+			VisualFxDistanceMax = 22
+			VisualFxUse3DAngle = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_MortoadReticleFx"
+			FilePath = "SwornEnemyVFX\\Sworn_EnemyRingGlow"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			UseOwnAngle = false
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.12
+			SortMode = "Isometric"
+			PostRotateScaleY = 0.58
+			ScaleRadius = 112.0
+			StartAlpha = 0.95
+			EndAlpha = 0.75
+			Loop = true
+			Duration = 0.45
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_MortoadTouchdownFunnelFx"
+			FilePath = "SwornEnemyVFX\\Sworn_MortarFunnel"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 0.42
+			Blue = 0.12
+			StartScale = 0.45
+			EndScale = 0.85
+			StartAlpha = 0.85
+			EndAlpha = 0.25
+			Loop = true
+			Duration = 0.5
+			DieWithOwner = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_MortoadTouchdownFx"
+			FilePath = "SwornEnemyVFX\\Sworn_EnemyRingGlow"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.10
+			PostRotateScaleY = 0.58
+			StartScale = 0.95
+			EndScale = 1.15
+			StartAlpha = 0.95
+			EndAlpha = 0.55
+			Loop = true
+			Duration = 0.45
+			DieWithOwner = true
+			ChildAnimation = "Sworn_MortoadTouchdownFunnelFx"
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_MortoadGroundCracksFx"
+			FilePath = "SwornEnemyVFX\\T_GroundCracks20"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.78
+			Green = 0.03
+			Blue = 0.03
+			PostRotateScaleY = 0.5
+			StartScale = 0.7
+			EndScale = 1.35
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 1.4
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_MortoadExplosionRingFx"
+			FilePath = "SwornEnemyVFX\\T_Ring_21"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.98
+			Green = 0.18
+			Blue = 0.16
+			PostRotateScaleY = 0.58
+			StartScale = 0.35
+			EndScale = 1.25
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.38
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_MortoadExplosionFx"
+			FilePath = "SwornEnemyVFX\\T_Noise_46"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.98
+			Green = 0.20
+			Blue = 0.18
+			StartScale = 0.38
+			EndScale = 1.25
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.32
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "Sworn_MortoadGroundCracksFx" }
+				{ Name = "Sworn_MortoadExplosionRingFx" }
+			]
+		}
+		{
+			Name = "Sworn_SnakeLungeWispRedFx"
+			FilePath = "SwornEnemyVFX\\Sworn_ChargeStreak"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.95
+			Green = 0.15
+			Blue = 0.1
+			Scale = 0.5
+			Alpha = 0.9
+			Loop = true
+			Duration = 0.35
+			DieWithOwner = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "Sworn_SnakeLungeShieldFx"
+			FilePath = "SwornEnemyVFX\\Sworn_BoarChargeCone"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.96
+			Green = 0.33
+			Blue = 0.33
+			Scale = 0.5
+			Alpha = 0.9
+			Loop = true
+			Duration = 0.35
+			DieWithOwner = true
+			ChildAnimation = "Sworn_SnakeLungeWispRedFx"
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Gawain_CleaveArcFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Gawain_CleaveArc"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			StartScale = 1.25
+			EndScale = 1.85
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.34
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Gawain_WildSpinRingFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Gawain_WildSpinRing"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			PostRotateScaleY = 0.58
+			StartScale = 1.15
+			EndScale = 2.55
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			StartAngle = 0
+			EndAngle = 180
+			Duration = 0.42
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Gawain_LeapSlamRingFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Gawain_LeapSlamRing"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			PostRotateScaleY = 0.55
+			StartScale = 0.85
+			EndScale = 2.75
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.52
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Gawain_GroundWaveTrailFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Gawain_GroundWave"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			PostRotateScaleY = 0.6
+			StartScale = 0.95
+			EndScale = 0.35
+			StartAlpha = 0.8
+			EndAlpha = 0.0
+			Duration = 0.25
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Gawain_GroundWaveFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Gawain_GroundWave"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			Scale = 1.35
+			Alpha = 1.0
+			Loop = true
+			Duration = 0.25
+			DieWithOwner = true
+			VisualFx = "SwornVFX_Gawain_GroundWaveTrailFx"
+			VisualFxDistanceMin = 35
+			VisualFxDistanceMax = 35
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Gawain_AxeCrescentFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Gawain_AxeCrescent"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			Scale = 1.3
+			Alpha = 1.0
+			Loop = true
+			Duration = 0.25
+			DieWithOwner = true
+			VisualFx = "SwornVFX_Gawain_GroundWaveTrailFx"
+			VisualFxDistanceMin = 38
+			VisualFxDistanceMax = 38
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Gawain_EruptionTelegraphFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Gawain_EruptionTelegraph"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			PostRotateScaleY = 0.55
+			StartScale = 1.4
+			EndScale = 1.65
+			StartAlpha = 0.8
+			EndAlpha = 1.0
+			Duration = 0.65
+			DieWithOwner = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Gawain_EruptionPillarFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Gawain_EruptionPillar"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			OffsetY = -165
+			StartScale = 1.45
+			EndScale = 1.9
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.45
+			TimeModifierFraction = 0.0
+			CreateAnimations = [
+				{ Name = "SwornVFX_Gawain_LeapSlamRingFx" }
+			]
+		}
+		{
+			Name = "SwornVFX_Gawain_SummonRoarFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Gawain_SummonRoar"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			PostRotateScaleY = 0.55
+			StartScale = 1.1
+			EndScale = 2.15
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.85
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Challenge_CocoonChargeFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Challenge_CocoonCharge"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			PostRotateScaleY = 0.55
+			StartScale = 0.78
+			EndScale = 1.18
+			Alpha = 0.9
+			Loop = true
+			Duration = 0.75
+			DieWithOwner = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Challenge_CrystalBreakFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Challenge_CrystalBreak"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			StartScale = 0.75
+			EndScale = 1.75
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.45
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Challenge_LunaBlossomIdleFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Challenge_LunaBlossomIdle"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			PostRotateScaleY = 0.65
+			Scale = 1.25
+			Alpha = 0.95
+			Loop = true
+			Duration = 1.5
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Challenge_LunaBlossomFullFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Challenge_LunaBlossomFull"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			PostRotateScaleY = 0.65
+			Scale = 1.45
+			Alpha = 1.0
+			Loop = true
+			Duration = 1.2
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Challenge_LunaDropFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Challenge_LunaDrop"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			OffsetZ = 38
+			StartScale = 0.56
+			EndScale = 0.68
+			Alpha = 1.0
+			Loop = true
+			Duration = 0.85
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Challenge_WaterCarryFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Challenge_WaterCarry"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			OffsetZ = 82
+			Scale = 0.72
+			Alpha = 0.92
+			Loop = true
+			Duration = 0.65
+			DieWithOwner = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Challenge_LunaCompleteFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Challenge_LunaComplete"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			StartScale = 0.85
+			EndScale = 2.6
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.75
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Challenge_EliteAuraFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Challenge_EliteAura"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			PostRotateScaleY = 0.55
+			Scale = 1.38
+			Alpha = 0.95
+			Loop = true
+			Duration = 1.0
+			DieWithOwner = true
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Challenge_CaptureZoneIdleFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Challenge_CaptureZoneIdle"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			PostRotateScaleY = 0.55
+			Scale = 2.45
+			Alpha = 0.88
+			Loop = true
+			Duration = 1.6
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Challenge_CaptureZoneActiveFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Challenge_CaptureZoneActive"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			PostRotateScaleY = 0.55
+			Scale = 2.55
+			Alpha = 1.0
+			Loop = true
+			Duration = 0.75
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Challenge_BeaconPulseFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Challenge_BeaconPulse"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			PostRotateScaleY = 0.55
+			StartScale = 0.65
+			EndScale = 2.65
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.55
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_Challenge_GoblinPortalFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_Challenge_GoblinPortal"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			OffsetZ = 65
+			StartScale = 0.85
+			EndScale = 1.85
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 1.1
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_HubDescendingGateAuraFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_HubDescendingGateAura"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 0.85
+			Green = 0.92
+			Blue = 1.0
+			PostRotateScaleY = 0.55
+			StartScale = 0.90
+			EndScale = 1.08
+			StartAlpha = 0.18
+			EndAlpha = 0.48
+			PingPongColor = true
+			Duration = 1.35
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "SwornVFX_HubDescendingGateFx"
+			FilePath = "SwornEnemyVFX\\SwornVFX_HubDescendingGate"
+			GroupName = "FX_Terrain"
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			NumFrames = 1
+			StartFrame = 1
+			EndFrame = 1
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			PostRotateScaleY = 0.55
+			Scale = 0.96
+			Loop = true
+			PlaySpeed = 1
+			VisualFx = "SwornVFX_HubDescendingGateAuraFx"
+			VisualFxIntervalMin = 0.95
+			VisualFxIntervalMax = 1.25
+			TimeModifierFraction = 0.0
+		}
+		{
+			Name = "RoomRewardSubIcon_SwornCocoons"
+			FilePath = "JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons\\SwornVFX_SubIcon_Cocoons"
+			Material = "Unlit"
+			AngleFromOwner = "Ignore"
+			UseOwnAngle = false
+			Scale = 0.28
+		}
+		{
+			Name = "RoomRewardSubIcon_SwornLunaBlossom"
+			InheritFrom = "RoomRewardSubIcon_SwornCocoons"
+			FilePath = "JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons\\SwornVFX_SubIcon_LunaBlossom"
+		}
+		{
+			Name = "RoomRewardSubIcon_SwornEliteHunt"
+			InheritFrom = "RoomRewardSubIcon_SwornCocoons"
+			FilePath = "JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons\\SwornVFX_SubIcon_EliteHunt"
+		}
+		{
+			Name = "RoomRewardSubIcon_SwornAreaCapture"
+			InheritFrom = "RoomRewardSubIcon_SwornCocoons"
+			FilePath = "JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons\\SwornVFX_SubIcon_AreaCapture"
+		}
+		{
+			Name = "RoomRewardSubIcon_SwornDestroyBeacons"
+			InheritFrom = "RoomRewardSubIcon_SwornCocoons"
+			FilePath = "JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons\\SwornVFX_SubIcon_DestroyBeacons"
+		}
+		{
+			Name = "RoomRewardSubIcon_SwornOnslaught"
+			InheritFrom = "RoomRewardSubIcon_SwornCocoons"
+			FilePath = "JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons\\SwornVFX_SubIcon_Onslaught"
+		}
+		{
+			Name = "RoomRewardSubIcon_SwornLootGoblin"
+			InheritFrom = "RoomRewardSubIcon_SwornCocoons"
+			FilePath = "JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons\\SwornVFX_SubIcon_LootGoblin"
+		}
+	]
+}

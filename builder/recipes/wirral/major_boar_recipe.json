@@ -1,0 +1,32 @@
+{
+  "out_name": "MajorBoar",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "MajorBoar",
+    "bundle": "base_mob_boar_assets_all.bundle",
+    "tex_bundle": "base_mob_boar_texture_assets_all.bundle",
+    "parent_filter": "Major_Boar_Anim",
+    "smr_filter": "Tusks",
+    "min_verts": 5000,
+    "tex_asset": "Boar_Major_Textures",
+    "emissive_asset": "Taz_Texture_Emissive",
+    "bake_emissive": 0.7,
+    "tex_name": "MajorBoar_Albedo",
+    "shadow_target": 250
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_mob_boar_assets_all.bundle",
+      "clip_map": {
+        "Boar-root|Hit Stun": "MajorBoar_HitStun_C_00",
+        "Boar-root|Idle": "MajorBoar_Idle_C_00",
+        "Boar-root|Roar": "MajorBoar_Roar_C_00",
+        "Boar-root|Run": "MajorBoar_Run_C_00",
+        "Boar-root|Run Stop": "MajorBoar_RunStop_C_00",
+        "Boar-root|Stun": "MajorBoar_Stun_C_00",
+        "Boar-root|Walk": "MajorBoar_Move_C_00",
+        "Boar-root|Wind up": "MajorBoar_Windup_C_00"
+      }
+    }
+  ]
+}

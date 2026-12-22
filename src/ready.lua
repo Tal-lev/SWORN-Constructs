@@ -116,37 +116,14 @@ local function build_sworn_anim_targets(dashSuffix, specialSuffix)
 end
 
 local MONK_ANIM_TARGETS = build_sworn_anim_targets("_Run", "_SpecialSlam")
-local VIGILANTE_ANIM_TARGETS = build_sworn_anim_targets("_Dash", "_Special")
-local ROOK_ANIM_TARGETS = build_sworn_anim_targets("_Dash", "_Special")
-local SPECTER_ANIM_TARGETS = build_sworn_anim_targets("_Dash", "_Special")
 
 local ASPECT_TO_PREFIX = {
 	StaffMonkAspect = "Monk_Player",
-	StaffMonkTomeAspect = "Monk_Tome_Player",
-	StaffMonkChimesAspect = "Monk_Chimes_Player",
 	StaffMonkMaceAspect = "Monk_Mace_Player",
 }
 
-local VIGILANTE_ASPECT_TO_PREFIX = {
-	DaggerVigilanteSwordAspect = "Vigilante_Sword_Player",
-	DaggerVigilanteBoStaffAspect = "Vigilante_BoStaff_Player",
-	DaggerVigilanteChakramsAspect = "Vigilante_Chakrams_Player",
-	DaggerVigilanteBowAspect = "Vigilante_Bow_Player",
-}
 
-local ROOK_ASPECT_TO_PREFIX = {
-	AxeRookHalberdAspect = "Rook_Halberd_Player",
-	AxeRookGauntletsAspect = "Rook_Gauntlets_Player",
-	AxeRookGreatHammerAspect = "Rook_GreatHammer_Player",
-	AxeRookHandCannonAspect = "Rook_HandCannon_Player",
-}
 
-local SPECTER_ASPECT_TO_PREFIX = {
-	TorchSpecterArcaneOrbAspect = "Specter_ArcaneOrb_Player",
-	TorchSpecterClawsAspect = "Specter_Claws_Player",
-	TorchSpecterScytheAspect = "Specter_Scythe_Player",
-	TorchSpecterArcaneBladeAspect = "Specter_ArcaneBlade_Player",
-}
 
 local SWORN_ASPECTS = {}
 local function register_sworn_aspects(prefixMap, modelName, targetTable, heroClass)
@@ -161,9 +138,6 @@ local function register_sworn_aspects(prefixMap, modelName, targetTable, heroCla
 	end
 end
 register_sworn_aspects(ASPECT_TO_PREFIX, "Monk_Mesh", MONK_ANIM_TARGETS, "Monk")
-register_sworn_aspects(VIGILANTE_ASPECT_TO_PREFIX, "Vigilante_Mesh", VIGILANTE_ANIM_TARGETS, "Vigilante")
-register_sworn_aspects(ROOK_ASPECT_TO_PREFIX, "Rook_Mesh", ROOK_ANIM_TARGETS, "Rook")
-register_sworn_aspects(SPECTER_ASPECT_TO_PREFIX, "Specter_Mesh", SPECTER_ANIM_TARGETS, "Specter")
 
 local swornAudioBankLoaded = false
 local function ensure_sworn_audio_bank_loaded()
@@ -183,28 +157,6 @@ end
 
 local function get_sworn_class_sounds(heroClass)
 	local a = game.SwornAudio or {}
-	if heroClass == "Vigilante" then
-		return {
-			DamagedSound = a.Vigilante_Hurt,
-			FrozenSound = a.Vigilante_Hurt,
-			ChokingSound = a.Vigilante_Hurt,
-			UnFrozenSound = a.Vigilante_Exertion_Light,
-		}
-	elseif heroClass == "Rook" then
-		return {
-			DamagedSound = a.Rook_Hurt,
-			FrozenSound = a.Rook_Hurt,
-			ChokingSound = a.Rook_Hurt,
-			UnFrozenSound = a.Rook_Exertion_Light,
-		}
-	elseif heroClass == "Specter" then
-		return {
-			DamagedSound = a.Specter_Hurt,
-			FrozenSound = a.Specter_Hurt,
-			ChokingSound = a.Specter_Hurt,
-			UnFrozenSound = a.Specter_Exertion_Light,
-		}
-	end
 	return {
 		DamagedSound = a.Monk_Hurt,
 		FrozenSound = a.Monk_Hurt,
@@ -231,44 +183,14 @@ local function load_monk_packages()
 		Names = {
 			"Sworn_Pedestal_Albedo",
 			"JarlUlsfark-SWORNConstructs_MonkWeapons",
-			"JarlUlsfark-SWORNConstructs_VigilanteWeapons",
-			"JarlUlsfark-SWORNConstructs_RookWeapons",
-			"JarlUlsfark-SWORNConstructs_SpecterWeapons",
 			"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
-			"JarlUlsfark-SWORNConstructs_BiomeCornwallTownship",
-			"JarlUlsfark-SWORNConstructs_BiomeDeepHarbor",
-			"JarlUlsfark-SWORNConstructs_BiomeCamelot",
-			"JarlUlsfark-SWORNConstructs_BossPercival",
 			"JarlUlsfark-SWORNConstructs_BossGawain",
 			"JarlUlsfark-SWORNConstructs_BossLadyKay",
-			"JarlUlsfark-SWORNConstructs_BossDagonet",
-			"JarlUlsfark-SWORNConstructs_BossKingArthur",
-			"JarlUlsfark-SWORNConstructs_BossDragonArthur",
-			"JarlUlsfark-SWORNConstructs_BossMorgana",
-			"JarlUlsfark-SWORNConstructs_BossBedivere",
-			"JarlUlsfark-SWORNConstructs_BossAgravain",
 			"JarlUlsfark-SWORNConstructs_Challenges",
-			"JarlUlsfark-SWORNConstructs_SwornHammers",
+			"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
 			"Monk_Base_Albedo",
 			"Monk_MagicStaff_Albedo",
-			"Monk_Tome_Albedo",
-			"Monk_Chimes_Albedo",
 			"Monk_Mace_Albedo",
-			"Vigilante_Base_Albedo",
-			"Vigilante_Sword_Albedo",
-			"Vigilante_BoStaff_Albedo",
-			"Vigilante_Chakrams_Albedo",
-			"Vigilante_Bow_Albedo",
-			"Rook_Base_Albedo",
-			"Rook_Halberd_Albedo",
-			"Rook_Gauntlets_Albedo",
-			"Rook_GreatHammer_Albedo",
-			"Rook_HandCannon_Albedo",
-			"Specter_Base_Albedo",
-			"Specter_ArcaneOrb_Albedo",
-			"Specter_Claws_Albedo",
-			"Specter_Scythe_Albedo",
-			"Specter_ArcaneBlade_Albedo",
 		},
 	})
 end
@@ -312,15 +234,9 @@ local function is_other_custom_hero_active()
 	return game.HeroHasTrait("ChronosAspect") or game.HeroHasTrait("NemesisAspect")
 end
 
-local SWORN_ASPECT_PRIMARY_WEAPON = {
-	DaggerVigilanteBowAspect = "WeaponSwornBow",
-	StaffMonkTomeAspect = "WeaponSwornTome",
-}
+local SWORN_ASPECT_PRIMARY_WEAPON = {}
 
-local SWORN_ASPECT_SPECIAL_WEAPON = {
-	AxeRookHalberdAspect = "WeaponSwornBlinkSpecial",
-	DaggerVigilanteBowAspect = "WeaponSwornAnywhereSpecial",
-}
+local SWORN_ASPECT_SPECIAL_WEAPON = {}
 
 local function sync_sworn_subweapon_swaps(heroId, targetPrimary, targetSpecial)
 	if not game.SwapWeapon or not heroId or not game.IdExists({ Id = heroId }) then
@@ -656,13 +572,7 @@ function game.SetupMonkAspect()
 	run_setup_aspect("StaffMonkAspect")
 end
 
-function game.SetupMonkTomeAspect()
-	run_setup_aspect("StaffMonkTomeAspect")
-end
 
-function game.SetupMonkChimesAspect()
-	run_setup_aspect("StaffMonkChimesAspect")
-end
 
 function game.SetupMonkMaceAspect()
 	run_setup_aspect("StaffMonkMaceAspect")
@@ -672,65 +582,20 @@ function game.EndMonkAspect()
 	run_end_aspect(MONK_ANIM_TARGETS)
 end
 
-function game.SetupVigilanteSwordAspect()
-	run_setup_aspect("DaggerVigilanteSwordAspect")
-end
 
-function game.SetupVigilanteBoStaffAspect()
-	run_setup_aspect("DaggerVigilanteBoStaffAspect")
-end
 
-function game.SetupVigilanteChakramsAspect()
-	run_setup_aspect("DaggerVigilanteChakramsAspect")
-end
 
-function game.SetupVigilanteBowAspect()
-	run_setup_aspect("DaggerVigilanteBowAspect")
-end
 
-function game.EndVigilanteAspect()
-	run_end_aspect(VIGILANTE_ANIM_TARGETS)
-end
 
-function game.SetupRookHalberdAspect()
-	run_setup_aspect("AxeRookHalberdAspect")
-end
 
-function game.SetupRookGauntletsAspect()
-	run_setup_aspect("AxeRookGauntletsAspect")
-end
 
-function game.SetupRookGreatHammerAspect()
-	run_setup_aspect("AxeRookGreatHammerAspect")
-end
 
-function game.SetupRookHandCannonAspect()
-	run_setup_aspect("AxeRookHandCannonAspect")
-end
 
-function game.EndRookAspect()
-	run_end_aspect(ROOK_ANIM_TARGETS)
-end
 
-function game.SetupSpecterArcaneOrbAspect()
-	run_setup_aspect("TorchSpecterArcaneOrbAspect")
-end
 
-function game.SetupSpecterClawsAspect()
-	run_setup_aspect("TorchSpecterClawsAspect")
-end
 
-function game.SetupSpecterScytheAspect()
-	run_setup_aspect("TorchSpecterScytheAspect")
-end
 
-function game.SetupSpecterArcaneBladeAspect()
-	run_setup_aspect("TorchSpecterArcaneBladeAspect")
-end
 
-function game.EndSpecterAspect()
-	run_end_aspect(SPECTER_ANIM_TARGETS)
-end
 
 modutil.mod.Path.Wrap("OpenWeaponUpgradeScreen", function(base, args)
 	if game.ApplySwornConfigUnlocks then
@@ -932,7 +797,7 @@ function RegisterSwornLateWraps()
 		if not run or not run.CurrentRoom then
 			return ret
 		end
-		local swornBiomes = { "R", "S", "T", "U" }
+		local swornBiomes = { "R" }
 
 		-- Support zerp-DreamDiveTweaks pre-rolled route when present
 		local ddRoute = run["zerp-DreamDiveTweaksGeneratedRoute"]

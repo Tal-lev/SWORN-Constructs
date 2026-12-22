@@ -1,0 +1,125 @@
+{
+	lang = "en"
+	Texts = [
+		{
+			Id = "SwornHammer_Mace_Discharge"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Discharge"
+			Description = "Your {#BoldFormat}Dash-Strike {#Prev}creates a Bolt."
+		}
+		{
+			Id = "SwornHammer_Mace_EchoStrike"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Echo Strike"
+			Description = "Your {#BoldFormat}Special {#Prev}has a 50% chance for each bolt to strike twice."
+		}
+		{
+			Id = "SwornHammer_Mace_GreaterSmite"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Greater Smite"
+			Description = "Your Bolts are +20% larger and deal +20% more damage."
+		}
+		{
+			Id = "SwornHammer_Mace_Grounding"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Grounding"
+			Description = "The final hit of your {#BoldFormat}Attack {#Prev}combo creates a Bolt."
+		}
+		{
+			Id = "SwornHammer_Mace_HolyFervor"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Holy Fervor"
+			Description = "You take -40% damage while attacking with your {#BoldFormat}Attack{#Prev}."
+		}
+		{
+			Id = "SwornHammer_Mace_Ionization"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Ionization"
+			Description = "After hitting an enemy with a Bolt, your next {#BoldFormat}Attack {#Prev}deals +100% damage to that enemy."
+		}
+		{
+			Id = "SwornHammer_Mace_LightningFast"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Lightning Fast"
+			Description = "Your {#BoldFormat}Special {#Prev}fires all of its Bolts at once."
+		}
+		{
+			Id = "SwornHammer_Mace_LightningRod"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Lightning Rod"
+			Description = "Your Bolts automatically target nearby enemies."
+		}
+		{
+			Id = "SwornHammer_Mace_Morningstar"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Morningstar"
+			Description = "Your {#BoldFormat}Attack {#Prev}deals +40% damage when you hit foes with the tip of your weapon."
+		}
+		{
+			Id = "SwornHammer_Mace_ThunderousCall"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Thunderous Call"
+			Description = "Any time you fire Bolts, fire an additional Bolt."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_Accelerator"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Accelerator"
+			Description = "Your {#BoldFormat}Attack {#Prev}deals +25% damage and has +25% faster attack speed."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_ArcaneAilment"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Arcane Ailment"
+			Description = "Your {#BoldFormat}Special {#Prev}causes foes to take +40% damage from all {#BoldFormat}Cast {#Prev}for 3 seconds."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_CubicSpread"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Cubic Spread"
+			Description = "Your {#BoldFormat}Attack {#Prev}now fires 3 projectiles in a cone, but each projectile does 40% less damage."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_MagicGuard"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Magic Guard"
+			Description = "Gain massive damage reduction while casting your {#BoldFormat}Special{#Prev}. If you are hit while attacking, the attack gains +50% damage."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_PiercingArcanery"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Piercing Arcanery"
+			Description = "Your {#BoldFormat}Attack {#Prev}pierces through foes and explodes for each foe it pierces."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_PowerCore"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Power Core"
+			Description = "Your {#BoldFormat}Attack {#Prev}projectiles are 50% larger and have 25% increased damage."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_Reckoning"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Reckoning"
+			Description = "Your {#BoldFormat}Special {#Prev}now has {#BoldFormat}+50% {#Prev}more {#BoldFormat}knockback{#Prev}, can {#BoldFormat}Wall Slam{#Prev}, and deals {#BoldFormat}+30% {#Prev}increased damage."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_SeismicStaff"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Seismic Staff"
+			Description = "Your {#BoldFormat}Special {#Prev}can now be charged for increased range and damage."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_ShapingSlam"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Shaping Slam"
+			Description = "Your {#BoldFormat}Special {#Prev}now also fires 4 of your staff projectiles."
+		}
+		{
+			Id = "SwornHammer_MagicStaff_Singularity"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Singularity"
+			Description = "Your {#BoldFormat}Attack {#Prev}projectiles now implode into a nova that deals damage over time."
+		}
+	]
+}

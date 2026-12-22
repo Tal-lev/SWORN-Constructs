@@ -1,0 +1,1357 @@
+{
+	Animations = [
+		{
+			Name = "Enemy_Sworn_AxeThrower_AxeR"
+			GrannyModel = "AxeThrower_AxeR_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_AxeThrower_AxeL"
+			GrannyModel = "AxeThrower_AxeL_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_AxeThrower_Base"
+			GrannyModel = "AxeThrower_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_AxeThrower_Idle"
+			InheritFrom = "Enemy_Sworn_AxeThrower_Base"
+			GrannyAnimation = "AxeThrower_Idle_C_00"
+			Loop = true
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_AxeThrower_AxeR"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Enemy_Sworn_AxeThrower_AxeL"
+					ToBone = "hand.l"
+				}
+			]
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_AxeThrower_Move"
+			InheritFrom = "Enemy_Sworn_AxeThrower_Base"
+			GrannyAnimation = "AxeThrower_Move_C_00"
+			Loop = true
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_AxeThrower_AxeR"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Enemy_Sworn_AxeThrower_AxeL"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Enemy_Sworn_AxeThrower_Throw"
+			InheritFrom = "Enemy_Sworn_AxeThrower_Base"
+			GrannyAnimation = "AxeThrower_AxeThrow_C_00"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_AxeThrower_AxeR"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Enemy_Sworn_AxeThrower_AxeL"
+					ToBone = "hand.l"
+				}
+			]
+			ChainTo = "Enemy_Sworn_AxeThrower_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_AxeThrower_Roar"
+			InheritFrom = "Enemy_Sworn_AxeThrower_Base"
+			GrannyAnimation = "AxeThrower_Roar_C_00"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_AxeThrower_AxeR"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Enemy_Sworn_AxeThrower_AxeL"
+					ToBone = "hand.l"
+				}
+			]
+			ChainTo = "Enemy_Sworn_AxeThrower_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_AxeThrower_HitStun"
+			InheritFrom = "Enemy_Sworn_AxeThrower_Base"
+			GrannyAnimation = "AxeThrower_Stun_C_00"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_AxeThrower_AxeR"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Enemy_Sworn_AxeThrower_AxeL"
+					ToBone = "hand.l"
+				}
+			]
+			ChainTo = "Enemy_Sworn_AxeThrower_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorAxeThrower_AxeR"
+			GrannyModel = "MajorAxeThrower_AxeR_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorAxeThrower_AxeL"
+			GrannyModel = "MajorAxeThrower_AxeL_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorAxeThrower_Base"
+			GrannyModel = "MajorAxeThrower_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorAxeThrower_Idle"
+			InheritFrom = "Enemy_Sworn_MajorAxeThrower_Base"
+			GrannyAnimation = "MajorAxeThrower_Idle_C_00"
+			Loop = true
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_MajorAxeThrower_AxeR"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Enemy_Sworn_MajorAxeThrower_AxeL"
+					ToBone = "hand.l"
+				}
+			]
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorAxeThrower_Move"
+			InheritFrom = "Enemy_Sworn_MajorAxeThrower_Base"
+			GrannyAnimation = "MajorAxeThrower_Move_C_00"
+			Loop = true
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_MajorAxeThrower_AxeR"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Enemy_Sworn_MajorAxeThrower_AxeL"
+					ToBone = "hand.l"
+				}
+			]
+		}
+		{
+			Name = "Enemy_Sworn_MajorAxeThrower_Throw"
+			InheritFrom = "Enemy_Sworn_MajorAxeThrower_Base"
+			GrannyAnimation = "MajorAxeThrower_AxeThrow_C_00"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_MajorAxeThrower_AxeR"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Enemy_Sworn_MajorAxeThrower_AxeL"
+					ToBone = "hand.l"
+				}
+			]
+			ChainTo = "Enemy_Sworn_MajorAxeThrower_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorAxeThrower_Roar"
+			InheritFrom = "Enemy_Sworn_MajorAxeThrower_Base"
+			GrannyAnimation = "MajorAxeThrower_Roar_C_00"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_MajorAxeThrower_AxeR"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Enemy_Sworn_MajorAxeThrower_AxeL"
+					ToBone = "hand.l"
+				}
+			]
+			ChainTo = "Enemy_Sworn_MajorAxeThrower_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorAxeThrower_HitStun"
+			InheritFrom = "Enemy_Sworn_MajorAxeThrower_Base"
+			GrannyAnimation = "MajorAxeThrower_Stun_C_00"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_MajorAxeThrower_AxeR"
+					ToBone = "hand.r"
+				}
+				{
+					Name = "Enemy_Sworn_MajorAxeThrower_AxeL"
+					ToBone = "hand.l"
+				}
+			]
+			ChainTo = "Enemy_Sworn_MajorAxeThrower_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_Boar_Base"
+			GrannyModel = "Boar_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_Boar_Idle"
+			InheritFrom = "Enemy_Sworn_Boar_Base"
+			GrannyAnimation = "Boar_Idle_C_00"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_Boar_Move"
+			InheritFrom = "Enemy_Sworn_Boar_Base"
+			GrannyAnimation = "Boar_Move_C_00"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_Boar_Windup"
+			InheritFrom = "Enemy_Sworn_Boar_Base"
+			GrannyAnimation = "Boar_Windup_C_00"
+			Loop = false
+		}
+		{
+			Name = "Enemy_Sworn_Boar_Run"
+			InheritFrom = "Enemy_Sworn_Boar_Base"
+			GrannyAnimation = "Boar_Run_C_00"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_Boar_RunStop"
+			InheritFrom = "Enemy_Sworn_Boar_Base"
+			GrannyAnimation = "Boar_RunStop_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_Boar_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_Boar_Roar"
+			InheritFrom = "Enemy_Sworn_Boar_Base"
+			GrannyAnimation = "Boar_Roar_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_Boar_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_Boar_HitStun"
+			InheritFrom = "Enemy_Sworn_Boar_Base"
+			GrannyAnimation = "Boar_HitStun_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_Boar_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_Boar_Stun"
+			InheritFrom = "Enemy_Sworn_Boar_Base"
+			GrannyAnimation = "Boar_Stun_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_Boar_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorBoar_Base"
+			GrannyModel = "MajorBoar_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorBoar_Idle"
+			InheritFrom = "Enemy_Sworn_MajorBoar_Base"
+			GrannyAnimation = "MajorBoar_Idle_C_00"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorBoar_Move"
+			InheritFrom = "Enemy_Sworn_MajorBoar_Base"
+			GrannyAnimation = "MajorBoar_Move_C_00"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorBoar_Windup"
+			InheritFrom = "Enemy_Sworn_MajorBoar_Base"
+			GrannyAnimation = "MajorBoar_Windup_C_00"
+			Loop = false
+		}
+		{
+			Name = "Enemy_Sworn_MajorBoar_Run"
+			InheritFrom = "Enemy_Sworn_MajorBoar_Base"
+			GrannyAnimation = "MajorBoar_Run_C_00"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorBoar_RunStop"
+			InheritFrom = "Enemy_Sworn_MajorBoar_Base"
+			GrannyAnimation = "MajorBoar_RunStop_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_MajorBoar_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorBoar_Roar"
+			InheritFrom = "Enemy_Sworn_MajorBoar_Base"
+			GrannyAnimation = "MajorBoar_Roar_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_MajorBoar_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorBoar_HitStun"
+			InheritFrom = "Enemy_Sworn_MajorBoar_Base"
+			GrannyAnimation = "MajorBoar_HitStun_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_MajorBoar_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorBoar_Stun"
+			InheritFrom = "Enemy_Sworn_MajorBoar_Base"
+			GrannyAnimation = "MajorBoar_Stun_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_MajorBoar_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_HammerMob_Base"
+			GrannyModel = "HammerMob_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_HammerMob_Idle"
+			InheritFrom = "Enemy_Sworn_HammerMob_Base"
+			GrannyAnimation = "HammerMob_Idle_C_00"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_HammerMob_Move"
+			InheritFrom = "Enemy_Sworn_HammerMob_Base"
+			GrannyAnimation = "HammerMob_Move_C_00"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_HammerMob_Attack"
+			InheritFrom = "Enemy_Sworn_HammerMob_Base"
+			GrannyAnimation = "HammerMob_Attack_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_HammerMob_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_HammerMob_Roar"
+			InheritFrom = "Enemy_Sworn_HammerMob_Base"
+			GrannyAnimation = "HammerMob_Roar_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_HammerMob_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_HammerMob_Stun"
+			InheritFrom = "Enemy_Sworn_HammerMob_Base"
+			GrannyAnimation = "HammerMob_Stun_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_HammerMob_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_HammerMob_HitStun"
+			InheritFrom = "Enemy_Sworn_HammerMob_Base"
+			GrannyAnimation = "HammerMob_Stun_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_HammerMob_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorHammerMob_Base"
+			GrannyModel = "MajorHammerMob_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorHammerMob_Idle"
+			InheritFrom = "Enemy_Sworn_MajorHammerMob_Base"
+			GrannyAnimation = "MajorHammerMob_Idle_C_00"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorHammerMob_Move"
+			InheritFrom = "Enemy_Sworn_MajorHammerMob_Base"
+			GrannyAnimation = "MajorHammerMob_Move_C_00"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorHammerMob_Attack"
+			InheritFrom = "Enemy_Sworn_MajorHammerMob_Base"
+			GrannyAnimation = "MajorHammerMob_Attack_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_MajorHammerMob_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorHammerMob_Roar"
+			InheritFrom = "Enemy_Sworn_MajorHammerMob_Base"
+			GrannyAnimation = "MajorHammerMob_Roar_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_MajorHammerMob_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorHammerMob_HitStun"
+			InheritFrom = "Enemy_Sworn_MajorHammerMob_Base"
+			GrannyAnimation = "MajorHammerMob_Stun_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_MajorHammerMob_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorHammerMob_Stun"
+			InheritFrom = "Enemy_Sworn_MajorHammerMob_Base"
+			GrannyAnimation = "MajorHammerMob_Stun_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_MajorHammerMob_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_Mortoad_Base"
+			GrannyModel = "Mortoad_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_Mortoad_Idle"
+			InheritFrom = "Enemy_Sworn_Mortoad_Base"
+			GrannyAnimation = "Mortoad_Idle_C_00"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_Mortoad_Move"
+			InheritFrom = "Enemy_Sworn_Mortoad_Base"
+			GrannyAnimation = "Mortoad_Move_C_00"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_Mortoad_Attack"
+			InheritFrom = "Enemy_Sworn_Mortoad_Base"
+			GrannyAnimation = "Mortoad_Attack_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_Mortoad_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_Mortoad_Roar"
+			InheritFrom = "Enemy_Sworn_Mortoad_Base"
+			GrannyAnimation = "Mortoad_Roar_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_Mortoad_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_Mortoad_HitStun"
+			InheritFrom = "Enemy_Sworn_Mortoad_Base"
+			GrannyAnimation = "Mortoad_Stun_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_Mortoad_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorMortoad_Base"
+			GrannyModel = "MajorMortoad_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorMortoad_Idle"
+			InheritFrom = "Enemy_Sworn_MajorMortoad_Base"
+			GrannyAnimation = "MajorMortoad_Idle_C_00"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorMortoad_Move"
+			InheritFrom = "Enemy_Sworn_MajorMortoad_Base"
+			GrannyAnimation = "MajorMortoad_Move_C_00"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_MajorMortoad_Attack"
+			InheritFrom = "Enemy_Sworn_MajorMortoad_Base"
+			GrannyAnimation = "MajorMortoad_Attack_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_MajorMortoad_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorMortoad_Roar"
+			InheritFrom = "Enemy_Sworn_MajorMortoad_Base"
+			GrannyAnimation = "MajorMortoad_Roar_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_MajorMortoad_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_MajorMortoad_HitStun"
+			InheritFrom = "Enemy_Sworn_MajorMortoad_Base"
+			GrannyAnimation = "MajorMortoad_Stun_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_MajorMortoad_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_Snake_Base"
+			GrannyModel = "Snake_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_Snake_Idle"
+			InheritFrom = "Enemy_Sworn_Snake_Base"
+			GrannyAnimation = "Snake_SnakeIdle_C_00"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_Snake_Move"
+			InheritFrom = "Enemy_Sworn_Snake_Base"
+			GrannyAnimation = "Snake_SnakeWalk_C_00"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_Snake_Attack"
+			InheritFrom = "Enemy_Sworn_Snake_Base"
+			GrannyAnimation = "Snake_SnakeAttack_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_Snake_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_Snake_Throw"
+			InheritFrom = "Enemy_Sworn_Snake_Base"
+			GrannyAnimation = "Snake_SnakeAttack_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_Snake_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_Snake_HitStun"
+			InheritFrom = "Enemy_Sworn_Snake_Base"
+			GrannyAnimation = "Snake_SnakeRest_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_Snake_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_TreantScourge_Base"
+			GrannyModel = "TreantScourge_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_TreantScourge_Idle"
+			InheritFrom = "Enemy_Sworn_TreantScourge_Base"
+			GrannyAnimation = "TreantScourge_Idle_C_00"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_TreantScourge_Move"
+			InheritFrom = "Enemy_Sworn_TreantScourge_Base"
+			GrannyAnimation = "TreantScourge_Idle_C_00"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_TreantScourge_BeamStart"
+			InheritFrom = "Enemy_Sworn_TreantScourge_Base"
+			GrannyAnimation = "TreantScourge_BeamAttackStart_C_00"
+			Loop = false
+		}
+		{
+			Name = "Enemy_Sworn_TreantScourge_BeamLoop"
+			InheritFrom = "Enemy_Sworn_TreantScourge_Base"
+			GrannyAnimation = "TreantScourge_BeamAttack_C_00"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_TreantScourge_BeamEnd"
+			InheritFrom = "Enemy_Sworn_TreantScourge_Base"
+			GrannyAnimation = "TreantScourge_BeamAttackEnd_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_TreantScourge_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_TreantScourge_GroundRing"
+			InheritFrom = "Enemy_Sworn_TreantScourge_Base"
+			GrannyAnimation = "TreantScourge_GroundRingAttack_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_TreantScourge_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_TreantScourge_JumpAttack"
+			InheritFrom = "Enemy_Sworn_TreantScourge_Base"
+			GrannyAnimation = "TreantScourge_JumpAttack_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_TreantScourge_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_TreantScourge_Death"
+			InheritFrom = "Enemy_Sworn_TreantScourge_Base"
+			GrannyAnimation = "TreantScourge_Death_C_00"
+			Loop = false
+			HoldLastFrame = true
+		}
+		{
+			Name = "Enemy_Sworn_QuestingBeast_Base"
+			GrannyModel = "QuestingBeast_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_QuestingBeast_Idle"
+			InheritFrom = "Enemy_Sworn_QuestingBeast_Base"
+			GrannyAnimation = "QuestingBeast_Idle_C_00"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_QuestingBeast_Move"
+			InheritFrom = "Enemy_Sworn_QuestingBeast_Base"
+			GrannyAnimation = "QuestingBeast_Walk_C_00"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_QuestingBeast_GroundSpit"
+			InheritFrom = "Enemy_Sworn_QuestingBeast_Base"
+			GrannyAnimation = "QuestingBeast_GroundSpit_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_QuestingBeast_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_QuestingBeast_AOESpit"
+			InheritFrom = "Enemy_Sworn_QuestingBeast_Base"
+			GrannyAnimation = "QuestingBeast_AOESpit_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_QuestingBeast_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_QuestingBeast_TailAttack"
+			InheritFrom = "Enemy_Sworn_QuestingBeast_Base"
+			GrannyAnimation = "QuestingBeast_TailAttack_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_QuestingBeast_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_QuestingBeast_LeapAttack"
+			InheritFrom = "Enemy_Sworn_QuestingBeast_Base"
+			GrannyAnimation = "QuestingBeast_LeapAttack_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_QuestingBeast_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_QuestingBeast_Summon"
+			InheritFrom = "Enemy_Sworn_QuestingBeast_Base"
+			GrannyAnimation = "QuestingBeast_Summon_C_00"
+			Loop = false
+			ChainTo = "Enemy_Sworn_QuestingBeast_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_QuestingBeast_Death"
+			InheritFrom = "Enemy_Sworn_QuestingBeast_Base"
+			GrannyAnimation = "QuestingBeast_Death_C_00"
+			Loop = false
+			HoldLastFrame = true
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+			GrannyModel = "SirGawain_Axe_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_Base"
+			GrannyModel = "SirGawain_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_Idle"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_Idle"
+			Loop = true
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_Move"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_Run"
+			Loop = true
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_Walk"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_Walk"
+			Loop = true
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_Intro"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_Intro"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			ChainTo = "Enemy_Sworn_SirGawain_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_Taunt"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_Taunt"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			ChainTo = "Enemy_Sworn_SirGawain_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_CatchBreath"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_CatchBreath"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			ChainTo = "Enemy_Sworn_SirGawain_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_Death"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_Death"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			HoldLastFrame = true
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_WildSwingStart"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_WildSwingStart"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_WildSwingLoop"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_WildSwingLoop"
+			Loop = true
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_WildLeftSwing"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_WildLeftSwing"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			ChainTo = "Enemy_Sworn_SirGawain_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_WildRightSwing"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_WildRightSwing"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			ChainTo = "Enemy_Sworn_SirGawain_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_WildSwingEnd"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_WildSwingEnd"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			ChainTo = "Enemy_Sworn_SirGawain_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_LeapingAxeStart"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_LeapingAxeStart"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_LeapingAxeLoop"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_LeapingAxeLoop"
+			Loop = true
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_LeapingAxeRevert"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_LeapingAxeRevert"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			ChainTo = "Enemy_Sworn_SirGawain_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_WaveSlamJump"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_WaveSlamJump"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_WaveSlamAttack"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_WaveSlamAttack"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			ChainTo = "Enemy_Sworn_SirGawain_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_HomingWave"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_HomingWave"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			ChainTo = "Enemy_Sworn_SirGawain_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_ProjectileAttack"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_ProjectileAttack"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			ChainTo = "Enemy_Sworn_SirGawain_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_RoomMortarStart"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_RoomMortarStart"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_RoomMortarLoop"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_RoomMortarLoop"
+			Loop = true
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_RoomMortarRevert"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_RoomMortarRevert"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			ChainTo = "Enemy_Sworn_SirGawain_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_Summon"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_Summon"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			ChainTo = "Enemy_Sworn_SirGawain_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_SirGawain_HitStun"
+			InheritFrom = "Enemy_Sworn_SirGawain_Base"
+			GrannyAnimation = "SirGawain_CatchBreath"
+			Loop = false
+			Attachments = [
+				{
+					Name = "Enemy_Sworn_SirGawain_AxeAttachment"
+					ToBone = "Axe_Bone"
+				}
+			]
+			ChainTo = "Enemy_Sworn_SirGawain_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_Base"
+			GrannyModel = "LadyKay_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_Idle"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_Idle"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_VineIdle"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_VineIdle"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_Move"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_RunShield"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_RunVine"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_RunVine"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_Intro"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_Intro"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_Death"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_Death"
+			Loop = false
+			HoldLastFrame = true
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_HitStun"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_Hitstun"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_ShieldToVine"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_ShieldToVine"
+			Loop = false
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_VineToShield"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_VineToShield"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_MeleeAttack"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_MeleeAttack"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_ShieldSlam"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_ShieldSlam"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_TurnaroundLeft"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_TurnaroundLeft"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_TurnaroundRight"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_TurnaroundRight"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_BullRushStart"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_BullRushStart"
+			Loop = false
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_BullRushLoop"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_BullRushLoop"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_BullRushEnd"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_BullRushEnd"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_TurretStart"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_TurretStart"
+			Loop = false
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_TurretLoop"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_TurretLoop"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_TurretEnd"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_TurretEnd"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_BoomerangStart"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_BoomerangStart"
+			Loop = false
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_BoomerangLoop"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_BoomerangLoop"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_BoomerangEnd"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_BoomerangEnd"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_VineSlamStart"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_VineSlamStart"
+			Loop = false
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_VineSlamLoop"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_VineSlamLoop"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_VineSlamEnd"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_VineSlamEnd"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_VineMelee1"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_VineMelee1"
+			Loop = false
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_VineMelee2"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_VineMelee2"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_FanSpikeStart"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_FanSpikeStart"
+			Loop = false
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_FanSpikeLoop"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_FanSpikeLoop"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_FanSpikeEnd"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_FanSpikeEnd"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_TracingVineStart"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_TracingVineStart"
+			Loop = false
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_TracingVineLoop"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_TracingVineLoop"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_TracingVineEnd"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_TracingVineEnd"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LadyKay_Summon"
+			InheritFrom = "Enemy_Sworn_LadyKay_Base"
+			GrannyAnimation = "LadyKay_Summon"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LadyKay_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_CrystalSpawner_Base"
+			GrannyModel = "SwornCrystalSpawner_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_CrystalSpawner_Idle"
+			InheritFrom = "Enemy_Sworn_CrystalSpawner_Base"
+			GrannyAnimation = "SwornCrystalSpawner_Idle"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_CrystalSpawner_Charge"
+			InheritFrom = "Enemy_Sworn_CrystalSpawner_Base"
+			GrannyAnimation = "SwornCrystalSpawner_Charge"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_CrystalSpawner_Death"
+			InheritFrom = "Enemy_Sworn_CrystalSpawner_Base"
+			GrannyAnimation = "SwornCrystalSpawner_Death"
+			Loop = false
+			HoldLastFrame = true
+		}
+		{
+			Name = "Enemy_Sworn_CrystalBeacon_Base"
+			GrannyModel = "SwornCrystalBeacon_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_CrystalBeacon_Idle"
+			InheritFrom = "Enemy_Sworn_CrystalBeacon_Base"
+			GrannyAnimation = "SwornCrystalBeacon_Idle"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_CrystalBeacon_Pulse"
+			InheritFrom = "Enemy_Sworn_CrystalBeacon_Base"
+			GrannyAnimation = "SwornCrystalBeacon_Pulse"
+			Loop = false
+			ChainTo = "Enemy_Sworn_CrystalBeacon_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_CrystalBeacon_Death"
+			InheritFrom = "Enemy_Sworn_CrystalBeacon_Base"
+			GrannyAnimation = "SwornCrystalBeacon_Death"
+			Loop = false
+			HoldLastFrame = true
+		}
+		{
+			Name = "Enemy_Sworn_LootGoblin_Base"
+			GrannyModel = "SwornLootGoblin_Mesh"
+			GrannyAnimation = "null"
+			GrannyAnimationSpeed = 1.0
+			Scale = 1.0
+			Loop = false
+			Enable3DShadow = true
+		}
+		{
+			Name = "Enemy_Sworn_LootGoblin_Idle"
+			InheritFrom = "Enemy_Sworn_LootGoblin_Base"
+			GrannyAnimation = "SwornLootGoblin_Idle"
+			Loop = true
+			CancelOnOwnerMove = true
+		}
+		{
+			Name = "Enemy_Sworn_LootGoblin_Move"
+			InheritFrom = "Enemy_Sworn_LootGoblin_Base"
+			GrannyAnimation = "SwornLootGoblin_Run"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_LootGoblin_HitStun"
+			InheritFrom = "Enemy_Sworn_LootGoblin_Base"
+			GrannyAnimation = "SwornLootGoblin_HitStun"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LootGoblin_Idle"
+		}
+		{
+			Name = "Enemy_Sworn_LootGoblin_Panic"
+			InheritFrom = "Enemy_Sworn_LootGoblin_Base"
+			GrannyAnimation = "SwornLootGoblin_Panic"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_LootGoblin_Portal"
+			InheritFrom = "Enemy_Sworn_LootGoblin_Base"
+			GrannyAnimation = "SwornLootGoblin_Portal"
+			Loop = false
+			HoldLastFrame = true
+		}
+		{
+			Name = "Enemy_Sworn_LootGoblin_JumpStart"
+			InheritFrom = "Enemy_Sworn_LootGoblin_Base"
+			GrannyAnimation = "SwornLootGoblin_JumpStart"
+			Loop = false
+		}
+		{
+			Name = "Enemy_Sworn_LootGoblin_JumpLoop"
+			InheritFrom = "Enemy_Sworn_LootGoblin_Base"
+			GrannyAnimation = "SwornLootGoblin_JumpLoop"
+			Loop = true
+		}
+		{
+			Name = "Enemy_Sworn_LootGoblin_JumpEnd"
+			InheritFrom = "Enemy_Sworn_LootGoblin_Base"
+			GrannyAnimation = "SwornLootGoblin_JumpEnd"
+			Loop = false
+			ChainTo = "Enemy_Sworn_LootGoblin_Idle"
+		}
+	]
+}

@@ -1,0 +1,26 @@
+========================================================================
+SWORN Constructs — Local Asset Builder Instructions
+========================================================================
+
+This mod does NOT redistribute any copyrighted SWORN assets.
+Before playing, run SwornAssetBuilder.exe ONCE to convert models, VFX,
+icons, and audio directly from your own local Steam copy of SWORN.
+
+No Python, Anaconda, or external tools are required.
+
+STEPS:
+  1. Make sure Hades II is closed.
+  2. Double-click SwornAssetBuilder.exe in this folder.
+  3. Wait for "BUILD COMPLETE!" (usually 20-45 seconds).
+  4. Launch Hades II through r2modman ("Start Modded").
+
+CUSTOM SWORN INSTALL FOLDER:
+  The builder automatically checks:
+    1) CLI argument: SwornAssetBuilder.exe --sworn-dir "D:\Games\SWORN"
+    2) SwornInstallPath in ReturnOfModding\config\JarlUlsfark-SWORNConstructs.cfg
+    3) Default Steam path: C:\Program Files (x86)\Steam\steamapps\common\SWORN
+    4) All Steam libraries in libraryfolders.vdf
+    5) Interactive prompt if not found automatically
+
+LOGS & SUPPORT:
+  Build log output: plugins_data\JarlUlsfark-SWORNConstructs\sworn_builder.log

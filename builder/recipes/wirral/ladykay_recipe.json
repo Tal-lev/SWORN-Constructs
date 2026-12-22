@@ -1,0 +1,142 @@
+{
+  "out_name": "LadyKay",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "LadyKay",
+    "bundle": "patch_mob_kay_assets_all.bundle",
+    "tex_bundle": "patch_mob_kay_texture_assets_all.bundle",
+    "parent_filter": "SK_LadyKay_Anim",
+    "smr_filter": "MESH-LadyKay-Body.001",
+    "tex_name": "LadyKay_Albedo",
+    "use_bindpose": "full",
+    "shadow_target": 250,
+    "quad_atlas_textures": [
+      {
+        "qx": 0,
+        "qy": 0,
+        "tex_asset": "T_LadyKay_Body_Albedo"
+      },
+      {
+        "qx": 1,
+        "qy": 0,
+        "tex_asset": "T_LadyKay_Clothing_Albedo"
+      },
+      {
+        "qx": 0,
+        "qy": 1,
+        "tex_asset": "T_LadyKay_Shield_Albedo"
+      },
+      {
+        "qx": 1,
+        "qy": 1,
+        "tex_asset": "T_LadyKay_Shield_VineArms"
+      }
+    ],
+    "quad_atlas_parts": [
+      {
+        "smr_filter": "MESH-LadyKay-Body.001",
+        "min_verts": 8000,
+        "qx": 0,
+        "qy": 0
+      },
+      {
+        "smr_filter": "MESH-LadyKay-Clothing",
+        "min_verts": 2600,
+        "max_verts": 2700,
+        "qx": 1,
+        "qy": 0
+      },
+      {
+        "smr_filter": "MESH-LadyKayShield-Main",
+        "min_verts": 390,
+        "max_verts": 410,
+        "qx": 0,
+        "qy": 1
+      },
+      {
+        "smr_filter": "MESH-LadyKayShield-Side-Right",
+        "min_verts": 80,
+        "max_verts": 85,
+        "qx": 0,
+        "qy": 1
+      },
+      {
+        "smr_filter": "MESH-LadyKayShield-Side-Left",
+        "min_verts": 80,
+        "max_verts": 85,
+        "qx": 0,
+        "qy": 1
+      },
+      {
+        "smr_filter": "MESH-LadyKayShield-Wing-Right",
+        "min_verts": 65,
+        "max_verts": 72,
+        "qx": 0,
+        "qy": 1
+      },
+      {
+        "smr_filter": "MESH-LadyKayShield-Wing-Left",
+        "min_verts": 65,
+        "max_verts": 72,
+        "qx": 0,
+        "qy": 1
+      },
+      {
+        "smr_filter": "Vine_L",
+        "min_verts": 420,
+        "max_verts": 440,
+        "qx": 1,
+        "qy": 1
+      },
+      {
+        "smr_filter": "Vine_R",
+        "min_verts": 420,
+        "max_verts": 440,
+        "qx": 1,
+        "qy": 1
+      }
+    ]
+  },
+  "clip_sets": [
+    {
+      "bundle": "patch_mob_kay_assets_all.bundle",
+      "name_prefix": "RIG-LadyKay|",
+      "clip_map": {
+        "RIG-LadyKay|Idle": "LadyKay_Idle",
+        "RIG-LadyKay|Vine Idle": "LadyKay_VineIdle",
+        "RIG-LadyKay|Intro": "LadyKay_Intro",
+        "RIG-LadyKay|Death": "LadyKay_Death",
+        "RIG-LadyKay|Hitstun": "LadyKay_Hitstun",
+        "RIG-LadyKay|Run (with shield)": "LadyKay_RunShield",
+        "RIG-LadyKay|Run (with vine)": "LadyKay_RunVine",
+        "RIG-LadyKay|Shield to Vine Transition": "LadyKay_ShieldToVine",
+        "RIG-LadyKay|Vine to Shield Transition": "LadyKay_VineToShield",
+        "RIG-LadyKay|Melee Attack": "LadyKay_MeleeAttack",
+        "RIG-LadyKay|Shield Slam ": "LadyKay_ShieldSlam",
+        "RIG-LadyKay|Turnaround AoE (Left)": "LadyKay_TurnaroundLeft",
+        "RIG-LadyKay|Turnaround AoE (Right)": "LadyKay_TurnaroundRight",
+        "RIG-LadyKay|Bull Rush Start": "LadyKay_BullRushStart",
+        "RIG-LadyKay|Bull Rush Run Loop": "LadyKay_BullRushLoop",
+        "RIG-LadyKay|Bull Rush End": "LadyKay_BullRushEnd",
+        "RIG-LadyKay|Turrent Start": "LadyKay_TurretStart",
+        "RIG-LadyKay|Turrent Loop": "LadyKay_TurretLoop",
+        "RIG-LadyKay|Turrent Start End": "LadyKay_TurretEnd",
+        "RIG-LadyKay|Boomerang Start": "LadyKay_BoomerangStart",
+        "RIG-LadyKay|Boomerang Loop": "LadyKay_BoomerangLoop",
+        "RIG-LadyKay|Boomerang End": "LadyKay_BoomerangEnd",
+        "RIG-LadyKay|Shield Vine Slam Start": "LadyKay_VineSlamStart",
+        "RIG-LadyKay|Shield Vine Slam Loop": "LadyKay_VineSlamLoop",
+        "RIG-LadyKay|Shield Vine Slam End": "LadyKay_VineSlamEnd",
+        "RIG-LadyKay|Vine Melee Attack 01": "LadyKay_VineMelee1",
+        "RIG-LadyKay|Vine Melee Attack 02": "LadyKay_VineMelee2",
+        "RIG-LadyKay|Fan Spike Start": "LadyKay_FanSpikeStart",
+        "RIG-LadyKay|Fan Spike Loop": "LadyKay_FanSpikeLoop",
+        "RIG-LadyKay|Fan Spike End": "LadyKay_FanSpikeEnd",
+        "RIG-LadyKay|Tracing Vine Start": "LadyKay_TracingVineStart",
+        "RIG-LadyKay|Tracing Vine Loop": "LadyKay_TracingVineLoop",
+        "RIG-LadyKay|Tracing Vine End": "LadyKay_TracingVineEnd",
+        "RIG-LadyKay|Summon": "LadyKay_Summon"
+      }
+    }
+  ]
+}

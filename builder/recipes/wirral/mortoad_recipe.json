@@ -1,0 +1,28 @@
+{
+  "out_name": "Mortoad",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "Mortoad",
+    "bundle": "base_mob_mortoad_assets_all.bundle",
+    "tex_bundle": "base_mob_mortoad_texture_assets_all.bundle",
+    "parent_filter": "Mortoad_Anim",
+    "smr_filter": "Mortoad",
+    "min_verts": 7000,
+    "tex_asset": "Mortoad_Texture",
+    "tex_name": "Mortoad_Albedo",
+    "shadow_target": 250
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_mob_mortoad_assets_all.bundle",
+      "clip_map": {
+        "RIG-Mortoad|Attack": "Mortoad_Attack_C_00",
+        "RIG-Mortoad|Idle": "Mortoad_Idle_C_00",
+        "RIG-Mortoad|Roar": "Mortoad_Roar_C_00",
+        "RIG-Mortoad|Stun": "Mortoad_Stun_C_00",
+        "RIG-Mortoad|Stun Mirror": "Mortoad_StunMirror_C_00",
+        "RIG-Mortoad|Walk": "Mortoad_Move_C_00"
+      }
+    }
+  ]
+}

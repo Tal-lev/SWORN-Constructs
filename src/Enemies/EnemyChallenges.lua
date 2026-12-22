@@ -1250,7 +1250,7 @@ modutil.mod.Path.Wrap("CreateDoorRewardPreview", function(base, exitDoor, chosen
 			end
 		end
 		if room.Encounter and room.Encounter.SwornSubIcon and room.RewardPreviewIcon == nil then
-			ensure_challenge_pkg()
+			game.LoadPackages({ Names = { "JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons" } })
 			room.RewardPreviewIcon = room.Encounter.SwornSubIcon
 		end
 	end

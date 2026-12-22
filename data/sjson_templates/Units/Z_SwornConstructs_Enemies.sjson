@@ -1,0 +1,469 @@
+{
+	Units = [
+		{
+			Name = "Sworn_AxeThrower"
+			InheritFrom = "1_BaseEnemy"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_AxeThrower_Move"
+			StartGraphic = "Enemy_Sworn_AxeThrower_Move"
+			StopGraphic = "Enemy_Sworn_AxeThrower_Idle"
+			RotationSpeed = 800
+			CosmeticRotationSpeed = 400
+			Speed = 220.0
+			Thing = {
+				GrannyModel = "AxeThrower_Mesh"
+				EditorOutlineDrawBounds = false
+				Graphic = "Enemy_Sworn_AxeThrower_Idle"
+				Tallness = 220
+				Scale = 1.0
+				SelectionHeight = 320.0
+				SelectionWidth = 240.0
+				SelectionShiftY = 60.0
+				Points = [
+					{ X = 0, Y = 32 }
+					{ X = 64, Y = 0 }
+					{ X = 0, Y = -32 }
+					{ X = -64, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_MajorAxeThrower"
+			InheritFrom = "Sworn_AxeThrower"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_MajorAxeThrower_Move"
+			StartGraphic = "Enemy_Sworn_MajorAxeThrower_Move"
+			StopGraphic = "Enemy_Sworn_MajorAxeThrower_Idle"
+			Speed = 200.0
+			Thing = {
+				GrannyModel = "MajorAxeThrower_Mesh"
+				Graphic = "Enemy_Sworn_MajorAxeThrower_Idle"
+				Tallness = 260
+				Scale = 1.2
+				SelectionHeight = 380.0
+				SelectionWidth = 280.0
+				SelectionShiftY = 70.0
+				Points = [
+					{ X = 0, Y = 40 }
+					{ X = 80, Y = 0 }
+					{ X = 0, Y = -40 }
+					{ X = -80, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_Boar"
+			InheritFrom = "1_BaseEnemy"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_Boar_Move"
+			StartGraphic = "Enemy_Sworn_Boar_Move"
+			StopGraphic = "Enemy_Sworn_Boar_Idle"
+			RotationSpeed = 700
+			CosmeticRotationSpeed = 350
+			Speed = 300.0
+			Thing = {
+				GrannyModel = "Boar_Mesh"
+				EditorOutlineDrawBounds = false
+				Graphic = "Enemy_Sworn_Boar_Idle"
+				Tallness = 180
+				Scale = 1.0
+				SelectionHeight = 280.0
+				SelectionWidth = 260.0
+				SelectionShiftY = 40.0
+				Points = [
+					{ X = 0, Y = 38 }
+					{ X = 76, Y = 0 }
+					{ X = 0, Y = -38 }
+					{ X = -76, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_MajorBoar"
+			InheritFrom = "Sworn_Boar"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_MajorBoar_Move"
+			StartGraphic = "Enemy_Sworn_MajorBoar_Move"
+			StopGraphic = "Enemy_Sworn_MajorBoar_Idle"
+			Speed = 280.0
+			Thing = {
+				GrannyModel = "MajorBoar_Mesh"
+				Graphic = "Enemy_Sworn_MajorBoar_Idle"
+				Tallness = 240
+				Scale = 1.25
+				SelectionHeight = 350.0
+				SelectionWidth = 320.0
+				SelectionShiftY = 55.0
+				Points = [
+					{ X = 0, Y = 48 }
+					{ X = 96, Y = 0 }
+					{ X = 0, Y = -48 }
+					{ X = -96, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_HammerMob"
+			InheritFrom = "1_BaseEnemy"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_HammerMob_Move"
+			StartGraphic = "Enemy_Sworn_HammerMob_Move"
+			StopGraphic = "Enemy_Sworn_HammerMob_Idle"
+			RotationSpeed = 650
+			CosmeticRotationSpeed = 320
+			Speed = 190.0
+			Thing = {
+				GrannyModel = "HammerMob_Mesh"
+				EditorOutlineDrawBounds = false
+				Graphic = "Enemy_Sworn_HammerMob_Idle"
+				Tallness = 240
+				Scale = 1.0
+				SelectionHeight = 340.0
+				SelectionWidth = 260.0
+				SelectionShiftY = 60.0
+				Points = [
+					{ X = 0, Y = 36 }
+					{ X = 72, Y = 0 }
+					{ X = 0, Y = -36 }
+					{ X = -72, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_MajorHammerMob"
+			InheritFrom = "Sworn_HammerMob"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_MajorHammerMob_Move"
+			StartGraphic = "Enemy_Sworn_MajorHammerMob_Move"
+			StopGraphic = "Enemy_Sworn_MajorHammerMob_Idle"
+			Speed = 175.0
+			Thing = {
+				GrannyModel = "MajorHammerMob_Mesh"
+				Graphic = "Enemy_Sworn_MajorHammerMob_Idle"
+				Tallness = 290
+				Scale = 1.25
+				SelectionHeight = 400.0
+				SelectionWidth = 310.0
+				SelectionShiftY = 75.0
+				Points = [
+					{ X = 0, Y = 45 }
+					{ X = 90, Y = 0 }
+					{ X = 0, Y = -45 }
+					{ X = -90, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_Mortoad"
+			InheritFrom = "1_BaseEnemy"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_Mortoad_Move"
+			StartGraphic = "Enemy_Sworn_Mortoad_Move"
+			StopGraphic = "Enemy_Sworn_Mortoad_Idle"
+			RotationSpeed = 700
+			CosmeticRotationSpeed = 350
+			Speed = 200.0
+			Thing = {
+				GrannyModel = "Mortoad_Mesh"
+				EditorOutlineDrawBounds = false
+				Graphic = "Enemy_Sworn_Mortoad_Idle"
+				Tallness = 200
+				Scale = 1.0
+				SelectionHeight = 300.0
+				SelectionWidth = 260.0
+				SelectionShiftY = 50.0
+				Points = [
+					{ X = 0, Y = 37 }
+					{ X = 74, Y = 0 }
+					{ X = 0, Y = -37 }
+					{ X = -74, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_MajorMortoad"
+			InheritFrom = "Sworn_Mortoad"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_MajorMortoad_Move"
+			StartGraphic = "Enemy_Sworn_MajorMortoad_Move"
+			StopGraphic = "Enemy_Sworn_MajorMortoad_Idle"
+			Speed = 185.0
+			Thing = {
+				GrannyModel = "MajorMortoad_Mesh"
+				Graphic = "Enemy_Sworn_MajorMortoad_Idle"
+				Tallness = 250
+				Scale = 1.25
+				SelectionHeight = 360.0
+				SelectionWidth = 310.0
+				SelectionShiftY = 65.0
+				Points = [
+					{ X = 0, Y = 46 }
+					{ X = 92, Y = 0 }
+					{ X = 0, Y = -46 }
+					{ X = -92, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_Snake"
+			InheritFrom = "1_BaseEnemy"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_Snake_Move"
+			StartGraphic = "Enemy_Sworn_Snake_Move"
+			StopGraphic = "Enemy_Sworn_Snake_Idle"
+			RotationSpeed = 900
+			CosmeticRotationSpeed = 450
+			Speed = 280.0
+			Thing = {
+				GrannyModel = "Snake_Mesh"
+				EditorOutlineDrawBounds = false
+				Graphic = "Enemy_Sworn_Snake_Idle"
+				Tallness = 90
+				Scale = 0.6
+				OffsetZ = 0
+				SelectionHeight = 160.0
+				SelectionWidth = 180.0
+				SelectionShiftY = 20.0
+				Points = [
+					{ X = 0, Y = 25 }
+					{ X = 50, Y = 0 }
+					{ X = 0, Y = -25 }
+					{ X = -50, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_TreantScourge"
+			InheritFrom = "1_BaseBoss"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_TreantScourge_Move"
+			StartGraphic = "Enemy_Sworn_TreantScourge_Move"
+			StopGraphic = "Enemy_Sworn_TreantScourge_Idle"
+			RotationSpeed = 700
+			CosmeticRotationSpeed = 400
+			Speed = 10.0
+			StunBreakModifier = 1.35
+			ImmuneToStun = true
+			SlowEffectModifier = 0.4
+			Thing = {
+				GrannyModel = "TreantScourge_Mesh"
+				EditorOutlineDrawBounds = false
+				Graphic = "Enemy_Sworn_TreantScourge_Idle"
+				Tallness = 340
+				Scale = 1.0
+				RotateGeometry = true
+				DrawEmbeddedBehind = true
+				UseBoundsForSortDrawArea = true
+				SortBoundsScale = 0.85
+				SelectionHeight = 400.0
+				SelectionWidth = 340.0
+				SelectionShiftY = 90.0
+				Points = [
+					{ X = 0, Y = 60 }
+					{ X = 110, Y = 0 }
+					{ X = 0, Y = -60 }
+					{ X = -110, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_QuestingBeast"
+			InheritFrom = "1_BaseBoss"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_QuestingBeast_Move"
+			StartGraphic = "Enemy_Sworn_QuestingBeast_Move"
+			StopGraphic = "Enemy_Sworn_QuestingBeast_Idle"
+			RotationSpeed = 600
+			CosmeticRotationSpeed = 350
+			Speed = 360.0
+			StunBreakModifier = 1.35
+			ImmuneToStun = true
+			SlowEffectModifier = 0.4
+			Thing = {
+				GrannyModel = "QuestingBeast_Mesh"
+				EditorOutlineDrawBounds = false
+				Graphic = "Enemy_Sworn_QuestingBeast_Idle"
+				Tallness = 375
+				Scale = 1.0
+				RotateGeometry = true
+				DrawEmbeddedBehind = true
+				UseBoundsForSortDrawArea = true
+				SortBoundsScale = 0.85
+				SelectionHeight = 360.0
+				SelectionWidth = 340.0
+				SelectionShiftY = 100.0
+				Points = [
+					{ X = 0, Y = 75 }
+					{ X = 140, Y = 0 }
+					{ X = 0, Y = -75 }
+					{ X = -140, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_SirGawain"
+			InheritFrom = "1_BaseBoss"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_SirGawain_Move"
+			StartGraphic = "Enemy_Sworn_SirGawain_Move"
+			StopGraphic = "Enemy_Sworn_SirGawain_Idle"
+			RotationSpeed = 760
+			CosmeticRotationSpeed = 400
+			Speed = 290.0
+			StunBreakModifier = 1.5
+			ImmuneToStun = true
+			SlowEffectModifier = 0.35
+			Thing = {
+				GrannyModel = "SirGawain_Mesh"
+				EditorOutlineDrawBounds = false
+				Graphic = "Enemy_Sworn_SirGawain_Idle"
+				Tallness = 350
+				Scale = 1.0
+				RotateGeometry = true
+				DrawEmbeddedBehind = true
+				UseBoundsForSortDrawArea = true
+				SortBoundsScale = 0.85
+				SelectionHeight = 440.0
+				SelectionWidth = 360.0
+				SelectionShiftY = 95.0
+				Points = [
+					{ X = 0, Y = 74 }
+					{ X = 140, Y = 0 }
+					{ X = 0, Y = -74 }
+					{ X = -140, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LadyKay"
+			InheritFrom = "1_BaseBoss"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_LadyKay_Move"
+			StartGraphic = "Enemy_Sworn_LadyKay_Move"
+			StopGraphic = "Enemy_Sworn_LadyKay_Idle"
+			RotationSpeed = 680
+			CosmeticRotationSpeed = 360
+			Speed = 195.0
+			StunBreakModifier = 1.6
+			ImmuneToStun = true
+			SlowEffectModifier = 0.35
+			Thing = {
+				GrannyModel = "LadyKay_Mesh"
+				EditorOutlineDrawBounds = false
+				Graphic = "Enemy_Sworn_LadyKay_Idle"
+				Tallness = 310
+				Scale = 1.05
+				RotateGeometry = true
+				DrawEmbeddedBehind = true
+				UseBoundsForSortDrawArea = true
+				SortBoundsScale = 0.85
+				SelectionHeight = 420.0
+				SelectionWidth = 350.0
+				SelectionShiftY = 95.0
+				Points = [
+					{ X = 0, Y = 72 }
+					{ X = 135, Y = 0 }
+					{ X = 0, Y = -72 }
+					{ X = -135, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_CrystalSpawner"
+			InheritFrom = "1_BaseEnemy"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_CrystalSpawner_Idle"
+			StartGraphic = "Enemy_Sworn_CrystalSpawner_Idle"
+			StopGraphic = "Enemy_Sworn_CrystalSpawner_Idle"
+			RotationSpeed = 0
+			CosmeticRotationSpeed = 0
+			Speed = 0.0
+			ImmuneToForce = true
+			Thing = {
+				GrannyModel = "SwornCrystalSpawner_Mesh"
+				EditorOutlineDrawBounds = false
+				Graphic = "Enemy_Sworn_CrystalSpawner_Idle"
+				Tallness = 220
+				Scale = 0.92
+				Grip = 999999
+				RotateGeometry = false
+				DrawEmbeddedBehind = true
+				UseBoundsForSortDrawArea = true
+				SortBoundsScale = 0.85
+				SelectionHeight = 250.0
+				SelectionWidth = 175.0
+				SelectionShiftY = 55.0
+				Points = [
+					{ X = 0, Y = 38 }
+					{ X = 72, Y = 0 }
+					{ X = 0, Y = -38 }
+					{ X = -72, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_CrystalBeacon"
+			InheritFrom = "1_BaseEnemy"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_CrystalBeacon_Idle"
+			StartGraphic = "Enemy_Sworn_CrystalBeacon_Idle"
+			StopGraphic = "Enemy_Sworn_CrystalBeacon_Idle"
+			RotationSpeed = 0
+			CosmeticRotationSpeed = 0
+			Speed = 0.0
+			ImmuneToForce = true
+			Thing = {
+				GrannyModel = "SwornCrystalBeacon_Mesh"
+				EditorOutlineDrawBounds = false
+				Graphic = "Enemy_Sworn_CrystalBeacon_Idle"
+				Tallness = 260
+				Scale = 1.05
+				Grip = 999999
+				RotateGeometry = false
+				DrawEmbeddedBehind = true
+				UseBoundsForSortDrawArea = true
+				SortBoundsScale = 0.85
+				SelectionHeight = 290.0
+				SelectionWidth = 185.0
+				SelectionShiftY = 65.0
+				Points = [
+					{ X = 0, Y = 42 }
+					{ X = 78, Y = 0 }
+					{ X = 0, Y = -42 }
+					{ X = -78, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LootGoblin"
+			InheritFrom = "1_BaseEnemy"
+			DisplayInEditor = true
+			MoveGraphic = "Enemy_Sworn_LootGoblin_Move"
+			StartGraphic = "Enemy_Sworn_LootGoblin_Move"
+			StopGraphic = "Enemy_Sworn_LootGoblin_Idle"
+			RotationSpeed = 960
+			CosmeticRotationSpeed = 640
+			Speed = 415.0
+			Thing = {
+				GrannyModel = "SwornLootGoblin_Mesh"
+				EditorOutlineDrawBounds = false
+				Graphic = "Enemy_Sworn_LootGoblin_Idle"
+				Tallness = 185
+				Scale = 0.9
+				RotateGeometry = true
+				DrawEmbeddedBehind = true
+				UseBoundsForSortDrawArea = true
+				SortBoundsScale = 0.85
+				SelectionHeight = 220.0
+				SelectionWidth = 175.0
+				SelectionShiftY = 50.0
+				Points = [
+					{ X = 0, Y = 36 }
+					{ X = 68, Y = 0 }
+					{ X = 0, Y = -36 }
+					{ X = -68, Y = 0 }
+				]
+			}
+		}
+	]
+}

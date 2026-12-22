@@ -1,0 +1,82 @@
+{
+  "out_name": "AxeThrower",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "AxeThrower",
+    "bundle": "base_mob_axethrower_assets_all.bundle",
+    "tex_bundle": "base_mob_axethrower_texture_assets_all.bundle",
+    "parent_filter": "Axe_Thrower_Rig",
+    "smr_filter": "AxeThrower",
+    "tex_asset": "AxeThrower_Albedo",
+    "tex_name": "AxeThrower_Albedo",
+    "shadow_target": 250
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_mob_axethrower_assets_all.bundle",
+      "clip_map": {
+        "root|Axe Throw": "AxeThrower_AxeThrow_C_00",
+        "root|Idle": "AxeThrower_Idle_C_00",
+        "root|Roar": "AxeThrower_Roar_C_00",
+        "root|Stun": "AxeThrower_Stun_C_00",
+        "root|Walk Forward": "AxeThrower_Move_C_00"
+      }
+    }
+  ],
+  "attachments": [
+    {
+      "out_name": "AxeThrower_AxeR",
+      "kind": "rigid",
+      "bundle": "base_mob_axethrower_assets_all.bundle",
+      "tex_bundle": "base_mob_axethrower_texture_assets_all.bundle",
+      "mesh": "Blade",
+      "tex_asset": "AxeThrower_Axe_Albedo",
+      "emissive_asset": "AxeThrower_Axe_Emissive",
+      "bake_emissive": 0.6,
+      "tex_name": "AxeThrower_Axe_Albedo",
+      "pos": [
+        0.10871002078056335,
+        0.20158106088638306,
+        0.026156306266784668
+      ],
+      "euler": [
+        -67.33130645751953,
+        -141.16189575195312,
+        53.7508659362793
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "shadow_target": 80
+    },
+    {
+      "out_name": "AxeThrower_AxeL",
+      "kind": "rigid",
+      "bundle": "base_mob_axethrower_assets_all.bundle",
+      "tex_bundle": "base_mob_axethrower_texture_assets_all.bundle",
+      "mesh": "Blade",
+      "tex_asset": "AxeThrower_Axe_Albedo",
+      "emissive_asset": "AxeThrower_Axe_Emissive",
+      "bake_emissive": 0.6,
+      "tex_name": "AxeThrower_Axe_Albedo",
+      "pos": [
+        -0.06894177198410034,
+        0.17167320847511292,
+        0.06459099054336548
+      ],
+      "euler": [
+        -81.93571472167969,
+        117.65583038330078,
+        -13.238597869873047
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "shadow_target": 80
+    }
+  ]
+}

@@ -25,21 +25,7 @@ local SWORN_INCANTATION_IDS = {
 
 local SWORN_ALL_ASPECT_TRAITS = {
 	"StaffMonkAspect",
-	"StaffMonkTomeAspect",
-	"StaffMonkChimesAspect",
 	"StaffMonkMaceAspect",
-	"DaggerVigilanteSwordAspect",
-	"DaggerVigilanteBoStaffAspect",
-	"DaggerVigilanteChakramsAspect",
-	"DaggerVigilanteBowAspect",
-	"AxeRookHalberdAspect",
-	"AxeRookGauntletsAspect",
-	"AxeRookGreatHammerAspect",
-	"AxeRookHandCannonAspect",
-	"TorchSpecterArcaneOrbAspect",
-	"TorchSpecterClawsAspect",
-	"TorchSpecterScytheAspect",
-	"TorchSpecterArcaneBladeAspect",
 }
 
 function game.SwornIsIncantationUnlocked(id)
@@ -145,7 +131,7 @@ local INCANTATION_DEFS = {
 	{
 		Id = SWORN_INCANTATION_IDS.Route,
 		Name = "Passage to Broken Avalon",
-		Description = "Unseal the {#Emph}Carmarthen Descending Gate{#Prev} in the Training Grounds, opening a perilous route through {#Emph}Wirral Forest, Cornwall, Deep Harbor, and Camelot{#Prev}.",
+		Description = "Unseal the {#Emph}Carmarthen Descending Gate {#Prev}in the Training Grounds, opening a perilous route through {#Emph}Wirral Forest{#Prev}.",
 		FlavorText = "Where Arthur's corrupted banner still flies, a faint moonlit stair yet leads beyond.",
 		Icon = "GUI\\Screens\\CriticalItemShop\\Icons\\cauldron_ward",
 		Cost = {
@@ -164,8 +150,8 @@ local INCANTATION_DEFS = {
 	{
 		Id = SWORN_INCANTATION_IDS.Weapon,
 		Name = "Summoning of Knightsworn Arms",
-		Description = "Manifest the {#Emph}Knightsworn Armaments Pedestal{#Prev} above the Witch's Staff in the Training Grounds. Forge {#Emph}SWORN Aspects{#Prev} at the Silver Pool.",
-		FlavorText = "Forged for the Fae-sworn orders of Avalon, sixteen relics await a worthy wielder.",
+		Description = "Manifest the {#Emph}Knightsworn Armaments Pedestal {#Prev}above the Witch's Staff in the Training Grounds. Forge {#Emph}SWORN Aspects {#Prev}at the Silver Pool.",
+		FlavorText = "Forged for the Fae-sworn orders of Avalon, Monk relics await a worthy wielder.",
 		Icon = "GUI\\Screens\\CriticalItemShop\\Icons\\cauldron_altar",
 		Cost = {
 			MetaFabric = 3,
@@ -187,7 +173,7 @@ local INCANTATION_DEFS = {
 	{
 		Id = SWORN_INCANTATION_IDS.Goblin,
 		Name = "Lure of the Hoarder's Coin",
-		Description = "Attract fleeing {#Emph}Treasure Goblins{#Prev} into Avalon's chambers ({#Emph}Special Encounters{#Prev}). Slay them before they escape to claim showers of {!Icons.MoneyDrop} and Boons.",
+		Description = "Attract fleeing {#Emph}Treasure Goblins {#Prev}into Avalon's chambers ({#Emph}Special Encounters{#Prev}). Slay them before they escape to claim showers of {!Icons.MoneyDrop} and Boons.",
 		FlavorText = "Every stolen chalice clinking in a leather sack draws gremlins from Camelot's vaults.",
 		Icon = "GUI\\Screens\\CriticalItemShop\\Icons\\cauldron_reagent",
 		Cost = {
@@ -203,7 +189,7 @@ local INCANTATION_DEFS = {
 	{
 		Id = SWORN_INCANTATION_IDS.Cocoons,
 		Name = "Awakening of Crystal Cocoons",
-		Description = "Stir volatile {#Emph}Crystal Cocoons{#Prev} within Avalon's chambers ({#Emph}Special Encounters{#Prev}). Shatter all chrysalides before they hatch and overwhelm you.",
+		Description = "Stir volatile {#Emph}Crystal Cocoons {#Prev}within Avalon's chambers ({#Emph}Special Encounters{#Prev}). Shatter all chrysalides before they hatch and overwhelm you.",
 		FlavorText = "Corrupted Silk spins dormant horrors beneath the roots of Wirral Forest.",
 		Icon = "GUI\\Screens\\CriticalItemShop\\Icons\\cauldron_element",
 		Cost = {

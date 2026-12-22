@@ -1,7 +1,7 @@
 ---@meta _
 ---@diagnostic disable: lowercase-global
 
--- Auto-generated SWORN Weapon Hammers Loader (All 172 Unique Live Hammers)
+-- Auto-generated SWORN Weapon Hammers Loader (Monk Mace & Magic Staff Hammers (20 Hammers))
 
 if game.TraitData then
 	game.TraitData.SwornHammerTrait = {
@@ -10,9 +10,6 @@ if game.TraitData then
 	}
 
 	local pools = {
-		import("Vigilante/Hammers.lua"),
-		import("Rook/Hammers.lua"),
-		import("Specter/Hammers.lua"),
 		import("Monk/Hammers.lua"),
 	}
 

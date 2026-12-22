@@ -309,21 +309,7 @@ local SWORN_WEAPON_ALL_SUBWEAPONS = {
 
 local SWORN_ALL_ASPECT_ORDER = {
 	"StaffMonkAspect",
-	"StaffMonkTomeAspect",
-	"StaffMonkChimesAspect",
 	"StaffMonkMaceAspect",
-	"DaggerVigilanteSwordAspect",
-	"DaggerVigilanteBoStaffAspect",
-	"DaggerVigilanteChakramsAspect",
-	"DaggerVigilanteBowAspect",
-	"AxeRookHalberdAspect",
-	"AxeRookGauntletsAspect",
-	"AxeRookGreatHammerAspect",
-	"AxeRookHandCannonAspect",
-	"TorchSpecterArcaneOrbAspect",
-	"TorchSpecterClawsAspect",
-	"TorchSpecterScytheAspect",
-	"TorchSpecterArcaneBladeAspect",
 }
 
 local SWORN_ANIM_FALLBACKS = {
@@ -1336,6 +1322,71 @@ if game.WeaponData then
 	game.SwornStartTomeCharge = game.SwornStartDeferredCharge
 	game.SwornEmptyTomeCharge = game.SwornEmptyDeferredCharge
 
+	-- Monk Magic Staff Special exact-size circular aim reticle (T_Ring_62 measured bright radius = 233.0 px at Scale 1.0)
+	local STAFF_AIM_BASE_RADIUS = 233.0
+	local STAFF_AIM_ANIMS = { "MonkStaffSpecialAimRing", "MonkStaffSpecialAimRingStage1", "MonkStaffSpecialAimRingStage2" }
+	local function stop_staff_aim_rings(heroId)
+		if not heroId or not game.StopAnimation then
+			return
+		end
+		for _, aname in ipairs(STAFF_AIM_ANIMS) do
+			game.StopAnimation({ Name = aname, DestinationId = heroId })
+		end
+	end
+	local function show_staff_aim_ring(heroId, animName, baseRadius)
+		if not heroId or not game.CreateAnimation or not game.IdExists({ Id = heroId }) then
+			return
+		end
+		stop_staff_aim_rings(heroId)
+		local blastMult = 1.0
+		if game.GetWeaponProperty then
+			local bm = game.GetWeaponProperty({ Id = heroId, WeaponName = "WeaponSwornSpecial", Property = "BlastRadiusMultiplier" })
+			if type(bm) == "number" and bm > 0 then
+				blastMult = bm
+			end
+		end
+		local finalRadius = baseRadius * blastMult
+		if game.HeroHasTrait and game.HeroHasTrait("SwornHammer_MagicStaff_SeismicStaff") and baseRadius > 325 then
+			finalRadius = finalRadius * 1.4
+		end
+		game.CreateAnimation({
+			Name = animName,
+			DestinationId = heroId,
+			Scale = finalRadius / STAFF_AIM_BASE_RADIUS,
+		})
+	end
+	function game.SwornStaffSpecialAimStart(weaponData, chargeStages)
+		local hero = game.CurrentRun and game.CurrentRun.Hero
+		if not hero or not hero.ObjectId then
+			return
+		end
+		local wname = (weaponData and weaponData.Name) or "WeaponSwornSpecial"
+		if game.MapState and game.MapState.WeaponCharge and (game.MapState.WeaponCharge[wname] or 0) > 0 then
+			return
+		end
+		show_staff_aim_ring(hero.ObjectId, "MonkStaffSpecialAimRing", 325)
+	end
+	function game.SwornStaffSpecialAimStage(weaponName, stageData)
+		local hero = game.CurrentRun and game.CurrentRun.Hero
+		if not hero or not hero.ObjectId or not stageData then
+			return
+		end
+		local rad = (stageData.ProjectileProperties and stageData.ProjectileProperties.DamageRadius) or 452.5
+		local animName = "MonkStaffSpecialAimRing"
+		if rad >= 575 then
+			animName = "MonkStaffSpecialAimRingStage2"
+		elseif rad >= 450 then
+			animName = "MonkStaffSpecialAimRingStage1"
+		end
+		show_staff_aim_ring(hero.ObjectId, animName, rad)
+	end
+	function game.SwornStaffSpecialAimClear(weaponName, stageReached, stageData)
+		local hero = game.CurrentRun and game.CurrentRun.Hero
+		if hero and hero.ObjectId then
+			stop_staff_aim_rings(hero.ObjectId)
+		end
+	end
+
 	local allSwornNames = {
 		"WeaponSworn", "WeaponSworn2", "WeaponSworn3", "WeaponSworn4",
 		"WeaponSwornCombo5", "WeaponSworn5", "WeaponSwornDash",
@@ -1644,27 +1695,11 @@ modutil.mod.Path.Wrap("AssignWeaponKits", function(base, eventSource, args)
 		game.LoadPackages({
 			Names = {
 				"Sworn_Pedestal_Albedo",
+				"Monk_Base_Albedo",
 				"Monk_MagicStaff_Albedo",
-				"Monk_Tome_Albedo",
-				"Monk_Chimes_Albedo",
 				"Monk_Mace_Albedo",
-				"Vigilante_Sword_Albedo",
-				"Vigilante_BoStaff_Albedo",
-				"Vigilante_Chakrams_Albedo",
-				"Vigilante_Bow_Albedo",
-				"Rook_Halberd_Albedo",
-				"Rook_Gauntlets_Albedo",
-				"Rook_GreatHammer_Albedo",
-				"Rook_HandCannon_Albedo",
-				"Specter_ArcaneOrb_Albedo",
-				"Specter_Claws_Albedo",
-				"Specter_Scythe_Albedo",
-				"Specter_ArcaneBlade_Albedo",
 				"JarlUlsfark-SWORNConstructs_MonkWeapons",
-				"JarlUlsfark-SWORNConstructs_VigilanteWeapons",
-				"JarlUlsfark-SWORNConstructs_RookWeapons",
-				"JarlUlsfark-SWORNConstructs_SpecterWeapons",
-				"JarlUlsfark-SWORNConstructs_SwornHammers",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
 			},
 		})
 		local existingIds = game.GetIdsByType({ Name = "WeaponKit01" }) or {}

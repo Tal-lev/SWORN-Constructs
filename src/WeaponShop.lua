@@ -2,26 +2,12 @@
 ---@diagnostic disable: lowercase-global
 
 -- =============================================================================
--- WeaponShop Tab & Aspect Registration for WeaponSworn (All 16 SWORN Aspects)
+-- WeaponShop Tab & Aspect Registration for WeaponSworn (Monk Magic Staff & Mace Aspects)
 -- =============================================================================
 
 local SWORN_SHOP_ASPECTS = {
 	"StaffMonkAspect",
-	"StaffMonkTomeAspect",
-	"StaffMonkChimesAspect",
 	"StaffMonkMaceAspect",
-	"DaggerVigilanteSwordAspect",
-	"DaggerVigilanteBoStaffAspect",
-	"DaggerVigilanteChakramsAspect",
-	"DaggerVigilanteBowAspect",
-	"AxeRookHalberdAspect",
-	"AxeRookGauntletsAspect",
-	"AxeRookGreatHammerAspect",
-	"AxeRookHandCannonAspect",
-	"TorchSpecterArcaneOrbAspect",
-	"TorchSpecterClawsAspect",
-	"TorchSpecterScytheAspect",
-	"TorchSpecterArcaneBladeAspect",
 }
 
 local SWORN_ASPECT_SET = {}
@@ -30,25 +16,7 @@ for _, name in ipairs(SWORN_SHOP_ASPECTS) do
 end
 
 local SWORN_ASPECT_COSTS = {
-	-- Monk
-	StaffMonkTomeAspect = { MetaCardPointsCommon = 1 },
-	StaffMonkChimesAspect = { MetaCardPointsCommon = 2 },
 	StaffMonkMaceAspect = { MetaCardPointsCommon = 2 },
-	-- Vigilante
-	DaggerVigilanteSwordAspect = { MetaCardPointsCommon = 2 },
-	DaggerVigilanteBoStaffAspect = { MetaCardPointsCommon = 2 },
-	DaggerVigilanteChakramsAspect = { MetaCardPointsCommon = 3 },
-	DaggerVigilanteBowAspect = { MetaCardPointsCommon = 3 },
-	-- Rook
-	AxeRookHalberdAspect = { MetaCardPointsCommon = 2 },
-	AxeRookGauntletsAspect = { MetaCardPointsCommon = 3 },
-	AxeRookGreatHammerAspect = { MetaCardPointsCommon = 3 },
-	AxeRookHandCannonAspect = { MetaCardPointsCommon = 4 },
-	-- Specter
-	TorchSpecterArcaneOrbAspect = { MetaCardPointsCommon = 2 },
-	TorchSpecterClawsAspect = { MetaCardPointsCommon = 3 },
-	TorchSpecterScytheAspect = { MetaCardPointsCommon = 3 },
-	TorchSpecterArcaneBladeAspect = { MetaCardPointsCommon = 4 },
 }
 
 local function add_sworn_aspect_shop_entries(shopEntries)

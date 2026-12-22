@@ -1,0 +1,31 @@
+{
+  "out_name": "MajorHammerMob",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "MajorHammerMob",
+    "bundle": "base_mob_hammermob_assets_all.bundle",
+    "tex_bundle": "base_mob_hammermob_texture_assets_all.bundle",
+    "parent_filter": "SK_Major_Hammer_Boy_Attack",
+    "smr_filter": "Body",
+    "min_verts": 9000,
+    "tex_asset": "Hammer_Boy_Major_Textures",
+    "submesh_tex_asset": "Hammer_Mob_Elite_Hammer",
+    "emissive_asset": "Hammer_Boy_Elite_Emissive",
+    "bake_emissive": 0.7,
+    "tex_name": "MajorHammerMob_Albedo",
+    "use_bindpose": "iw_only",
+    "shadow_target": 250
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_mob_hammermob_assets_all.bundle",
+      "clip_map": {
+        "RIG-Hammer Boy|Attack": "MajorHammerMob_Attack_C_00",
+        "root|Idle": "MajorHammerMob_Idle_C_00",
+        "root|Walk": "MajorHammerMob_Move_C_00",
+        "RIG-Hammer Boy|Roar ": "MajorHammerMob_Roar_C_00",
+        "RIG-Hammer Boy|Stun": "MajorHammerMob_Stun_C_00"
+      }
+    }
+  ]
+}

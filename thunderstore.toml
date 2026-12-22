@@ -4,10 +4,10 @@ schemaVersion = "0.0.1"
 
 [package]
 namespace = "JarlUlsfark"
-name = "SWORN-Constructs"
-versionNumber = "0.0.1"
-description = "Adds Aspects of SWORN into Hades 2."
-websiteUrl = "https://github.com/Tal-lev/SWORN-Constructs"
+name = "SWORNConstructs"
+versionNumber = "0.1.0"
+description = "Adds the SWORN Monk (Magic Staff & Mace), Daedalus Hammers, and Route Avalon Biome 1 (Wirral Forest). Requires a local copy of SWORN; run SwornAssetBuilder.exe once after install."
+websiteUrl = "https://github.com/JarlUlsfark/SWORNConstructs"
 containsNsfwContent = false
 
 [package.dependencies]
@@ -17,11 +17,7 @@ SGG_Modding-Chalk = "2.1.2"
 SGG_Modding-ReLoad = "1.0.3"
 SGG_Modding-SJSON = "1.0.2"
 SGG_Modding-ModUtil = "4.0.1"
-
-# # Uncomment the section to add any soft dependecies.
-# # Learn more about them here https://sgg-modding.github.io/Hades2ModWiki/docs/creating-mods/first-mod-guide/mod-template#packagerom_soft_deps
-# [package.rom_soft_deps]
-# AuthorName-ModName = "0.0.0"
+BlueRaja-IncantationsAPI = "1.0.0"
 
 [build]
 icon = "./icon.png"
@@ -41,6 +37,10 @@ source = "./src"
 target = "./plugins"
 
 [[build.copy]]
+source = "./builder"
+target = "./plugins/builder"
+
+[[build.copy]]
 source = "./data"
 target = "./plugins_data"
 
@@ -48,6 +48,5 @@ target = "./plugins_data"
 repository = "https://thunderstore.io"
 communities = [ "hades-ii", ]
 
-# Does this mod contain a significant amount of code, or assets created by Generative AI? Then please add the "ai-generated" tag to disclose this fact to the category list below
 [publish.categories]
 hades-ii = [ "mods", ]

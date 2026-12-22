@@ -18,24 +18,16 @@ local SWORN_BOON_VFX_MAP = {
 		},
 		special = {
 			{ proj = "MonkStaffSpecialNova", prop = "DetonateFx", base = "MonkStaffSpecialDetonateFx_" },
+			{ proj = "MonkStaffSpecialNovaStep1", prop = "DetonateFx", base = "MonkStaffSpecialDetonateFxStep1_" },
+			{ proj = "MonkStaffSpecialNovaStep2", prop = "DetonateFx", base = "MonkStaffSpecialDetonateFxStep2_" },
+			{ proj = "MonkStaffSpecialNovaStep3", prop = "DetonateFx", base = "MonkStaffSpecialDetonateFxStep3_" },
+			{ proj = "MonkStaffSpecialNovaStep4", prop = "DetonateFx", base = "MonkStaffSpecialDetonateFxStep4_" },
 			{ proj = "MonkStaffSpecialNovaStage1", prop = "DetonateFx", base = "MonkStaffSpecialDetonateFxStage1_" },
+			{ proj = "MonkStaffSpecialNovaStep6", prop = "DetonateFx", base = "MonkStaffSpecialDetonateFxStep6_" },
+			{ proj = "MonkStaffSpecialNovaStep7", prop = "DetonateFx", base = "MonkStaffSpecialDetonateFxStep7_" },
+			{ proj = "MonkStaffSpecialNovaStep8", prop = "DetonateFx", base = "MonkStaffSpecialDetonateFxStep8_" },
+			{ proj = "MonkStaffSpecialNovaStep9", prop = "DetonateFx", base = "MonkStaffSpecialDetonateFxStep9_" },
 			{ proj = "MonkStaffSpecialNovaStage2", prop = "DetonateFx", base = "MonkStaffSpecialDetonateFxStage2_" },
-		},
-	},
-	StaffMonkTomeAspect = {
-		attack = {
-			{ proj = "MonkTomeBolt", prop = "Graphic", base = "MonkTomeBoltFx_" },
-		},
-		special = {
-			{ proj = "MonkTomeChargedBlast", prop = "Graphic", base = "MonkTomeChargedCardFx_" },
-		},
-	},
-	StaffMonkChimesAspect = {
-		attack = {
-			{ proj = "MonkChimesWave", prop = "Graphic", base = "MonkChimesNoteFx_" },
-		},
-		special = {
-			{ proj = "MonkChimesResonanceNova", prop = "DetonateFx", base = "MonkChimesResonanceNovaFx_" },
 		},
 	},
 	StaffMonkMaceAspect = {
@@ -48,152 +40,6 @@ local SWORN_BOON_VFX_MAP = {
 		special = {
 			{ proj = "MonkMaceSpecialThunderLine", prop = "DetonateFx", base = "MonkMaceThunderExplosionFx_" },
 			{ proj = "MonkMaceOmegaSpecialThunderLine", prop = "DetonateFx", base = "MonkMaceOmegaThunderExplosionFx_" },
-		},
-	},
-	DaggerVigilanteSwordAspect = {
-		attack = {
-			{ proj = "VigilanteSwordSlash1", prop = "Graphic", base = "VigilanteSwordSlash1Fx_" },
-			{ proj = "VigilanteSwordSlash2", prop = "Graphic", base = "VigilanteSwordSlash2Fx_" },
-			{ proj = "VigilanteSwordSlash3", prop = "Graphic", base = "VigilanteSwordSlash3Fx_" },
-			{ proj = "VigilanteSwordHeavyCleave", prop = "Graphic", base = "VigilanteSwordSlash3Fx_" },
-			{ proj = "VigilanteSwordHeavyCleave", prop = "DetonateFx", base = "VigilanteSwordSpinFx_" },
-		},
-		special = {
-			{ proj = "VigilanteSwordSpin", prop = "DetonateFx", base = "VigilanteSwordSpinFx_" },
-			{ proj = "VigilanteSwordSpinCharged", prop = "DetonateFx", base = "VigilanteSwordSpinChargedFx_" },
-		},
-	},
-	DaggerVigilanteBoStaffAspect = {
-		attack = {
-			{ proj = "VigilanteBoStaffStrike1", prop = "Graphic", base = "VigilanteBoStaffSlash1Fx_" },
-			{ proj = "VigilanteBoStaffStrike2", prop = "Graphic", base = "VigilanteBoStaffSlash2Fx_" },
-			{ proj = "VigilanteBoStaffFlurry", prop = "Graphic", base = "VigilanteBoStaffFlurryFx_" },
-			{ proj = "VigilanteBoStaffFinisher", prop = "Graphic", base = "VigilanteBoStaffSlash1Fx_" },
-			{ proj = "VigilanteBoStaffFinisher", prop = "DetonateFx", base = "VigilanteBoStaffSlamFx_" },
-		},
-		special = {
-			{ proj = "VigilanteBoStaffHeavySlam", prop = "DetonateFx", base = "VigilanteBoStaffSlamFx_" },
-			{ proj = "VigilanteBoStaffChargedSlam", prop = "DetonateFx", base = "VigilanteBoStaffChargedSlamFx_" },
-		},
-	},
-	DaggerVigilanteChakramsAspect = {
-		attack = {
-			{ proj = "VigilanteChakramThrow", prop = "Graphic", base = "VigilanteChakramProjFx_" },
-			{ proj = "VigilanteChakramThrow", prop = "ImpactFx", base = "VigilanteChakramImpactFx_" },
-			{ proj = "VigilanteChakramHeavy", prop = "Graphic", base = "VigilanteChakramHeavyFx_" },
-			{ proj = "VigilanteChakramHeavy", prop = "ImpactFx", base = "VigilanteChakramImpactFx_" },
-		},
-		special = {
-			{ proj = "VigilanteChakramSpin", prop = "Graphic", base = "VigilanteChakramProjFx_" },
-			{ proj = "VigilanteChakramSpin", prop = "ImpactFx", base = "VigilanteChakramImpactFx_" },
-		},
-	},
-	DaggerVigilanteBowAspect = {
-		attack = {
-			{ proj = "VigilanteBowArrow", prop = "Graphic", base = "VigilanteBowArrowFx_" },
-			{ proj = "VigilanteBowChargedArrow", prop = "Graphic", base = "VigilanteBowChargedArrowFx_" },
-		},
-		special = {
-			{ proj = "VigilanteBowBomb", prop = "DetonateFx", base = "VigilanteBowBombExplodeFx_" },
-			{ proj = "VigilanteBowVolleyBomb", prop = "DetonateFx", base = "VigilanteBowVolleyExplodeFx_" },
-		},
-	},
-	AxeRookHalberdAspect = {
-		attack = {
-			{ proj = "RookHalberdSweep1", prop = "Graphic", base = "RookHalberdSweep1Fx_" },
-			{ proj = "RookHalberdSweep2", prop = "Graphic", base = "RookHalberdSweep2Fx_" },
-			{ proj = "RookHalberdCleaveSpin", prop = "DetonateFx", base = "RookHalberdSpinFx_" },
-		},
-		special = {
-			{ proj = "RookHalberdLunge", prop = "Graphic", base = "RookHalberdLungeFx_" },
-			{ proj = "RookHalberdLunge", prop = "DetonateFx", base = "RookHalberdLungeImpactFx_" },
-			{ proj = "RookHalberdLungeCharged", prop = "Graphic", base = "RookHalberdLungeChargedFx_" },
-			{ proj = "RookHalberdLungeCharged", prop = "DetonateFx", base = "RookHalberdLungeChargedImpactFx_" },
-		},
-	},
-	AxeRookGauntletsAspect = {
-		attack = {
-			{ proj = "RookGauntletJab1", prop = "Graphic", base = "RookGauntletJab1Fx_" },
-			{ proj = "RookGauntletJab2", prop = "Graphic", base = "RookGauntletJab2Fx_" },
-			{ proj = "RookGauntletHook", prop = "Graphic", base = "RookGauntletHookFx_" },
-			{ proj = "RookGauntletRush", prop = "DetonateFx", base = "RookGauntletRushFx_" },
-		},
-		special = {
-			{ proj = "RookGauntletSlam", prop = "DetonateFx", base = "RookGauntletSlamFx_" },
-			{ proj = "RookGauntletSlamCharged", prop = "DetonateFx", base = "RookGauntletSlamChargedFx_" },
-		},
-	},
-	AxeRookGreatHammerAspect = {
-		attack = {
-			{ proj = "RookHammerSwing1", prop = "Graphic", base = "RookHammerSwing1Fx_" },
-			{ proj = "RookHammerSwing2", prop = "Graphic", base = "RookHammerSwing2Fx_" },
-			{ proj = "RookHammerSmash3", prop = "DetonateFx", base = "RookHammerSmashFx_" },
-			{ proj = "RookHammerSpin", prop = "DetonateFx", base = "RookHammerSpinFx_" },
-		},
-		special = {
-			{ proj = "RookHammerShockwave", prop = "DetonateFx", base = "RookHammerShockwaveFx_" },
-			{ proj = "RookHammerQuake", prop = "DetonateFx", base = "RookHammerQuakeFx_" },
-		},
-	},
-	AxeRookHandCannonAspect = {
-		attack = {
-			{ proj = "RookCannonShot", prop = "Graphic", base = "RookCannonballFx_" },
-			{ proj = "RookCannonShot", prop = "DetonateFx", base = "RookCannonBlastFx_" },
-			{ proj = "RookCannonHeavyBlast", prop = "Graphic", base = "RookCannonballFx_" },
-			{ proj = "RookCannonHeavyBlast", prop = "DetonateFx", base = "RookCannonBlastLargeFx_" },
-		},
-		special = {
-			{ proj = "RookCannonBarrage", prop = "Graphic", base = "RookHammerSwing1Fx_" },
-			{ proj = "RookCannonBarrageVolley", prop = "Graphic", base = "RookHammerSwing1Fx_" },
-		},
-	},
-	TorchSpecterArcaneOrbAspect = {
-		attack = {
-			{ proj = "SpecterOrbBolt", prop = "Graphic", base = "SpecterOrbProjFx_" },
-			{ proj = "SpecterOrbBolt", prop = "DetonateFx", base = "SpecterOrbImpactFx_" },
-			{ proj = "SpecterOrbPulse", prop = "Graphic", base = "SpecterOrbPulseFx_" },
-			{ proj = "SpecterOrbPulse", prop = "DetonateFx", base = "SpecterOrbNovaFx_" },
-		},
-		special = {
-			{ proj = "SpecterOrbNova", prop = "DetonateFx", base = "SpecterOrbNovaFx_" },
-			{ proj = "SpecterOrbOrbitEx", prop = "Graphic", base = "SpecterOrbProjFx_" },
-			{ proj = "SpecterOrbOrbitEx", prop = "DetonateFx", base = "SpecterOrbImpactFx_" },
-		},
-	},
-	TorchSpecterClawsAspect = {
-		attack = {
-			{ proj = "SpecterClawSlash", prop = "Graphic", base = "SpecterClawSlashFx_" },
-			{ proj = "SpecterClawLunge", prop = "Graphic", base = "SpecterClawLungeFx_" },
-			{ proj = "SpecterClawLunge", prop = "DetonateFx", base = "SpecterClawImpactFx_" },
-		},
-		special = {
-			{ proj = "SpecterClawBurst", prop = "DetonateFx", base = "SpecterClawBurstFx_" },
-			{ proj = "SpecterClawBurstEx", prop = "DetonateFx", base = "SpecterClawBurstExFx_" },
-		},
-	},
-	TorchSpecterScytheAspect = {
-		attack = {
-			{ proj = "SpecterScytheSlash", prop = "Graphic", base = "SpecterScytheSlashFx_" },
-			{ proj = "SpecterScytheWave", prop = "Graphic", base = "SpecterScytheWaveFx_" },
-			{ proj = "SpecterScytheWave", prop = "DetonateFx", base = "SpecterScytheImpactFx_" },
-		},
-		special = {
-			{ proj = "SpecterScytheExecute", prop = "DetonateFx", base = "SpecterScytheExecuteFx_" },
-			{ proj = "SpecterScytheExecuteEx", prop = "DetonateFx", base = "SpecterScytheExecuteExFx_" },
-		},
-	},
-	TorchSpecterArcaneBladeAspect = {
-		attack = {
-			{ proj = "SpecterBladeThrow", prop = "Graphic", base = "SpecterArcaneBladeFx_" },
-			{ proj = "SpecterBladeThrow", prop = "DetonateFx", base = "SpecterBladeImpactFx_" },
-			{ proj = "SpecterBladeFan", prop = "Graphic", base = "SpecterArcaneBladeFx_" },
-			{ proj = "SpecterBladeFan", prop = "DetonateFx", base = "SpecterBladeImpactFx_" },
-		},
-		special = {
-			{ proj = "SpecterBladeStorm", prop = "Graphic", base = "SpecterArcaneBladeFx_" },
-			{ proj = "SpecterBladeStorm", prop = "DetonateFx", base = "SpecterBladeImpactFx_" },
-			{ proj = "SpecterBladeStormEx", prop = "Graphic", base = "SpecterArcaneBladeFx_" },
-			{ proj = "SpecterBladeStormEx", prop = "DetonateFx", base = "SpecterBladeImpactFx_" },
 		},
 	},
 }
@@ -230,6 +76,40 @@ if game.TraitData then
 				end
 			end
 		end
+	end
+	if game.TraitData.ApolloWeaponBoon and game.TraitData.ApolloWeaponBoon.PropertyChanges then
+		table.insert(game.TraitData.ApolloWeaponBoon.PropertyChanges, {
+			WeaponNames = SWORN_ATTACK_WEAPONS,
+			WeaponProperty = "ProjectileScaleMultiplier",
+			ChangeValue = 1.4,
+			ChangeType = "Multiply",
+			ExcludeLinked = true,
+		})
+		table.insert(game.TraitData.ApolloWeaponBoon.PropertyChanges, {
+			WeaponNames = SWORN_ATTACK_WEAPONS,
+			WeaponProperty = "BlastRadiusMultiplier",
+			ChangeValue = 1.4,
+			ChangeType = "Multiply",
+			ExcludeLinked = true,
+			ReportValues = { ReportedAoEIncrease = "ChangeValue" },
+		})
+	end
+	if game.TraitData.ApolloSpecialBoon and game.TraitData.ApolloSpecialBoon.PropertyChanges then
+		table.insert(game.TraitData.ApolloSpecialBoon.PropertyChanges, {
+			WeaponNames = SWORN_SPECIAL_WEAPONS,
+			WeaponProperty = "ProjectileScaleMultiplier",
+			ChangeValue = 1.4,
+			ChangeType = "Multiply",
+			ExcludeLinked = true,
+		})
+		table.insert(game.TraitData.ApolloSpecialBoon.PropertyChanges, {
+			WeaponNames = SWORN_SPECIAL_WEAPONS,
+			WeaponProperty = "BlastRadiusMultiplier",
+			ChangeValue = 1.4,
+			ChangeType = "Multiply",
+			ExcludeLinked = true,
+			ReportValues = { ReportedAoEIncrease = "ChangeValue" },
+		})
 	end
 end
 

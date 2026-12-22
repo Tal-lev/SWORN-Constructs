@@ -1,34 +1,33 @@
-# SWORN_Constructs
+# SWORN Constructs
 
-A Hades II mod that adds aspects from SWORN into Hades 2.
+Brings the **Monk** (**Magic Staff** & **Mace**), 20 unique Daedalus Hammers, and **Route Avalon — Biome 1 (Wirral Forest)** from *SWORN* into *Hades II*.
 
-## Features
+> **Requirement:** You must own and have **SWORN** installed locally on Steam. This mod distributes **zero** SWORN assets; all 3D models, animations, VFX, icons, and audio are generated locally on your PC from your own copy of SWORN using the included standalone `SwornAssetBuilder.exe` (no Python or external tools required).
 
-- 4 Playable character, each with 4 unique weapons.
-  - Vigilante - Sword, Bow, Bo Staff, Chakrams
-  - Monk - Mace, Magic Staff, Tome, Chimes
-  - Rook - Hammer, Hand Cannon, Halberd, Gauntlents
-  - Specter - Sphere, Arcane Blade, Scythe, Claws
-- A new route including 4 new biomes, each with its own minor enemies/minibosses/bosses and special encounters.
-  - Wirral
-  - Cornwall
-  - DeepHarbor
-  - Camelot
+## Features (v0.1.0 Vertical Slice)
 
-## Install
+- **Playable SWORN Monk** with custom 3D model, animations, and two weapon aspects:
+  - **Magic Staff** (arcane cube attack + 10-stage linear-charging ground shockwave Omega Special + exact-size circular aim guide)
+  - **Mace** (cleaving 3-hit melee combo + sequential lightning strike Special)
+- **20 Daedalus Hammers** (10 Magic Staff + 10 Mace) with full Olympian God boon VFX & scaling support.
+- **Route Avalon — Biome 1 (`Wirral Forest`):**
+  - Crossroads Cauldron incantations to unlock the Carmarthen Descending Gate, Knightsworn Armaments Pedestal, Treasure Goblins, and Crystal Cocoons.
+  - Full Wirral Forest roster (regular enemies, major variants, Treant Scourge & Questing Beast minibosses, Sir Gawain & Lady Kay bosses).
+- **Safe Pre-Flight Asset Guard:** If you launch Hades II before running `SwornAssetBuilder.exe`, the mod cleanly pauses itself and shows an in-game reminder so vanilla Hades II runs without crashing.
 
-To install the mod, follow these simple steps:
+## Installation (r2modman)
 
-1. Own a legal copy of both Hades 2 and SWORN. 
-2. Install [r2modman](https://thunderstore.io/c/hades-ii/p/ebkr/r2modman/) (use `Manual Download`, then run the setup executable).
-3. Find this mod on the `Online` tab, or use `Install with Mod Manager` on the mod's Thunderstore page. All dependencies are installed automatically.
-4. Start the game through the mod manager using `Start Modded`.
+1. Install [r2modman](https://thunderstore.io/c/hades-ii/p/ebkr/r2modman/) and select **Hades II**.
+2. Install **SWORNConstructs** (via the `Online` tab or `Settings -> Import local mod`). All Lua dependencies install automatically.
+3. **Run the asset builder once (no Python required):**
+   - In r2modman, click **Settings → Browse profile folder**.
+   - Open `ReturnOfModding\plugins\JarlUlsfark-SWORNConstructs\builder\`.
+   - Double-click **`SwornAssetBuilder.exe`** and wait ~30 seconds for `BUILD COMPLETE`.
+   - *(If SWORN is in a non-default library folder and not auto-detected, edit `SwornInstallPath` in `ReturnOfModding\config\JarlUlsfark-SWORNConstructs.cfg` or paste the path when prompted.)*
+4. Click **Start Modded** in r2modman.
 
-## AI Usage Disclaimer
+## Troubleshooting
 
-This mod contains code and/or assets created by Generative AI:
-- The majority of the mod's core logic were created by Generative AI.
-- Generative AI was used to generate the code.
-- Generative AI was used during bug fixing/to explain both Hades 2 and SWORN games' codebases.
-- The mod does contain SWORN assets modified by Generative AI to function in Hades 2(`Models/textures/Animations`).
-- The following AI model(s) were used to generate content included in this mod: `e.g. Gemini 4 Hydrogen Medium, Gemini 4 Neon High`
+- Check `ReturnOfModding\plugins_data\JarlUlsfark-SWORNConstructs\sworn_builder.log` for full build diagnostics.
+- Check `%USERPROFILE%\Saved Games\Hades II\Hades II.log` for runtime logs.
+- All builder source code is publicly auditable in `builder_src/` on GitHub.

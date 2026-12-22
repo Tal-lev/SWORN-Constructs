@@ -1,0 +1,51 @@
+{
+  "out_name": "SwornCrystalSpawner",
+  "write_sdb": false,
+  "primary": {
+    "kind": "rigid",
+    "bundle": "base_mob_crystalspawner_assets_all.bundle",
+    "tex_bundle": "base_mob_crystalspawner_texture_assets_all.bundle",
+    "mesh": "MESH_SpawningCrystal",
+    "tex_asset": "CrystalEnemySpawner_Albedo",
+    "emissive_asset": "CrystalEnemySpawner_Emissive",
+    "bake_emissive": 0.25,
+    "tex_name": "SwornCrystalSpawner_Albedo",
+    "root_bone_name": "Root",
+    "root_rest_pos": [0.0, 136.9833, 0.0],
+    "shadow_target": 80
+  },
+  "procedural_clips": [
+    {
+      "entry_name": "SwornCrystalSpawner_Idle",
+      "duration": 1.8,
+      "dt": 0.1,
+      "base_y": 136.9833,
+      "bob_amp": 9.0,
+      "bob_cycles": 1.0,
+      "yaw_mode": "sine",
+      "yaw_deg": 90.0
+    },
+    {
+      "entry_name": "SwornCrystalSpawner_Charge",
+      "duration": 0.7,
+      "dt": 0.05,
+      "base_y": 154.9833,
+      "rise_amp": 10.0,
+      "shake_x_amp": 5.0,
+      "shake_x_cycles": 3.5,
+      "yaw_mode": "linear",
+      "yaw_deg": 72.0,
+      "wobble_deg": 7.0,
+      "wobble_cycles": 3.0
+    },
+    {
+      "entry_name": "SwornCrystalSpawner_Death",
+      "duration": 0.55,
+      "dt": 0.05,
+      "base_y": 136.9833,
+      "drop_amp": 240.0,
+      "yaw_mode": "linear",
+      "yaw_deg": 360.0
+    }
+  ]
+}

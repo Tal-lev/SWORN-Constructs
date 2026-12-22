@@ -1,0 +1,29 @@
+{
+  "out_name": "TreantScourge",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "TreantScourge",
+    "bundle": "base_mob_baneofcrows_assets_all.bundle",
+    "tex_bundle": "base_mob_baneofcrows_texture_assets_all.bundle",
+    "parent_filter": "SK_BaneofCrows_Anim",
+    "smr_filter": "Wendigo",
+    "tex_asset": "Wendigo_Textures",
+    "tex_name": "TreantScourge_Albedo",
+    "use_bindpose": "full",
+    "shadow_target": 250
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_mob_baneofcrows_assets_all.bundle",
+      "clip_map": {
+        "RIG-BaneofCrows|Beam Attack End": "TreantScourge_BeamAttackEnd_C_00",
+        "RIG-BaneofCrows|Beam Attack Start": "TreantScourge_BeamAttackStart_C_00",
+        "RIG-BaneofCrows|Beam Attack ": "TreantScourge_BeamAttack_C_00",
+        "RIG-BaneofCrows|Death": "TreantScourge_Death_C_00",
+        "RIG-BaneofCrows|Ground Ring Attack": "TreantScourge_GroundRingAttack_C_00",
+        "RIG-BaneofCrows|Idle": "TreantScourge_Idle_C_00",
+        "RIG-BaneofCrows|Jump Attack": "TreantScourge_JumpAttack_C_00"
+      }
+    }
+  ]
+}

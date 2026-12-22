@@ -1,0 +1,104 @@
+{
+	Animations = [
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_Discharge"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Mace_Blessing_Discharge"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_Gen1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Mace_Blessing_Gen1"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_Gen2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Mace_Blessing_Gen2"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_Gen3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Mace_Blessing_Gen3"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_GreaterSmite"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Mace_Blessing_GreaterSmite"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_Grounding"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Mace_Blessing_Grounding"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_HolyFervor"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Mace_Blessing_HolyFervor"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_Ionization"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Mace_Blessing_Ionization"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_MorningStar"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Mace_Blessing_MorningStar"
+		}
+		{
+			Name = "SwornHammerIcon_Mace_Blessing_ThunderousCall"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Mace_Blessing_ThunderousCall"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_CubicSpread"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Staff_Blessing_CubicSpread"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_Gen1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Staff_Blessing_Gen1"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_Gen2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Staff_Blessing_Gen2"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_Gen3"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Staff_Blessing_Gen3"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_MagicGuard"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Staff_Blessing_MagicGuard"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_PowerCore"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Staff_Blessing_PowerCore"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_Reckoning"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Staff_Blessing_Reckoning"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_SeismicStaff"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Staff_Blessing_SeismicStaff"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_ShapingSlam"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Staff_Blessing_ShapingSlam"
+		}
+		{
+			Name = "SwornHammerIcon_Staff_Blessing_Singularity"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Staff_Blessing_Singularity"
+		}
+	]
+}

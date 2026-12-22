@@ -1,15 +1,28 @@
-# For files used only by a symlink to the ReturnOfModding plugins folder
-/src/LICENSE
-/src/icon.png
-/src/manifest.json
-/src/CHANGELOG.md
-/src/README.md
-/src/mm_v2_manifest.json
+# Build outputs & local caches
+build/
+dist/
+__pycache__/
+*.pyc
+*.pyo
+*.spec
+.DS_Store
+Thumbs.db
 
-# For source files used to build packages
-/packages
+# Compiled standalone builder binaries (built by CI release.yaml on windows-latest & locally via compile_builder.py)
+builder/SwornAssetBuilder.exe
+builder/_internal/
 
-# For build artifacts created by the Thunderstore CLI
-/build
-# For the Thunderstore CLI executable itself, if you include it in your root folder
-tcli.exe
+# Locally generated SWORN-derived assets (NEVER commit copyrighted SWORN assets to git!)
+data/*.gpk
+data/*.sdb
+data/Audio/
+data/Hell2Modding-SJSON/
+data/build_state.json
+data/sworn_builder.log
+data/Monk_*.pkg
+data/Sworn_Pedestal_Albedo.pkg
+data/JarlUlsfark-SWORNConstructs_MonkWeapons.pkg*
+data/JarlUlsfark-SWORNConstructs_BiomeWirralForest.pkg*
+data/JarlUlsfark-SWORNConstructs_BossGawain.pkg*
+data/JarlUlsfark-SWORNConstructs_BossLadyKay.pkg*
+data/JarlUlsfark-SWORNConstructs_Challenges.pkg*

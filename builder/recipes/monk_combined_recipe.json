@@ -1,0 +1,204 @@
+{
+  "out_name": "Monk",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "Monk",
+    "bundle": "base_player_character_heavymagical_model_assets_all.bundle",
+    "tex_bundle": "base_player_character_heavymagical_texture_assets_all.bundle",
+    "smr_filter": "Valeria",
+    "tex_asset": "T_Monk_Base_Albedo",
+    "tex_name": "Monk_Base_Albedo",
+    "shadow_target": 250
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_player_character_heavymagical_model_assets_all.bundle",
+      "name_prefix": "RIG-Monk|",
+      "clip_map": {
+        "RIG-Monk|Attack 01": "Monk_Base_Attack01_C_00",
+        "RIG-Monk|Attack 02": "Monk_Base_Attack02_C_00",
+        "RIG-Monk|Idle": "Monk_Base_Idle_C_00",
+        "RIG-Monk|Left Strife": "Monk_Base_StrafeLeft_C_00",
+        "RIG-Monk|Right Strife": "Monk_Base_StrafeRight_C_00",
+        "RIG-Monk|Run Backwards": "Monk_Base_MoveBackwards_C_00",
+        "RIG-Monk|Run Forward": "Monk_Base_Move_C_00",
+        "RIG-Monk|Secondary Charge": "Monk_Base_SecondaryCharge_C_00",
+        "RIG-Monk|Secondary Slam": "Monk_Base_SecondarySlam_C_00",
+        "RIG-Monk|zRestPose": "Monk_Base_RestPose_C_00"
+      }
+    },
+    {
+      "bundle": "base_weapon_mace_assets_all.bundle",
+      "name_prefix": "RIG-Monk|",
+      "clip_map": {
+        "RIG-Monk|Attack 01": "Monk_Mace_Attack01_C_00",
+        "RIG-Monk|Attack 02": "Monk_Mace_Attack02_C_00",
+        "RIG-Monk|Attack 03": "Monk_Mace_Attack03_C_00",
+        "RIG-Monk|Idle": "Monk_Mace_Idle_C_00",
+        "RIG-Monk|Left Strife": "Monk_Mace_StrafeLeft_C_00",
+        "RIG-Monk|Right Strife": "Monk_Mace_StrafeRight_C_00",
+        "RIG-Monk|Run Backwards": "Monk_Mace_MoveBackwards_C_00",
+        "RIG-Monk|Run Forward": "Monk_Mace_Move_C_00",
+        "RIG-Monk|Secondary": "Monk_Mace_Secondary_C_00",
+        "RIG-Monk|_RestPose": "Monk_Mace_RestPose_C_00"
+      }
+    }
+  ],
+  "clip_slices": [
+    {
+      "output_clip": "Monk_Base_Attack1_Start_C_00",
+      "source_clip": "Monk_Base_Attack01_C_00",
+      "t_start": 0.0,
+      "t_end": 0.76667,
+      "out_duration": 0.333
+    },
+    {
+      "output_clip": "Monk_Base_Attack1_Fire_C_00",
+      "source_clip": "Monk_Base_Attack01_C_00",
+      "t_start": 0.76667,
+      "t_end": 1.0,
+      "out_duration": 0.5
+    },
+    {
+      "output_clip": "Monk_Base_Attack2_Start_C_00",
+      "source_clip": "Monk_Base_Attack02_C_00",
+      "t_start": 0.0,
+      "t_end": 0.76667,
+      "out_duration": 0.333
+    },
+    {
+      "output_clip": "Monk_Base_Attack2_Fire_C_00",
+      "source_clip": "Monk_Base_Attack02_C_00",
+      "t_start": 0.76667,
+      "t_end": 1.26667,
+      "out_duration": 0.5
+    },
+    {
+      "output_clip": "Monk_Base_AttackEx_Start_C_00",
+      "source_clip": "Monk_Base_SecondarySlam_C_00",
+      "t_start": 0.0,
+      "t_end": 0.26667,
+      "out_duration": 0.267
+    },
+    {
+      "output_clip": "Monk_Base_AttackEx_Fire_C_00",
+      "source_clip": "Monk_Base_SecondarySlam_C_00",
+      "t_start": 0.26667,
+      "t_end": 0.96667,
+      "out_duration": 0.733
+    },
+    {
+      "output_clip": "Monk_Base_Special_Start_C_00",
+      "source_clip": "Monk_Base_SecondarySlam_C_00",
+      "t_start": 0.0,
+      "t_end": 0.26667,
+      "out_duration": 0.267
+    },
+    {
+      "output_clip": "Monk_Base_Special_Fire_C_00",
+      "source_clip": "Monk_Base_SecondarySlam_C_00",
+      "t_start": 0.26667,
+      "t_end": 0.96667,
+      "out_duration": 0.733
+    },
+    {
+      "output_clip": "Monk_Base_Special_StartLoop_C_00",
+      "source_clip": "Monk_Base_SecondaryCharge_C_00",
+      "t_start": 0.0,
+      "t_end": 0.9,
+      "out_duration": 0.9
+    },
+    {
+      "output_clip": "Monk_Mace_Attack1_Start_C_00",
+      "source_clip": "Monk_Mace_Attack01_C_00",
+      "t_start": 0.0,
+      "t_end": 0.2,
+      "out_duration": 0.167
+    },
+    {
+      "output_clip": "Monk_Mace_Attack1_Fire_C_00",
+      "source_clip": "Monk_Mace_Attack01_C_00",
+      "t_start": 0.2,
+      "t_end": 1.1,
+      "out_duration": 0.733
+    },
+    {
+      "output_clip": "Monk_Mace_Attack2_Start_C_00",
+      "source_clip": "Monk_Mace_Attack02_C_00",
+      "t_start": 0.0,
+      "t_end": 0.2,
+      "out_duration": 0.167
+    },
+    {
+      "output_clip": "Monk_Mace_Attack2_Fire_C_00",
+      "source_clip": "Monk_Mace_Attack02_C_00",
+      "t_start": 0.2,
+      "t_end": 0.83333,
+      "out_duration": 0.683
+    },
+    {
+      "output_clip": "Monk_Mace_Attack3_Start_C_00",
+      "source_clip": "Monk_Mace_Attack03_C_00",
+      "t_start": 0.0,
+      "t_end": 0.4,
+      "out_duration": 0.267
+    },
+    {
+      "output_clip": "Monk_Mace_Attack3_Fire_C_00",
+      "source_clip": "Monk_Mace_Attack03_C_00",
+      "t_start": 0.4,
+      "t_end": 1.1,
+      "out_duration": 0.833
+    },
+    {
+      "output_clip": "Monk_Mace_AttackDash_Start_C_00",
+      "source_clip": "Monk_Mace_Attack03_C_00",
+      "t_start": 0.0,
+      "t_end": 0.33333,
+      "out_duration": 0.2
+    },
+    {
+      "output_clip": "Monk_Mace_AttackDash_Fire_C_00",
+      "source_clip": "Monk_Mace_Attack03_C_00",
+      "t_start": 0.33333,
+      "t_end": 1.1,
+      "out_duration": 0.75
+    },
+    {
+      "output_clip": "Monk_Mace_Special_Start_C_00",
+      "source_clip": "Monk_Mace_Secondary_C_00",
+      "t_start": 0.0,
+      "t_end": 0.3,
+      "out_duration": 0.267
+    },
+    {
+      "output_clip": "Monk_Mace_Special_Fire_C_00",
+      "source_clip": "Monk_Mace_Secondary_C_00",
+      "t_start": 0.3,
+      "t_end": 0.93333,
+      "out_duration": 0.683
+    }
+  ],
+  "attachments": [
+    {
+      "out_name": "Monk_MagicStaff",
+      "kind": "rigid",
+      "bundle": "base_weapon_magicstaff_assets_all.bundle",
+      "tex_bundle": "base_weapon_magicstaff_texture_assets_all.bundle",
+      "mesh": "Staff",
+      "tex_asset": "T_MagicStaff_Base_Albedo",
+      "tex_name": "Monk_MagicStaff_Albedo",
+      "shadow_target": 80
+    },
+    {
+      "out_name": "Monk_Mace",
+      "kind": "rigid",
+      "bundle": "base_weapon_mace_assets_all.bundle",
+      "tex_bundle": "base_weapon_mace_texture_assets_all.bundle",
+      "mesh": "chainb1",
+      "tex_asset": "T_Mace_Base_Albedo",
+      "tex_name": "Monk_Mace_Albedo",
+      "shadow_target": 80
+    }
+  ]
+}

@@ -82,8 +82,8 @@ if game.EffectData then
 			DisplaySuffix = "Ionized",
 			DataProperties = {
 				Type = "SPEED",
-				Duration = 8.0,
-				Modifier = 0.95,
+				Duration = 60.0,
+				Modifier = 0.98,
 				Active = true,
 			},
 		},
@@ -244,26 +244,134 @@ local function flag_wall_slam_victim(victim, bonusDamage)
 	victim.SwornWallSlamDamage = math.max(victim.SwornWallSlamDamage or 0, bonusDamage or 60)
 end
 
-local function spawn_mace_bolt(mult)
+local function get_weapon_scale_and_blast(heroId, weaponName)
+	local scaleMult, blastMult = 1.0, 1.0
+	if heroId and game.GetWeaponProperty then
+		local s = game.GetWeaponProperty({ Id = heroId, WeaponName = weaponName, Property = "ProjectileScaleMultiplier" })
+		if type(s) == "number" and s > 0 then
+			scaleMult = s
+		end
+		local b = game.GetWeaponProperty({ Id = heroId, WeaponName = weaponName, Property = "BlastRadiusMultiplier" })
+		if type(b) == "number" and b > 0 then
+			blastMult = b
+		end
+	end
+	return scaleMult, blastMult
+end
+
+local function find_enemy_near_point(px, py, maxDist)
+	if not game.ActiveEnemies or not game.GetLocation then
+		return nil
+	end
+	local bestEnemy, bestDist = nil, (maxDist or 150)
+	for _, enemy in pairs(game.ActiveEnemies) do
+		if enemy and enemy.ObjectId and not enemy.IsDead and not enemy.SkipModifiers and game.IdExists({ Id = enemy.ObjectId }) then
+			local loc = game.GetLocation({ Id = enemy.ObjectId })
+			if loc and loc.X and loc.Y then
+				local dx = loc.X - px
+				local dy = loc.Y - py
+				local d = math.sqrt(dx * dx + dy * dy)
+				if d <= bestDist then
+					bestDist = d
+					bestEnemy = enemy
+				end
+			end
+		end
+	end
+	return bestEnemy
+end
+
+local function create_mace_bolt_at(px, py, opts)
 	local hero = game.CurrentRun and game.CurrentRun.Hero
-	if not hero or not hero.ObjectId then
+	if not hero or not hero.ObjectId or not game.IdExists({ Id = hero.ObjectId }) then
 		return
 	end
-	local boltMult = (has_trait("SwornHammer_Mace_GreaterSmite") and 1.20 or 1.0) * (mult or 1.0)
-	local count = has_trait("SwornHammer_Mace_ThunderousCall") and 2 or 1
-	local list = get_active_enemy_list(has_trait("SwornHammer_Mace_LightningRod") and 720 or 560)
-	for i = 1, count do
-		local target = list[((i - 1) % math.max(1, #list)) + 1]
-		if target then
-			spawn_hammer_proj("SwornHammerMaceLightningBolt", {
-				destId = target.enemy.ObjectId,
-				fromTarget = true,
-				mult = boltMult,
-			})
-		else
-			local ang = game.GetAngle({ Id = hero.ObjectId }) + (i - 1) * 25
-			spawn_hammer_proj("SwornHammerMaceLightningBolt", { angleDeg = ang, mult = boltMult })
+	opts = opts or {}
+	local bx, by = px, py
+	if has_trait("SwornHammer_Mace_LightningRod") then
+		local snapEnemy = find_enemy_near_point(bx, by, 150)
+		if snapEnemy then
+			local eloc = game.GetLocation({ Id = snapEnemy.ObjectId })
+			if eloc and eloc.X and eloc.Y then
+				bx, by = eloc.X, eloc.Y
+			end
 		end
+	end
+
+	local scaleMult, blastMult = get_weapon_scale_and_blast(hero.ObjectId, "WeaponSwornSpecial")
+	local derivedProps = nil
+	if game.GetDerivedPropertyChangeValues then
+		local derived = game.GetDerivedPropertyChangeValues({
+			ProjectileName = "MonkMaceSpecialThunderLine",
+			WeaponName = "WeaponSwornSpecial",
+			Type = "Projectile",
+		})
+		derivedProps = derived and derived.PropertyChanges or nil
+	end
+
+	local function strike_now(tx, ty, dmgMult)
+		if not hero.ObjectId or not game.IdExists({ Id = hero.ObjectId }) then
+			return
+		end
+		local marker = game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = tx, LocationY = ty })
+		if marker and marker > 0 then
+			game.CreateProjectileFromUnit({
+				Name = "MonkMaceSpecialThunderLine",
+				WeaponName = "WeaponSwornSpecial",
+				Id = hero.ObjectId,
+				DestinationId = marker,
+				FireFromTarget = true,
+				DataProperties = derivedProps,
+				DamageMultiplier = dmgMult or 1.0,
+				ScaleMultiplier = scaleMult,
+				BlastRadiusModifier = blastMult,
+			})
+			game.Destroy({ Id = marker })
+		end
+	end
+
+	strike_now(bx, by, opts.mult or 1.0)
+
+	if opts.allowEcho and has_trait("SwornHammer_Mace_EchoStrike") and game.thread and game.wait then
+		local luck = (game.GetTotalHeroTraitValue and game.GetTotalHeroTraitValue("LuckMultiplier", { IsMultiplier = true })) or 1.0
+		if game.RandomChance(0.50 * luck) then
+			game.thread(function()
+				game.wait(0.14)
+				strike_now(bx, by, opts.mult or 1.0)
+			end)
+		end
+	end
+end
+
+local function fire_mace_bolt_line(distances, interval, allowEcho)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or not hero.ObjectId or not game.GetLocation then
+		return
+	end
+	local hloc = game.GetLocation({ Id = hero.ObjectId })
+	if not hloc or not hloc.X or not hloc.Y then
+		return
+	end
+	local angleRad = math.rad(game.GetAngle({ Id = hero.ObjectId }) or 0)
+	local pts = {}
+	for _, dist in ipairs(distances) do
+		local off = game.CalcOffset and game.CalcOffset(angleRad, dist) or { X = math.cos(angleRad) * dist, Y = -math.sin(angleRad) * dist }
+		table.insert(pts, { x = hloc.X + off.X, y = hloc.Y + off.Y })
+	end
+	if #pts == 0 then
+		return
+	end
+	create_mace_bolt_at(pts[1].x, pts[1].y, { allowEcho = allowEcho })
+	if #pts > 1 and game.thread and game.wait then
+		game.thread(function()
+			for i = 2, #pts do
+				game.wait(interval)
+				if not hero.ObjectId or not game.IdExists({ Id = hero.ObjectId }) then
+					break
+				end
+				create_mace_bolt_at(pts[i].x, pts[i].y, { allowEcho = allowEcho })
+			end
+		end)
 	end
 end
 
@@ -308,7 +416,11 @@ local function set_cannon_primary_enabled(enabled)
 	end
 	for _, wn in ipairs(CANNON_LOCKED_WEAPONS) do
 		if hero.Weapons and hero.Weapons[wn] then
-			game.SetWeaponProperty({ WeaponName = wn, DestinationId = hero.ObjectId, Property = "Enabled", Value = enabled })
+			if enabled and wn == "WeaponSworn5" and (has_trait("StaffMonkAspect") or has_trait("StaffMonkMaceAspect")) then
+				game.SetWeaponProperty({ WeaponName = wn, DestinationId = hero.ObjectId, Property = "Enabled", Value = false })
+			else
+				game.SetWeaponProperty({ WeaponName = wn, DestinationId = hero.ObjectId, Property = "Enabled", Value = enabled })
+			end
 		end
 	end
 end
@@ -332,7 +444,7 @@ local function destroy_cannon_heat_ui()
 end
 
 local function update_cannon_heat_ui(forceShow)
-	if not game.CurrentRun or not game.CurrentRun.Hero or not has_trait("AxeRookHandCannonAspect") then
+	if not game.CurrentRun or not game.CurrentRun.Hero or not has_trait("__SwornDisabledSliceAspect") then
 		destroy_cannon_heat_ui()
 		return
 	end
@@ -443,10 +555,10 @@ local function ensure_cannon_cool_loop()
 	st.cannonCoolRunning = true
 	game.thread(function()
 		local dt = 0.05
-		while game.CurrentRun and game.CurrentRun.Hero and has_trait("AxeRookHandCannonAspect") do
+		while game.CurrentRun and game.CurrentRun.Hero and has_trait("__SwornDisabledSliceAspect") do
 			game.wait(dt)
 			local curSt = get_hammer_state()
-			if curSt.cannonCoolLoopToken ~= myToken or not has_trait("AxeRookHandCannonAspect") then
+			if curSt.cannonCoolLoopToken ~= myToken or not has_trait("__SwornDisabledSliceAspect") then
 				break
 			end
 			local now = game._worldTimeUnmodified or os.clock()
@@ -479,7 +591,7 @@ end
 
 function game.SwornSyncCannonHeatUI()
 	local st = get_hammer_state()
-	if has_trait("AxeRookHandCannonAspect") then
+	if has_trait("__SwornDisabledSliceAspect") then
 		if st.cannonOverheated then
 			set_cannon_primary_enabled(false)
 		else
@@ -702,7 +814,7 @@ local function handle_sworn_weapon_fired(weaponName)
 	end
 
 	-- === ROOK HANDCANNON ===
-	if isLight and has_trait("AxeRookHandCannonAspect") then
+	if isLight and has_trait("__SwornDisabledSliceAspect") then
 		local now = game._worldTimeUnmodified or os.clock()
 		local delta = (weaponName == "WeaponSworn5") and CANNON_HEAT_EX_SHOT or CANNON_HEAT_PER_SHOT
 		st.cannonHeat = math.min(100, (st.cannonHeat or 0) + delta)
@@ -724,7 +836,7 @@ local function handle_sworn_weapon_fired(weaponName)
 		spawn_hammer_proj("SwornHammerCannonShrapnel", { angleDeg = angle - 16, mult = 0.5 })
 		spawn_hammer_proj("SwornHammerCannonShrapnel", { angleDeg = angle + 16, mult = 0.5 })
 	end
-	if isSpecial and has_trait("SwornHammer_HandCannon_AirCooling") and has_trait("AxeRookHandCannonAspect") then
+	if isSpecial and has_trait("SwornHammer_HandCannon_AirCooling") and has_trait("__SwornDisabledSliceAspect") then
 		st.cannonHeat = math.max(0, (st.cannonHeat or 0) * 0.6)
 		if st.cannonOverheated and st.cannonHeat <= 0 then
 			st.cannonOverheated = false
@@ -835,29 +947,35 @@ local function handle_sworn_weapon_fired(weaponName)
 
 	-- === MONK MACE ===
 	if weaponName == "WeaponSwornDash" and has_trait("SwornHammer_Mace_Discharge") then
-		spawn_mace_bolt(1.0)
+		local dists = has_trait("SwornHammer_Mace_ThunderousCall") and { 150, 310 } or { 150 }
+		local interval = has_trait("SwornHammer_Mace_LightningFast") and 0.08 or 0.14
+		fire_mace_bolt_line(dists, interval, false)
 	end
 	if weaponName == "WeaponSworn3" and has_trait("SwornHammer_Mace_Grounding") then
-		spawn_mace_bolt(1.0)
+		local dists = has_trait("SwornHammer_Mace_ThunderousCall") and { 150, 310 } or { 150 }
+		local interval = has_trait("SwornHammer_Mace_LightningFast") and 0.08 or 0.14
+		fire_mace_bolt_line(dists, interval, false)
 	end
-	if isSpecial and (has_trait("SwornHammer_Mace_ThunderousCall") or has_trait("SwornHammer_Mace_EchoStrike") or has_trait("SwornHammer_Mace_LightningRod")) then
-		spawn_mace_bolt(1.0)
-		if has_trait("SwornHammer_Mace_EchoStrike") and game.RandomChance(0.55) and game.thread and game.wait then
-			game.thread(function()
-				game.wait(0.18)
-				spawn_mace_bolt(0.85)
-			end)
+	if isSpecial and has_trait("StaffMonkMaceAspect") and (has_trait("SwornHammer_Mace_ThunderousCall") or has_trait("SwornHammer_Mace_EchoStrike") or has_trait("SwornHammer_Mace_LightningRod")) then
+		local boltCount = has_trait("SwornHammer_Mace_ThunderousCall") and 4 or 3
+		local interval = has_trait("SwornHammer_Mace_LightningFast") and 0.08 or 0.20
+		local dists = {}
+		for i = 1, boltCount do
+			table.insert(dists, 190 * i)
 		end
+		fire_mace_bolt_line(dists, interval, true)
 	end
 
 	-- === MONK MAGIC STAFF ===
 	if isLight and has_trait("SwornHammer_MagicStaff_CubicSpread") then
-		spawn_hammer_proj("MonkStaffCubeProjectile", { angleDeg = angle - 22, mult = 0.60 })
-		spawn_hammer_proj("MonkStaffCubeProjectile", { angleDeg = angle + 22, mult = 0.60 })
+		local scaleMult, blastMult = get_weapon_scale_and_blast(hero.ObjectId, "WeaponSworn")
+		spawn_hammer_proj("MonkStaffCubeProjectile", { angleDeg = angle - 22, mult = 0.60, scaleMult = scaleMult, radiusMult = blastMult })
+		spawn_hammer_proj("MonkStaffCubeProjectile", { angleDeg = angle + 22, mult = 0.60, scaleMult = scaleMult, radiusMult = blastMult })
 	end
 	if isSpecial and has_trait("SwornHammer_MagicStaff_ShapingSlam") then
+		local scaleMult, blastMult = get_weapon_scale_and_blast(hero.ObjectId, "WeaponSworn")
 		for _, dAng in ipairs({ -30, -10, 10, 30 }) do
-			spawn_hammer_proj("MonkStaffCubeProjectile", { angleDeg = angle + dAng, mult = 1.0 })
+			spawn_hammer_proj("MonkStaffCubeProjectile", { angleDeg = angle + dAng, mult = 1.0, scaleMult = scaleMult, radiusMult = blastMult })
 		end
 	end
 
@@ -999,7 +1117,7 @@ if modutil and modutil.mod and modutil.mod.Path then
 	if game.ShowCombatUI then
 		modutil.mod.Path.Wrap("ShowCombatUI", function(base, flag, args)
 			local ret = base(flag, args)
-			if has_trait("AxeRookHandCannonAspect") then
+			if has_trait("__SwornDisabledSliceAspect") then
 				update_cannon_heat_ui(false)
 			end
 			return ret
@@ -1194,11 +1312,8 @@ if modutil and modutil.mod and modutil.mod.Path then
 			mult = mult * 2.0
 		end
 
-		if isLight and has_trait("SwornHammer_Mace_Morningstar") and dist >= 180 then
+		if isLight and has_trait("SwornHammer_Mace_Morningstar") and dist >= 115 then
 			mult = mult * 1.40
-		end
-		if isLight and has_trait("SwornHammer_Mace_Ionization") and victim.ActiveEffects and victim.ActiveEffects.SwornIonizedMark then
-			mult = mult * 2.0
 		end
 
 		if isSpecial and has_trait("SwornHammer_MagicStaff_MagicGuard") and st.magicGuardHitDuringHeavy then
@@ -1334,23 +1449,123 @@ if modutil and modutil.mod and modutil.mod.Path then
 			game.ApplyEffect({ DestinationId = victim.ObjectId, Id = hero.ObjectId, EffectName = "SwornClawBleedDoT", DataProperties = props })
 		end
 
+		local isMaceLightProj = (pname == "MonkMaceSwing1" or pname == "MonkMaceSwing2" or pname == "MonkMaceSwing3Slam" or pname == "MonkMaceHeavySlam")
 		if pname == "MonkMaceSpecialThunderLine" or pname == "MonkMaceOmegaSpecialThunderLine" or pname == "SwornHammerMaceLightningBolt" then
-			if has_trait("SwornHammer_Mace_Ionization") and game.EffectData.SwornIonizedMark then
-				game.ApplyEffect({ DestinationId = victim.ObjectId, Id = hero.ObjectId, EffectName = "SwornIonizedMark", DataProperties = game.EffectData.SwornIonizedMark.DataProperties })
+			if has_trait("SwornHammer_Mace_Ionization") then
+				victim.SwornIonizedToken = (victim.SwornIonizedToken or 0) + 1
+				local myToken = victim.SwornIonizedToken
+				victim.SwornIonizedActive = true
+				if game.RemoveIncomingDamageModifier then
+					game.RemoveIncomingDamageModifier(victim, "SwornMaceIonized")
+				end
+				if game.AddIncomingDamageModifier then
+					game.AddIncomingDamageModifier(victim, {
+						Name = "SwornMaceIonized",
+						ValidProjectilesLookup = {
+							MonkMaceSwing1 = true,
+							MonkMaceSwing2 = true,
+							MonkMaceSwing3Slam = true,
+							MonkMaceHeavySlam = true,
+						},
+						ValidWeaponMultiplier = 2.0,
+						Multiplicative = true,
+					})
+				end
+				if game.StopAnimation and game.CreateAnimation then
+					game.StopAnimation({ Name = "MonkMaceIonizedStatusFx", DestinationId = victim.ObjectId })
+					game.CreateAnimation({ Name = "MonkMaceIonizedStatusFx", DestinationId = victim.ObjectId })
+				end
+				if game.thread and game.wait then
+					local vId = victim.ObjectId
+					game.thread(function()
+						game.wait(60.0)
+						if victim and victim.SwornIonizedToken == myToken and victim.SwornIonizedActive then
+							victim.SwornIonizedActive = nil
+							if game.RemoveIncomingDamageModifier then
+								game.RemoveIncomingDamageModifier(victim, "SwornMaceIonized")
+							end
+							if vId and game.IdExists and game.IdExists({ Id = vId }) and game.StopAnimation then
+								game.StopAnimation({ Name = "MonkMaceIonizedStatusFx", DestinationId = vId })
+							end
+						end
+					end)
+				end
 			end
-		elseif isLight and victim.ActiveEffects and victim.ActiveEffects.SwornIonizedMark and game.ClearEffect then
-			game.ClearEffect({ Id = victim.ObjectId, Name = "SwornIonizedMark" })
+		elseif victim.SwornIonizedActive and isMaceLightProj and triggerArgs.EffectName == nil then
+			victim.SwornIonizedActive = nil
+			victim.SwornIonizedToken = (victim.SwornIonizedToken or 0) + 1
+			if game.RemoveIncomingDamageModifier then
+				game.RemoveIncomingDamageModifier(victim, "SwornMaceIonized")
+			end
+			if game.StopAnimation then
+				game.StopAnimation({ Name = "MonkMaceIonizedStatusFx", DestinationId = victim.ObjectId })
+			end
 		end
 
 		if isSpecial and has_trait("SwornHammer_MagicStaff_ArcaneAilment") and game.EffectData.SwornArcaneAilment then
 			game.ApplyEffect({ DestinationId = victim.ObjectId, Id = hero.ObjectId, EffectName = "SwornArcaneAilment", DataProperties = game.EffectData.SwornArcaneAilment.DataProperties })
 		end
 		if isLight and pname == "MonkStaffCubeProjectile" then
+			local scaleMult, blastMult = get_weapon_scale_and_blast(hero.ObjectId, "WeaponSworn")
+			local cubeDetonateProps = nil
+			if game.GetDerivedPropertyChangeValues then
+				local derived = game.GetDerivedPropertyChangeValues({
+					ProjectileName = "MonkStaffCubeProjectile",
+					WeaponName = "WeaponSworn",
+					Type = "Projectile",
+				})
+				if derived and derived.PropertyChanges and derived.PropertyChanges.DetonateFx then
+					cubeDetonateProps = { DetonateFx = derived.PropertyChanges.DetonateFx }
+				end
+			end
 			if has_trait("SwornHammer_MagicStaff_PiercingArcanery") then
-				spawn_hammer_proj("SwornHammerStaffExplode", { destId = victim.ObjectId, fromTarget = true })
+				game.CreateProjectileFromUnit({
+					Name = "SwornHammerStaffExplode",
+					WeaponName = "WeaponSworn",
+					Id = hero.ObjectId,
+					DestinationId = victim.ObjectId,
+					FireFromTarget = true,
+					DataProperties = cubeDetonateProps,
+					ScaleMultiplier = scaleMult,
+					BlastRadiusModifier = blastMult,
+				})
 			end
 			if has_trait("SwornHammer_MagicStaff_Singularity") then
-				spawn_hammer_proj("SwornHammerStaffSingularity", { destId = victim.ObjectId, fromTarget = true })
+				game.CreateProjectileFromUnit({
+					Name = "SwornHammerStaffSingularity",
+					WeaponName = "WeaponSworn",
+					Id = hero.ObjectId,
+					DestinationId = victim.ObjectId,
+					FireFromTarget = true,
+					DataProperties = cubeDetonateProps,
+					ScaleMultiplier = scaleMult,
+					BlastRadiusModifier = blastMult,
+				})
+				if game.EffectData and game.EffectData.DamageOverTime and game.ApplyEffect then
+					local dotProps = game.ShallowCopyTable(game.EffectData.DamageOverTime.DataProperties)
+					dotProps.Duration = 3.0
+					dotProps.Cooldown = 0.5
+					dotProps.Amount = 16
+					local singRadius = 210 * blastMult
+					local hitAny = false
+					for _, item in ipairs(get_active_enemy_list(singRadius, victim.ObjectId)) do
+						game.ApplyEffect({
+							DestinationId = item.enemy.ObjectId,
+							Id = hero.ObjectId,
+							EffectName = "DamageOverTime",
+							DataProperties = dotProps,
+						})
+						hitAny = true
+					end
+					if not hitAny then
+						game.ApplyEffect({
+							DestinationId = victim.ObjectId,
+							Id = hero.ObjectId,
+							EffectName = "DamageOverTime",
+							DataProperties = dotProps,
+						})
+					end
+				end
 			end
 		end
 

@@ -1,0 +1,29 @@
+{
+  "out_name": "Boar",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "Boar",
+    "bundle": "base_mob_boar_assets_all.bundle",
+    "tex_bundle": "base_mob_boar_texture_assets_all.bundle",
+    "parent_filter": "Boar_Anim",
+    "smr_filter": "boar1",
+    "tex_asset": "Boar_Textures",
+    "tex_name": "Boar_Albedo",
+    "shadow_target": 250
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_mob_boar_assets_all.bundle",
+      "clip_map": {
+        "Boar-root|Hit Stun": "Boar_HitStun_C_00",
+        "Boar-root|Idle": "Boar_Idle_C_00",
+        "Boar-root|Roar": "Boar_Roar_C_00",
+        "Boar-root|Run": "Boar_Run_C_00",
+        "Boar-root|Run Stop": "Boar_RunStop_C_00",
+        "Boar-root|Stun": "Boar_Stun_C_00",
+        "Boar-root|Walk": "Boar_Move_C_00",
+        "Boar-root|Wind up": "Boar_Windup_C_00"
+      }
+    }
+  ]
+}

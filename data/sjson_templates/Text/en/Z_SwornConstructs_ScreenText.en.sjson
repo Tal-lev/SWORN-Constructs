@@ -1,0 +1,177 @@
+{
+	lang = "en"
+	Texts = [
+		{
+			Id = "Sworn_AxeThrower"
+			DisplayName = "Axe Thrower"
+		}
+		{
+			Id = "Sworn_MajorAxeThrower"
+			DisplayName = "Major Axe Thrower"
+		}
+		{
+			Id = "Sworn_Boar"
+			DisplayName = "Boar"
+		}
+		{
+			Id = "Sworn_MajorBoar"
+			DisplayName = "Major Boar"
+		}
+		{
+			Id = "Sworn_HammerMob"
+			DisplayName = "Hammer Mob"
+		}
+		{
+			Id = "Sworn_MajorHammerMob"
+			DisplayName = "Major Hammer Mob"
+		}
+		{
+			Id = "Sworn_Mortoad"
+			DisplayName = "Mortoad"
+		}
+		{
+			Id = "Sworn_MajorMortoad"
+			DisplayName = "Major Mortoad"
+		}
+		{
+			Id = "Sworn_Snake"
+			DisplayName = "Snake"
+		}
+		{
+			Id = "Sworn_MajorBombCaster"
+			DisplayName = "Major Bomb Caster"
+		}
+		{
+			Id = "Sworn_MajorGooMortar"
+			DisplayName = "Major Goo Mortar"
+		}
+		{
+			Id = "Sworn_MajorMosquito"
+			DisplayName = "Major Mosquito"
+		}
+		{
+			Id = "Sworn_MajorZombie"
+			DisplayName = "Major Zombie"
+		}
+		{
+			Id = "Sworn_MajorBerserker"
+			DisplayName = "Major Berserker"
+		}
+		{
+			Id = "Sworn_MajorAbomination"
+			DisplayName = "Major Abomination"
+		}
+		{
+			Id = "Sworn_MajorBeamShooter"
+			DisplayName = "Major Beam Shooter"
+		}
+		{
+			Id = "Sworn_MajorOceanBiter"
+			DisplayName = "Major Ocean Biter"
+		}
+		{
+			Id = "Sworn_MajorWaveWaller"
+			DisplayName = "Major Wave Waller"
+		}
+		{
+			Id = "Sworn_SwooperGull"
+			DisplayName = "Swooper Gull"
+		}
+		{
+			Id = "Sworn_SwordKnight"
+			DisplayName = "Sword Knight"
+		}
+		{
+			Id = "Sworn_TreantScourge"
+			DisplayName = "The Treant Scourge"
+		}
+		{
+			Id = "Sworn_QuestingBeast"
+			DisplayName = "The Questing Beast"
+		}
+		{
+			Id = "TreantScourgeMinibossDefeatedMessage"
+			DisplayName = "THE TREANT SCOURGE VANQUISHED"
+		}
+		{
+			Id = "QuestingBeastMinibossDefeatedMessage"
+			DisplayName = "THE QUESTING BEAST VANQUISHED"
+		}
+		{
+			Id = "RavingBlightMinibossDefeatedMessage"
+			DisplayName = "THE RAVING BLIGHT VANQUISHED"
+		}
+		{
+			Id = "MaulerRatMinibossDefeatedMessage"
+			DisplayName = "DUO MAULER RATS VANQUISHED"
+		}
+		{
+			Id = "AbyssalWatcherMinibossDefeatedMessage"
+			DisplayName = "THE ABYSSAL WATCHER VANQUISHED"
+		}
+		{
+			Id = "GalvanicWitchMinibossDefeatedMessage"
+			DisplayName = "THE GALVANIC WITCH VANQUISHED"
+		}
+		{
+			Id = "SirPercivalBossDefeatedMessage"
+			DisplayName = "SIR PERCIVAL VANQUISHED"
+		}
+		{
+			Id = "Sworn_SirGawain"
+			DisplayName = "Gawain, Butcher of Wirral"
+		}
+		{
+			Id = "SirGawainBossDefeatedMessage"
+			DisplayName = "GAWAIN VANQUISHED"
+		}
+		{
+			Id = "Sworn_LadyKay"
+			DisplayName = "Lady Kay, Wall of Camelot"
+		}
+		{
+			Id = "LadyKayBossDefeatedMessage"
+			DisplayName = "LADY KAY VANQUISHED"
+		}
+		{
+			Id = "SirDagonetBossDefeatedMessage"
+			DisplayName = "SIR DAGONET VANQUISHED"
+		}
+		{
+			Id = "KingArthurBossDefeatedMessage"
+			DisplayName = "KING ARTHUR VANQUISHED"
+		}
+		{
+			Id = "DragonArthurBossDefeatedMessage"
+			DisplayName = "DRAGON ARTHUR VANQUISHED"
+		}
+		{
+			Id = "MorganaBossDefeatedMessage"
+			DisplayName = "MORGANA VANQUISHED"
+		}
+		{
+			Id = "LadyBedivereBossDefeatedMessage"
+			DisplayName = "LADY BEDIVERE VANQUISHED"
+		}
+		{
+			Id = "LadyAgravainBossDefeatedMessage"
+			DisplayName = "LADY AGRAVAIN VANQUISHED"
+		}
+		{
+			Id = "Sworn_CrystalSpawner"
+			DisplayName = "Crystal Spawner"
+		}
+		{
+			Id = "Sworn_CrystalBeacon"
+			DisplayName = "Crystal Beacon"
+		}
+		{
+			Id = "Sworn_LootGoblin"
+			DisplayName = "Treasure Goblin"
+		}
+		{
+			Id = "WeaponShop_SwornUpgrades"
+			DisplayName = "SWORN Armaments"
+		}
+	]
+}

@@ -1,0 +1,28 @@
+{
+  "out_name": "HammerMob",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "HammerMob",
+    "bundle": "base_mob_hammermob_assets_all.bundle",
+    "tex_bundle": "base_mob_hammermob_texture_assets_all.bundle",
+    "parent_filter": "SK_Hammer_Boy_Idle",
+    "smr_filter": "Slammer",
+    "tex_asset": "Hammer_Boy_Texture",
+    "submesh_tex_asset": "Hammer_Boy_Weapon_Textures",
+    "tex_name": "HammerMob_Albedo",
+    "use_bindpose": "iw_only",
+    "shadow_target": 250
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_mob_hammermob_assets_all.bundle",
+      "clip_map": {
+        "root|Attack": "HammerMob_Attack_C_00",
+        "root|Idle": "HammerMob_Idle_C_00",
+        "root|Walk": "HammerMob_Move_C_00",
+        "RIG-Hammer Boy|Roar ": "HammerMob_Roar_C_00",
+        "RIG-Hammer Boy|Stun": "HammerMob_Stun_C_00"
+      }
+    }
+  ]
+}

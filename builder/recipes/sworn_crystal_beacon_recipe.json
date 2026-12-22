@@ -1,0 +1,48 @@
+{
+  "out_name": "SwornCrystalBeacon",
+  "write_sdb": false,
+  "primary": {
+    "kind": "rigid",
+    "bundle": "base_prop_general_assets_all.bundle",
+    "tex_bundle": "base_prop_general_texture_assets_all.bundle",
+    "mesh": "MESH_Crystal",
+    "tex_asset": "Crystal_Primary",
+    "tint": [0.358, 0.862, 1.0],
+    "tex_name": "SwornCrystalBeacon_Albedo",
+    "root_bone_name": "Root",
+    "root_rest_pos": [0.0, 85.0022, 0.0],
+    "shadow_target": 60
+  },
+  "procedural_clips": [
+    {
+      "entry_name": "SwornCrystalBeacon_Idle",
+      "duration": 2.4,
+      "dt": 0.1,
+      "base_y": 85.0022,
+      "bob_amp": 12.0,
+      "bob_cycles": 1.0,
+      "yaw_mode": "linear",
+      "yaw_deg": 360.0
+    },
+    {
+      "entry_name": "SwornCrystalBeacon_Pulse",
+      "duration": 0.85,
+      "dt": 0.05,
+      "base_y": 85.0022,
+      "rise_amp": 26.0,
+      "yaw_mode": "linear",
+      "yaw_deg": 360.0,
+      "wobble_deg": 3.5,
+      "wobble_cycles": 2.0
+    },
+    {
+      "entry_name": "SwornCrystalBeacon_Death",
+      "duration": 0.6,
+      "dt": 0.05,
+      "base_y": 85.0022,
+      "drop_amp": 250.0,
+      "yaw_mode": "linear",
+      "yaw_deg": 450.0
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 ---@diagnostic disable: lowercase-global
 
 -- =============================================================================
--- SWORN Biomes (R -> S -> T -> U) & Pre-Run Hub Descending Gate
+-- SWORN Biome 1: Wirral Forest (R) & Pre-Run Hub Descending Gate
 --   R = Wirral Forest      (Bosses: Sir Gawain, Lady Kay)
 --   S = Cornwall Township  (Bosses: Sir Percival, Sir Dagonet)
 --   T = Deep Harbor        (Bosses: Lady Bedivere, Lady Agravain)
@@ -93,7 +93,7 @@ local SWORN_BIOME_META = {
 		Icon = "GUI\\Screens\\BountyBoard\\Biome_Erebus",
 		BannerIn = "InfoBannerErebusIn",
 		BannerOut = "InfoBannerErebusOut",
-		NextBiome = "S",
+		NextBiome = nil,
 		PreBossDepth = 7,
 		BossForcedReward = "MixerFBossDrop",
 		BossEncounters = { "BossSwornSirGawain", "BossSwornLadyKay" },
@@ -101,42 +101,6 @@ local SWORN_BIOME_META = {
 			MiniBoss01 = "MiniBossSwornTreantScourge",
 			MiniBoss02 = "MiniBossSwornQuestingBeast",
 		},
-	},
-	S = {
-		Icon = "GUI\\Screens\\BountyBoard\\Biome_Ephyra",
-		BannerIn = "InfoBannerErebusIn",
-		BannerOut = "InfoBannerErebusOut",
-		NextBiome = "T",
-		PreBossDepth = 7,
-		BossForcedReward = "MixerGBossDrop",
-		BossEncounters = { "BossSwornSirPercival", "BossSwornSirDagonet" },
-		Minibosses = {
-			MiniBoss01 = "MiniBossSwornRavingBlight",
-			MiniBoss02 = "MiniBossSwornMaulerRat",
-		},
-	},
-	T = {
-		Icon = "GUI\\Screens\\BountyBoard\\Biome_Thessaly",
-		BannerIn = "InfoBannerErebusIn",
-		BannerOut = "InfoBannerErebusOut",
-		NextBiome = "U",
-		PreBossDepth = 7,
-		BossForcedReward = "MixerHBossDrop",
-		BossEncounters = { "BossSwornLadyBedivere", "BossSwornLadyAgravain" },
-		Minibosses = {
-			MiniBoss01 = "MiniBossSwornAbyssalWatcher",
-			MiniBoss02 = "MiniBossSwornGalvanicWitch",
-		},
-	},
-	U = {
-		Icon = "GUI\\Screens\\BountyBoard\\Biome_Olympus",
-		BannerIn = "InfoBannerErebusIn",
-		BannerOut = "InfoBannerErebusOut",
-		NextBiome = nil,
-		PreBossDepth = 6,
-		BossForcedReward = "MixerIBossDrop",
-		BossEncounters = { "BossSwornKingArthur", "BossSwornDragonArthur", "BossSwornMorgana" },
-		Minibosses = nil,
 	},
 }
 
@@ -387,8 +351,8 @@ local function build_sworn_biome_rooms(biome, meta)
 		SwornTemplateMap = "F_Boss01",
 		RequiresLinked = true,
 		LinkedRoom = postBossName,
-		ExitFunctionName = (biome == "U") and "SwornCamelotVictoryExit" or nil,
-		SkipLoadNextMap = (biome == "U") or nil,
+		ExitFunctionName = (meta.NextBiome == nil) and "SwornCamelotVictoryExit" or nil,
+		SkipLoadNextMap = (meta.NextBiome == nil) or nil,
 		RewardPreviewIcon = "RoomRewardSubIcon_Boss",
 		ExitPreviewAnim = "ExitDownPreview",
 		LegalEncounters = meta.BossEncounters,
@@ -448,18 +412,12 @@ end
 
 -- Register RoomSetData, RoomData, RoomSets, NextRoomSets, IconData, and RoomSetIcons
 local SWORN_DREAM_BIOME_ICONS = {
-	R = { key = "BiomeSwornWirralIcon", path = "JarlUlsfark-SWORNConstructs_SwornHammers\\Icon-BiomeSwornR" },
-	S = { key = "BiomeSwornCornwallIcon", path = "JarlUlsfark-SWORNConstructs_SwornHammers\\Icon-BiomeSwornS" },
-	T = { key = "BiomeSwornDeepHarborIcon", path = "JarlUlsfark-SWORNConstructs_SwornHammers\\Icon-BiomeSwornT" },
-	U = { key = "BiomeSwornCamelotIcon", path = "JarlUlsfark-SWORNConstructs_SwornHammers\\Icon-BiomeSwornU" },
+	R = { key = "BiomeSwornWirralIcon", path = "JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons\\Icon-BiomeSwornR" },
 }
 local SWORN_DREAM_BOSS_MAP = {
 	R = { Encounter = "BossSwornSirGawain", OnlyRequireSeen = true },
-	S = { Encounter = "BossSwornSirPercival", OnlyRequireSeen = true },
-	T = { Encounter = "BossSwornLadyBedivere", OnlyRequireSeen = true },
-	U = { Encounter = "BossSwornKingArthur", OnlyRequireSeen = true },
 }
-for _, biome in ipairs({ "R", "S", "T", "U" }) do
+for _, biome in ipairs({ "R" }) do
 	local meta = SWORN_BIOME_META[biome]
 	local roomSetData = build_sworn_biome_rooms(biome, meta)
 	game.RoomSetData[biome] = roomSetData
@@ -492,7 +450,7 @@ for _, biome in ipairs({ "R", "S", "T", "U" }) do
 end
 
 -- Process BaseR/S/T/U inheritance first, then child rooms
-for _, biome in ipairs({ "R", "S", "T", "U" }) do
+for _, biome in ipairs({ "R" }) do
 	local baseData = game.RoomSetData[biome]["Base" .. biome]
 	if baseData then
 		game.ProcessDataInheritance(baseData, game.RoomData)
@@ -501,13 +459,13 @@ for _, biome in ipairs({ "R", "S", "T", "U" }) do
 		if not game.Contains(baseData.LoadPackages, "JarlUlsfark-SWORNConstructs_Challenges") then
 			table.insert(baseData.LoadPackages, "JarlUlsfark-SWORNConstructs_Challenges")
 		end
-		if not game.Contains(baseData.LoadPackages, "JarlUlsfark-SWORNConstructs_SwornHammers") then
-			table.insert(baseData.LoadPackages, "JarlUlsfark-SWORNConstructs_SwornHammers")
+		if not game.Contains(baseData.LoadPackages, "JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons") then
+			table.insert(baseData.LoadPackages, "JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons")
 		end
 	end
 end
 
-for _, biome in ipairs({ "R", "S", "T", "U" }) do
+for _, biome in ipairs({ "R" }) do
 	for roomName, roomData in pairs(game.RoomSetData[biome]) do
 		if roomName ~= ("Base" .. biome) then
 			game.ProcessDataInheritance(roomData, game.RoomData)
@@ -521,9 +479,6 @@ end
 -- -----------------------------------------------------------------------------
 local SWORN_RESOURCE_BIOME_MAP = {
 	R = "F",
-	S = "N",
-	T = "O",
-	U = "I",
 }
 
 for _, tbl in ipairs({

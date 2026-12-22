@@ -1,0 +1,8 @@
+UnityPy==1.25.4
+numpy>=1.26,<2.0
+Pillow>=10.0
+lz4>=4.3
+etcpak>=0.9.15
+deppth2
+zstandard
+

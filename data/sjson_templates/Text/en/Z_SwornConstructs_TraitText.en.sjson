@@ -1,0 +1,84 @@
+{
+	lang = "en"
+	Texts = [
+		{
+			Id = "WeaponSworn"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Knightsworn Armaments"
+			Description = "Channel the storied weapons and fighting styles of the Knights of the Round Table."
+		}
+		{
+			Id = "WeaponSworn_Aspects"
+			DisplayName = "Knightsworn Armaments Aspects"
+		}
+		{
+			Id = "WeaponSworn_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Relics forged in another Arthurian nightmare, awaiting a wielder bold enough to claim their forms."
+		}
+		{
+			Id = "DummyWeaponSworn"
+			InheritFrom = "WeaponSworn"
+			DisplayName = "Aspect of the Monk"
+			Description = "Channel the form and magic staff of the Monk."
+		}
+		{
+			Id = "StaffMonkAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Monk"
+			Description = "Channel the form and magic staff of the Monk."
+		}
+		{
+			Id = "MonkAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Monk (Magic Staff)"
+		}
+		{
+			Id = "StaffMonkAspect_Shop"
+			InheritFrom = "StaffMonkAspect"
+			DisplayName = "Knightsworn Armaments, Aspect of the Monk"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Monk {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "A heavy-hitting mystic from another realm lends his form and staff."
+		}
+		{
+			Id = "StaffMonkMaceAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Monk's Mace"
+			Description = "Channel the form and heavy mace of the Monk."
+		}
+		{
+			Id = "MonkMaceAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Monk (Mace)"
+		}
+		{
+			Id = "StaffMonkMaceAspect_Shop"
+			InheritFrom = "StaffMonkMaceAspect"
+			DisplayName = "Knightsworn Armaments, Aspect of the Monk's Mace"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkMaceAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Monk's Mace {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkMaceAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "A consecrated mace forged to shatter darkness with overwhelming force."
+		}
+	]
+}

@@ -1,0 +1,988 @@
+{
+	Projectiles = [
+		{
+			Name = "Sworn_AxeThrowerAxe"
+			InheritFrom = "1_BaseEnemyProjectile"
+			Type = "STRAIGHT"
+			Speed = 950
+			Range = 1400
+			Damage = 12
+			CheckObstacleImpact = false
+			UnlimitedObstaclePenetration = true
+			CheckUnitImpact = true
+			UnlimitedUnitPenetration = false
+			DetonateFx = "Sworn_AxeThrowerImpactFx"
+			DetonateSound = "/SFX/Enemy Sounds/Bloodless01/EmoteAttacking"
+			Thing = {
+				Graphic = "Sworn_AxeThrowerAxeFx"
+				OffsetZ = 65
+				AttachedAnim = "null"
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 55, Y = 55 }
+					{ X = 55, Y = -55 }
+					{ X = -55, Y = -55 }
+					{ X = -55, Y = 55 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_MajorAxeThrowerAxe"
+			InheritFrom = "Sworn_AxeThrowerAxe"
+			Speed = 1100
+			Damage = 16
+			Thing = {
+				Graphic = "Sworn_AxeThrowerAxeFx"
+				Scale = 1.2
+				OffsetZ = 65
+				AttachedAnim = "null"
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 65, Y = 65 }
+					{ X = 65, Y = -65 }
+					{ X = -65, Y = -65 }
+					{ X = -65, Y = 65 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_BoarCharge"
+			InheritFrom = "1_BaseEnemyProjectile"
+			Type = "STRAIGHT"
+			GroupName = "FX_Standing_Add"
+			ImpactLineOfSight = true
+			AttachToOwner = true
+			RotateWithOwner = true
+			CheckUnitImpact = true
+			CheckObstacleImpact = true
+			ImpactVelocity = 0
+			TotalFuse = 1.6
+			Damage = 14
+			DieWithOwner = true
+			DetonateFx = "Sworn_BoarStompCracksFx"
+			Thing = {
+				Graphic = "Sworn_BoarChargeShieldFx"
+				OffsetZ = 58
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 110, Y = 65 }
+					{ X = 110, Y = -65 }
+					{ X = -110, Y = -65 }
+					{ X = -110, Y = 65 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_MajorBoarCharge"
+			InheritFrom = "Sworn_BoarCharge"
+			TotalFuse = 2.0
+			Damage = 20
+			Thing = {
+				Graphic = "Sworn_BoarChargeShieldFx"
+				Scale = 1.25
+				OffsetZ = 68
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 135, Y = 80 }
+					{ X = 135, Y = -80 }
+					{ X = -135, Y = -80 }
+					{ X = -135, Y = 80 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_MajorBoarStomp"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.05
+			Damage = 22
+			DamageRadius = 320
+			DamageRadiusScaleY = 0.58
+			UseRadialImpact = true
+			CheckObstacleImpact = false
+			DetonateFx = "Sworn_BoarStompCracksFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_HammerMobSwing"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.05
+			Damage = 18
+			DamageRadius = 220
+			DamageRadiusScaleY = 0.58
+			ImpactVelocity = 1400
+			UseRadialImpact = true
+			CheckObstacleImpact = false
+			DetonateFx = "Sworn_HammerMobGroundCracksFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+			Effects = [
+				{
+					Name = "HeroOnHitStun"
+					Duration = 0.5
+					DisableMove = true
+					DisableRotate = true
+					DisableAttack = true
+					Active = true
+					CanAffectInvulnerable = false
+					Cancelable = false
+					FrontFx = "DionysusStunnedFx"
+				}
+				{
+					Name = "KnockbackGrip"
+					Type = "GRIP"
+					Duration = 0.1
+					Modifier = 0.01
+					HaltOnEnd = true
+					Active = true
+					CanAffectInvulnerable = true
+				}
+			]
+		}
+		{
+			Name = "Sworn_MajorHammerMobSwing"
+			InheritFrom = "Sworn_HammerMobSwing"
+			Damage = 24
+			DamageRadius = 280
+		}
+		{
+			Name = "Sworn_MajorHammerMobShockwave"
+			InheritFrom = "Sworn_HammerMobSwing"
+			Type = "INSTANT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.08
+			Damage = 20
+			DamageRadius = 155
+			DamageRadiusScaleY = 0.58
+			ImpactVelocity = 1100
+			DetonateFx = "Sworn_MajorHammerMobShockwaveImpactFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_MortoadMortar"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "LOB"
+			AutoAdjustForTarget = true
+			LaunchAngle = 0
+			Speed = 1000
+			SpeedVariance = 0
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			UseVulnerability = false
+			Damage = 14
+			DamageRadius = 240
+			DamageRadiusScaleY = 0.58
+			ReticleGraphic = "Sworn_MortoadReticleFx"
+			DetonateFx = "Sworn_MortoadExplosionFx"
+			DetonateSound = "/SFX/HellFireImpactQuiet"
+			Thing = {
+				Graphic = "Sworn_MortoadProjectileFx"
+				Scale = 1.0
+				OffsetZ = 170
+				AttachedAnim = "Sworn_MortoadShadowFx"
+				Points = [
+					{ X = 0, Y = 24 }
+					{ X = 24, Y = 0 }
+					{ X = 0, Y = -24 }
+					{ X = -24, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_MajorMortoadMortar"
+			InheritFrom = "Sworn_MortoadMortar"
+			Damage = 20
+			DamageRadius = 300
+			Thing = {
+				Graphic = "Sworn_MortoadProjectileFx"
+				Scale = 1.2
+				OffsetZ = 185
+				AttachedAnim = "Sworn_MortoadShadowFx"
+				Points = [
+					{ X = 0, Y = 24 }
+					{ X = 24, Y = 0 }
+					{ X = 0, Y = -24 }
+					{ X = -24, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_MortoadJumpSlam"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.05
+			Damage = 0
+			DamageRadius = 0
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			DetonateFx = "DustPuffB"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_MajorMortoadJumpSlam"
+			InheritFrom = "Sworn_MortoadJumpSlam"
+			Damage = 0
+			DamageRadius = 0
+		}
+		{
+			Name = "Sworn_SnakeLunge"
+			InheritFrom = "1_BaseEnemyProjectile"
+			Type = "STRAIGHT"
+			GroupName = "FX_Standing_Add"
+			ImpactLineOfSight = true
+			ImpactVelocity = 350
+			AttachToOwner = true
+			RotateWithOwner = true
+			CheckUnitImpact = true
+			CheckObstacleImpact = true
+			TotalFuse = 0.45
+			Damage = 10
+			DieWithOwner = true
+			DetonateFx = "Sworn_AxeThrowerImpactFx"
+			Thing = {
+				Graphic = "Sworn_SnakeLungeShieldFx"
+				OffsetZ = 45
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 85, Y = 50 }
+					{ X = 85, Y = -50 }
+					{ X = -85, Y = -50 }
+					{ X = -85, Y = 50 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_SnakeSpit"
+			InheritFrom = "1_BaseEnemyProjectile"
+			Type = "STRAIGHT"
+			Speed = 1000
+			Range = 900
+			Damage = 9
+			CheckObstacleImpact = true
+			CheckUnitImpact = true
+			DetonateFx = "Sworn_AxeThrowerImpactFx"
+			Thing = {
+				Graphic = "Sworn_SnakeLungeWispRedFx"
+				OffsetZ = 50
+				AttachedAnim = "null"
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 40, Y = 40 }
+					{ X = 40, Y = -40 }
+					{ X = -40, Y = -40 }
+					{ X = -40, Y = 40 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_TreantScourgeBeam"
+			InheritFrom = "1_BaseEnemyProjectileUnblockable"
+			Type = "BEAM"
+			AutoAdjustForTarget = true
+			DieWithOwner = true
+			RotateWithOwner = true
+			CheckUnitImpact = true
+			CheckObstacleImpact = true
+			MultipleUnitCollisions = true
+			MultipleObstacleCollisions = true
+			UnlimitedUnitPenetration = true
+			NumPenetrations = 99999
+			Range = 1600
+			Speed = 0
+			Damage = 14
+			MultiDetonate = true
+			ImmunityDuration = 0.45
+			Fuse = 0.45
+			TotalFuse = 2.6
+			DrawAsBeam = true
+			GroupName = "FX_Standing_Add"
+			AttachToOwner = true
+			TipFx = "Sworn_TreantBeamTipFx"
+			DissipateFx = "Sworn_TreantBeamEndFx"
+			Thing = {
+				Graphic = "Sworn_TreantBeamFx"
+				OffsetZ = 110
+				AttachedAnim = "null"
+				Points = [
+					{ X = 28, Y = 28 }
+					{ X = 28, Y = -28 }
+					{ X = -28, Y = -28 }
+					{ X = -28, Y = 28 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_TreantScourgeVolley"
+			InheritFrom = "1_BaseEnemyProjectile"
+			Type = "STRAIGHT"
+			Speed = 880
+			Range = 1450
+			Damage = 18
+			CheckObstacleImpact = true
+			CheckUnitImpact = true
+			DetonateFx = "Sworn_TreantVolleyImpactFx"
+			Thing = {
+				Graphic = "Sworn_TreantVolleyProjFx"
+				OffsetZ = 75
+				AttachedAnim = "null"
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 52, Y = 34 }
+					{ X = 52, Y = -34 }
+					{ X = -52, Y = -34 }
+					{ X = -52, Y = 34 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_TreantScourgeMortar"
+			InheritFrom = "BloodlessGrenadierRanged"
+			Type = "LOB"
+			AutoAdjustForTarget = true
+			Speed = 1050
+			Gravity = 2800
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			Damage = 20
+			DamageRadius = 240
+			DamageRadiusScaleY = 0.58
+			StartFuseOnTouchdown = true
+			Fuse = 0.75
+			DetonateFx = "Sworn_TreantMortarImpactFx"
+			Thing = {
+				Graphic = "Sworn_TreantMortarProjFx"
+				OffsetZ = 60
+				AttachedAnim = "null"
+			}
+		}
+		{
+			Name = "Sworn_TreantScourgeJumpSlam"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.05
+			Damage = 26
+			DamageRadius = 280
+			DamageRadiusScaleY = 0.58
+			ImpactVelocity = 1200
+			UseRadialImpact = true
+			CheckObstacleImpact = false
+			DetonateFx = "Sworn_TreantJumpSlamFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_QuestingBeastTrailShot"
+			InheritFrom = "1_BaseEnemyProjectile"
+			Type = "STRAIGHT"
+			Speed = 920
+			Range = 1500
+			Damage = 18
+			CheckObstacleImpact = true
+			CheckUnitImpact = true
+			DetonateFx = "Sworn_QBTrailShotImpactFx"
+			Thing = {
+				Graphic = "Sworn_QBTrailShotProjFx"
+				OffsetZ = 80
+				AttachedAnim = "null"
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 48, Y = 42 }
+					{ X = 48, Y = -42 }
+					{ X = -48, Y = -42 }
+					{ X = -48, Y = 42 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_QuestingBeastMortar"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "LOB"
+			AutoAdjustForTarget = true
+			LaunchAngle = 0
+			Speed = 1050
+			SpeedVariance = 0
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			UseVulnerability = false
+			Damage = 20
+			DamageRadius = 280
+			DamageRadiusScaleY = 0.58
+			ReticleGraphic = "Sworn_QBMortarReticleFx"
+			DetonateFx = "Sworn_QBMortarExplosionFx"
+			DetonateSound = "/SFX/HellFireImpactQuiet"
+			Thing = {
+				Graphic = "Sworn_QBMortarProjFx"
+				Scale = 1.0
+				OffsetZ = 180
+				AttachedAnim = "Sworn_MortoadShadowFx"
+				Points = [
+					{ X = 0, Y = 24 }
+					{ X = 24, Y = 0 }
+					{ X = 0, Y = -24 }
+					{ X = -24, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_QuestingBeastTailSpin"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			AttachToOwner = true
+			Speed = 0
+			Range = 0
+			Fuse = 0.12
+			Damage = 26
+			DamageRadius = 380
+			DamageRadiusScaleY = 0.58
+			ImpactVelocity = 1100
+			UseRadialImpact = true
+			CheckObstacleImpact = false
+			DetonateFx = "Sworn_QBTailSpinImpactFx"
+			Thing = {
+				Graphic = "Sworn_QBTailSpinFx"
+				OffsetZ = 55
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_QuestingBeastLeapSlam"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.05
+			Damage = 22
+			DamageRadius = 260
+			DamageRadiusScaleY = 0.58
+			ImpactVelocity = 1000
+			UseRadialImpact = true
+			CheckObstacleImpact = false
+			DetonateFx = "Sworn_QBLeapLandingFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_SirGawainCleave"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.1
+			Damage = 18
+			DamageRadius = 260
+			DamageRadiusScaleY = 0.62
+			ImpactVelocity = 900
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			DetonateFx = "SwornVFX_Gawain_CleaveArcFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 75
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_SirGawainWildSpin"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.08
+			Damage = 16
+			DamageRadius = 310
+			DamageRadiusScaleY = 0.58
+			ImpactVelocity = 1150
+			UseRadialImpact = true
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			DetonateFx = "SwornVFX_Gawain_WildSpinRingFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 75
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_SirGawainLeapSlam"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.1
+			Damage = 24
+			DamageRadius = 340
+			DamageRadiusScaleY = 0.56
+			ImpactVelocity = 1350
+			UseRadialImpact = true
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			DetonateFx = "SwornVFX_Gawain_LeapSlamRingFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_SirGawainGroundWave"
+			InheritFrom = "1_BaseEnemyProjectile"
+			Type = "HOMING"
+			Speed = 520
+			MaxSpeed = 620
+			AdjustRate = 75
+			Range = 1400
+			Damage = 14
+			DamageRadius = 150
+			DamageRadiusScaleY = 0.62
+			CheckObstacleImpact = false
+			UnlimitedObstaclePenetration = true
+			CheckUnitImpact = true
+			UnlimitedUnitPenetration = true
+			NumPenetrations = 99999
+			DetonateFx = "SwornVFX_Gawain_CleaveArcFx"
+			Thing = {
+				Graphic = "SwornVFX_Gawain_GroundWaveFx"
+				OffsetZ = 40
+				AttachedAnim = "null"
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 70, Y = 52 }
+					{ X = 70, Y = -52 }
+					{ X = -70, Y = -52 }
+					{ X = -70, Y = 52 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_SirGawainMultiShot"
+			InheritFrom = "1_BaseEnemyProjectile"
+			Type = "STRAIGHT"
+			Speed = 1050
+			Range = 1400
+			Damage = 15
+			CheckObstacleImpact = true
+			CheckUnitImpact = true
+			DetonateFx = "SwornVFX_Gawain_CleaveArcFx"
+			Thing = {
+				Graphic = "SwornVFX_Gawain_AxeCrescentFx"
+				OffsetZ = 75
+				AttachedAnim = "null"
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 68, Y = 50 }
+					{ X = 68, Y = -50 }
+					{ X = -68, Y = -50 }
+					{ X = -68, Y = 50 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_SirGawainEruptionMarker"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "LOB"
+			AutoAdjustForTarget = true
+			Speed = 2400
+			Gravity = 6000
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			Damage = 0
+			DamageRadius = 190
+			DamageRadiusScaleY = 0.56
+			StartFuseOnTouchdown = true
+			Fuse = 0.68
+			DetonateFx = "SwornVFX_Gawain_EruptionPillarFx"
+			Thing = {
+				Graphic = "SwornVFX_Gawain_EruptionTelegraphFx"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_SirGawainEruptionPillar"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.12
+			Damage = 18
+			DamageRadius = 215
+			DamageRadiusScaleY = 0.56
+			ImpactVelocity = 1100
+			UseRadialImpact = true
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			DetonateFx = "SwornVFX_Gawain_EruptionPillarFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LadyKayShieldSwing"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.1
+			Damage = 18
+			DamageRadius = 240
+			DamageRadiusScaleY = 0.62
+			ImpactVelocity = 1100
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			DetonateFx = "SwornVFX_Kay_BullRushWaveFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 75
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LadyKayTurnaroundAoE"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.1
+			Damage = 20
+			DamageRadius = 330
+			DamageRadiusScaleY = 0.58
+			ImpactVelocity = 1350
+			UseRadialImpact = true
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			DetonateFx = "SwornVFX_Kay_TurnaroundRingFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LadyKayBullRush"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			AttachToOwner = true
+			RotateWithOwner = true
+			Speed = 0
+			Range = 0
+			Fuse = 0.22
+			Damage = 20
+			DamageRadius = 195
+			DamageRadiusScaleY = 0.62
+			ImpactVelocity = 1250
+			UseRadialImpact = true
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			DetonateFx = "SwornVFX_Kay_BullRushTrailFx"
+			Thing = {
+				Graphic = "SwornVFX_Kay_BullRushWaveFx"
+				OffsetZ = 75
+				AttachedAnim = "null"
+				Points = [
+					{ X = 75, Y = 55 }
+					{ X = 75, Y = -55 }
+					{ X = -75, Y = -55 }
+					{ X = -75, Y = 55 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LadyKayTurretBolt"
+			InheritFrom = "1_BaseEnemyProjectile"
+			Type = "STRAIGHT"
+			Speed = 1250
+			Range = 1450
+			Damage = 13
+			CheckObstacleImpact = true
+			CheckUnitImpact = true
+			DetonateFx = "SwornVFX_Kay_ThornSpikeBurstFx"
+			Thing = {
+				Graphic = "SwornVFX_Kay_TurretBoltFx"
+				OffsetZ = 75
+				AttachedAnim = "null"
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 58, Y = 28 }
+					{ X = 58, Y = -28 }
+					{ X = -58, Y = -28 }
+					{ X = -58, Y = 28 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LadyKayThornSpikeBurst"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.1
+			Damage = 18
+			DamageRadius = 290
+			DamageRadiusScaleY = 0.58
+			ImpactVelocity = 1100
+			UseRadialImpact = true
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			DetonateFx = "SwornVFX_Kay_ThornSpikeBurstFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 40
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LadyKayVineMelee"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.08
+			Damage = 16
+			DamageRadius = 250
+			DamageRadiusScaleY = 0.62
+			ImpactVelocity = 950
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			DetonateFx = "SwornVFX_Kay_VineSlamImpactFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 70
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LadyKayVineSlam"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.1
+			Damage = 24
+			DamageRadius = 350
+			DamageRadiusScaleY = 0.56
+			ImpactVelocity = 1400
+			UseRadialImpact = true
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			DetonateFx = "SwornVFX_Kay_VineSlamImpactFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LadyKayFanSpike"
+			InheritFrom = "1_BaseEnemyProjectile"
+			Type = "STRAIGHT"
+			Speed = 1150
+			Range = 1400
+			Damage = 14
+			CheckObstacleImpact = true
+			CheckUnitImpact = true
+			DetonateFx = "SwornVFX_Kay_ThornSpikeBurstFx"
+			Thing = {
+				Graphic = "SwornVFX_Kay_FanSpikeShotFx"
+				OffsetZ = 75
+				AttachedAnim = "null"
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 58, Y = 30 }
+					{ X = 58, Y = -30 }
+					{ X = -58, Y = -30 }
+					{ X = -58, Y = 30 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LadyKayTracingVineHead"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "HOMING"
+			Speed = 520
+			MaxSpeed = 620
+			AdjustRate = 120
+			Range = 1800
+			TotalFuse = 3.2
+			Damage = 14
+			DamageRadius = 140
+			DamageRadiusScaleY = 0.58
+			CheckObstacleImpact = false
+			UnlimitedObstaclePenetration = true
+			CheckUnitImpact = false
+			DetonateFx = "SwornVFX_Kay_VineSlamImpactFx"
+			Thing = {
+				Graphic = "SwornVFX_Kay_TracingVineTrailFx"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LadyKayTracingVinePatch"
+			InheritFrom = "Sworn_GooMortarPool"
+			DamageRadius = 155
+			DamageRadiusScaleX = 1.0
+			DamageRadiusScaleY = 0.56
+			TotalFuse = 3.8
+			ImmunityDuration = 0.5
+			MultiDetonate = true
+			Damage = 6
+			Thing = {
+				Graphic = "SwornVFX_Kay_TracingVineTrailFx"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_LadyKayStanceBlast"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.1
+			Damage = 14
+			DamageRadius = 320
+			DamageRadiusScaleY = 0.58
+			ImpactVelocity = 1500
+			UseRadialImpact = true
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			DetonateFx = "SwornVFX_Kay_StanceSigilFx"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				AttachedAnim = "null"
+				Points = [
+					{ X = 0, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_CrystalBeaconPulse"
+			InheritFrom = "1_BaseNonPhysicalProjectile"
+			DetonateFx = "SwornVFX_Challenge_BeaconPulseFx"
+			Type = "INSTANT"
+			DamageRadius = 260.0
+			DamageRadiusScaleY = 0.55
+			Fuse = 0.05
+			Damage = 18
+			ImpactVelocity = 700.0
+			CheckObstacleImpact = false
+			CheckUnitImpact = true
+			GroupName = "FX_Terrain_Add"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 10
+				AttachedAnim = "null"
+				RotateGeometry = false
+				Points = [
+					{ X = 0, Y = 12 }
+					{ X = 20, Y = 0 }
+					{ X = 0, Y = -12 }
+					{ X = -20, Y = 0 }
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,31 @@
+{
+  "out_name": "QuestingBeast",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "QuestingBeast",
+    "bundle": "base_mob_questingbeast_assets_all.bundle",
+    "tex_bundle": "base_mob_questingbeast_texture_assets_all.bundle",
+    "parent_filter": "SK_Questing_Beast_Anim",
+    "smr_filter": "Chest Fur",
+    "tex_asset": "Questing_Beast_Texture",
+    "emissive_asset": "Questing_Beast_Emissive",
+    "bake_emissive": 0.7,
+    "tex_name": "QuestingBeast_Albedo",
+    "shadow_target": 250
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_mob_questingbeast_assets_all.bundle",
+      "clip_map": {
+        "RIG-QuestingBeast|AOE Spit": "QuestingBeast_AOESpit_C_00",
+        "RIG-QuestingBeast|Death": "QuestingBeast_Death_C_00",
+        "RIG-QuestingBeast|Ground Spit": "QuestingBeast_GroundSpit_C_00",
+        "RIG-QuestingBeast|Idle": "QuestingBeast_Idle_C_00",
+        "RIG-QuestingBeast|Leap Attack": "QuestingBeast_LeapAttack_C_00",
+        "RIG-QuestingBeast|Summon": "QuestingBeast_Summon_C_00",
+        "RIG-QuestingBeast|Tail Attack": "QuestingBeast_TailAttack_C_00",
+        "RIG-QuestingBeast|Walk": "QuestingBeast_Walk_C_00"
+      }
+    }
+  ]
+}

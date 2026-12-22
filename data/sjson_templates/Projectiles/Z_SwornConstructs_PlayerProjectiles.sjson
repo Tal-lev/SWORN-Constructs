@@ -1,0 +1,360 @@
+{
+	Projectiles = [
+		{
+			Name = "MonkStaffCubeProjectile"
+			InheritFrom = "ProjectileStaffBall"
+			Type = "STRAIGHT"
+			StartDelay = 0.0
+			Speed = 1350
+			Range = 760
+			Damage = 28
+			DamageRadius = 150
+			DamageRadiusScaleY = 0.6
+			BlastSpeed = 3000
+			UnlimitedUnitPenetration = false
+			DetonateAtVictimLocation = false
+			DetonateOnImpact = true
+			UseRadialImpact = true
+			StartFx = "MonkStaffShootFx"
+			DetonateFx = "MonkStaffCubeDetonateFx"
+			DetonateSound = "{446d8d64-0929-50db-8e82-7e9d507aebb9}"
+			Thing = {
+				Graphic = "MonkStaffCubeProjectileFx"
+				Scale = 1
+				OffsetZ = 65
+				RotateGeometry = false
+				Grip = 999999
+				Points = [
+					{ X = 50, Y = 50 }
+					{ X = 50, Y = -50 }
+					{ X = -50, Y = -50 }
+					{ X = -50, Y = 50 }
+				]
+			}
+		}
+		{
+			Name = "MonkStaffCubeChargedProjectile"
+			InheritFrom = "MonkStaffCubeProjectile"
+			Damage = 85
+			DamageRadius = 340
+			Range = 850
+			Speed = 1500
+			Thing = {
+				Graphic = "MonkStaffCubeChargedProjectileFx"
+				Scale = 1
+				OffsetZ = 65
+				RotateGeometry = false
+				Grip = 999999
+				Points = [
+					{ X = 65, Y = 65 }
+					{ X = 65, Y = -65 }
+					{ X = -65, Y = -65 }
+					{ X = -65, Y = 65 }
+				]
+			}
+			DetonateSound = "{446d8d64-0929-50db-8e82-7e9d507aebb9}"
+		}
+		{
+			Name = "MonkStaffSpecialNova"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "INSTANT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.01
+			AttachToOwner = true
+			UseStartLocation = true
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			Damage = 50
+			DamageRadius = 325
+			DamageRadiusScaleY = 0.6
+			BlastSpeed = 3000
+			ImpactVelocity = 650
+			ImpactVelocityCap = 1200
+			UnlimitedUnitPenetration = true
+			DetonateAtVictimLocation = false
+			UseRadialImpact = true
+			DetonateFx = "MonkStaffSpecialDetonateFx"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				Grip = 999999
+			}
+		}
+		{
+			Name = "MonkStaffSpecialNovaStep1"
+			InheritFrom = "MonkStaffSpecialNova"
+			Damage = 57
+			DamageRadius = 350.5
+			DetonateFx = "MonkStaffSpecialDetonateFxStep1"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
+		}
+		{
+			Name = "MonkStaffSpecialNovaStep2"
+			InheritFrom = "MonkStaffSpecialNova"
+			Damage = 64
+			DamageRadius = 376
+			DetonateFx = "MonkStaffSpecialDetonateFxStep2"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
+		}
+		{
+			Name = "MonkStaffSpecialNovaStep3"
+			InheritFrom = "MonkStaffSpecialNova"
+			Damage = 71
+			DamageRadius = 401.5
+			DetonateFx = "MonkStaffSpecialDetonateFxStep3"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
+		}
+		{
+			Name = "MonkStaffSpecialNovaStep4"
+			InheritFrom = "MonkStaffSpecialNova"
+			Damage = 78
+			DamageRadius = 427
+			DetonateFx = "MonkStaffSpecialDetonateFxStep4"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
+		}
+		{
+			Name = "MonkStaffSpecialNovaStage1"
+			InheritFrom = "MonkStaffSpecialNova"
+			Damage = 85
+			DamageRadius = 452.5
+			DetonateFx = "MonkStaffSpecialDetonateFxStage1"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
+		}
+		{
+			Name = "MonkStaffSpecialNovaStep6"
+			InheritFrom = "MonkStaffSpecialNova"
+			Damage = 92
+			DamageRadius = 478
+			DetonateFx = "MonkStaffSpecialDetonateFxStep6"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
+		}
+		{
+			Name = "MonkStaffSpecialNovaStep7"
+			InheritFrom = "MonkStaffSpecialNova"
+			Damage = 99
+			DamageRadius = 503.5
+			DetonateFx = "MonkStaffSpecialDetonateFxStep7"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
+		}
+		{
+			Name = "MonkStaffSpecialNovaStep8"
+			InheritFrom = "MonkStaffSpecialNova"
+			Damage = 106
+			DamageRadius = 529
+			DetonateFx = "MonkStaffSpecialDetonateFxStep8"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
+		}
+		{
+			Name = "MonkStaffSpecialNovaStep9"
+			InheritFrom = "MonkStaffSpecialNova"
+			Damage = 113
+			DamageRadius = 554.5
+			DetonateFx = "MonkStaffSpecialDetonateFxStep9"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
+		}
+		{
+			Name = "MonkStaffSpecialNovaStage2"
+			InheritFrom = "MonkStaffSpecialNova"
+			Damage = 120
+			DamageRadius = 580
+			DetonateFx = "MonkStaffSpecialDetonateFxStage2"
+			DetonateSound = "{3f1399d9-9acf-5a77-b7de-2e9a6db0277f}"
+		}
+		{
+			Name = "MonkMaceSwing1"
+			InheritFrom = "ProjectileDagger"
+			Type = "STRAIGHT"
+			Speed = 0
+			Range = 0
+			Fuse = 0.22
+			StartDelay = 0.01
+			AttachToOwner = true
+			CheckUnitImpact = true
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			UnlimitedObstaclePenetration = true
+			NumPenetrations = 99999
+			Damage = 45
+			DamageRadius = 0
+			UseRadialImpact = false
+			DetonateOnImpact = false
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "null"
+			Thing = {
+				Graphic = "MonkMaceSwing1Fx"
+				Scale = 1
+				OffsetZ = 55
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = -35 }
+					{ X = 230, Y = -165 }
+					{ X = 230, Y = 165 }
+					{ X = 0, Y = 35 }
+				]
+			}
+		}
+		{
+			Name = "MonkMaceSwing2"
+			InheritFrom = "MonkMaceSwing1"
+			Damage = 50
+			Thing = {
+				Graphic = "MonkMaceSwing2Fx"
+				Scale = 1
+				OffsetZ = 55
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 0, Y = -35 }
+					{ X = 230, Y = -165 }
+					{ X = 230, Y = 165 }
+					{ X = 0, Y = 35 }
+				]
+			}
+		}
+		{
+			Name = "MonkMaceSwing3Slam"
+			InheritFrom = "ProjectileStaffSwing3"
+			Speed = 0
+			Range = 0
+			Fuse = 0.05
+			Damage = 85
+			DamageRadius = 240
+			DamageRadiusScaleY = 0.6
+			UseRadialImpact = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "MonkMaceSwing3SlamFx"
+			Thing = {
+				Graphic = "null"
+				Grip = 999999
+			}
+		}
+		{
+			Name = "MonkMaceHeavySlam"
+			InheritFrom = "MonkMaceSwing3Slam"
+			Damage = 135
+			DamageRadius = 340
+			DetonateFx = "MonkMaceThunderExplosionFx"
+		}
+		{
+			Name = "MonkMaceSpecialThunderLine"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "INSTANT"
+			StartDelay = 0.04
+			Fuse = 0.01
+			Range = 1.0
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			AttachToOwner = false
+			UseStartLocation = true
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			MultiDetonate = false
+			Damage = 55
+			DamageRadius = 135
+			DamageRadiusScaleY = 0.6
+			UseRadialImpact = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "MonkMaceThunderExplosionFx"
+			DetonateSound = "{a3a8cbdd-1b5a-5440-90c2-7d3b0958e4e4}"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				Grip = 999999
+			}
+		}
+		{
+			Name = "MonkMaceOmegaSpecialThunderLine"
+			InheritFrom = "MonkMaceSpecialThunderLine"
+			Damage = 95
+			DamageRadius = 165
+			DetonateFx = "MonkMaceOmegaThunderExplosionFx"
+			DetonateSound = "{a3a8cbdd-1b5a-5440-90c2-7d3b0958e4e4}"
+		}
+		{
+			Name = "SwornHammerBoStaffShockwave"
+			InheritFrom = "VigilanteBoStaffHeavySlam"
+			Damage = 45
+			DamageRadius = 230
+			ImpactVelocity = 780
+		}
+		{
+			Name = "SwornHammerMaceLightningBolt"
+			InheritFrom = "MonkMaceSpecialThunderLine"
+			Type = "INSTANT"
+			Fuse = 0.01
+			Range = 0
+			Damage = 55
+			DamageRadius = 135
+			DamageRadiusScaleY = 0.6
+			BlastSpeed = 3000
+			UseRadialImpact = true
+			DetonateFx = "MonkMaceThunderExplosionFx"
+			DetonateSound = "{a3a8cbdd-1b5a-5440-90c2-7d3b0958e4e4}"
+			Thing = { Graphic = "null" }
+		}
+		{
+			Name = "SwornMaceSpecialDummy"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "INSTANT"
+			StartDelay = 0.0
+			Fuse = 0.01
+			Range = 0
+			Damage = 0
+			DamageRadius = 0
+			AttachToOwner = false
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			AffectsEnemies = false
+			AffectsFriends = false
+			AffectsSelf = false
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "null"
+			DetonateSound = "null"
+			Thing = { Graphic = "null" }
+		}
+		{
+			Name = "SwornHammerStaffSingularity"
+			InheritFrom = "MonkStaffSpecialNova"
+			AttachToOwner = false
+			UseStartLocation = false
+			DetonateAtVictimLocation = false
+			BlastSpeed = 3000
+			Damage = 14
+			DamageRadius = 210
+			DamageRadiusScaleY = 0.62
+			ImpactVelocity = -280
+			DetonateFx = "MonkStaffCubeDetonateFx"
+			DetonateSound = "{446d8d64-0929-50db-8e82-7e9d507aebb9}"
+		}
+		{
+			Name = "SwornHammerStaffExplode"
+			InheritFrom = "MonkStaffSpecialNova"
+			AttachToOwner = false
+			UseStartLocation = false
+			DetonateAtVictimLocation = false
+			BlastSpeed = 3000
+			ImpactVelocity = 0
+			Damage = 28
+			DamageRadius = 150
+			DamageRadiusScaleY = 0.6
+			DetonateFx = "MonkStaffCubeDetonateFx"
+			DetonateSound = "{446d8d64-0929-50db-8e82-7e9d507aebb9}"
+		}
+	]
+}

@@ -1,0 +1,26 @@
+{
+  "out_name": "Snake",
+  "write_sdb": true,
+  "primary": {
+    "out_name": "Snake",
+    "bundle": "base_mob_snake_assets_all.bundle",
+    "tex_bundle": "base_mob_snake_texture_assets_all.bundle",
+    "parent_filter": "SK_Snake_Anim",
+    "smr_filter": "snake1_pPlane12_snake_body",
+    "tex_asset": "Snake_Textures",
+    "tex_name": "Snake_Albedo",
+    "prefer_rotated_smr": true,
+    "shadow_target": 250
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_mob_snake_assets_all.bundle",
+      "clip_map": {
+        "RIG-Snake|Snake Attack": "Snake_SnakeAttack_C_00",
+        "RIG-Snake|Snake Idle": "Snake_SnakeIdle_C_00",
+        "RIG-Snake|Snake Rest": "Snake_SnakeRest_C_00",
+        "RIG-Snake|Snake Walk": "Snake_SnakeWalk_C_00"
+      }
+    }
+  ]
+}
