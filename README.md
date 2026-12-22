@@ -3,14 +3,13 @@
 This mod aims to bring aspects from the game SWORN into Hades 2. 
 
 Sworn is an isometric rouge-lite when you play as the constructs of Merlin and set off through the ruined Avalon to defeat Arthur. 
-
-Brings the **Monk** (**Magic Staff** & **Mace**), 20 unique Daedalus Hammers, and **Route Avalon — Biome 1 (Wirral Forest)** from *SWORN* into *Hades II*.
+https://store.steampowered.com/app/1763250/SWORN/
 
 > **Requirement:** You must own and have **SWORN** installed locally. This mod distributes **zero** SWORN assets; all 3D models, animations, VFX, icons, and audio are generated locally on your PC from your own copy of SWORN using the included standalone `SwornAssetBuilder.exe` (no Python or external tools required).
 
 ## Features 
 
-- **Playable Characters Monk**
+- **Playable Character Monk**
    - Monk Construct with custom 3D model, animations, and two distinct weapons:
   - **Mace** - Attack :cleaving 3-hit melee combo + Special: sequential lightning strikes.
   - **Magic Staff** - Attack: arcane cube attack + Special: A chargeable ground shockwave.
@@ -32,6 +31,12 @@ Brings the **Monk** (**Magic Staff** & **Mace**), 20 unique Daedalus Hammers, an
    - Double-click **`SwornAssetBuilder.exe`** and wait ~30 seconds for `BUILD COMPLETE`.
    - *(If SWORN is in a non-default library folder and not auto-detected, edit `SwornInstallPath` in `ReturnOfModding\config\JarlUlsfark-SWORNConstructs.cfg` or paste the path when prompted.)*
 4. Click **Start Modded** in r2modman.
+
+## Save Uninstall
+
+1. Ensure you are at the crossroads and your save is not equipping one of the sworn weapons.
+2. Uninstall using r2modman
+3. in r2modmanPlus-local\HadesII\cache delete the JarlUlsfark-SWORNConstructs (required for a 2nd install of the same version of the mod). 
 
 ## Troubleshooting
 
