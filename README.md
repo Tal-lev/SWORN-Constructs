@@ -19,13 +19,13 @@ https://store.steampowered.com/app/1763250/SWORN/
 - Attack :cleaving 3-hit melee combo
 - Special: sequential lightning strikes.
      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-        <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/MonkMace.PNG" alt="MonkMace" width="80%">
+        <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/MonkMace.PNG" alt="MonkMace" width="60%">
      </div>
 #### Magic Staff
 - Attack: arcane cube attack 
 - Special: A chargeable ground shockwave.
       <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-        <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/MonkMagicStaff.PNG" alt="MonkMagicStaff" width="80%">
+        <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/MonkMagicStaff.PNG" alt="MonkMagicStaff" width="60%">
      </div>
 - **20 Daedalus Hammers** (10 Magic Staff + 10 Mace) with full Olympian God boon VFX & scaling support.
 - **Route Avalon — Biome 1 (`Wirral Forest`):**
