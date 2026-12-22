@@ -10,13 +10,20 @@ https://store.steampowered.com/app/1763250/SWORN/
 
 ## Features 
 
-- **Playable Character Monk**
+### Playable Character Monk
+
    - Monk Construct with custom 3D model, animations, and two distinct weapons:
-  - **Mace** - Attack :cleaving 3-hit melee combo + Special: sequential lightning strikes.
+
+#### Mace
+
+- Attack :cleaving 3-hit melee combo
+- Special: sequential lightning strikes.
      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
         <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/MonkMace.PNG" alt="MonkMace" width="80%">
      </div>
-   - **Magic Staff** - Attack: arcane cube attack + Special: A chargeable ground shockwave.
+#### Magic Staff
+- Attack: arcane cube attack 
+- Special: A chargeable ground shockwave.
       <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
         <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/MonkMagicStaff.PNG" alt="MonkMagicStaff" width="80%">
      </div>
