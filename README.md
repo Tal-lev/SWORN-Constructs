@@ -29,7 +29,7 @@ https://store.steampowered.com/app/1763250/SWORN/
 3. **Run the asset builder once (no Python required):**
    - In r2modman, click **Settings → Browse profile folder**.
    - Open `ReturnOfModding\plugins\JarlUlsfark-SWORNConstructs\builder\`.
-   - Double-click **`SwornAssetBuilder.exe`** and wait ~30 seconds for `BUILD COMPLETE`.
+   - Double-click **`SwornAssetBuilder.exe`** and wait for `BUILD COMPLETE`.
    - *(If SWORN is in a non-default library folder and not auto-detected, edit `SwornInstallPath` in `ReturnOfModding\config\JarlUlsfark-SWORNConstructs.cfg` or paste the path when prompted.)*
 4. Click **Start Modded** in r2modman.
 
