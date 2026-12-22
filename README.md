@@ -1,18 +1,25 @@
 # SWORN Constructs
 
+This mod aims to bring aspects from the game SWORN into Hades 2. 
+
+Sworn is an isometric rouge-lite when you play as the constructs of Merlin and set off through the ruined Avalon to defeat Arthur. 
+
 Brings the **Monk** (**Magic Staff** & **Mace**), 20 unique Daedalus Hammers, and **Route Avalon — Biome 1 (Wirral Forest)** from *SWORN* into *Hades II*.
 
-> **Requirement:** You must own and have **SWORN** installed locally on Steam. This mod distributes **zero** SWORN assets; all 3D models, animations, VFX, icons, and audio are generated locally on your PC from your own copy of SWORN using the included standalone `SwornAssetBuilder.exe` (no Python or external tools required).
+> **Requirement:** You must own and have **SWORN** installed locally. This mod distributes **zero** SWORN assets; all 3D models, animations, VFX, icons, and audio are generated locally on your PC from your own copy of SWORN using the included standalone `SwornAssetBuilder.exe` (no Python or external tools required).
 
-## Features (v0.1.0 Vertical Slice)
+## Features 
 
-- **Playable SWORN Monk** with custom 3D model, animations, and two weapon aspects:
-  - **Magic Staff** (arcane cube attack + 10-stage linear-charging ground shockwave Omega Special + exact-size circular aim guide)
-  - **Mace** (cleaving 3-hit melee combo + sequential lightning strike Special)
+- **Playable Characters Monk**
+   - Monk Construct with custom 3D model, animations, and two distinct weapons:
+  - **Mace** - Attack :cleaving 3-hit melee combo + Special: sequential lightning strikes.
+  - **Magic Staff** - Attack: arcane cube attack + Special: A chargeable ground shockwave.
 - **20 Daedalus Hammers** (10 Magic Staff + 10 Mace) with full Olympian God boon VFX & scaling support.
 - **Route Avalon — Biome 1 (`Wirral Forest`):**
-  - Crossroads Cauldron incantations to unlock the Carmarthen Descending Gate, Knightsworn Armaments Pedestal, Treasure Goblins, and Crystal Cocoons.
+  - Crossroads Cauldron incantations to unlock the Gate to Avalon, Knightsworn Armaments Pedestal, Treasure Goblins, and Crystal Cocoons.
   - Full Wirral Forest roster (regular enemies, major variants, Treant Scourge & Questing Beast minibosses, Sir Gawain & Lady Kay bosses).
+  - In this version Wirral Forest maps are not included and the biome is set to Erebus.
+
 - **Safe Pre-Flight Asset Guard:** If you launch Hades II before running `SwornAssetBuilder.exe`, the mod cleanly pauses itself and shows an in-game reminder so vanilla Hades II runs without crashing.
 
 ## Installation (r2modman)
