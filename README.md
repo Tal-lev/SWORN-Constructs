@@ -13,7 +13,13 @@ https://store.steampowered.com/app/1763250/SWORN/
 - **Playable Character Monk**
    - Monk Construct with custom 3D model, animations, and two distinct weapons:
   - **Mace** - Attack :cleaving 3-hit melee combo + Special: sequential lightning strikes.
+  <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+     <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/MonkMace.PNG" alt="PonyDressList" width="80%">
+  </div>
   - **Magic Staff** - Attack: arcane cube attack + Special: A chargeable ground shockwave.
+   <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+     <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/MonkMagicStaff.PNG" alt="PonyDressList" width="80%">
+  </div>
 - **20 Daedalus Hammers** (10 Magic Staff + 10 Mace) with full Olympian God boon VFX & scaling support.
 - **Route Avalon — Biome 1 (`Wirral Forest`):**
   - Crossroads Cauldron incantations to unlock the Gate to Avalon, Knightsworn Armaments Pedestal, Treasure Goblins, and Crystal Cocoons.
