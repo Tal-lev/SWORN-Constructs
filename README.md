@@ -3,6 +3,7 @@
 This mod aims to bring aspects from the game SWORN into Hades 2. 
 
 Sworn is an isometric rouge-lite when you play as the constructs of Merlin and set off through the ruined Avalon to defeat Arthur. 
+
 https://store.steampowered.com/app/1763250/SWORN/
 
 > **Requirement:** You must own and have **SWORN** installed locally. This mod distributes **zero** SWORN assets; all 3D models, animations, VFX, icons, and audio are generated locally on your PC from your own copy of SWORN using the included standalone `SwornAssetBuilder.exe` (no Python or external tools required).
