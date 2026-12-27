@@ -33,7 +33,7 @@ https://store.steampowered.com/app/1763250/SWORN/
      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
         <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/MonkTome.PNG" alt="MonkTome" width="60%">
      </div>
-- **30 Daedalus Hammers** (10 Magic Staff + 10 Mace + 10 Tome) with full Olympian God boon VFX & scaling support.
+- **30 Daedalus Hammers** (10 per weapon) with full Olympian God boon VFX & scaling support.
 - **Route Avalon — Biome 1 (`Wirral Forest`):**
   - Crossroads Cauldron incantations to unlock the Gate to Avalon, Knightsworn Armaments Pedestal, Treasure Goblins, and Crystal Cocoons.
   - Full Wirral Forest roster (regular enemies, major variants, Treant Scourge & Questing Beast minibosses, Sir Gawain & Lady Kay bosses with Vow of Rivals routing).
