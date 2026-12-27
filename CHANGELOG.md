@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.2] - 2026-12-27
+## [Unreleased]
 
 ### Added
 - **Monk — Tome Weapon & 10 Daedalus Hammers:** Ported the Monk Tome aspect with its 3D model, animations, SWORN attack/special VFX, icons, zero-mana chargeable Attack, manual-aim `CastAnywhere`-style Special, and all 10 Tome Daedalus Hammers (including `BookMark` perfect-attack timing, `Ancient Enchantment` attack buff, `Scholarly Focus` range boost, and `Lengthy Text` + `Extended Volume` 4/5-projectile scaling with `Reading Backwards`).
