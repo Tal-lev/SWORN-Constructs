@@ -5,9 +5,9 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "JarlUlsfark"
 name = "SWORNConstructs"
-versionNumber = "0.1.0"
-description = "Adds the SWORN Monk (Magic Staff & Mace), Daedalus Hammers, and Route Avalon Biome 1 (Wirral Forest). Requires a local copy of SWORN; run SwornAssetBuilder.exe once after install."
-websiteUrl = "https://github.com/JarlUlsfark/SWORNConstructs"
+versionNumber = "0.1.2"
+description = "Adds the SWORN Monk (Magic Staff, Mace & Tome), Daedalus Hammers, and Route Avalon Biome 1 (Wirral Forest). Requires a local copy of SWORN; run SwornAssetBuilder.exe once after install."
+websiteUrl = "https://github.com/Tal-lev/SWORN-Constructs"
 containsNsfwContent = false
 
 [package.dependencies]
