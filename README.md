@@ -38,7 +38,9 @@ https://store.steampowered.com/app/1763250/SWORN/
   - Crossroads Cauldron incantations to unlock the Gate to Avalon, Knightsworn Armaments Pedestal, Treasure Goblins, and Crystal Cocoons.
   - Full Wirral Forest roster (regular enemies, major variants, Treant Scourge & Questing Beast minibosses, Sir Gawain & Lady Kay bosses with Vow of Rivals routing).
   - **All 21 playable SWORN Wirral Forest arenas** (`R_Intro_01`, `R_Combat_01`–`R_Combat_13`, `R_MiniBoss_01`–`02`, `R_Shop_01`, `R_PreBoss_01`, `R_Boss_01`–`02`, and `R_PostBoss_01`)
-
+    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/WirralForest.PNG" alt="WirralForest" width="60%">
+     </div>
 - **Safe Pre-Flight Asset Guard:** If you launch Hades II before running `SwornAssetBuilder.exe`, the mod cleanly pauses itself and shows an in-game reminder so vanilla Hades II runs without crashing.
 
 ## Installation (r2modman)
