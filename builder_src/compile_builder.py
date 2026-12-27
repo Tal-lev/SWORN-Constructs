@@ -83,6 +83,15 @@ def compile_onedir(builder_src: Path, out_dir: Path, exe_name: str = "SwornAsset
             "--hidden-import", "zstandard",
             "--exclude-module", "fmod_toolkit",
             "--exclude-module", "pyfmodex",
+            # Exclude unused heavy Pillow optional format codecs (AVIF=7.5 MB, WebP, LCMS, Tk)
+            "--exclude-module", "PIL._avif",
+            "--exclude-module", "PIL.AvifImagePlugin",
+            "--exclude-module", "PIL._webp",
+            "--exclude-module", "PIL.WebPImagePlugin",
+            "--exclude-module", "PIL._imagingcms",
+            "--exclude-module", "PIL.ImageCms",
+            "--exclude-module", "PIL._imagingtk",
+            "--exclude-module", "PIL.ImageTk",
             "--hidden-import", "PIL.Image",
             "--hidden-import", "PIL.ImageDraw",
             "--hidden-import", "PIL.ImageFilter",
@@ -98,6 +107,10 @@ def compile_onedir(builder_src: Path, out_dir: Path, exe_name: str = "SwornAsset
             "--hidden-import", "extract_sworn_vfx",
             "--hidden-import", "transform_vfx",
             "--hidden-import", "build_sworn_audio_bank",
+            "--hidden-import", "sgb1_codec",
+            "--hidden-import", "extract_sworn_map",
+            "--hidden-import", "resolve_map_objects",
+            "--hidden-import", "build_hades2_map",
             # Exclude bulky unused GUI/scientific/cloud stacks so zip stays compact even on Anaconda hosts
             "--exclude-module", "matplotlib",
             "--exclude-module", "scipy",
@@ -173,6 +186,18 @@ def compile_onedir(builder_src: Path, out_dir: Path, exe_name: str = "SwornAsset
         if not texconvs:
             raise RuntimeError("Bundled deppth2/texconv/texconv.exe missing from _internal!")
         print(f"[compile_builder] Verified bundled texconv.exe: {texconvs[0].relative_to(built_bundle)}")
+
+        # Safe trim: strip compiler/linker debug artifacts (*.iobj, *.ipdb, *.pdb, *.lib, *.exp)
+        # accidentally packaged inside binary wheels (e.g. astc_encoder / etcpak ~13.4 MB) — never loaded at runtime.
+        trimmed_bytes = 0
+        trimmed_count = 0
+        for junk in list(built_internal.rglob("*")):
+            if junk.is_file() and junk.suffix.lower() in {".iobj", ".ipdb", ".pdb", ".lib", ".exp"}:
+                trimmed_bytes += junk.stat().st_size
+                junk.unlink()
+                trimmed_count += 1
+        if trimmed_count:
+            print(f"[compile_builder] Trimmed {trimmed_count} compiler/linker artifacts ({trimmed_bytes / (1024*1024):.2f} MB)")
 
         # Deploy cleanly into out_dir, preserving conversion_manifest.json, recipes/, BUILDER_INSTRUCTIONS.txt
         out_dir.mkdir(parents=True, exist_ok=True)

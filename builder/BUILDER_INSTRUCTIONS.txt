@@ -4,14 +4,14 @@ SWORN Constructs — Local Asset Builder Instructions
 
 This mod does NOT redistribute any copyrighted SWORN assets.
 Before playing, run SwornAssetBuilder.exe ONCE to convert models, VFX,
-icons, and audio directly from your own local Steam copy of SWORN.
+maps, icons, and audio directly from your own local Steam copy of SWORN.
 
 No Python, Anaconda, or external tools are required.
 
 STEPS:
   1. Make sure Hades II is closed.
   2. Double-click SwornAssetBuilder.exe in this folder.
-  3. Wait for "BUILD COMPLETE!" (usually 20-45 seconds).
+  3. Wait for "BUILD COMPLETE!" (builds all models, VFX, audio, and 21 SWORN maps; usually ~10-15 minutes on first run).
   4. Launch Hades II through r2modman ("Start Modded").
 
 CUSTOM SWORN INSTALL FOLDER:

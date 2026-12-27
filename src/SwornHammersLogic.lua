@@ -96,34 +96,41 @@ end
 
 local function get_hammer_state()
 	if not game.CurrentRun then
-		return {}
+		return { buffs = {} }
 	end
-	game.CurrentRun.SwornHammerState = game.CurrentRun.SwornHammerState or {
-		buffs = {},
-		roomDamaged = false,
-		sowStacks = 0,
-		lastHeavySow = 0,
-		heftyChain = 0,
-		sniperStacks = 0,
-		fivefoldHits = 0,
-		fivefoldEmpowered = false,
-		gauntletHitCount = {},
-		cannonHeat = 0,
-		cannonOverheated = false,
-		cannonLastShotTime = 0,
-		cannonCoolLoopToken = 0,
-		bladesRemaining = 6,
-		bladesMax = 6,
-		halberdWasCharged = false,
-		halberdStoredCharge = false,
-		magicGuardHitDuringHeavy = false,
-		magicGuardCharging = false,
-		doubleEdgeReady = true,
-		tomeChamberBonus = 0,
-		killTimeRunning = false,
-		anticipationRunning = false,
-	}
-	return game.CurrentRun.SwornHammerState
+	local st = game.CurrentRun.SwornHammerState
+	if not st then
+		st = {
+			buffs = {},
+			roomDamaged = false,
+			sowStacks = 0,
+			lastHeavySow = 0,
+			heftyChain = 0,
+			sniperStacks = 0,
+			fivefoldHits = 0,
+			fivefoldEmpowered = false,
+			gauntletHitCount = {},
+			cannonHeat = 0,
+			cannonOverheated = false,
+			cannonLastShotTime = 0,
+			cannonCoolLoopToken = 0,
+			bladesRemaining = 6,
+			bladesMax = 6,
+			halberdWasCharged = false,
+			halberdStoredCharge = false,
+			magicGuardHitDuringHeavy = false,
+			magicGuardCharging = false,
+			doubleEdgeReady = true,
+			tomeChamberBonus = 0,
+			killTimeRunning = false,
+			anticipationRunning = false,
+		}
+		game.CurrentRun.SwornHammerState = st
+	else
+		st.buffs = st.buffs or {}
+		st.gauntletHitCount = st.gauntletHitCount or {}
+	end
+	return st
 end
 
 local function set_timed_buff(key, duration, maxStacks)
@@ -152,6 +159,25 @@ local function get_buff_stacks(key)
 	return b.stacks or 1
 end
 
+local function is_valid_hammer_enemy(enemy, hero)
+	if not enemy or not enemy.ObjectId or enemy == hero or enemy.IsDead then
+		return false
+	end
+	if not (game.IdExists and game.IdExists({ Id = enemy.ObjectId })) then
+		return false
+	end
+	if game.IsUntargetable and game.IsUntargetable({ Id = enemy.ObjectId }) then
+		return false
+	end
+	if enemy.TrainingTarget then
+		return true
+	end
+	if enemy.SkipModifiers or enemy.DamageType == "Neutral" or enemy.FriendlyToPlayer then
+		return false
+	end
+	return true
+end
+
 local function get_active_enemy_list(maxDist, originId)
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	if not hero or not game.ActiveEnemies then
@@ -160,7 +186,7 @@ local function get_active_enemy_list(maxDist, originId)
 	local refId = originId or hero.ObjectId
 	local out = {}
 	for _, enemy in pairs(game.ActiveEnemies) do
-		if enemy and enemy.ObjectId and not enemy.IsDead and not enemy.SkipModifiers and game.IdExists({ Id = enemy.ObjectId }) then
+		if is_valid_hammer_enemy(enemy, hero) then
 			local d = game.GetDistance({ Id = refId, DestinationId = enemy.ObjectId }) or 99999
 			if not maxDist or d <= maxDist then
 				table.insert(out, { enemy = enemy, dist = d })
@@ -260,25 +286,79 @@ local function get_weapon_scale_and_blast(heroId, weaponName)
 end
 
 local function find_enemy_near_point(px, py, maxDist)
-	if not game.ActiveEnemies or not game.GetLocation then
+	if not game.GetLocation then
 		return nil
 	end
-	local bestEnemy, bestDist = nil, (maxDist or 150)
-	for _, enemy in pairs(game.ActiveEnemies) do
-		if enemy and enemy.ObjectId and not enemy.IsDead and not enemy.SkipModifiers and game.IdExists({ Id = enemy.ObjectId }) then
-			local loc = game.GetLocation({ Id = enemy.ObjectId })
-			if loc and loc.X and loc.Y then
-				local dx = loc.X - px
-				local dy = loc.Y - py
-				local d = math.sqrt(dx * dx + dy * dy)
-				if d <= bestDist then
-					bestDist = d
-					bestEnemy = enemy
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	local limit = maxDist or 300
+	local bestId, bestDist = nil, limit
+	local seen = {}
+
+	local function consider_enemy_id(eid)
+		if not eid or eid <= 0 or seen[eid] then
+			return
+		end
+		seen[eid] = true
+		if hero and eid == hero.ObjectId then
+			return
+		end
+		if not (game.IdExists and game.IdExists({ Id = eid })) then
+			return
+		end
+		if game.IsUntargetable and game.IsUntargetable({ Id = eid }) then
+			return
+		end
+		local enemy = game.ActiveEnemies and game.ActiveEnemies[eid]
+		if enemy then
+			if enemy.IsDead then
+				return
+			end
+			if not enemy.TrainingTarget and (enemy.SkipModifiers or enemy.DamageType == "Neutral" or enemy.FriendlyToPlayer) then
+				return
+			end
+		end
+		local loc = game.GetLocation({ Id = eid })
+		if loc and loc.X and loc.Y then
+			local dx = loc.X - px
+			local dy = loc.Y - py
+			local d = math.sqrt(dx * dx + dy * dy)
+			if d < bestDist then
+				bestDist = d
+				bestId = eid
+			end
+		end
+	end
+
+	-- 1. Check engine EnemyTeam near the original lightning location
+	if game.GetClosestIds and game.SpawnObstacle and game.Destroy then
+		local probe = game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = px, LocationY = py })
+		if probe and probe > 0 then
+			local ids = game.GetClosestIds({
+				Id = probe,
+				DestinationName = "EnemyTeam",
+				IgnoreInvulnerable = true,
+				IgnoreHomingIneligible = true,
+				Distance = limit,
+			})
+			game.Destroy({ Id = probe })
+			if ids then
+				for _, eid in pairs(ids) do
+					consider_enemy_id(eid)
 				end
 			end
 		end
 	end
-	return bestEnemy
+
+	-- 2. Also scan ActiveEnemies (ensures TrainingTarget like Schelemeus + all active enemies are included)
+	if game.ActiveEnemies then
+		for eid, enemy in pairs(game.ActiveEnemies) do
+			if is_valid_hammer_enemy(enemy, hero) then
+				consider_enemy_id(enemy.ObjectId or eid)
+			end
+		end
+	end
+
+	return bestId
 end
 
 local function create_mace_bolt_at(px, py, opts)
@@ -287,16 +367,6 @@ local function create_mace_bolt_at(px, py, opts)
 		return
 	end
 	opts = opts or {}
-	local bx, by = px, py
-	if has_trait("SwornHammer_Mace_LightningRod") then
-		local snapEnemy = find_enemy_near_point(bx, by, 150)
-		if snapEnemy then
-			local eloc = game.GetLocation({ Id = snapEnemy.ObjectId })
-			if eloc and eloc.X and eloc.Y then
-				bx, by = eloc.X, eloc.Y
-			end
-		end
-	end
 
 	local scaleMult, blastMult = get_weapon_scale_and_blast(hero.ObjectId, "WeaponSwornSpecial")
 	local derivedProps = nil
@@ -309,11 +379,31 @@ local function create_mace_bolt_at(px, py, opts)
 		derivedProps = derived and derived.PropertyChanges or nil
 	end
 
-	local function strike_now(tx, ty, dmgMult)
+	local function strike_bolt_at(origX, origY, dmgMult)
 		if not hero.ObjectId or not game.IdExists({ Id = hero.ObjectId }) then
 			return
 		end
-		local marker = game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = tx, LocationY = ty })
+		local snapEnemyId = nil
+		if has_trait("SwornHammer_Mace_LightningRod") then
+			snapEnemyId = find_enemy_near_point(origX, origY, 300)
+		end
+
+		if snapEnemyId and game.IdExists({ Id = snapEnemyId }) then
+			game.CreateProjectileFromUnit({
+				Name = "MonkMaceSpecialThunderLine",
+				WeaponName = "WeaponSwornSpecial",
+				Id = hero.ObjectId,
+				DestinationId = snapEnemyId,
+				FireFromTarget = true,
+				DataProperties = derivedProps,
+				DamageMultiplier = dmgMult or 1.0,
+				ScaleMultiplier = scaleMult,
+				BlastRadiusModifier = blastMult,
+			})
+			return
+		end
+
+		local marker = game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = origX, LocationY = origY })
 		if marker and marker > 0 then
 			game.CreateProjectileFromUnit({
 				Name = "MonkMaceSpecialThunderLine",
@@ -326,18 +416,27 @@ local function create_mace_bolt_at(px, py, opts)
 				ScaleMultiplier = scaleMult,
 				BlastRadiusModifier = blastMult,
 			})
-			game.Destroy({ Id = marker })
+			if game.thread and game.wait then
+				game.thread(function()
+					game.wait(0.15)
+					if game.IdExists and game.IdExists({ Id = marker }) then
+						game.Destroy({ Id = marker })
+					end
+				end)
+			else
+				game.Destroy({ Id = marker })
+			end
 		end
 	end
 
-	strike_now(bx, by, opts.mult or 1.0)
+	strike_bolt_at(px, py, opts.mult or 1.0)
 
 	if opts.allowEcho and has_trait("SwornHammer_Mace_EchoStrike") and game.thread and game.wait then
 		local luck = (game.GetTotalHeroTraitValue and game.GetTotalHeroTraitValue("LuckMultiplier", { IsMultiplier = true })) or 1.0
 		if game.RandomChance(0.50 * luck) then
 			game.thread(function()
 				game.wait(0.14)
-				strike_now(bx, by, opts.mult or 1.0)
+				strike_bolt_at(px, py, opts.mult or 1.0)
 			end)
 		end
 	end
@@ -611,16 +710,170 @@ function game.SwornSyncCannonHeatUI()
 	end
 end
 
+local function apply_tome_ancient_enchantment_buff(hero)
+	if not hero or not hero.ObjectId or not game.IdExists or not game.IdExists({ Id = hero.ObjectId }) then
+		return
+	end
+	local st = get_hammer_state()
+	-- Exact SWORN base duration from 'Tome - Heavy Buff (weapon blessing)': duration = 5.0s, percentDamageIncrease = 0.25
+	set_timed_buff("ancient_enchantment", 5.0, 1)
+	st.ancientEnchantToken = (st.ancientEnchantToken or 0) + 1
+	local myToken = st.ancientEnchantToken
+	if game.RemoveOutgoingDamageModifier then
+		game.RemoveOutgoingDamageModifier(hero, "SwornTomeAncientEnchantment")
+	end
+	if game.AddOutgoingDamageModifier then
+		game.AddOutgoingDamageModifier(hero, {
+			Name = "SwornTomeAncientEnchantment",
+			ValidWeaponsLookup = {
+				WeaponSworn = true,
+				WeaponSworn2 = true,
+				WeaponSworn3 = true,
+				WeaponSworn4 = true,
+				WeaponSwornCombo5 = true,
+				WeaponSworn5 = true,
+				WeaponSwornDash = true,
+				WeaponSwornBow = true,
+				WeaponSwornTome = true,
+			},
+			ValidWeaponMultiplier = 1.25,
+			Multiplicative = true,
+		})
+	end
+	if game.StopAnimation and game.CreateAnimation then
+		game.StopAnimation({ Name = "MonkTomeAncientEnchantBuffFx", DestinationId = hero.ObjectId })
+		game.CreateAnimation({ Name = "MonkTomeAncientEnchantBuffFx", DestinationId = hero.ObjectId })
+	end
+	if game.PlaySound then
+		game.PlaySound({ Name = "/SFX/Player Sounds/MelDashPressPoof", Id = hero.ObjectId })
+	end
+	if game.thread and game.wait then
+		local hId = hero.ObjectId
+		game.thread(function()
+			game.wait(5.0)
+			local curSt = get_hammer_state()
+			if curSt.ancientEnchantToken == myToken then
+				local curHero = game.CurrentRun and game.CurrentRun.Hero
+				if curHero and game.RemoveOutgoingDamageModifier then
+					game.RemoveOutgoingDamageModifier(curHero, "SwornTomeAncientEnchantment")
+				end
+				if hId and game.IdExists and game.IdExists({ Id = hId }) and game.StopAnimation then
+					game.StopAnimation({ Name = "MonkTomeAncientEnchantBuffFx", DestinationId = hId })
+				end
+			end
+		end)
+	end
+end
+
+local function check_tome_ancient_enchantment_at(hero, tx, ty)
+	if not hero or not hero.ObjectId or not tx or not ty or not has_trait("SwornHammer_Tome_AncientEnchantment") then
+		return
+	end
+	local _, blastMult = get_weapon_scale_and_blast(hero.ObjectId, "WeaponSwornAnywhereSpecial")
+	local effRad = 250 * (blastMult or 1.0)
+	local heroLoc = game.GetLocation and game.GetLocation({ Id = hero.ObjectId })
+	if not heroLoc then
+		return
+	end
+	local dx = (heroLoc.X or 0) - tx
+	local dy = ((heroLoc.Y or 0) - ty) / 0.6
+	if (dx * dx + dy * dy) <= (effRad * effRad) then
+		apply_tome_ancient_enchantment_buff(hero)
+	end
+end
+
+function game.SwornOnTomeSpecialAimHold(triggerArgs, weaponData)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or not hero.ObjectId or not has_trait("SwornHammer_Tome_Anticipation") then
+		return
+	end
+	local st = get_hammer_state()
+	if st.anticipationRunning or not (game.thread and game.wait) then
+		return
+	end
+	st.anticipationRunning = true
+	local token = (st.anticipationToken or 0) + 1
+	st.anticipationToken = token
+	game.thread(function()
+		for _ = 1, 14 do
+			game.wait(0.35)
+			if st.anticipationToken ~= token then
+				break
+			end
+			local curHero = game.CurrentRun and game.CurrentRun.Hero
+			if not curHero or not curHero.ObjectId or not game.IdExists({ Id = curHero.ObjectId }) then
+				break
+			end
+			if game.GetWeaponChargeFraction and game.GetWeaponChargeFraction({ Name = "WeaponSwornAnywhereSpecial" }) <= 0 then
+				break
+			end
+			spawn_hammer_proj("SwornHammerTomePrefireBolt", { angleDeg = game.GetAngle({ Id = curHero.ObjectId }) })
+		end
+		if st.anticipationToken == token then
+			st.anticipationRunning = false
+		end
+	end)
+end
+
 function game.SwornOnAnywhereSpecialFired(owner, weaponData, functionArgs, triggerArgs)
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	if not hero or not hero.ObjectId or not (hero.Weapons and hero.Weapons.WeaponSworn) then
 		return
 	end
-	if not triggerArgs or not triggerArgs.ProjectileX or not triggerArgs.ProjectileY then
+	local st = get_hammer_state()
+	st.anticipationToken = (st.anticipationToken or 0) + 1
+	st.anticipationRunning = false
+	local tx = triggerArgs and (triggerArgs.ProjectileX or triggerArgs.LocationX)
+	local ty = triggerArgs and (triggerArgs.ProjectileY or triggerArgs.LocationY)
+	if not tx or not ty then
 		return
 	end
-	local tx = triggerArgs.ProjectileX
-	local ty = triggerArgs.ProjectileY
+	if has_trait("StaffMonkTomeAspect") then
+		local projName = "MonkTomeChargedBlast"
+		local scaleMult, blastMult = get_weapon_scale_and_blast(hero.ObjectId, "WeaponSwornAnywhereSpecial")
+		st.tomeAnywhereFiredAt = game._worldTimeUnmodified or os.clock()
+		check_tome_ancient_enchantment_at(hero, tx, ty)
+		if has_trait("SwornHammer_Tome_PaperStorm") then
+			local offsets = { { -115, 55 }, { 115, -55 } }
+			local function drop_tome_at(x, y)
+				local marker = game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = x, LocationY = y })
+				if marker and marker > 0 then
+					local dataProps = nil
+					if (scaleMult and scaleMult ~= 1.0) or (blastMult and blastMult ~= 1.0) then
+						dataProps = { Scale = scaleMult or 1.0, DamageRadius = 250 * (blastMult or 1.0) }
+					end
+					st.tomePaperStormSpawning = true
+					game.CreateProjectileFromUnit({
+						Name = projName,
+						Id = hero.ObjectId,
+						DestinationId = marker,
+						FireFromTarget = true,
+						DamageMultiplier = 0.60,
+						DataProperties = dataProps,
+					})
+					st.tomePaperStormSpawning = false
+					game.Destroy({ Id = marker })
+					check_tome_ancient_enchantment_at(hero, x, y)
+				end
+			end
+			if game.thread and game.wait then
+				game.thread(function()
+					for _, off in ipairs(offsets) do
+						game.wait(0.08)
+						if not hero.ObjectId or not game.IdExists({ Id = hero.ObjectId }) then
+							return
+						end
+						drop_tome_at(tx + off[1], ty + off[2])
+					end
+				end)
+			else
+				for _, off in ipairs(offsets) do
+					drop_tome_at(tx + off[1], ty + off[2])
+				end
+			end
+		end
+		return
+	end
 	local function drop_bomb_at(x, y, mult)
 		local marker = game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = x, LocationY = y })
 		if marker and marker > 0 then
@@ -980,12 +1233,10 @@ local function handle_sworn_weapon_fired(weaponName)
 	end
 
 	-- === MONK TOME ===
-	if isSpecial and has_trait("SwornHammer_Tome_PaperStorm") then
+	-- Note: PaperStorm & AncientEnchantment for WeaponSwornAnywhereSpecial are handled at the targeted reticle in SwornOnAnywhereSpecialFired & OnProjectileCreation.
+	if isSpecial and weaponName ~= "WeaponSwornAnywhereSpecial" and not has_trait("StaffMonkTomeAspect") and has_trait("SwornHammer_Tome_PaperStorm") then
 		spawn_hammer_proj("MonkTomeChargedBlast", { angleDeg = angle - 16, mult = 0.60 })
 		spawn_hammer_proj("MonkTomeChargedBlast", { angleDeg = angle + 16, mult = 0.60 })
-	end
-	if isSpecial and has_trait("SwornHammer_Tome_AncientEnchantment") then
-		set_timed_buff("ancient_enchantment", 5.0, 1)
 	end
 
 	-- === MONK CHIMES ===
@@ -1040,6 +1291,55 @@ if game.OnWeaponFired then
 		function(triggerArgs)
 			if triggerArgs and triggerArgs.name then
 				handle_sworn_weapon_fired(triggerArgs.name)
+			end
+		end,
+	})
+end
+
+-- Native engine OnProjectileCreation fallback for Tome Special (guarantees AncientEnchantment & PaperStorm even if OverrideWeaponFireNames omits ProjectileX on OnWeaponFired)
+if game.OnProjectileCreation then
+	game.OnProjectileCreation({
+		{ "MonkTomeChargedBlast" },
+		function(triggerArgs)
+			local hero = game.CurrentRun and game.CurrentRun.Hero
+			if not hero or not hero.ObjectId or not triggerArgs or triggerArgs.TriggeredByTable ~= hero then
+				return
+			end
+			local st = get_hammer_state()
+			if st.tomePaperStormSpawning then
+				return
+			end
+			local tx = triggerArgs.ProjectileX or triggerArgs.LocationX
+			local ty = triggerArgs.ProjectileY or triggerArgs.LocationY
+			if (not tx or not ty) and triggerArgs.ProjectileId and game.GetLocation then
+				local ploc = game.GetLocation({ Id = triggerArgs.ProjectileId })
+				if ploc then
+					tx, ty = ploc.X, ploc.Y
+				end
+			end
+			if tx and ty then
+				check_tome_ancient_enchantment_at(hero, tx, ty)
+			end
+		end,
+	})
+end
+
+-- Native engine OnPerfectChargeWindowEntered white flash indicator for Monk Tome Book Mark (Hades 1 Bow Perfect Shot feel)
+if game.OnPerfectChargeWindowEntered then
+	game.OnPerfectChargeWindowEntered({
+		function(triggerArgs)
+			local hero = game.CurrentRun and game.CurrentRun.Hero
+			if not hero or not hero.ObjectId or not has_trait("SwornHammer_Tome_BookMark") then
+				return
+			end
+			if triggerArgs and triggerArgs.OwnerTable and triggerArgs.OwnerTable ~= hero then
+				return
+			end
+			if game.Flash then
+				game.Flash({ Id = hero.ObjectId, Speed = 0.85, MinFraction = 0.90, MaxFraction = 0.0, Color = game.Color.White, Duration = 0.275 })
+			end
+			if game.CreateAnimation then
+				game.CreateAnimation({ Name = "MonkTomePerfectFlashFx", DestinationId = hero.ObjectId })
 			end
 		end,
 	})
@@ -1107,9 +1407,15 @@ if modutil and modutil.mod and modutil.mod.Path then
 		if has_trait("SwornHammer_Scythe_KillingTime") then
 			start_scythe_killing_time_loop()
 		end
+		if currentRun and currentRun.Hero and get_buff_stacks("ancient_enchantment") <= 0 and game.RemoveOutgoingDamageModifier then
+			game.RemoveOutgoingDamageModifier(currentRun.Hero, "SwornTomeAncientEnchantment")
+		end
 		local ret = base(currentRun, currentRoom)
 		if game.SwornSyncCannonHeatUI then
 			game.SwornSyncCannonHeatUI()
+		end
+		if game.SwornSyncTomeSpread and currentRun and currentRun.Hero and currentRun.Hero.ObjectId then
+			game.SwornSyncTomeSpread(currentRun.Hero.ObjectId, 0)
 		end
 		return ret
 	end)
@@ -1148,27 +1454,29 @@ if modutil and modutil.mod and modutil.mod.Path then
 				end
 				if has_trait("SwornHammer_Tome_Anticipation") and not st.anticipationRunning and game.thread and game.wait then
 					st.anticipationRunning = true
+					local token = (st.anticipationToken or 0) + 1
+					st.anticipationToken = token
 					game.thread(function()
-						for _ = 1, 3 do
-							game.wait(0.35)
+						for _ = 1, 10 do
+							game.wait(0.32)
+							if st.anticipationToken ~= token then
+								break
+							end
 							local hero = game.CurrentRun and game.CurrentRun.Hero
 							if not hero or not hero.ObjectId or not game.IdExists({ Id = hero.ObjectId }) then
 								break
 							end
 							spawn_hammer_proj("SwornHammerTomePrefireBolt", { angleDeg = game.GetAngle({ Id = hero.ObjectId }) })
 						end
-						st.anticipationRunning = false
+						if st.anticipationToken == token then
+							st.anticipationRunning = false
+						end
 					end)
 				end
-			elseif SWORN_LIGHT_WEAPONS[wname] and has_trait("SwornHammer_Tome_ReadingBackwards") then
+			elseif SWORN_LIGHT_WEAPONS[wname] and has_trait("StaffMonkTomeAspect") then
 				local hero = game.CurrentRun and game.CurrentRun.Hero
-				if hero and hero.ObjectId then
-					for _, tw in ipairs({ "WeaponSworn", "WeaponSwornTome", "WeaponSworn5" }) do
-						game.SetWeaponProperty({ WeaponName = tw, DestinationId = hero.ObjectId, Property = "ProjectileOffsetStart", Value = "CENTER" })
-						game.SetWeaponProperty({ WeaponName = tw, DestinationId = hero.ObjectId, Property = "ProjectileAngleStartOffset", Value = 0 })
-						game.SetWeaponProperty({ WeaponName = tw, DestinationId = hero.ObjectId, Property = "ProjectileAngleOffset", Value = math.rad(42) })
-						game.SetWeaponProperty({ WeaponName = tw, DestinationId = hero.ObjectId, Property = "AimLineAngleOffsetOverride", Value = math.rad(42) })
-					end
+				if hero and hero.ObjectId and game.SwornSyncTomeSpread then
+					game.SwornSyncTomeSpread(hero.ObjectId, 0)
 				end
 			end
 			return base(triggerArgs, weaponData, args)
@@ -1183,21 +1491,36 @@ if modutil and modutil.mod and modutil.mod.Path then
 		end
 		local st = get_hammer_state()
 		local wname = triggerArgs and triggerArgs.SourceWeapon or (weaponData and weaponData.Name)
+		local pname = triggerArgs and triggerArgs.SourceProjectile
 		local isLight = SWORN_LIGHT_WEAPONS[wname] == true
 		local isSpecial = SWORN_SPECIAL_WEAPONS[wname] == true
+		local factor = 1.0
+
+		local function commit_factor()
+			if factor ~= 1.0 then
+				-- Update Hades II's global multiplier state via addDamageMultiplier so downstream
+				-- mod wraps that ignore base()'s return value (e.g. HermesDuos / Flip_the_Arcana)
+				-- still preserve our hammer multipliers.
+				if game.addDamageMultiplier then
+					game.addDamageMultiplier({ Name = "SwornHammer", Multiplicative = true }, factor)
+				end
+				return mult * factor
+			end
+			return mult
+		end
 
 		if victim == hero and attacker ~= hero then
 			if has_trait("SwornHammer_Mace_HolyFervor") and hero.ActiveWeapon and SWORN_LIGHT_WEAPONS[hero.ActiveWeapon] then
-				mult = mult * 0.60
+				factor = factor * 0.60
 			end
 			if has_trait("SwornHammer_MagicStaff_MagicGuard") and st.magicGuardCharging then
-				mult = mult * 0.10
+				factor = factor * 0.10
 				st.magicGuardHitDuringHeavy = true
 			end
 			if has_trait("SwornHammer_Halberd_ShrugItOff") and hero.ActiveWeapon and SWORN_LIGHT_WEAPONS[hero.ActiveWeapon] then
-				mult = mult * 0.40
+				factor = factor * 0.40
 			end
-			return mult
+			return commit_factor()
 		end
 
 		if attacker ~= hero or not victim or not victim.ObjectId then
@@ -1207,137 +1530,134 @@ if modutil and modutil.mod and modutil.mod.Path then
 		local dist = game.GetDistance({ Id = hero.ObjectId, DestinationId = victim.ObjectId }) or 0
 
 		if (isLight or isSpecial) and has_trait("SwornHammer_Sword_CursedBlade") and hero.Health and hero.MaxHealth and hero.MaxHealth > 0 then
-			mult = mult * (1 + math.min(0.90, (1 - hero.Health / hero.MaxHealth) * 0.90))
+			factor = factor * (1 + math.min(0.90, (1 - hero.Health / hero.MaxHealth) * 0.90))
 		end
 		if isSpecial and has_trait("SwornHammer_Sword_VengefulBlade") and st.roomDamaged then
-			mult = mult * 1.40
+			factor = factor * 1.40
 		end
 		if (wname == "WeaponSworn3" or wname == "WeaponSwornDash") and has_trait("SwornHammer_Sword_FencingFoil") then
-			mult = mult * 1.50
+			factor = factor * 1.50
 		end
 
 		if (wname == "WeaponSworn5" or wname == "WeaponSwornBow") and has_trait("SwornHammer_Bow_Sniper") then
 			if triggerArgs and (triggerArgs.SourceProjectile == "VigilanteBowChargedArrow" or wname == "WeaponSworn5") then
-				mult = mult * (1 + math.min(10, st.sniperStacks or 0) * 0.05)
+				factor = factor * (1 + math.min(10, st.sniperStacks or 0) * 0.05)
 			end
 		end
 
 		if isSpecial and has_trait("SwornHammer_BoStaff_HelmSplitter") and dist <= 220 then
-			mult = mult * 1.40
+			factor = factor * 1.40
 		end
 		if wname == "WeaponSwornDash" and has_trait("SwornHammer_BoStaff_CoursingRiver") and dist >= 180 then
-			mult = mult * 1.40
+			factor = factor * 1.40
 		end
 		if wname == "WeaponSworn3" and has_trait("SwornHammer_BoStaff_FivefoldStrike") and st.fivefoldEmpowered then
-			mult = mult * 2.0
+			factor = factor * 2.0
 		end
 
 		if (isLight or isSpecial) and has_trait("SwornHammer_Chakrams_ReboundingBlades") and dist <= 260 then
-			mult = mult * 1.50
+			factor = factor * 1.50
 		end
 
 		if isSpecial and has_trait("SwornHammer_GreatHammer_AxisOfRotation") then
 			local frac = math.max(0, math.min(1, 1 - (dist - 100) / 180))
-			mult = mult * (1 + 0.50 * frac)
+			factor = factor * (1 + 0.50 * frac)
 		end
 		if isLight and has_trait("SwornHammer_GreatHammer_TopHeavy") and dist >= 190 then
-			mult = mult * 1.40
+			factor = factor * 1.40
 		end
 
 		if isLight and has_trait("SwornHammer_HandCannon_DirectHit") and dist <= 200 then
-			mult = mult * 1.40
+			factor = factor * 1.40
 		end
 		if isSpecial and has_trait("SwornHammer_HandCannon_HotBarrel") and dist >= 150 then
-			mult = mult * 1.40
+			factor = factor * 1.40
 		end
 		if isSpecial and has_trait("SwornHammer_HandCannon_HotSteel") and (st.cannonHeat or 0) >= 60 then
-			mult = mult * 1.60
+			factor = factor * 1.60
 		end
 		if isLight and has_trait("SwornHammer_HandCannon_LinedUp") and get_buff_stacks("lined_up") > 0 then
-			mult = mult * 1.40
+			factor = factor * 1.40
 		end
 
 		if isLight and has_trait("SwornHammer_Halberd_Edgebreaker") then
 			local frac = math.max(0, math.min(1, dist / 380))
-			mult = mult * (1 + 0.50 * frac)
+			factor = factor * (1 + 0.50 * frac)
 		end
 		if (wname == "WeaponSworn5" or st.halberdStoredCharge) and (wname == "WeaponSworn5" and has_trait("SwornHammer_Halberd_TrueSlash") or st.halberdStoredCharge) then
-			mult = mult * 1.50
+			factor = factor * 1.50
 			if st.halberdStoredCharge then
 				st.halberdStoredCharge = false
 			end
 		end
 		if isSpecial and has_trait("SwornHammer_Halberd_TrueLunge") then
-			mult = mult * 1.50
+			factor = factor * 1.50
 		end
 
 		if (wname == "WeaponSworn" or wname == "WeaponSworn2" or wname == "WeaponSworn3") and has_trait("SwornHammer_Gauntlets_SpikedKnuckles") and dist >= 150 then
-			mult = mult * 1.60
+			factor = factor * 1.60
 		end
 		if isSpecial and has_trait("SwornHammer_Gauntlets_ControlledBlows") and dist >= 165 then
-			mult = mult * 1.60
+			factor = factor * 1.60
 		end
 		if isSpecial and has_trait("SwornHammer_Gauntlets_SuckerPunch") and victim.Health and victim.MaxHealth and victim.Health >= victim.MaxHealth * 0.99 then
-			mult = mult * 2.50
+			factor = factor * 2.50
 		end
 		if isLight and has_trait("SwornHammer_Gauntlets_BarragingBeatdown") then
 			local c = st.gauntletHitCount[victim.ObjectId] or 0
 			if c > 0 and c % 5 == 0 then
-				mult = mult * 4.0
+				factor = factor * 4.0
 			end
 		end
 
 		if isSpecial and (has_trait("SwornHammer_Scythe_DeathSower") or has_trait("SwornHammer_Scythe_KillingTime")) then
 			local sow = st.lastHeavySow or st.sowStacks or 0
-			mult = mult * (1 + math.min(2.0, sow * 0.15))
+			factor = factor * (1 + math.min(2.0, sow * 0.15))
 		end
 		if isSpecial and has_trait("SwornHammer_Scythe_DeathlyCaster") and get_buff_stacks("deathly_caster") > 0 then
-			mult = mult * 2.0
+			factor = factor * 2.0
 		end
 		if isLight and has_trait("SwornHammer_Scythe_RazorsEdge") and dist >= 200 then
-			mult = mult * 1.40
+			factor = factor * 1.40
 		end
 
 		if isSpecial and has_trait("SwornHammer_ArcaneBlade_SpellWeaver") then
 			local swStacks = get_buff_stacks("spell_weaver")
 			if swStacks > 0 then
-				mult = mult * (1 + 0.20 * swStacks)
+				factor = factor * (1 + 0.20 * swStacks)
 			end
 		end
 
 		if (isLight or isSpecial) and has_trait("SwornHammer_Claws_SacrificialPower") and hero.Health and hero.MaxHealth and hero.MaxHealth > 0 then
-			mult = mult * (1 + math.min(1.0, (1 - hero.Health / hero.MaxHealth)))
+			factor = factor * (1 + math.min(1.0, (1 - hero.Health / hero.MaxHealth)))
 		end
 		if isSpecial and has_trait("SwornHammer_Claws_Berserker") then
-			mult = mult * 2.0
+			factor = factor * 2.0
 		end
 
-		if isLight and has_trait("SwornHammer_Mace_Morningstar") and dist >= 115 then
-			mult = mult * 1.40
+		local isMaceAttackHit = (isLight or pname == "MonkMaceSwing1" or pname == "MonkMaceSwing2" or pname == "MonkMaceSwing3Slam" or pname == "MonkMaceHeavySlam")
+			and (not triggerArgs or triggerArgs.EffectName == nil)
+		if isMaceAttackHit and has_trait("SwornHammer_Mace_Morningstar") and dist >= 115 then
+			factor = factor * 1.40
 		end
 
 		if isSpecial and has_trait("SwornHammer_MagicStaff_MagicGuard") and st.magicGuardHitDuringHeavy then
-			mult = mult * 1.50
+			factor = factor * 1.50
 		end
 		if wname == "WeaponCast" and has_trait("SwornHammer_MagicStaff_ArcaneAilment") and victim.ActiveEffects and victim.ActiveEffects.SwornArcaneAilment then
-			mult = mult * 1.40
+			factor = factor * 1.40
 		end
 
-		if wname == "WeaponSworn5" and has_trait("SwornHammer_Tome_BookMark") then
-			mult = mult * 1.50
-		end
-		if isLight and has_trait("SwornHammer_Tome_AncientEnchantment") and get_buff_stacks("ancient_enchantment") > 0 then
-			mult = mult * 1.25
-		end
+		-- Note: SwornHammer_Tome_AncientEnchantment applies a native OutgoingDamageModifier directly in apply_tome_ancient_enchantment_buff().
 		if isSpecial and has_trait("SwornHammer_Tome_AncientKnowledge") and (st.tomeChamberBonus or 0) > 0 then
-			mult = mult * (1 + st.tomeChamberBonus)
+			factor = factor * (1 + st.tomeChamberBonus)
 		end
 
 		if isSpecial and has_trait("SwornHammer_Chimes_Grazioso") then
-			mult = mult * 1.50
+			factor = factor * 1.50
 		end
 
-		return mult
+		return commit_factor()
 	end)
 
 	modutil.mod.Path.Wrap("CalculateDamageAdditions", function(base, attacker, victim, weaponData, triggerArgs)

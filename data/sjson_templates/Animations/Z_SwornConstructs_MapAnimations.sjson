@@ -1,0 +1,1083 @@
+{
+	Animations = [
+		{
+			Name = "SwornWater_Caustics_Anim"
+			FilePath = "Tilesets\\Wirral\\Water\\SwornWater_Caustics\\SwornWater_Caustics"
+			Type = "Book"
+			NumFrames = 16
+			StartFrame = 1
+			EndFrame = 16
+			PlaySpeed = 12.0
+			Loop = true
+			RandomStartFrame = true
+			BlendMode = "Additive"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornWater_Waterfall_Anim"
+			FilePath = "Tilesets\\Wirral\\Water\\SwornWater_Waterfall\\SwornWater_Waterfall"
+			Type = "Book"
+			NumFrames = 12
+			StartFrame = 1
+			EndFrame = 12
+			PlaySpeed = 15.0
+			Loop = true
+			RandomStartFrame = true
+			BlendMode = "Normal"
+			Scale = 1.25
+			OffsetY = -45
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "Sworn_Kingswood_AltarOfExchange_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\Sworn_Kingswood_AltarOfExchange"
+			Type = "Constant"
+			Scale = 1.48
+			OffsetY = -118
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ArchBrokenB_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ArchBrokenB"
+			Type = "Constant"
+			Scale = 1.55
+			OffsetY = -165
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ArchBrokenC_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ArchBrokenC"
+			Type = "Constant"
+			Scale = 1.48
+			OffsetY = -155
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ArchFull_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ArchFull"
+			Type = "Constant"
+			Scale = 1.65
+			OffsetY = -190
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ArchWallInfill_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ArchWallInfill"
+			Type = "Constant"
+			Scale = 1.62
+			OffsetY = -175
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ArrowShooter_SE_Idle"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ArrowShooter_SE_Idle"
+			Type = "Constant"
+			Scale = 0.90
+			OffsetY = -64
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ArrowShooter_SE_PreFire"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ArrowShooter_SE_PreFire"
+			Type = "Constant"
+			Scale = 0.90
+			OffsetY = -64
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ArrowShooter_NW_Idle"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ArrowShooter_NW_Idle"
+			Type = "Constant"
+			Scale = 0.90
+			OffsetY = -64
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ArrowShooter_NW_PreFire"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ArrowShooter_NW_PreFire"
+			Type = "Constant"
+			Scale = 0.90
+			OffsetY = -64
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ArrowShooter_SW_Idle"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ArrowShooter_SW_Idle"
+			Type = "Constant"
+			Scale = 0.90
+			OffsetY = -64
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ArrowShooter_SW_PreFire"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ArrowShooter_SW_PreFire"
+			Type = "Constant"
+			Scale = 0.90
+			OffsetY = -64
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ArrowShooter_NE_Idle"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ArrowShooter_NE_Idle"
+			Type = "Constant"
+			Scale = 0.90
+			OffsetY = -64
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ArrowShooter_NE_PreFire"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ArrowShooter_NE_PreFire"
+			Type = "Constant"
+			Scale = 0.90
+			OffsetY = -64
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornTrap_Kingswood_ArrowTrap_Idle"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornTrap_Kingswood_ArrowTrap_Idle"
+			Type = "Constant"
+			Scale = 1.65
+			OffsetY = 0
+			AngleFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			UseOwnAngle = false
+			SortMode = "Id"
+			Ambient = 0.0
+		}
+		{
+			Name = "SwornTrap_Kingswood_ArrowTrap_PreFire"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornTrap_Kingswood_ArrowTrap_PreFire"
+			Type = "Constant"
+			Scale = 1.65
+			OffsetY = 0
+			AngleFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			UseOwnAngle = false
+			SortMode = "Id"
+			Ambient = 0.0
+		}
+		{
+			Name = "SwornTrap_Kingswood_ArrowTrap_Pressed"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornTrap_Kingswood_ArrowTrap_Pressed"
+			Type = "Constant"
+			Scale = 1.65
+			OffsetY = 0
+			AngleFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			UseOwnAngle = false
+			SortMode = "Id"
+			Ambient = 0.0
+		}
+		{
+			Name = "SwornTrap_Kingswood_ArrowTrap_Arrow"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornTrap_Kingswood_ArrowTrap_Arrow"
+			Type = "Constant"
+			Scale = 1.15
+			AngleFromOwner = "Take"
+			SortMode = "Isometric"
+			Ambient = 0.0
+		}
+		{
+			Name = "SwornProp_Kingswood_Banner_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_Banner"
+			Type = "Constant"
+			Scale = 1.45
+			OffsetY = -145
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_BearSkull_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_BearSkull"
+			Type = "Constant"
+			Scale = 0.88
+			OffsetY = -34
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_Bell_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_Bell"
+			Type = "Constant"
+			Scale = 1.25
+			OffsetY = -95
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_BigRib_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_BigRib"
+			Type = "Constant"
+			Scale = 0.82
+			OffsetY = -36
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_BriarRoot_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_BriarRoot"
+			Type = "Constant"
+			Scale = 1.18
+			OffsetY = -48
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_Bush_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_Bush"
+			Type = "Constant"
+			Scale = 0.76
+			OffsetY = -38
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ChaliceLg_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ChaliceLg"
+			Type = "Constant"
+			Scale = 0.94
+			OffsetY = -44
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_CornerKnightShrine_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_CornerKnightShrine"
+			Type = "Constant"
+			Scale = 1.98
+			OffsetY = -245
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_CoverHalf_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_CoverHalf"
+			Type = "Constant"
+			Scale = 0.78
+			OffsetY = -32
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_CoverPillar_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_CoverPillar"
+			Type = "Constant"
+			Scale = 1.12
+			OffsetY = -86
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_CoverSkull_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_CoverSkull"
+			Type = "Constant"
+			Scale = 1.14
+			OffsetY = -88
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_CoverTallArch_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_CoverTallArch"
+			Type = "Constant"
+			Scale = 1.48
+			OffsetY = -142
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_CoverTallStone_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_CoverTallStone"
+			Type = "Constant"
+			Scale = 1.16
+			OffsetY = -92
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_DummyRing_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_DummyRing"
+			Type = "Constant"
+			Scale = 1.48
+			OffsetY = 0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "Sworn_Kingswood_ExitDoor_Locked"
+			FilePath = "Tilesets\\Wirral\\Props\\Sworn_Kingswood_ExitDoor_Locked"
+			Type = "Constant"
+			Scale = 1.50
+			OffsetY = -132
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "Sworn_Kingswood_ExitDoor_Unlocked"
+			FilePath = "Tilesets\\Wirral\\Props\\Sworn_Kingswood_ExitDoor_Unlocked"
+			Type = "Constant"
+			Scale = 1.50
+			OffsetY = -132
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "Sworn_Kingswood_ExitDoor_Open"
+			FilePath = "Tilesets\\Wirral\\Props\\Sworn_Kingswood_ExitDoor_Open\\Sworn_Kingswood_ExitDoor_Open"
+			NumFrames = 8
+			StartFrame = 1
+			EndFrame = 8
+			HoldLastFrame = true
+			PlaySpeed = 16
+			Scale = 1.50
+			OffsetY = -132
+			Sound = "/SFX/StyxWingDoorOpenSFX"
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ExitWallPanel_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ExitWallPanel"
+			Type = "Constant"
+			Scale = 1.68
+			OffsetY = -146
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ExitWallPier_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ExitWallPier"
+			Type = "Constant"
+			Scale = 1.56
+			OffsetY = -142
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornTrap_Kingswood_ExplosiveBarrel_Idle"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornTrap_Kingswood_ExplosiveBarrel_Idle"
+			Type = "Constant"
+			Scale = 0.72
+			OffsetY = -44
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornTrap_Kingswood_ExplosiveBarrel_Lit"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornTrap_Kingswood_ExplosiveBarrel_Lit"
+			Type = "Constant"
+			Scale = 0.76
+			OffsetY = -44
+			Sound = "/SFX/BombFusePreExplode"
+			StopSoundOnFinishFade = 0.2
+			Duration = 3.0
+			ShakeDistance = 1.0
+			ShakeSpeed = 150.0
+			ChildAnimation = "FireBarrelLitFx"
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainCastleArch_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_GawainCastleArch"
+			Type = "Constant"
+			Scale = 1.85
+			OffsetY = -230
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "Sworn_Kingswood_GawainExitDoor_Locked"
+			FilePath = "Tilesets\\Wirral\\Props\\Sworn_Kingswood_GawainExitDoor_Locked"
+			Type = "Constant"
+			Scale = 1.55
+			OffsetY = -120
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "Sworn_Kingswood_GawainExitDoor_Unlocked"
+			FilePath = "Tilesets\\Wirral\\Props\\Sworn_Kingswood_GawainExitDoor_Unlocked"
+			Type = "Constant"
+			Scale = 1.55
+			OffsetY = -120
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "Sworn_Kingswood_GawainExitDoor_Open"
+			FilePath = "Tilesets\\Wirral\\Props\\Sworn_Kingswood_GawainExitDoor_Open\\Sworn_Kingswood_GawainExitDoor_Open"
+			NumFrames = 8
+			StartFrame = 1
+			EndFrame = 8
+			HoldLastFrame = true
+			PlaySpeed = 16
+			Scale = 1.55
+			OffsetY = -120
+			Sound = "/SFX/StyxWingDoorOpenSFX"
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainPillar_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_GawainPillar"
+			Type = "Constant"
+			Scale = 1.12
+			OffsetY = -88
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainRailingNE_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_GawainRailingNE"
+			Type = "Constant"
+			Scale = 1.54
+			OffsetY = -88
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainRailingNW_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_GawainRailingNW"
+			Type = "Constant"
+			Scale = 1.54
+			OffsetY = -88
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainStatue_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_GawainStatue"
+			Type = "Constant"
+			Scale = 1.65
+			OffsetY = -145
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainSunstone_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_GawainSunstone"
+			Type = "Constant"
+			Scale = 1.95
+			OffsetY = -149
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainWindowNE_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_GawainWindowNE"
+			Type = "Constant"
+			Scale = 1.38
+			OffsetY = -145
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainWindowNW_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_GawainWindowNW"
+			Type = "Constant"
+			Scale = 1.38
+			OffsetY = -145
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_Grass_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_Grass"
+			Type = "Constant"
+			Scale = 0.56
+			OffsetY = -22
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "Sworn_Kingswood_HealthFountain_Full"
+			FilePath = "Tilesets\\Wirral\\Props\\Sworn_Kingswood_HealthFountain_Full"
+			Type = "Constant"
+			Scale = 1.98
+			OffsetY = -135
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "Sworn_Kingswood_HealthFountain_Empty"
+			FilePath = "Tilesets\\Wirral\\Props\\Sworn_Kingswood_HealthFountain_Empty"
+			Type = "Constant"
+			Scale = 1.98
+			OffsetY = -135
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_MooseSkull_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_MooseSkull"
+			Type = "Constant"
+			Scale = 0.96
+			OffsetY = -34
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_PillarConnector_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_PillarConnector"
+			Type = "Constant"
+			Scale = 0.86
+			OffsetY = -56
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_Pillar_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_Pillar"
+			Type = "Constant"
+			Scale = 1.24
+			OffsetY = -118
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_PineTree_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_PineTree"
+			Type = "Constant"
+			Scale = 1.48
+			OffsetY = -140
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_PlusPlanter_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_PlusPlanter"
+			Type = "Constant"
+			Scale = 1.70
+			OffsetY = -145
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "Sworn_Kingswood_PracticeDummy_Idle"
+			FilePath = "Tilesets\\Wirral\\Props\\Sworn_Kingswood_PracticeDummy"
+			Type = "Constant"
+			Scale = 0.94
+			OffsetY = -62
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_QBEgg_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_QBEgg"
+			Type = "Constant"
+			Scale = 0.68
+			OffsetY = -28
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RailingSE_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RailingSE"
+			Type = "Constant"
+			Scale = 0.82
+			OffsetY = -46
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RestBasalt_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RestBasalt"
+			Type = "Constant"
+			Scale = 1.08
+			OffsetY = -78
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RestCampfire_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RestCampfire\\SwornProp_Kingswood_RestCampfire"
+			NumFrames = 12
+			StartFrame = 1
+			EndFrame = 12
+			Loop = true
+			PlaySpeed = 14
+			Scale = 1.18
+			OffsetY = -64
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RestChest_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RestChest"
+			Type = "Constant"
+			Scale = 0.86
+			OffsetY = -46
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RestHayWagon_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RestHayWagon"
+			Type = "Constant"
+			Scale = 1.32
+			OffsetY = -70
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RestLongGrass_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RestLongGrass"
+			Type = "Constant"
+			Scale = 1.12
+			OffsetY = -38
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RestMantlet_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RestMantlet"
+			Type = "Constant"
+			Scale = 1.48
+			OffsetY = -115
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RestStoneWallNE_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RestStoneWallNE"
+			Type = "Constant"
+			Scale = 1.48
+			OffsetY = -96
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RestStoneWallNW_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RestStoneWallNW"
+			Type = "Constant"
+			Scale = 1.48
+			OffsetY = -96
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RestTent_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RestTent"
+			Type = "Constant"
+			Scale = 1.68
+			OffsetY = -115
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RestWallTorch_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RestWallTorch\\SwornProp_Kingswood_RestWallTorch"
+			NumFrames = 8
+			StartFrame = 1
+			EndFrame = 8
+			Loop = true
+			PlaySpeed = 14
+			Scale = 1.54
+			OffsetY = -118
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RibCage_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RibCage"
+			Type = "Constant"
+			Scale = 1.08
+			OffsetY = -46
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RoseIvy_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RoseIvy"
+			Type = "Constant"
+			Scale = 1.05
+			OffsetY = -45
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RoseWallNE_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RoseWallNE"
+			Type = "Constant"
+			Scale = 1.32
+			OffsetY = -98
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RoseWallNW_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RoseWallNW"
+			Type = "Constant"
+			Scale = 1.32
+			OffsetY = -98
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_RoundCage_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_RoundCage"
+			Type = "Constant"
+			Scale = 1.18
+			OffsetY = -105
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_BellArch_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_BellArch"
+			Type = "Constant"
+			Scale = 2.15
+			OffsetY = -255
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopArchworkNE_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopArchworkNE"
+			Type = "Constant"
+			Scale = 1.42
+			OffsetY = -118
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopArchworkNW_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopArchworkNW"
+			Type = "Constant"
+			Scale = 1.42
+			OffsetY = -118
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopBarrel_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopBarrel"
+			Type = "Constant"
+			Scale = 0.72
+			OffsetY = -38
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopBasalt_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopBasalt"
+			Type = "Constant"
+			Scale = 0.86
+			OffsetY = -32
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopBrazier_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopBrazier\\SwornProp_Kingswood_ShopBrazier"
+			NumFrames = 10
+			StartFrame = 1
+			EndFrame = 10
+			Loop = true
+			PlaySpeed = 14
+			Scale = 1.08
+			OffsetY = -84
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopCornerPillar_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopCornerPillar"
+			Type = "Constant"
+			Scale = 1.24
+			OffsetY = -98
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopExitWall_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopExitWall"
+			Type = "Constant"
+			Scale = 1.68
+			OffsetY = -156
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopGargoyle_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopGargoyle"
+			Type = "Constant"
+			Scale = 1.05
+			OffsetY = -64
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopPedestal_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopPedestal"
+			Type = "Constant"
+			Scale = 0.96
+			OffsetY = -52
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopPillar_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopPillar"
+			Type = "Constant"
+			Scale = 1.24
+			OffsetY = -115
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopRailingNE_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopRailingNE"
+			Type = "Constant"
+			Scale = 1.38
+			OffsetY = -78
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopRailingNW_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopRailingNW"
+			Type = "Constant"
+			Scale = 1.38
+			OffsetY = -78
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopSunStone_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopSunStone"
+			Type = "Constant"
+			Scale = 1.85
+			OffsetY = -124
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopTowerArch_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopTowerArch"
+			Type = "Constant"
+			Scale = 2.08
+			OffsetY = -172
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopWallTorch_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_ShopWallTorch\\SwornProp_Kingswood_ShopWallTorch"
+			NumFrames = 8
+			StartFrame = 1
+			EndFrame = 8
+			Loop = true
+			PlaySpeed = 14
+			Scale = 0.96
+			OffsetY = -92
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornTrap_Kingswood_SpikeTrap_Idle"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornTrap_Kingswood_SpikeTrap_Idle"
+			Type = "Constant"
+			Scale = 1.78
+			OffsetY = 0
+			AngleFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			UseOwnAngle = false
+			SortMode = "Id"
+			Ambient = 0.0
+		}
+		{
+			Name = "SwornTrap_Kingswood_SpikeTrap_PreFire"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornTrap_Kingswood_SpikeTrap_PreFire"
+			Type = "Constant"
+			Scale = 1.78
+			OffsetY = 0
+			AngleFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			UseOwnAngle = false
+			SortMode = "Id"
+			Ambient = 0.0
+		}
+		{
+			Name = "SwornTrap_Kingswood_SpikeTrap_Fired"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornTrap_Kingswood_SpikeTrap_Fired"
+			Type = "Constant"
+			Scale = 1.78
+			OffsetY = 0
+			AngleFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			UseOwnAngle = false
+			GroupName = "Standing"
+			Duration = 0.40
+			SortMode = "FromParent"
+			Ambient = 0.0
+		}
+		{
+			Name = "SwornTrap_Kingswood_SpikeTrap_Pressed"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornTrap_Kingswood_SpikeTrap_Pressed"
+			Type = "Constant"
+			Scale = 1.78
+			OffsetY = 0
+			AngleFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			UseOwnAngle = false
+			SortMode = "Id"
+			Ambient = 0.0
+		}
+		{
+			Name = "SwornProp_Kingswood_SquareCage_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_SquareCage"
+			Type = "Constant"
+			Scale = 0.96
+			OffsetY = -62
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_SquareCageWide_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_SquareCageWide"
+			Type = "Constant"
+			Scale = 1.12
+			OffsetY = -66
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_Stalagmite_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_Stalagmite"
+			Type = "Constant"
+			Scale = 1.22
+			OffsetY = -110
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_StonePillarChalice_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_StonePillarChalice"
+			Type = "Constant"
+			Scale = 1.38
+			OffsetY = -132
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_StonePillarLg_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_StonePillarLg"
+			Type = "Constant"
+			Scale = 1.18
+			OffsetY = -95
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_StoneSlopeNE_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_StoneSlopeNE"
+			Type = "Constant"
+			Scale = 0.92
+			OffsetY = -64
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_StoneSlopeNW_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_StoneSlopeNW"
+			Type = "Constant"
+			Scale = 0.92
+			OffsetY = -64
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_TrapCover1x3_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_TrapCover1x3"
+			Type = "Constant"
+			Scale = 1.52
+			OffsetY = -132
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_TrapCover3x1_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_TrapCover3x1"
+			Type = "Constant"
+			Scale = 1.52
+			OffsetY = -132
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_CanopyFG_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_CanopyFG"
+			Type = "Constant"
+			Scale = 2.35
+			OffsetY = 0
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornDestructible_Kingswood_Vase_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornDestructible_Kingswood_Vase"
+			Type = "Constant"
+			Scale = 0.62
+			OffsetY = -34
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornDestructible_Kingswood_Vase_Gold"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornDestructible_Kingswood_Vase_Gold"
+			Type = "Constant"
+			Scale = 0.62
+			OffsetY = -34
+			VisualFx = "BreakableHighValueChronosPotSparkles"
+			VisualFxIntervalMin = 0.2
+			VisualFxIntervalMax = 0.3
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_WallArchNE_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_WallArchNE"
+			Type = "Constant"
+			Scale = 1.32
+			OffsetY = -145
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_WallArchNW_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_WallArchNW"
+			Type = "Constant"
+			Scale = 1.32
+			OffsetY = -145
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+		{
+			Name = "SwornProp_Kingswood_WallFull_Anim"
+			FilePath = "Tilesets\\Wirral\\Props\\SwornProp_Kingswood_WallFull"
+			Type = "Constant"
+			Scale = 1.85
+			OffsetY = -165
+			Ambient = 0.0
+			SortMode = "Isometric"
+		}
+	]
+}

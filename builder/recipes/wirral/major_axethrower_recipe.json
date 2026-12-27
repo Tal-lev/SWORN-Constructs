@@ -12,6 +12,7 @@
     "emissive_asset": "AxeThrower_Elite_Emissive",
     "bake_emissive": 0.7,
     "tex_name": "MajorAxeThrower_Albedo",
+    "use_bindpose": "full",
     "shadow_target": 250
   },
   "clip_sets": [

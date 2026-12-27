@@ -1,0 +1,108 @@
+{
+	Obstacles = [
+		{
+			Name = "SwornMap_R_Combat_03_Tile_0_0"
+			InheritFrom = "1_BaseTerrainTile"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornMap_R_Combat_03_Tile_0_0_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				SortMode = "Id"
+			}
+		}
+		{
+			Name = "SwornMap_R_Combat_03_Tile_0_1"
+			InheritFrom = "1_BaseTerrainTile"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornMap_R_Combat_03_Tile_0_1_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				SortMode = "Id"
+			}
+		}
+		{
+			Name = "SwornMap_R_Combat_03_Tile_0_2"
+			InheritFrom = "1_BaseTerrainTile"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornMap_R_Combat_03_Tile_0_2_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				SortMode = "Id"
+			}
+		}
+		{
+			Name = "SwornMap_R_Combat_03_Tile_0_3"
+			InheritFrom = "1_BaseTerrainTile"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornMap_R_Combat_03_Tile_0_3_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				SortMode = "Id"
+			}
+		}
+		{
+			Name = "SwornMap_R_Combat_03_Tile_1_0"
+			InheritFrom = "1_BaseTerrainTile"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornMap_R_Combat_03_Tile_1_0_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				SortMode = "Id"
+			}
+		}
+		{
+			Name = "SwornMap_R_Combat_03_Tile_1_1"
+			InheritFrom = "1_BaseTerrainTile"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornMap_R_Combat_03_Tile_1_1_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				SortMode = "Id"
+			}
+		}
+		{
+			Name = "SwornMap_R_Combat_03_Tile_1_2"
+			InheritFrom = "1_BaseTerrainTile"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornMap_R_Combat_03_Tile_1_2_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				SortMode = "Id"
+			}
+		}
+		{
+			Name = "SwornMap_R_Combat_03_Tile_1_3"
+			InheritFrom = "1_BaseTerrainTile"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornMap_R_Combat_03_Tile_1_3_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				SortMode = "Id"
+			}
+		}
+	]
+}

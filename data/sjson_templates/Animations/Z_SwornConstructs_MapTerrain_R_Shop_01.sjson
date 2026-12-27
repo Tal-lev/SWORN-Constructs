@@ -1,0 +1,52 @@
+{
+	Animations = [
+		{
+			Name = "SwornMap_R_Shop_01_Tile_0_1_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Shop_01\\Tile_0_1"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Shop_01_Tile_0_2_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Shop_01\\Tile_0_2"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Shop_01_Tile_0_3_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Shop_01\\Tile_0_3"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Shop_01_Tile_1_1_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Shop_01\\Tile_1_1"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Shop_01_Tile_1_2_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Shop_01\\Tile_1_2"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Shop_01_Tile_1_3_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Shop_01\\Tile_1_3"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+	]
+}

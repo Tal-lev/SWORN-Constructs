@@ -1153,9 +1153,223 @@ def mode_icon_rgba(args) -> List[str]:
     return [args.out]
 
 
+def mode_shockwave_ring(args) -> List[str]:
+    """Deterministically synthesize a crisp circular shockwave/whirlwind/telegraph ring from SWORN
+    trail/ring/rune textures with a razor outer crest, optional translucent interior danger fill,
+    optional dark-ink inner shadow wake (for SWORN alpha-blended green-on-grass contrast),
+    and optional radial-faded inner emblem — guaranteed zero square canvas clipping.
+    """
+    src = load_luma(args.inputs[0])
+    S = args.canvas_size
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    dx = (xx - (S - 1) * 0.5) / max(1.0, S * 0.5)
+    dy = (yy - (S - 1) * 0.5) / max(1.0, S * 0.5)
+    r = np.sqrt(dx * dx + dy * dy)
+    ang = (np.arctan2(dy, dx) / (2.0 * math.pi)) % 1.0
+
+    r_in = args.inner_radius
+    r_out = min(0.96, args.outer_radius)
+    band_w = max(0.05, r_out - r_in)
+    # Normalized position across the ring band: 0 at inner edge, 1 at outer edge
+    t_band = (r - r_in) / band_w
+    in_band = (t_band >= 0.0) & (t_band <= 1.0)
+    t_c = np.clip(t_band, 0.0, 1.0)
+
+    # Sample primary SWORN texture along circumference & radial band for organic fibrous texture
+    u_tex = (ang * args.tile_u) % 1.0
+    v_tex = np.clip(1.0 - t_c, 0.0, 1.0)
+    tex_s = sample_bilinear(src, u_tex, v_tex)
+
+    outer_aa = np.clip((1.0 - t_c) / 0.14, 0.0, 1.0)
+    inner_aa = np.clip(t_c / 0.32, 0.0, 1.0)
+    # Razor-bright outer shockwave crest + fibrous inward trail
+    crest = np.exp(-np.power((t_c - 0.84) / 0.14, 2.0)) * outer_aa * 1.12
+    body = inner_aa * outer_aa * np.power(t_c, 0.85) * (0.48 + 0.52 * tex_s) * 0.82
+    ring_luma = np.where(in_band, np.clip(np.maximum(crest, body) + crest * 0.22, 0.0, 1.0), 0.0)
+
+    # Optional two-color alpha-blended composition (e.g. SWORN dark-crimson fill + bright red rim,
+    # or SWORN dark-ink inner wake + vivid neon-emerald crest so sprites never clip to white on grass!)
+    if args.ring_fill_hex or args.ring_inner_dark > 0.0:
+        outer_vign = np.clip((0.98 - r) / 0.04, 0.0, 1.0)
+        rgba_f = np.zeros((S, S, 4), dtype=np.float32)
+
+        # 1. Optional translucent interior fill with its own darker color (--ring-fill-hex)
+        if args.ring_fill > 0.0:
+            fill_mask = np.clip((r_out - r) / max(0.03, band_w * 0.4), 0.0, 1.0)
+            fill_a = np.clip(fill_mask * (0.65 + 0.35 * np.power(np.clip(r / max(0.1, r_out), 0.0, 1.0), 1.4)) * args.ring_fill, 0.0, 1.0)
+            fr, fg, fb = parse_hex_color(args.ring_fill_hex) if args.ring_fill_hex else parse_hex_color(args.tint_hex or "#FFFFFF")
+            rgba_f[..., 0] = fr * fill_a
+            rgba_f[..., 1] = fg * fill_a
+            rgba_f[..., 2] = fb * fill_a
+            rgba_f[..., 3] = fill_a
+
+        # 2. Optional dark forest-black comic ink shadow wake trailing behind the bright outer crest
+        if args.ring_inner_dark > 0.0:
+            # Dark wake extends smoothly behind the bright outer rim (from r_in - 0.14 up to r_out)
+            r_dk_in = max(0.05, r_in - 0.18)
+            t_dk = np.clip((r - r_dk_in) / max(0.06, r_out - r_dk_in), 0.0, 1.0)
+            in_dk = (r >= r_dk_in) & (r <= r_out)
+            dk_env = np.where(in_dk, np.clip(t_dk / 0.45, 0.0, 1.0) * np.clip((1.0 - t_dk) / 0.08, 0.0, 1.0), 0.0)
+            dk_a = np.clip(dk_env * (0.55 + 0.45 * tex_s) * args.ring_inner_dark, 0.0, 0.90)
+            # Deep dark ink tint (very dark pine-black so neon emerald crest pops like SWORN!)
+            dr_c, dg_c, db_c = (0.02, 0.07, 0.03)
+            # Porter-Duff over onto rgba_f
+            inv = 1.0 - dk_a
+            rgba_f[..., 0] = dr_c * dk_a + rgba_f[..., 0] * inv
+            rgba_f[..., 1] = dg_c * dk_a + rgba_f[..., 1] * inv
+            rgba_f[..., 2] = db_c * dk_a + rgba_f[..., 2] * inv
+            rgba_f[..., 3] = dk_a + rgba_f[..., 3] * inv
+
+        # 3. Vivid colored outer crest + optional inner emblem
+        rim_luma = ring_luma.copy()
+        if args.combine_max and len(args.inputs) > 1:
+            emb = load_luma(args.inputs[1])
+            emb_sz = max(16, int(round(S * args.secondary_scale)))
+            emb_im = Image.fromarray((emb * 255.0).astype(np.uint8), mode="L").resize((emb_sz, emb_sz), Image.Resampling.LANCZOS)
+            can = Image.new("L", (S, S), 0)
+            can.paste(emb_im, ((S - emb_sz) // 2, (S - emb_sz) // 2))
+            emb_arr = np.asarray(can, dtype=np.float32) / 255.0
+            emb_fade = np.clip((r_out * 0.90 - r) / max(0.08, r_out * 0.22), 0.0, 1.0)
+            emb_fade = emb_fade * emb_fade * (3.0 - 2.0 * emb_fade)
+            rim_luma = np.maximum(rim_luma, emb_arr * emb_fade * args.secondary_weight)
+
+        rim_im = apply_curve_and_color(
+            np.clip(rim_luma * outer_vign, 0.0, 1.0),
+            gamma=args.gamma,
+            alpha_power=args.alpha_power,
+            glow_boost=args.glow_boost,
+            threshold=args.threshold,
+            halo_radius=args.halo_radius,
+            halo_strength=args.halo_strength,
+            grayscale_neutral=args.grayscale_neutral,
+            tint_hex=args.tint_hex,
+            core_hex=args.core_hex,
+            dark_backing=args.dark_backing,
+            dark_dilate_radius=args.dark_dilate_radius,
+            premultiply_alpha=True,
+        )
+        rim_f = np.asarray(rim_im, dtype=np.float32) / 255.0
+        # Composite premultiplied bright rim OVER dark wake / crimson fill
+        inv_r = 1.0 - rim_f[..., 3]
+        out_f = np.zeros((S, S, 4), dtype=np.float32)
+        for c_i in range(3):
+            out_f[..., c_i] = np.clip(rim_f[..., c_i] + rgba_f[..., c_i] * inv_r, 0.0, 1.0)
+        out_f[..., 3] = np.clip((rim_f[..., 3] + rgba_f[..., 3] * inv_r) * outer_vign, 0.0, 1.0)
+        if args.premultiply_alpha:
+            for c_i in range(3):
+                out_f[..., c_i] = np.minimum(out_f[..., c_i], out_f[..., 3])
+        im = Image.fromarray(np.round(out_f * 255.0).astype(np.uint8), mode="RGBA")
+        im = composite_overlay(im, args.overlay)
+        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+        im.save(args.out, format="PNG", optimize=False)
+        return [args.out]
+
+    # Legacy single-pass path (100% unchanged for backwards compatibility!)
+    # Optional translucent interior fill (e.g. crimson danger telegraph disc inside ring)
+    if args.ring_fill > 0.0:
+        fill_mask = np.clip((r_out - r) / max(0.04, band_w * 0.5), 0.0, 1.0)
+        fill_grad = (0.35 + 0.65 * np.power(np.clip(r / max(0.1, r_out), 0.0, 1.0), 1.4)) * args.ring_fill
+        ring_luma = np.maximum(ring_luma, fill_mask * fill_grad)
+
+    # Optional inner emblem/rune/petal texture cleanly masked inside the ring
+    if args.combine_max and len(args.inputs) > 1:
+        emb = load_luma(args.inputs[1])
+        emb_sz = max(16, int(round(S * args.secondary_scale)))
+        emb_im = Image.fromarray((emb * 255.0).astype(np.uint8), mode="L").resize((emb_sz, emb_sz), Image.Resampling.LANCZOS)
+        can = Image.new("L", (S, S), 0)
+        can.paste(emb_im, ((S - emb_sz) // 2, (S - emb_sz) // 2))
+        emb_arr = np.asarray(can, dtype=np.float32) / 255.0
+        emb_fade = np.clip((r_out * 0.90 - r) / max(0.08, r_out * 0.22), 0.0, 1.0)
+        emb_fade = emb_fade * emb_fade * (3.0 - 2.0 * emb_fade)
+        ring_luma = np.maximum(ring_luma, emb_arr * emb_fade * args.secondary_weight)
+
+    # Hard circular canvas vignette to guarantee zero square border ever touches edges
+    outer_vign = np.clip((0.98 - r) / 0.05, 0.0, 1.0)
+    luma = np.clip(ring_luma * outer_vign, 0.0, 1.0)
+
+    im = apply_curve_and_color(
+        luma,
+        gamma=args.gamma,
+        alpha_power=args.alpha_power,
+        glow_boost=args.glow_boost,
+        threshold=args.threshold,
+        halo_radius=args.halo_radius,
+        halo_strength=args.halo_strength,
+        grayscale_neutral=args.grayscale_neutral,
+        tint_hex=args.tint_hex,
+        core_hex=args.core_hex,
+        dark_backing=args.dark_backing,
+        dark_dilate_radius=args.dark_dilate_radius,
+        premultiply_alpha=args.premultiply_alpha,
+    )
+    im = composite_overlay(im, args.overlay)
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    im.save(args.out, format="PNG", optimize=False)
+    return [args.out]
+
+
+def mode_vertical_pillar_beam(args) -> List[str]:
+    """Deterministically shape SWORN streak/mask textures into a dramatic tall tapered vertical
+    energy eruption pillar/lance (rising from ground base at bottom to blazing spire at top)
+    with zero square borders.
+    """
+    src = load_luma(args.inputs[0])
+    sec = load_luma(args.inputs[1]) if len(args.inputs) > 1 else None
+    cw = args.canvas_width or args.canvas_size
+    ch = args.canvas_height or args.canvas_size
+    yy, xx = np.mgrid[0:ch, 0:cw].astype(np.float32)
+    nx = (xx - (cw - 1) * 0.5) / max(1.0, cw * 0.5)  # -1..+1 horizontally
+    v = 1.0 - (yy / max(1.0, ch - 1))  # 0 at bottom ground base -> 1 at top tip
+
+    # Flared energy impact base at bottom tapering gracefully into a fierce upward lance
+    base_flare = 0.24 * np.exp(-np.power((v - 0.11) / 0.095, 2.0))
+    half_w = np.maximum(0.03, 0.50 * np.power(np.clip(1.0 - v * 0.88, 0.02, 1.0), 0.72) + base_flare)
+    wx = np.abs(nx) / half_w
+    x_mask = np.power(np.clip(1.0 - wx, 0.0, 1.0), 1.35)
+
+    # Smooth ground anchor fade (v=0..0.06) and tall wispy top tip fade (v=0.72..0.98)
+    bot_fade = np.clip((v - 0.02) / 0.08, 0.0, 1.0)
+    top_fade = np.clip((0.97 - v) / 0.24, 0.0, 1.0)
+    v_env = (bot_fade * bot_fade * (3.0 - 2.0 * bot_fade)) * np.power(top_fade, 0.85)
+
+    # Sample SWORN mask texture vertically (swap u/v so horizontal streaks flow upward!)
+    u_tex = np.clip(0.5 + 0.5 * nx / np.maximum(0.18, half_w), 0.0, 1.0)
+    v_tex = np.clip(v, 0.0, 1.0)
+    tex_s = sample_bilinear(src, v_tex, u_tex)
+    if sec is not None and args.combine_max:
+        sec_s = sample_bilinear(sec, u_tex, v_tex)
+        tex_s = np.maximum(tex_s, sec_s * args.secondary_weight)
+
+    # White-hot central energy lance + fiery outer plasma wisps + bright ground impact bloom
+    core_lance = np.exp(-np.power(wx / 0.34, 2.0)) * np.clip(1.12 - v * 0.55, 0.0, 1.0) * 0.92
+    ground_bloom = np.exp(-np.power(nx / 0.55, 2.0)) * np.exp(-np.power((v - 0.11) / 0.08, 2.0)) * 0.75
+    plasma_body = (0.38 + 0.68 * tex_s) * x_mask * 0.88
+    luma = np.clip((np.maximum(core_lance, plasma_body) + ground_bloom * 0.55) * v_env, 0.0, 1.0)
+
+    im = apply_curve_and_color(
+        luma,
+        gamma=args.gamma,
+        alpha_power=args.alpha_power,
+        glow_boost=args.glow_boost,
+        threshold=args.threshold,
+        halo_radius=args.halo_radius,
+        halo_strength=args.halo_strength,
+        grayscale_neutral=args.grayscale_neutral,
+        tint_hex=args.tint_hex,
+        core_hex=args.core_hex,
+        dark_backing=args.dark_backing,
+        dark_dilate_radius=args.dark_dilate_radius,
+        premultiply_alpha=args.premultiply_alpha,
+    )
+    im = composite_overlay(im, args.overlay)
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    im.save(args.out, format="PNG", optimize=False)
+    return [args.out]
+
+
 def run_from_argv(argv: List[str]) -> dict:
     p = argparse.ArgumentParser(description="Deterministic SWORN -> Hades 2 VFX sprite transform engine.")
-    p.add_argument("--mode", required=True, choices=["luminance_mask", "slice_sheet", "slash_arc_sequence", "polar_radial_burst", "cube_3d_sequence", "barrier_wall_sequence", "spin_mesh_sequence", "charge_bow_arc", "tapered_bolt", "icon_rgba"])
+    p.add_argument("--mode", required=True, choices=["luminance_mask", "slice_sheet", "slash_arc_sequence", "polar_radial_burst", "cube_3d_sequence", "barrier_wall_sequence", "spin_mesh_sequence", "charge_bow_arc", "tapered_bolt", "icon_rgba", "shockwave_ring", "vertical_pillar_beam"])
     p.add_argument("--inputs", nargs="+", required=True, help="One or more raw input PNG paths extracted from SWORN.")
     p.add_argument("--mesh-input", default=None, help="Optional extracted OBJ mesh path (spin_mesh_sequence).")
     p.add_argument("--out", required=True, help="Output PNG path (single) or filename prefix (sequence modes).")
@@ -1201,7 +1415,10 @@ def run_from_argv(argv: List[str]) -> dict:
     p.add_argument("--outer-radius", type=float, default=0.92, help="Normalized outer radius (0..1).")
     p.add_argument("--taper-power", type=float, default=0.72, help="Tail taper exponent (slash_arc_sequence).")
     p.add_argument("--core-only", action="store_true", help="Render tight white-hot leading-edge core (slash_arc_sequence).")
-    p.add_argument("--tile-u", type=float, default=4.0, help="Angular repeat count (polar_radial_burst) or per-edge U repeats (barrier_wall_sequence).")
+    p.add_argument("--tile-u", type=float, default=4.0, help="Angular repeat count (polar_radial_burst/shockwave_ring) or per-edge U repeats (barrier_wall_sequence).")
+    p.add_argument("--ring-fill", type=float, default=0.0, help="Optional translucent interior fill strength (0..1) inside shockwave_ring (e.g. crimson danger telegraphs).")
+    p.add_argument("--ring-fill-hex", default=None, help="Optional separate hex color for translucent interior fill in shockwave_ring (enables alpha-blended crimson danger discs).")
+    p.add_argument("--ring-inner-dark", type=float, default=0.0, help="Optional dark comic-ink shadow wake behind bright crest in shockwave_ring (0..1, prevents white blowout on grass).")
     # cube_3d_sequence options
     p.add_argument("--face-fill", type=float, default=0.38, help="Translucent glass face fill weight (cube_3d_sequence).")
     p.add_argument("--back-face-weight", type=float, default=0.42, help="Back-face visibility through translucent cube (cube_3d_sequence).")
@@ -1225,6 +1442,8 @@ def run_from_argv(argv: List[str]) -> dict:
         "charge_bow_arc": mode_charge_bow_arc,
         "tapered_bolt": mode_tapered_bolt,
         "icon_rgba": mode_icon_rgba,
+        "shockwave_ring": mode_shockwave_ring,
+        "vertical_pillar_beam": mode_vertical_pillar_beam,
     }
     outputs = dispatch[args.mode](args)
     with Image.open(outputs[0]) as sample:

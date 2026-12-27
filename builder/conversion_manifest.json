@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "slice_id": "monk_wirral_v1",
-  "mod_version": "0.1.0",
+  "mod_version": "0.1.2",
   "sworn_unity_version": "2022.3.28f1",
   "scale_conversion": {
     "sworn_hero_height_720p_px": 92,
@@ -47,6 +47,7 @@
     "Monk_Base_Albedo.pkg",
     "Monk_Mace_Albedo.pkg",
     "Monk_MagicStaff_Albedo.pkg",
+    "Monk_Tome_Albedo.pkg",
     "JarlUlsfark-SWORNConstructs_MonkWeapons.pkg",
     "JarlUlsfark-SWORNConstructs_MonkWeapons.pkg_manifest",
     "Sworn_Pedestal.gpk",
@@ -91,7 +92,72 @@
     "Audio\\SwornWeaponsAudio.bank",
     "Hell2Modding-SJSON\\Animations\\Z_SwornConstructs_PlayerAnimations.sjson",
     "Hell2Modding-SJSON\\Projectiles\\Z_SwornConstructs_PlayerProjectiles.sjson",
-    "Hell2Modding-SJSON\\Units\\Z_SwornConstructs_Enemies.sjson"
+    "Hell2Modding-SJSON\\Units\\Z_SwornConstructs_Enemies.sjson",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapObstacles.sjson",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Intro_01.sjson",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Boss_01.sjson",
+    "Hell2Modding-SJSON\\Units\\Z_SwornConstructs_MapUnits.sjson",
+    "Content\\Maps\\R_Intro_01.map_text",
+    "Content\\Maps\\bin\\R_Intro_01.thing_bin",
+    "Content\\Maps\\R_Boss_01.map_text",
+    "Content\\Maps\\bin\\R_Boss_01.thing_bin",
+    "Content\\Maps\\R_Combat_01.map_text",
+    "Content\\Maps\\bin\\R_Combat_01.thing_bin",
+    "Content\\Maps\\R_Combat_02.map_text",
+    "Content\\Maps\\bin\\R_Combat_02.thing_bin",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_01.sjson",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_02.sjson",
+    "Content\\Maps\\R_Combat_03.map_text",
+    "Content\\Maps\\bin\\R_Combat_03.thing_bin",
+    "Content\\Maps\\R_Combat_04.map_text",
+    "Content\\Maps\\bin\\R_Combat_04.thing_bin",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_03.sjson",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_04.sjson",
+    "Content\\Maps\\R_Combat_05.map_text",
+    "Content\\Maps\\bin\\R_Combat_05.thing_bin",
+    "Content\\Maps\\R_Combat_06.map_text",
+    "Content\\Maps\\bin\\R_Combat_06.thing_bin",
+    "Content\\Maps\\R_Combat_07.map_text",
+    "Content\\Maps\\bin\\R_Combat_07.thing_bin",
+    "Content\\Maps\\R_Combat_08.map_text",
+    "Content\\Maps\\bin\\R_Combat_08.thing_bin",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_05.sjson",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_06.sjson",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_07.sjson",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_08.sjson",
+    "Content\\Maps\\R_Combat_09.map_text",
+    "Content\\Maps\\bin\\R_Combat_09.thing_bin",
+    "Content\\Maps\\R_Combat_10.map_text",
+    "Content\\Maps\\bin\\R_Combat_10.thing_bin",
+    "Content\\Maps\\R_Combat_11.map_text",
+    "Content\\Maps\\bin\\R_Combat_11.thing_bin",
+    "Content\\Maps\\R_Combat_12.map_text",
+    "Content\\Maps\\bin\\R_Combat_12.thing_bin",
+    "Content\\Maps\\R_Combat_13.map_text",
+    "Content\\Maps\\bin\\R_Combat_13.thing_bin",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_09.sjson",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_10.sjson",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_11.sjson",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_12.sjson",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_13.sjson",
+    "Content\\Maps\\R_Boss_02.map_text",
+    "Content\\Maps\\bin\\R_Boss_02.thing_bin",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Boss_02.sjson",
+    "Content\\Maps\\R_Shop_01.map_text",
+    "Content\\Maps\\bin\\R_Shop_01.thing_bin",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Shop_01.sjson",
+    "Content\\Maps\\R_PreBoss_01.map_text",
+    "Content\\Maps\\bin\\R_PreBoss_01.thing_bin",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_PreBoss_01.sjson",
+    "Content\\Maps\\R_PostBoss_01.map_text",
+    "Content\\Maps\\bin\\R_PostBoss_01.thing_bin",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_PostBoss_01.sjson",
+    "Content\\Maps\\R_MiniBoss_01.map_text",
+    "Content\\Maps\\bin\\R_MiniBoss_01.thing_bin",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_MiniBoss_01.sjson",
+    "Content\\Maps\\R_MiniBoss_02.map_text",
+    "Content\\Maps\\bin\\R_MiniBoss_02.thing_bin",
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_MiniBoss_02.sjson"
   ],
   "assets": [
     {
@@ -1185,32 +1251,26 @@
       ],
       "transform": {
         "script": "transform_vfx.py",
-        "mode": "polar_radial_burst",
+        "mode": "charge_bow_arc",
         "cli_args": [
           "--mode",
-          "polar_radial_burst",
+          "charge_bow_arc",
           "--canvas-size",
           "256",
-          "--tile-u",
-          "2.0",
-          "--inner-radius",
-          "0.42",
-          "--outer-radius",
-          "0.95",
           "--gamma",
-          "0.75",
+          "0.78",
           "--alpha-power",
-          "0.82",
+          "0.72",
           "--glow-boost",
-          "1.28",
+          "1.18",
           "--halo-radius",
-          "4.0",
+          "3.5",
           "--halo-strength",
-          "0.45",
+          "0.32",
           "--tint-hex",
-          "#36C868",
+          "#00D84C",
           "--core-hex",
-          "#B6FFD4",
+          "#58FF8E",
           "--premultiply-alpha"
         ]
       },
@@ -1227,7 +1287,7 @@
           256,
           256
         ],
-        "sha256_tree": "9d7629c5a89fcc596871f1b962686ecf71efc5e9272367b1d36a0d4ee47b0ccd"
+        "sha256_tree": "53b248aa7a584ddb6e50ca1add3a3846ca9cbe581f21f57de25b8a24b77d1057"
       }
     },
     {
@@ -1236,6 +1296,11 @@
       "layer_role": "base_vfx",
       "sources": [
         {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Trail_17",
+          "asset_type": "Texture2D"
+        },
+        {
           "bundle": "base_misc_hovlstudio_texture_assets_all.bundle",
           "asset_name": "Trail74",
           "asset_type": "Texture2D"
@@ -1243,32 +1308,36 @@
       ],
       "transform": {
         "script": "transform_vfx.py",
-        "mode": "polar_radial_burst",
+        "mode": "slash_arc_sequence",
         "cli_args": [
           "--mode",
-          "polar_radial_burst",
+          "slash_arc_sequence",
+          "--frames",
+          "8",
           "--canvas-size",
-          "256",
-          "--tile-u",
-          "2.0",
+          "384",
+          "--arc-span-deg",
+          "250.0",
           "--inner-radius",
           "0.38",
           "--outer-radius",
-          "0.95",
+          "0.94",
+          "--taper-power",
+          "0.66",
           "--gamma",
-          "0.75",
+          "0.78",
           "--alpha-power",
-          "0.82",
+          "0.72",
           "--glow-boost",
-          "1.30",
+          "1.18",
           "--halo-radius",
           "4.0",
           "--halo-strength",
-          "0.45",
+          "0.35",
           "--tint-hex",
-          "#3AD86E",
+          "#00CC44",
           "--core-hex",
-          "#FF8E5C",
+          "#42FF7A",
           "--premultiply-alpha"
         ]
       },
@@ -1276,16 +1345,89 @@
       "outputs": {
         "pkg_name": "JarlUlsfark-SWORNConstructs_BossGawain",
         "processed_rel_paths": [
-          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArc.png"
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArc/SwornVFX_Gawain_CleaveArc0001.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArc/SwornVFX_Gawain_CleaveArc0002.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArc/SwornVFX_Gawain_CleaveArc0003.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArc/SwornVFX_Gawain_CleaveArc0004.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArc/SwornVFX_Gawain_CleaveArc0005.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArc/SwornVFX_Gawain_CleaveArc0006.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArc/SwornVFX_Gawain_CleaveArc0007.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArc/SwornVFX_Gawain_CleaveArc0008.png"
         ]
       },
       "verification": {
-        "frame_count": 1,
+        "frame_count": 8,
         "dimensions": [
-          256,
-          256
+          384,
+          384
         ],
-        "sha256_tree": "ff927df89b1ea98acbdc83eb531abb900a36b321a436483ea999bf10048e31fc"
+        "sha256_tree": "91aa89074f5a3635b05baa1324eed17fa4f08d798e683d4a9803ce25299de15b"
+      }
+    },
+    {
+      "asset_id": "gawain_cleave_arc_dark",
+      "category": "enemy_vfx",
+      "layer_role": "dark_backing",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Trail_17",
+          "asset_type": "Texture2D"
+        },
+        {
+          "bundle": "base_misc_hovlstudio_texture_assets_all.bundle",
+          "asset_name": "Trail74",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "transform_vfx.py",
+        "mode": "slash_arc_sequence",
+        "cli_args": [
+          "--mode",
+          "slash_arc_sequence",
+          "--frames",
+          "8",
+          "--canvas-size",
+          "384",
+          "--arc-span-deg",
+          "250.0",
+          "--inner-radius",
+          "0.30",
+          "--outer-radius",
+          "0.96",
+          "--taper-power",
+          "0.64",
+          "--alpha-power",
+          "0.65",
+          "--glow-boost",
+          "1.15",
+          "--dark-backing",
+          "--dark-dilate-radius",
+          "5.0"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BossGawain",
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArcDark/SwornVFX_Gawain_CleaveArcDark0001.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArcDark/SwornVFX_Gawain_CleaveArcDark0002.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArcDark/SwornVFX_Gawain_CleaveArcDark0003.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArcDark/SwornVFX_Gawain_CleaveArcDark0004.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArcDark/SwornVFX_Gawain_CleaveArcDark0005.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArcDark/SwornVFX_Gawain_CleaveArcDark0006.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArcDark/SwornVFX_Gawain_CleaveArcDark0007.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_CleaveArcDark/SwornVFX_Gawain_CleaveArcDark0008.png"
+        ]
+      },
+      "verification": {
+        "frame_count": 8,
+        "dimensions": [
+          384,
+          384
+        ],
+        "sha256_tree": "1c1691118a5b1c4bc674050e740592454317327a1b5ddc1d290721787da8a953"
       }
     },
     {
@@ -1300,37 +1442,37 @@
         },
         {
           "bundle": "base_vfx_textures_texture_assets_all.bundle",
-          "asset_name": "T_GroundCracks2",
+          "asset_name": "T_Rays14",
           "asset_type": "Texture2D"
         }
       ],
       "transform": {
         "script": "transform_vfx.py",
-        "mode": "luminance_mask",
+        "mode": "vertical_pillar_beam",
         "cli_args": [
           "--mode",
-          "luminance_mask",
-          "--canvas-size",
+          "vertical_pillar_beam",
+          "--canvas-width",
           "256",
-          "--fit-fraction",
-          "0.94",
-          "--gamma",
-          "0.75",
-          "--alpha-power",
-          "0.82",
-          "--glow-boost",
-          "1.28",
+          "--canvas-height",
+          "512",
           "--combine-max",
           "--secondary-weight",
-          "0.75",
+          "0.45",
+          "--gamma",
+          "0.76",
+          "--alpha-power",
+          "0.74",
+          "--glow-boost",
+          "1.22",
           "--halo-radius",
           "4.0",
           "--halo-strength",
-          "0.45",
+          "0.36",
           "--tint-hex",
-          "#34C462",
+          "#00E652",
           "--core-hex",
-          "#B4FFD2",
+          "#6EFF9E",
           "--premultiply-alpha"
         ]
       },
@@ -1345,9 +1487,9 @@
         "frame_count": 1,
         "dimensions": [
           256,
-          256
+          512
         ],
-        "sha256_tree": "0e21e25ef76cfb77d4a765c6d46515f4dd7380a08dfc0a2b8936f9448c1898e0"
+        "sha256_tree": "23f80c7fef095746a6c84a291ef897afc936bdf391bec53b5b9512d64b48d4cc"
       }
     },
     {
@@ -1357,34 +1499,42 @@
       "sources": [
         {
           "bundle": "base_vfx_textures_texture_assets_all.bundle",
-          "asset_name": "GawainSymbol2",
+          "asset_name": "T_Ring_0",
           "asset_type": "Texture2D"
         }
       ],
       "transform": {
         "script": "transform_vfx.py",
-        "mode": "luminance_mask",
+        "mode": "shockwave_ring",
         "cli_args": [
           "--mode",
-          "luminance_mask",
+          "shockwave_ring",
           "--canvas-size",
-          "256",
-          "--fit-fraction",
-          "0.94",
+          "320",
+          "--tile-u",
+          "2.0",
+          "--inner-radius",
+          "0.86",
+          "--outer-radius",
+          "0.96",
+          "--ring-fill",
+          "0.52",
+          "--ring-fill-hex",
+          "#540508",
           "--gamma",
-          "0.75",
+          "0.78",
           "--alpha-power",
-          "0.82",
+          "0.70",
           "--glow-boost",
-          "1.30",
+          "1.18",
           "--halo-radius",
-          "3.0",
+          "2.0",
           "--halo-strength",
-          "0.45",
+          "0.28",
           "--tint-hex",
-          "#F26A3E",
+          "#DC0E12",
           "--core-hex",
-          "#FFE0B8",
+          "#FF3030",
           "--premultiply-alpha"
         ]
       },
@@ -1398,25 +1548,20 @@
       "verification": {
         "frame_count": 1,
         "dimensions": [
-          256,
-          256
+          320,
+          320
         ],
-        "sha256_tree": "74bf77e0ec25dcb2a22397bd9d3ee7847d642cb54255d75f1bc76bf37ab13c8d"
+        "sha256_tree": "a56702b0117f39db09682bc909993934e44771eb615f5ed1601be5f623d31268"
       }
     },
     {
-      "asset_id": "gawain_ground_wave",
+      "asset_id": "gawain_ground_cracks",
       "category": "enemy_vfx",
-      "layer_role": "projectile",
+      "layer_role": "ground_cracks",
       "sources": [
         {
           "bundle": "base_vfx_textures_texture_assets_all.bundle",
-          "asset_name": "T_Mask_14",
-          "asset_type": "Texture2D"
-        },
-        {
-          "bundle": "base_misc_hovlstudio_texture_assets_all.bundle",
-          "asset_name": "Smoke",
+          "asset_name": "T_GroundCracks3",
           "asset_type": "Texture2D"
         }
       ],
@@ -1427,26 +1572,87 @@
           "--mode",
           "luminance_mask",
           "--canvas-size",
-          "256",
+          "320",
           "--fit-fraction",
+          "0.92",
+          "--radial-fade",
           "0.94",
           "--gamma",
-          "0.78",
+          "0.76",
           "--alpha-power",
-          "0.82",
+          "0.72",
           "--glow-boost",
-          "1.28",
+          "1.20",
+          "--halo-radius",
+          "3.0",
+          "--halo-strength",
+          "0.32",
+          "--tint-hex",
+          "#00D84A",
+          "--core-hex",
+          "#58FF8E",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BossGawain",
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_BossGawain/SwornEnemyVFX/SwornVFX_Gawain_GroundCracks.png"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          320,
+          320
+        ],
+        "sha256_tree": "2f43d0ebb52e13460cf5ab102efafb1ce3622a91f89b78ef69633e508c9e795f"
+      }
+    },
+    {
+      "asset_id": "gawain_ground_wave",
+      "category": "enemy_vfx",
+      "layer_role": "projectile",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_7",
+          "asset_type": "Texture2D"
+        },
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Rays14",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "transform_vfx.py",
+        "mode": "vertical_pillar_beam",
+        "cli_args": [
+          "--mode",
+          "vertical_pillar_beam",
+          "--canvas-width",
+          "256",
+          "--canvas-height",
+          "384",
           "--combine-max",
           "--secondary-weight",
-          "0.65",
+          "0.55",
+          "--gamma",
+          "0.76",
+          "--alpha-power",
+          "0.72",
+          "--glow-boost",
+          "1.22",
           "--halo-radius",
-          "4.0",
+          "3.5",
           "--halo-strength",
-          "0.40",
+          "0.34",
           "--tint-hex",
-          "#2DB85A",
+          "#00E654",
           "--core-hex",
-          "#8EFFB4",
+          "#6EFF9E",
           "--premultiply-alpha"
         ]
       },
@@ -1461,19 +1667,19 @@
         "frame_count": 1,
         "dimensions": [
           256,
-          256
+          384
         ],
-        "sha256_tree": "3c485d67b7136025bf15006d30206286003eb16a46d722c9722ad99dccc9b983"
+        "sha256_tree": "d55b5b6d106e69410234a1346b965a2effcabdccbcf56f3ea172ebcf931027c8"
       }
     },
     {
       "asset_id": "gawain_leap_slam_ring",
       "category": "enemy_vfx",
-      "layer_role": "ground_cracks",
+      "layer_role": "ground_ring",
       "sources": [
         {
           "bundle": "base_vfx_textures_texture_assets_all.bundle",
-          "asset_name": "T_GroundCracks3",
+          "asset_name": "T_Trail_17",
           "asset_type": "Texture2D"
         },
         {
@@ -1484,31 +1690,34 @@
       ],
       "transform": {
         "script": "transform_vfx.py",
-        "mode": "luminance_mask",
+        "mode": "shockwave_ring",
         "cli_args": [
           "--mode",
-          "luminance_mask",
+          "shockwave_ring",
           "--canvas-size",
-          "256",
-          "--fit-fraction",
-          "0.94",
-          "--gamma",
-          "0.75",
-          "--alpha-power",
-          "0.82",
-          "--glow-boost",
-          "1.30",
-          "--combine-max",
-          "--secondary-weight",
-          "0.80",
-          "--halo-radius",
+          "320",
+          "--tile-u",
           "4.0",
+          "--inner-radius",
+          "0.78",
+          "--outer-radius",
+          "0.96",
+          "--ring-inner-dark",
+          "0.80",
+          "--gamma",
+          "0.78",
+          "--alpha-power",
+          "0.72",
+          "--glow-boost",
+          "1.20",
+          "--halo-radius",
+          "3.5",
           "--halo-strength",
-          "0.45",
+          "0.34",
           "--tint-hex",
-          "#38D672",
+          "#00E652",
           "--core-hex",
-          "#A8FFCE",
+          "#68FF9A",
           "--premultiply-alpha"
         ]
       },
@@ -1522,10 +1731,10 @@
       "verification": {
         "frame_count": 1,
         "dimensions": [
-          256,
-          256
+          320,
+          320
         ],
-        "sha256_tree": "fd54d6c3cd8fe9805f88ac9d84c2f3ef6bac04fc7c8d3b19cdcf0ce557610d6a"
+        "sha256_tree": "94daac2d3fcea27e959514b254351d7fe70d5eec3c8823af7369e7f2a1ead36a"
       }
     },
     {
@@ -1546,31 +1755,39 @@
       ],
       "transform": {
         "script": "transform_vfx.py",
-        "mode": "luminance_mask",
+        "mode": "shockwave_ring",
         "cli_args": [
           "--mode",
-          "luminance_mask",
+          "shockwave_ring",
           "--canvas-size",
-          "256",
-          "--fit-fraction",
-          "0.94",
-          "--gamma",
-          "0.75",
-          "--alpha-power",
-          "0.82",
-          "--glow-boost",
-          "1.30",
+          "320",
+          "--tile-u",
+          "3.0",
+          "--inner-radius",
+          "0.74",
+          "--outer-radius",
+          "0.95",
+          "--ring-inner-dark",
+          "0.52",
           "--combine-max",
           "--secondary-weight",
-          "0.75",
+          "0.35",
+          "--secondary-scale",
+          "0.78",
+          "--gamma",
+          "0.78",
+          "--alpha-power",
+          "0.74",
+          "--glow-boost",
+          "1.18",
           "--halo-radius",
-          "4.0",
+          "3.5",
           "--halo-strength",
-          "0.45",
+          "0.32",
           "--tint-hex",
-          "#2CC45A",
+          "#00E050",
           "--core-hex",
-          "#7CFF9E",
+          "#64FF96",
           "--premultiply-alpha"
         ]
       },
@@ -1584,10 +1801,10 @@
       "verification": {
         "frame_count": 1,
         "dimensions": [
-          256,
-          256
+          320,
+          320
         ],
-        "sha256_tree": "cef12993f95deafeb8a5a17fa09f1fcbb0f06379b88085661917476f034e762b"
+        "sha256_tree": "231057906b69844b2b2d732318dd50944ac3dfcfe8655c50371206fc72eaeac6"
       }
     },
     {
@@ -1597,42 +1814,50 @@
       "sources": [
         {
           "bundle": "base_vfx_textures_texture_assets_all.bundle",
-          "asset_name": "T_Ring_3",
+          "asset_name": "T_Trail_17",
           "asset_type": "Texture2D"
         },
         {
           "bundle": "base_vfx_textures_texture_assets_all.bundle",
-          "asset_name": "T_GroundCracks1",
+          "asset_name": "T_Ring_3",
           "asset_type": "Texture2D"
         }
       ],
       "transform": {
         "script": "transform_vfx.py",
-        "mode": "luminance_mask",
+        "mode": "shockwave_ring",
         "cli_args": [
           "--mode",
-          "luminance_mask",
+          "shockwave_ring",
           "--canvas-size",
-          "256",
-          "--fit-fraction",
-          "0.94",
-          "--gamma",
-          "0.75",
-          "--alpha-power",
-          "0.82",
-          "--glow-boost",
-          "1.28",
+          "320",
+          "--tile-u",
+          "3.0",
+          "--inner-radius",
+          "0.52",
+          "--outer-radius",
+          "0.95",
+          "--ring-inner-dark",
+          "0.88",
           "--combine-max",
           "--secondary-weight",
-          "0.70",
+          "0.35",
+          "--secondary-scale",
+          "0.90",
+          "--gamma",
+          "0.80",
+          "--alpha-power",
+          "0.75",
+          "--glow-boost",
+          "1.16",
           "--halo-radius",
-          "4.0",
+          "3.5",
           "--halo-strength",
-          "0.45",
+          "0.32",
           "--tint-hex",
-          "#3AD070",
+          "#00D84A",
           "--core-hex",
-          "#AAFFD0",
+          "#4EFF86",
           "--premultiply-alpha"
         ]
       },
@@ -1646,10 +1871,10 @@
       "verification": {
         "frame_count": 1,
         "dimensions": [
-          256,
-          256
+          320,
+          320
         ],
-        "sha256_tree": "f57cdd8ed79635c8dcd5cc744ac3410c0d874d8cb20a5d547dc743c307757af0"
+        "sha256_tree": "b17962dfcb8244678630c0a2583f868cc92f448daa282e2d4ddeccf1ad4b2754"
       }
     },
     {
@@ -1731,11 +1956,6 @@
       "layer_role": "base_vfx",
       "sources": [
         {
-          "bundle": "base_vfx_textures_texture_assets_all.bundle",
-          "asset_name": "T_Mask_108",
-          "asset_type": "Texture2D"
-        },
-        {
           "bundle": "patch_vfx_textures_texture_assets_all.bundle",
           "asset_name": "T_Trail_106",
           "asset_type": "Texture2D"
@@ -1743,31 +1963,26 @@
       ],
       "transform": {
         "script": "transform_vfx.py",
-        "mode": "luminance_mask",
+        "mode": "charge_bow_arc",
         "cli_args": [
           "--mode",
-          "luminance_mask",
+          "charge_bow_arc",
           "--canvas-size",
-          "256",
-          "--fit-fraction",
-          "0.94",
+          "320",
           "--gamma",
-          "0.75",
+          "0.72",
           "--alpha-power",
-          "0.82",
+          "0.78",
           "--glow-boost",
-          "1.28",
-          "--combine-max",
-          "--secondary-weight",
-          "0.75",
+          "1.36",
           "--halo-radius",
-          "4.0",
+          "4.5",
           "--halo-strength",
-          "0.40",
+          "0.46",
           "--tint-hex",
-          "#18A8B8",
+          "#16E2A0",
           "--core-hex",
-          "#E83878",
+          "#E6FFF6",
           "--premultiply-alpha"
         ]
       },
@@ -1781,10 +1996,10 @@
       "verification": {
         "frame_count": 1,
         "dimensions": [
-          256,
-          256
+          320,
+          320
         ],
-        "sha256_tree": "5a328f76010753558e132fa2beab7acfbb54e66dc55d1dc2bc2cd48c5d54b890"
+        "sha256_tree": "03b41733464c29d83803ce78b1d4ffb50de7a0baf18c9f8b290fd24c279e3c04"
       }
     },
     {
@@ -1800,28 +2015,28 @@
       ],
       "transform": {
         "script": "transform_vfx.py",
-        "mode": "luminance_mask",
+        "mode": "tapered_bolt",
         "cli_args": [
           "--mode",
-          "luminance_mask",
-          "--canvas-size",
-          "256",
-          "--fit-fraction",
-          "0.94",
+          "tapered_bolt",
+          "--canvas-width",
+          "320",
+          "--canvas-height",
+          "160",
           "--gamma",
-          "0.75",
+          "0.72",
           "--alpha-power",
-          "0.82",
+          "0.78",
           "--glow-boost",
-          "1.28",
+          "1.38",
           "--halo-radius",
-          "3.0",
+          "3.5",
           "--halo-strength",
-          "0.40",
+          "0.44",
           "--tint-hex",
-          "#1CC2B0",
+          "#1CE48C",
           "--core-hex",
-          "#F24482",
+          "#FFE07C",
           "--premultiply-alpha"
         ]
       },
@@ -1835,10 +2050,10 @@
       "verification": {
         "frame_count": 1,
         "dimensions": [
-          256,
-          256
+          320,
+          160
         ],
-        "sha256_tree": "1e71e74b3ca366375242b61f010d18bbfbe2cce868bf8c3efcf49f277da2a520"
+        "sha256_tree": "0748777c20a52cb4be5f1bbda2bb4415924c81bc85fd5e40af703af8a46c4659"
       }
     },
     {
@@ -1859,31 +2074,39 @@
       ],
       "transform": {
         "script": "transform_vfx.py",
-        "mode": "luminance_mask",
+        "mode": "shockwave_ring",
         "cli_args": [
           "--mode",
-          "luminance_mask",
+          "shockwave_ring",
           "--canvas-size",
-          "256",
-          "--fit-fraction",
-          "0.94",
-          "--gamma",
-          "0.75",
-          "--alpha-power",
-          "0.82",
-          "--glow-boost",
-          "1.28",
+          "320",
+          "--tile-u",
+          "2.0",
+          "--inner-radius",
+          "0.66",
+          "--outer-radius",
+          "0.95",
+          "--ring-fill",
+          "0.14",
           "--combine-max",
           "--secondary-weight",
+          "0.62",
+          "--secondary-scale",
+          "0.74",
+          "--gamma",
+          "0.74",
+          "--alpha-power",
           "0.80",
+          "--glow-boost",
+          "1.36",
           "--halo-radius",
           "4.0",
           "--halo-strength",
-          "0.40",
+          "0.44",
           "--tint-hex",
-          "#D82E6E",
+          "#20E692",
           "--core-hex",
-          "#FF86B4",
+          "#FFE892",
           "--premultiply-alpha"
         ]
       },
@@ -1897,10 +2120,10 @@
       "verification": {
         "frame_count": 1,
         "dimensions": [
-          256,
-          256
+          320,
+          320
         ],
-        "sha256_tree": "6d5859b570921fb24476b7af9288bc1808aadfc6b6f5e9a6f3e8118a9b9507fe"
+        "sha256_tree": "1c54311200102586f58a55c286855766323d1b23ba58c46d6a5ac9a20fd2e931"
       }
     },
     {
@@ -1926,26 +2149,30 @@
           "--mode",
           "luminance_mask",
           "--canvas-size",
-          "256",
+          "320",
           "--fit-fraction",
+          "0.92",
+          "--radial-fade",
           "0.94",
-          "--gamma",
-          "0.75",
-          "--alpha-power",
-          "0.82",
-          "--glow-boost",
-          "1.28",
           "--combine-max",
           "--secondary-weight",
-          "0.75",
+          "0.68",
+          "--secondary-scale",
+          "0.78",
+          "--gamma",
+          "0.72",
+          "--alpha-power",
+          "0.78",
+          "--glow-boost",
+          "1.36",
           "--halo-radius",
           "4.0",
           "--halo-strength",
-          "0.40",
+          "0.44",
           "--tint-hex",
-          "#12B89A",
+          "#1CE08A",
           "--core-hex",
-          "#8EFFEA",
+          "#FFE48E",
           "--premultiply-alpha"
         ]
       },
@@ -1959,10 +2186,10 @@
       "verification": {
         "frame_count": 1,
         "dimensions": [
-          256,
-          256
+          320,
+          320
         ],
-        "sha256_tree": "024c4eed76502f47b44e73fcf6cd7220dc9112b3d1aa57d7d60f76a52ec5580f"
+        "sha256_tree": "48d9015deafc2c0783d4c0b9be690b387d34bdfc520ff98f5bf5eea88678909b"
       }
     },
     {
@@ -1974,32 +2201,48 @@
           "bundle": "base_vfx_textures_texture_assets_all.bundle",
           "asset_name": "T_Trail_21",
           "asset_type": "Texture2D"
+        },
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_GroundCracks23",
+          "asset_type": "Texture2D"
         }
       ],
       "transform": {
         "script": "transform_vfx.py",
-        "mode": "luminance_mask",
+        "mode": "shockwave_ring",
         "cli_args": [
           "--mode",
-          "luminance_mask",
+          "shockwave_ring",
           "--canvas-size",
           "256",
-          "--fit-fraction",
-          "0.94",
-          "--gamma",
-          "0.78",
-          "--alpha-power",
-          "0.82",
-          "--glow-boost",
-          "1.28",
-          "--halo-radius",
+          "--tile-u",
           "3.0",
+          "--inner-radius",
+          "0.62",
+          "--outer-radius",
+          "0.95",
+          "--ring-fill",
+          "0.20",
+          "--combine-max",
+          "--secondary-weight",
+          "0.82",
+          "--secondary-scale",
+          "0.86",
+          "--gamma",
+          "0.74",
+          "--alpha-power",
+          "0.80",
+          "--glow-boost",
+          "1.34",
+          "--halo-radius",
+          "3.5",
           "--halo-strength",
-          "0.35",
+          "0.42",
           "--tint-hex",
-          "#1CA69E",
+          "#16CC76",
           "--core-hex",
-          "#E63876",
+          "#FF7A36",
           "--premultiply-alpha"
         ]
       },
@@ -2016,7 +2259,7 @@
           256,
           256
         ],
-        "sha256_tree": "ac4d6162d9da9f8e28de27f812ea28fd3290398ee77c56ac9c2c87181c240b4a"
+        "sha256_tree": "b140a54e22668a47104b1f7edb3115560ef0e1d9608437deac5d6bde19026502"
       }
     },
     {
@@ -2028,36 +2271,46 @@
           "bundle": "patch_vfx_textures_texture_assets_all.bundle",
           "asset_name": "T_Trail_106",
           "asset_type": "Texture2D"
+        },
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Ring_42",
+          "asset_type": "Texture2D"
         }
       ],
       "transform": {
         "script": "transform_vfx.py",
-        "mode": "polar_radial_burst",
+        "mode": "shockwave_ring",
         "cli_args": [
           "--mode",
-          "polar_radial_burst",
+          "shockwave_ring",
           "--canvas-size",
-          "256",
+          "320",
           "--tile-u",
           "3.0",
           "--inner-radius",
-          "0.42",
+          "0.56",
           "--outer-radius",
           "0.95",
+          "--combine-max",
+          "--secondary-weight",
+          "0.50",
+          "--secondary-scale",
+          "0.92",
           "--gamma",
-          "0.75",
+          "0.74",
           "--alpha-power",
-          "0.82",
+          "0.80",
           "--glow-boost",
-          "1.28",
+          "1.36",
           "--halo-radius",
-          "4.0",
+          "4.5",
           "--halo-strength",
-          "0.40",
+          "0.46",
           "--tint-hex",
-          "#D43672",
+          "#1CE896",
           "--core-hex",
-          "#FF88B8",
+          "#FFE89A",
           "--premultiply-alpha"
         ]
       },
@@ -2071,10 +2324,10 @@
       "verification": {
         "frame_count": 1,
         "dimensions": [
-          256,
-          256
+          320,
+          320
         ],
-        "sha256_tree": "8999935f7ec73ee55ebb87837e4ebf6e687544b1e15db033e6194929b56b0b4a"
+        "sha256_tree": "a6790623cce79244aff26411c8a34aa469220c7e4206b9169c955764cbf7428a"
       }
     },
     {
@@ -2090,28 +2343,28 @@
       ],
       "transform": {
         "script": "transform_vfx.py",
-        "mode": "luminance_mask",
+        "mode": "tapered_bolt",
         "cli_args": [
           "--mode",
-          "luminance_mask",
-          "--canvas-size",
-          "256",
-          "--fit-fraction",
-          "0.94",
+          "tapered_bolt",
+          "--canvas-width",
+          "320",
+          "--canvas-height",
+          "160",
           "--gamma",
-          "0.75",
+          "0.72",
           "--alpha-power",
-          "0.82",
+          "0.78",
           "--glow-boost",
-          "1.30",
+          "1.38",
           "--halo-radius",
           "4.0",
           "--halo-strength",
-          "0.40",
+          "0.46",
           "--tint-hex",
-          "#2AC8D8",
+          "#18E8C4",
           "--core-hex",
-          "#D8F6FF",
+          "#F2FFF8",
           "--premultiply-alpha"
         ]
       },
@@ -2125,10 +2378,10 @@
       "verification": {
         "frame_count": 1,
         "dimensions": [
-          256,
-          256
+          320,
+          160
         ],
-        "sha256_tree": "30989e49b6b3b8e631ca5299dfd5343f5eb5d9c91e6c34742c6a704de1542686"
+        "sha256_tree": "482323792023b51e5256f0421ecc7de643c738290eecbc22c50b547ad2b35a8e"
       }
     },
     {
@@ -2154,26 +2407,30 @@
           "--mode",
           "luminance_mask",
           "--canvas-size",
-          "256",
+          "320",
           "--fit-fraction",
+          "0.92",
+          "--radial-fade",
           "0.94",
-          "--gamma",
-          "0.75",
-          "--alpha-power",
-          "0.82",
-          "--glow-boost",
-          "1.28",
           "--combine-max",
           "--secondary-weight",
-          "0.75",
+          "0.55",
+          "--secondary-scale",
+          "0.78",
+          "--gamma",
+          "0.74",
+          "--alpha-power",
+          "0.80",
+          "--glow-boost",
+          "1.36",
           "--halo-radius",
           "4.0",
           "--halo-strength",
-          "0.40",
+          "0.44",
           "--tint-hex",
-          "#1AB8A8",
+          "#18DA84",
           "--core-hex",
-          "#EE3E7E",
+          "#FFB44A",
           "--premultiply-alpha"
         ]
       },
@@ -2187,10 +2444,10 @@
       "verification": {
         "frame_count": 1,
         "dimensions": [
-          256,
-          256
+          320,
+          320
         ],
-        "sha256_tree": "fa9c71483ce4ab1e4a26713212494b4cdc03daa97c21c6bb03efe2995ed03ea8"
+        "sha256_tree": "e06f39ecd60962f7c218187ee205d2bb82fc7797a74e0acfc79f875264b73b5a"
       }
     },
     {
@@ -2264,18 +2521,20 @@
         "pkg_rel_paths": [
           "assets_generated/models/Monk/Monk_Base_Albedo.pkg",
           "assets_generated/models/Monk/Monk_MagicStaff_Albedo.pkg",
-          "assets_generated/models/Monk/Monk_Mace_Albedo.pkg"
+          "assets_generated/models/Monk/Monk_Mace_Albedo.pkg",
+          "assets_generated/models/Monk/Monk_Tome_Albedo.pkg"
         ],
         "deployed_rel_paths": [
           "data/Monk.gpk",
           "data/Monk.sdb",
           "data/Monk_Base_Albedo.pkg",
           "data/Monk_MagicStaff_Albedo.pkg",
-          "data/Monk_Mace_Albedo.pkg"
+          "data/Monk_Mace_Albedo.pkg",
+          "data/Monk_Tome_Albedo.pkg"
         ]
       },
       "verification": {
-        "entry_count": 78,
+        "entry_count": 58,
         "mesh_entries": [
           {
             "entry": "Monk_Mesh",
@@ -2292,30 +2551,24 @@
             "bones": 1
           },
           {
-            "entry": "Monk_Tome_Mesh",
-            "tex": "GR2/Monk_Tome_Albedo.png",
-            "verts": 1016,
-            "shadow_verts": 69,
-            "bones": 8
-          },
-          {
-            "entry": "Monk_Chimes_Mesh",
-            "tex": "GR2/Monk_Chimes_Albedo.png",
-            "verts": 3104,
-            "shadow_verts": 74,
-            "bones": 10
-          },
-          {
             "entry": "Monk_Mace_Mesh",
             "tex": "GR2/Monk_Mace_Albedo.png",
             "verts": 1070,
             "shadow_verts": 76,
             "bones": 1
+          },
+          {
+            "entry": "Monk_Tome_Mesh",
+            "tex": "GR2/Monk_Tome_Albedo.png",
+            "verts": 1016,
+            "shadow_verts": 69,
+            "bones": 8
           }
         ],
-        "clip_count": 73,
+        "clip_count": 54,
+        "animated_clip_count": 50,
         "has_sdb": true,
-        "sdb_crc": 3943187669,
+        "sdb_crc": 2044820303,
         "pkg_entries": [
           {
             "pkg": "Monk_Base_Albedo.pkg",
@@ -2340,28 +2593,6 @@
             "payload_bytes": 349440
           },
           {
-            "pkg": "Monk_Tome_Albedo.pkg",
-            "key": "GR2\\Monk_Tome_Albedo",
-            "size": [
-              512,
-              512
-            ],
-            "mips": 6,
-            "format": 28,
-            "payload_bytes": 349440
-          },
-          {
-            "pkg": "Monk_Chimes_Albedo.pkg",
-            "key": "GR2\\Monk_Chimes_Albedo",
-            "size": [
-              512,
-              512
-            ],
-            "mips": 6,
-            "format": 28,
-            "payload_bytes": 349440
-          },
-          {
             "pkg": "Monk_Mace_Albedo.pkg",
             "key": "GR2\\Monk_Mace_Albedo",
             "size": [
@@ -2371,10 +2602,20 @@
             "mips": 6,
             "format": 28,
             "payload_bytes": 349440
+          },
+          {
+            "pkg": "Monk_Tome_Albedo.pkg",
+            "key": "GR2\\Monk_Tome_Albedo",
+            "size": [
+              512,
+              512
+            ],
+            "mips": 6,
+            "format": 28,
+            "payload_bytes": 349440
           }
         ],
-        "sha256_tree": "3cb4a5cf07d4f0140f8727d192119317202cacbaabb8de5831e77d9246e959f9",
-        "animated_clip_count": 68
+        "sha256_tree": "59f1882ee97a1813b24b28f9955d012af346288cd6e20bd4ecf446d125be9a27"
       }
     },
     {
@@ -3275,6 +3516,456 @@
           128
         ],
         "sha256_tree": "2fd1b6ed418b7aa2fddb0b7aa4b10ae634765ae3bc608a82549b3b999cec0f6a"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_tome_blessing_ancientknowledge",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Tome_Blessing_AncientKnowledge",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Tome_Blessing_AncientKnowledge.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_AncientKnowledge",
+        "sjson_animations": [
+          "SwornHammerIcon_Tome_Blessing_AncientKnowledge"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "9a8e23e782fea4423226aabb86248153d13abccda2f49a9c23c089a8a1ab801b"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_tome_blessing_anticipation",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Tome_Blessing_Anticipation",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Tome_Blessing_Anticipation.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_Anticipation",
+        "sjson_animations": [
+          "SwornHammerIcon_Tome_Blessing_Anticipation"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "00aa1be462226d62976face2c71aa49da101d39f895d0c9ad39079009b17758f"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_tome_blessing_enchantment",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Tome_Blessing_Enchantment",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Tome_Blessing_Enchantment.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_Enchantment",
+        "sjson_animations": [
+          "SwornHammerIcon_Tome_Blessing_Enchantment"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "360bbd0ffa4147a2b24587c81dba00eede21bc7e5463d5c2be4cbd012b6bef20"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_tome_blessing_gen_1",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Tome_Blessing_Gen_1",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Tome_Blessing_Gen_1.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_Gen_1",
+        "sjson_animations": [
+          "SwornHammerIcon_Tome_Blessing_Gen_1"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "2748b493b135100c5b3baf758d1d0959a2c8a611efadcb5d0248202653f3bac9"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_tome_blessing_gen_2",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Tome_Blessing_Gen_2",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Tome_Blessing_Gen_2.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_Gen_2",
+        "sjson_animations": [
+          "SwornHammerIcon_Tome_Blessing_Gen_2"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "8ce90b1619b099723b70ec17ed8b1fbee78f9044b26458721ccbd701877df464"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_tome_blessing_leadenpages",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Tome_Blessing_LeadenPages",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Tome_Blessing_LeadenPages.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_LeadenPages",
+        "sjson_animations": [
+          "SwornHammerIcon_Tome_Blessing_LeadenPages"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "6ca9f10fd5c350594eecbe21630c6c7ce5a7f5c855160d026e39c4ed53d840da"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_tome_blessing_lengthytext",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Tome_Blessing_LengthyText",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Tome_Blessing_LengthyText.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_LengthyText",
+        "sjson_animations": [
+          "SwornHammerIcon_Tome_Blessing_LengthyText"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "344962b652cc5cdde2df77d02166128a4b3b0ef46d2dc76ef4602e6db6fc2e6a"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_tome_blessing_paperstorm",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Tome_Blessing_PaperStorm",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Tome_Blessing_PaperStorm.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_PaperStorm",
+        "sjson_animations": [
+          "SwornHammerIcon_Tome_Blessing_PaperStorm"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "0fd86d5b3ec5f9d10e7aeecad6dcb3bcd11f3c1c0a73519a98be3ac62d3cfb60"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_tome_blessing_readingbackwards",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Tome_Blessing_ReadingBackwards",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Tome_Blessing_ReadingBackwards.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_ReadingBackwards",
+        "sjson_animations": [
+          "SwornHammerIcon_Tome_Blessing_ReadingBackwards"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "676a27f189ff05d266ff4f690ef5a9b9f29b45c2d3e58a497cc3130a55003e79"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_tome_blessing_scholarlyfocus",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Tome_Blessing_ScholarlyFocus",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Tome_Blessing_ScholarlyFocus.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_ScholarlyFocus",
+        "sjson_animations": [
+          "SwornHammerIcon_Tome_Blessing_ScholarlyFocus"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "cc49c9c0abcd4c8213be491b1d6bbb74e2b5d3798bef3f64f7386f281380088b"
       }
     },
     {
@@ -5078,6 +5769,887 @@
       }
     },
     {
+      "asset_id": "monk_tome_cone_wave",
+      "category": "Monk/Tome Special",
+      "layer_role": "ground_ring",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_135",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "shockwave_ring",
+        "cli_args": [
+          "--mode",
+          "shockwave_ring",
+          "--canvas-size",
+          "512",
+          "--tile-u",
+          "2.0",
+          "--inner-radius",
+          "0.52",
+          "--outer-radius",
+          "0.94",
+          "--threshold",
+          "0.03",
+          "--gamma",
+          "0.74",
+          "--alpha-power",
+          "0.78",
+          "--glow-boost",
+          "1.30",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeConeWave.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeConeWave",
+        "sjson_animations": [
+          "MonkTomeConeWaveFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "ec8839261b51cf07c4f9f1ab3133358542469696086a4aa73230858901cdf095"
+      }
+    },
+    {
+      "asset_id": "monk_tome_ground_glow",
+      "category": "Monk/Tome Special",
+      "layer_role": "glow_burst",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Particle_0",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "256",
+          "--radial-fade",
+          "0.92",
+          "--gamma",
+          "0.85",
+          "--glow-boost",
+          "1.15",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeGroundGlow.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeGroundGlow",
+        "sjson_animations": [
+          "MonkTomeGroundGlowFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "f47fbdc3df1fd04b723b0884b5248f1d9d0fd6e34a470493017ce88ba77de177"
+      }
+    },
+    {
+      "asset_id": "monk_tome_origami_bird",
+      "category": "Monk/Tome Special",
+      "layer_role": "base_vfx",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Bird_0",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "256",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.72",
+          "--glow-boost",
+          "1.30",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeOrigamiBird.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeOrigamiBird",
+        "sjson_animations": [
+          "MonkTomeOrigamiBirdFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "41ff4fc97f84fdc7fbcaf12a7a5336660c84e8306547330d30a963a452cc1829"
+      }
+    },
+    {
+      "asset_id": "monk_tome_origami_bird_dark",
+      "category": "Monk/Tome Special",
+      "layer_role": "dark_backing",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Bird_0",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "256",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.70",
+          "--dark-backing",
+          "--dark-dilate-radius",
+          "1.5",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeOrigamiBirdDark.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeOrigamiBirdDark",
+        "sjson_animations": [
+          "MonkTomeOrigamiBirdDarkFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "1efe3b53228e749a74eb4735b7a9ce9c20609a58e164e639239a01593fad0e2f"
+      }
+    },
+    {
+      "asset_id": "monk_tome_outer_ring",
+      "category": "Monk/Tome Special",
+      "layer_role": "ground_ring",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Ring_34",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--gamma",
+          "0.80",
+          "--glow-boost",
+          "1.20",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeOuterRing.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeOuterRing",
+        "sjson_animations": [
+          "MonkTomeOuterRingFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "f5f6bd7f3878a203ff2d0c81c1a55f707b91d86cd03628e281ddd06f523bb600"
+      }
+    },
+    {
+      "asset_id": "monk_tome_page_bolt",
+      "category": "Monk/Tome Attack",
+      "layer_role": "projectile",
+      "sources": [
+        {
+          "bundle": "base_weapon_tome_texture_assets_all.bundle",
+          "asset_name": "T_Tome_Projectile_Gradient",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "256",
+          "--rotate-deg",
+          "-90",
+          "--threshold",
+          "0.08",
+          "--gamma",
+          "1.05",
+          "--alpha-power",
+          "0.32",
+          "--glow-boost",
+          "1.05",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomePageBolt.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomePageBolt",
+        "sjson_animations": [
+          "MonkTomeBoltFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "7663318304d4e9bd32933271c15693e7985b3ae1541b4341f0c6125f752721c8"
+      }
+    },
+    {
+      "asset_id": "monk_tome_page_bolt_dark",
+      "category": "Monk/Tome Attack",
+      "layer_role": "dark_backing",
+      "sources": [
+        {
+          "bundle": "base_weapon_tome_texture_assets_all.bundle",
+          "asset_name": "T_Tome_Projectile_Gradient",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "256",
+          "--rotate-deg",
+          "-90",
+          "--threshold",
+          "0.08",
+          "--gamma",
+          "0.65",
+          "--dark-backing",
+          "--dark-dilate-radius",
+          "1.2",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomePageBoltDark.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomePageBoltDark",
+        "sjson_animations": [
+          "MonkTomeBoltDarkFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "6f4a6c2289c7ed81c571c062e941daa50ebf8b18c2a485dff959b21b13ba99da"
+      }
+    },
+    {
+      "asset_id": "monk_tome_page_flutter",
+      "category": "Monk/Tome Attack",
+      "layer_role": "visual_fx_particle",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Particle_4",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "128",
+          "--threshold",
+          "0.08",
+          "--gamma",
+          "0.75",
+          "--glow-boost",
+          "1.20",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomePageFlutter.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomePageFlutter",
+        "sjson_animations": [
+          "MonkTomePageFlutterFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "a4fa5baa2215ad99aacc8be32c37a477400c0af9c5e2f09f449ab9fdfd6a9121"
+      }
+    },
+    {
+      "asset_id": "monk_tome_rune_burst",
+      "category": "Monk/Tome Special",
+      "layer_role": "spectral_core",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Rune_18",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.72",
+          "--glow-boost",
+          "1.35",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeRuneBurst.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeRuneBurst",
+        "sjson_animations": [
+          "MonkTomeRuneBurstFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "826ad68bb92dbb458ba1654a040e1cf0713c6708822da6a107c079c670fe84f8"
+      }
+    },
+    {
+      "asset_id": "monk_tome_shell_flare",
+      "category": "Monk/Tome Special",
+      "layer_role": "spectral_core",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Rays14",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "256",
+          "--radial-fade",
+          "0.88",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.68",
+          "--alpha-power",
+          "0.72",
+          "--glow-boost",
+          "1.35",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeShellFlare.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeShellFlare",
+        "sjson_animations": [
+          "MonkTomeVolleyFlareFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "edbdcb8c59a3a278be8824b9892e571057079152306c1b2ce215859100b436d8"
+      }
+    },
+    {
+      "asset_id": "monk_tome_shockwave_ring",
+      "category": "Monk/Tome Special",
+      "layer_role": "ground_ring",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Ring_32",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--gamma",
+          "0.78",
+          "--glow-boost",
+          "1.25",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeShockwaveRing.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeShockwaveRing",
+        "sjson_animations": [
+          "MonkTomeVolleyImpactFx",
+          "MonkTomeImpactRingFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "03631ebb906d4548575d64bab91baf5fc268885717d1d23e5a45347ec6d3badf"
+      }
+    },
+    {
+      "asset_id": "monk_tome_small_spark",
+      "category": "Monk/Tome Special",
+      "layer_role": "visual_fx_particle",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Particle_16",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "256",
+          "--radial-fade",
+          "0.88",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.68",
+          "--glow-boost",
+          "1.35",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeSmallSpark.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeSmallSpark",
+        "sjson_animations": [
+          "MonkTomeSmallSparkFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "838b767a1f8dd106c63092eb717885fff3dcd0fc623bc1dfcf6484cfed54caab"
+      }
+    },
+    {
+      "asset_id": "monk_tome_star_spark",
+      "category": "Monk/Tome Attack",
+      "layer_role": "visual_fx_particle",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Particle_2",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "256",
+          "--radial-fade",
+          "0.85",
+          "--gamma",
+          "0.70",
+          "--glow-boost",
+          "1.35",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeStarSpark.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeStarSpark",
+        "sjson_animations": [
+          "MonkTomeStarSparkFx",
+          "MonkTomeVolleyFlareFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "0d2c737131b5965b6d38f56e3c142a189b8100ac418863c742ce5d7afc0483e4"
+      }
+    },
+    {
+      "asset_id": "monk_tome_trail",
+      "category": "Monk/Tome Attack",
+      "layer_role": "visual_fx_particle",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Trail_66",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "256",
+          "--edge-fade-x",
+          "0.12",
+          "--gamma",
+          "0.75",
+          "--glow-boost",
+          "1.25",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeTrail.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeTrail",
+        "sjson_animations": [
+          "MonkTomeTrailFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "8b008163d74e0a7641979dcce49e2b2174e06835757651d613e8d1df38321692"
+      }
+    },
+    {
+      "asset_id": "monk_tome_volley_reticle",
+      "category": "Monk/Tome Special",
+      "layer_role": "ground_ring",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Ring_87 1",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--gamma",
+          "0.72",
+          "--glow-boost",
+          "1.30",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeVolleyReticle.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeVolleyReticle",
+        "sjson_animations": [
+          "MonkTomeVolleyReticle"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "7ea164bd813695c95f74528cdb8e2d831b1e70facd75c0b81fb20ee481ddd23d"
+      }
+    },
+    {
+      "asset_id": "monk_tome_wind_vortex",
+      "category": "Monk/Tome Special",
+      "layer_role": "ground_ring",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_126",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "polar_radial_burst",
+        "cli_args": [
+          "--mode",
+          "polar_radial_burst",
+          "--canvas-size",
+          "512",
+          "--tile-u",
+          "3.0",
+          "--inner-radius",
+          "0.24",
+          "--outer-radius",
+          "0.94",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.70",
+          "--alpha-power",
+          "0.70",
+          "--glow-boost",
+          "1.35",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeWindVortex.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeWindVortex",
+        "sjson_animations": [
+          "MonkTomeVolleyImpactFx",
+          "MonkTomeWindVortexFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "7651d6e87a8818f5bc1c74b6a8579f46a7c52db7d70dc557688d52946940c67c"
+      }
+    },
+    {
+      "asset_id": "monk_tome_wind_vortex_dark",
+      "category": "Monk/Tome Special",
+      "layer_role": "dark_backing",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_126",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "polar_radial_burst",
+        "cli_args": [
+          "--mode",
+          "polar_radial_burst",
+          "--canvas-size",
+          "512",
+          "--tile-u",
+          "3.0",
+          "--inner-radius",
+          "0.24",
+          "--outer-radius",
+          "0.94",
+          "--threshold",
+          "0.05",
+          "--gamma",
+          "0.80",
+          "--dark-backing",
+          "--dark-dilate-radius",
+          "1.5",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkTomeWindVortexDark.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeWindVortexDark",
+        "sjson_animations": [
+          "MonkTomeWindVortexDarkFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "517a7816e4961836f18621bc679009dc4230b87e67e010547c6b2dcf73954b1b"
+      }
+    },
+    {
       "asset_id": "monk_weapon_icon_mace",
       "category": "Monk/Icons",
       "layer_role": "weapon_icon",
@@ -5165,6 +6737,118 @@
           128
         ],
         "sha256_tree": "ba8f7d1b00e9c6762d388891a561042bcda36911649d7a212c0675d17d8b3883"
+      }
+    },
+    {
+      "asset_id": "monk_weapon_icon_tome",
+      "category": "Monk/Icons",
+      "layer_role": "weapon_icon",
+      "sources": [
+        {
+          "bundle": "base_weapon_tome_texture_assets_all.bundle",
+          "asset_name": "T_TomeIcon_Base",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "128",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkWeaponIcons/T_TomeIcon_Base.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkWeaponIcons\\T_TomeIcon_Base",
+        "sjson_animations": [
+          "MonkIcon_Tome"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "12a050bb79c0f4d330c8884a51699a0b7dd1bbd6f1989a6b8faca610f6342749"
+      }
+    },
+    {
+      "asset_id": "sworn_weapons_audio_bank",
+      "category": "audio_bank",
+      "layer_role": "fmod_audio_bank",
+      "sources": [
+        {
+          "bundle": "Audio/GeneratedSoundBanks/Windows/sbk_Shared_Weapons.bnk",
+          "asset_name": "sbk_Shared_Weapons",
+          "asset_type": "WwiseBank"
+        },
+        {
+          "bundle": "Audio/GeneratedSoundBanks/Windows/sbk_Shared_SFX.bnk",
+          "asset_name": "sbk_Shared_SFX",
+          "asset_type": "WwiseBank"
+        },
+        {
+          "bundle": "Audio/GeneratedSoundBanks/Windows/sbk_Shared_Abilities.bnk",
+          "asset_name": "sbk_Shared_Abilities",
+          "asset_type": "WwiseBank"
+        },
+        {
+          "bundle": "Audio/GeneratedSoundBanks/Windows/sbk_Shared_Foley.bnk",
+          "asset_name": "sbk_Shared_Foley",
+          "asset_type": "WwiseBank"
+        }
+      ],
+      "transform": {
+        "script": "build_sworn_audio_bank.py",
+        "mode": "wwise_to_fmod_bank",
+        "groups": [
+          "Monk_Hurt",
+          "Monk_Exertion_Light",
+          "Monk_Exertion_Medium",
+          "Monk_Exertion_Heavy",
+          "Monk_Dodge_Start",
+          "Monk_Dodge_End",
+          "Monk_Cast",
+          "LocalPlayer_Death",
+          "LocalPlayer_Respawn",
+          "LocalPlayer_Revive",
+          "Impact_Bludgeoning_Small",
+          "Impact_Bludgeoning_Big",
+          "Impact_Slicing_Small",
+          "Impact_Slicing_Big",
+          "Impact_Piercing_Small",
+          "Impact_Piercing_Big",
+          "Impact_Explosive_Small",
+          "Impact_Explosive_Big",
+          "MagicStaff_Throw",
+          "MagicStaff_Explode",
+          "MagicStaff_Charge_Prepare",
+          "MagicStaff_Charge_Release_Small",
+          "MagicStaff_Charge_Release_Medium",
+          "MagicStaff_Charge_Release_Large",
+          "MagicStaff_Special_Explode",
+          "Mace_Primary_Swing",
+          "Mace_Primary_Slam",
+          "Mace_Secondary_Summon",
+          "Mace_Secondary_Lightning"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "bank_rel_path": "Audio/SwornWeaponsAudio.bank",
+        "guids_rel_path": "Audio/GUIDs.txt"
       }
     },
     {
@@ -5326,7 +7010,7 @@
             "payload_bytes": 349440
           }
         ],
-        "sha256_tree": "fa01ba067c210c0245243bb49cfad64158069a7938b7aa1f570ce41734d31344"
+        "sha256_tree": "c407f1c8646a824db1982abcf9c3ca0510c7288effaf2f6f9772083b75383b05"
       }
     },
     {
@@ -5907,7 +7591,7 @@
             "payload_bytes": 349440
           }
         ],
-        "sha256_tree": "cfb57ea3a3c8bc80a403a894559747840a511cef5ec13d50fd9828744a38a77d"
+        "sha256_tree": "5dce8e95fc6408ecb7793da07dd99f04d8c314182d50097fd444f9e0cad6e7e2"
       }
     },
     {
@@ -7689,70 +9373,864 @@
       }
     },
     {
-      "asset_id": "sworn_weapons_audio_bank",
-      "category": "audio_bank",
-      "layer_role": "fmod_audio_bank",
+      "asset_id": "map_r_boss_01",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
       "sources": [
         {
-          "bundle": "Audio/GeneratedSoundBanks/Windows/sbk_Shared_Weapons.bnk",
-          "asset_name": "sbk_Shared_Weapons",
-          "asset_type": "WwiseBank"
+          "bundle": "base_level_kingswood_gawainarenafinal_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Gawain Arena Final",
+          "asset_type": "UnityScene"
         },
         {
-          "bundle": "Audio/GeneratedSoundBanks/Windows/sbk_Shared_SFX.bnk",
-          "asset_name": "sbk_Shared_SFX",
-          "asset_type": "WwiseBank"
+          "bundle": "patch_level_kingswood_gawainarenafinal_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
         },
         {
-          "bundle": "Audio/GeneratedSoundBanks/Windows/sbk_Shared_Abilities.bnk",
-          "asset_name": "sbk_Shared_Abilities",
-          "asset_type": "WwiseBank"
-        },
-        {
-          "bundle": "Audio/GeneratedSoundBanks/Windows/sbk_Shared_Foley.bnk",
-          "asset_name": "sbk_Shared_Foley",
-          "asset_type": "WwiseBank"
+          "bundle": "base_level_kingswood_gawainarenafinal_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Gawain Arena Final (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
         }
       ],
       "transform": {
-        "script": "build_sworn_audio_bank.py",
-        "mode": "wwise_to_fmod_bank",
-        "groups": [
-          "Monk_Hurt",
-          "Monk_Exertion_Light",
-          "Monk_Exertion_Medium",
-          "Monk_Exertion_Heavy",
-          "Monk_Dodge_Start",
-          "Monk_Dodge_End",
-          "Monk_Cast",
-          "LocalPlayer_Death",
-          "LocalPlayer_Respawn",
-          "LocalPlayer_Revive",
-          "Impact_Bludgeoning_Small",
-          "Impact_Bludgeoning_Big",
-          "Impact_Slicing_Small",
-          "Impact_Slicing_Big",
-          "Impact_Piercing_Small",
-          "Impact_Piercing_Big",
-          "Impact_Explosive_Small",
-          "Impact_Explosive_Big",
-          "MagicStaff_Throw",
-          "MagicStaff_Explode",
-          "MagicStaff_Charge_Prepare",
-          "MagicStaff_Charge_Release_Small",
-          "MagicStaff_Charge_Release_Medium",
-          "MagicStaff_Charge_Release_Large",
-          "MagicStaff_Special_Explode",
-          "Mace_Primary_Swing",
-          "Mace_Primary_Slam",
-          "Mace_Secondary_Summon",
-          "Mace_Secondary_Lightning"
-        ]
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Gawain Arena Final",
+        "room_name": "R_Boss_01",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
       },
       "original_overlay": null,
       "outputs": {
-        "bank_rel_path": "Audio/SwornWeaponsAudio.bank",
-        "guids_rel_path": "Audio/GUIDs.txt"
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Boss_01.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Boss_01.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Boss_01.map_text",
+          "Content/Maps/bin/R_Boss_01.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_boss_02",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "patch_level_kingswood_ladykayarenafinal_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Lady Kay Arena Final",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "patch_level_kingswood_ladykayarenafinal_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "patch_level_kingswood_ladykayarenafinal_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Lady Kay Arena Final (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Lady Kay Arena Final",
+        "room_name": "R_Boss_02",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Boss_02.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Boss_02.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Boss_02.map_text",
+          "Content/Maps/bin/R_Boss_02.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_intro_01",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_intro_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Intro",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_intro_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_intro_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Intro (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Intro",
+        "room_name": "R_Intro_01",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Intro_01.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Intro_01.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Intro_01.map_text",
+          "Content/Maps/bin/R_Intro_01.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_miniboss_01",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_baneofcrowsarena_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Questing Beast Arena",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_baneofcrowsarena_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_baneofcrowsarena_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Questing Beast Arena (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Questing Beast Arena",
+        "room_name": "R_MiniBoss_01",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_MiniBoss_01.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_MiniBoss_01.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_MiniBoss_01.map_text",
+          "Content/Maps/bin/R_MiniBoss_01.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_miniboss_02",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_baneofcrowsarena_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Bane Of Crows Arena",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_baneofcrowsarena_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_baneofcrowsarena_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Questing Beast Arena (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Bane Of Crows Arena",
+        "room_name": "R_MiniBoss_02",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_MiniBoss_02.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_MiniBoss_02.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_MiniBoss_02.map_text",
+          "Content/Maps/bin/R_MiniBoss_02.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_combat_12",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_plus_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Plus",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_plus_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_plus_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Plus (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Plus",
+        "room_name": "R_Combat_12",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Combat_12.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Combat_12.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Combat_12.map_text",
+          "Content/Maps/bin/R_Combat_12.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_combat_03",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_dragonbones_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Dragon Bones",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_dragonbones_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_dragonbones_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Dragon Bones (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Dragon Bones",
+        "room_name": "R_Combat_03",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Combat_03.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Combat_03.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Combat_03.map_text",
+          "Content/Maps/bin/R_Combat_03.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_combat_04",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_figure8_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Figure 8",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_figure8_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_figure8_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Figure 8 (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Figure 8",
+        "room_name": "R_Combat_04",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Combat_04.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Combat_04.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Combat_04.map_text",
+          "Content/Maps/bin/R_Combat_04.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_combat_05",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_floodgates_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Floodgates",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_floodgates_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_floodgates_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Floodgates (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Floodgates",
+        "room_name": "R_Combat_05",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Combat_05.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Combat_05.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Combat_05.map_text",
+          "Content/Maps/bin/R_Combat_05.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_combat_06",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_island_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Island",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_island_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_island_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Island (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Island",
+        "room_name": "R_Combat_06",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Combat_06.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Combat_06.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Combat_06.map_text",
+          "Content/Maps/bin/R_Combat_06.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_combat_07",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_narrows_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Narrows",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_narrows_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_narrows_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Narrows (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Narrows",
+        "room_name": "R_Combat_07",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Combat_07.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Combat_07.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Combat_07.map_text",
+          "Content/Maps/bin/R_Combat_07.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_combat_08",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_nexus_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Nexus",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_nexus_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_nexus_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Nexus (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Nexus",
+        "room_name": "R_Combat_08",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Combat_08.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Combat_08.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Combat_08.map_text",
+          "Content/Maps/bin/R_Combat_08.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_combat_09",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_nook_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Nook",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_nook_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_nook_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Nook (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Nook",
+        "room_name": "R_Combat_09",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Combat_09.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Combat_09.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Combat_09.map_text",
+          "Content/Maps/bin/R_Combat_09.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_combat_10",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_overlook_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Overlook",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_overlook_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_overlook_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Overlook (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Overlook",
+        "room_name": "R_Combat_10",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Combat_10.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Combat_10.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Combat_10.map_text",
+          "Content/Maps/bin/R_Combat_10.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_combat_11",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_pit_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Pit",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_pit_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_pit_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Pit (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Pit",
+        "room_name": "R_Combat_11",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Combat_11.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Combat_11.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Combat_11.map_text",
+          "Content/Maps/bin/R_Combat_11.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_combat_13",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_threehalls_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Three Halls",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_threehalls_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_threehalls_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Three Halls (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Three Halls",
+        "room_name": "R_Combat_13",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Combat_13.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Combat_13.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Combat_13.map_text",
+          "Content/Maps/bin/R_Combat_13.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_combat_01",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_barracks_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Barracks",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_barracks_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_barracks_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Barracks (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Barracks",
+        "room_name": "R_Combat_01",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Combat_01.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Combat_01.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Combat_01.map_text",
+          "Content/Maps/bin/R_Combat_01.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_combat_02",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_dodgeball_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Dodgeball",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_dodgeball_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_dodgeball_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Dodgeball (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Dodgeball",
+        "room_name": "R_Combat_02",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Combat_02.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Combat_02.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Combat_02.map_text",
+          "Content/Maps/bin/R_Combat_02.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_shop_01",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_cornucopia_bossshop_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Mini Boss Shop",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_cornucopia_bossshop_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_cornucopia_bossshop_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Shop (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Mini Boss Shop",
+        "room_name": "R_Shop_01",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_Shop_01.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_Shop_01.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_Shop_01.map_text",
+          "Content/Maps/bin/R_Shop_01.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_preboss_01",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_cornucopia_bossshop_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Boss Shop",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_cornucopia_bossshop_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_cornucopia_bossshop_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Shop (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Boss Shop",
+        "room_name": "R_PreBoss_01",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_PreBoss_01.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_PreBoss_01.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_PreBoss_01.map_text",
+          "Content/Maps/bin/R_PreBoss_01.thing_bin"
+        ]
+      }
+    },
+    {
+      "asset_id": "map_r_postboss_01",
+      "category": "map_room",
+      "layer_role": "hades2_native_map",
+      "sources": [
+        {
+          "bundle": "base_level_kingswood_wirralrest_scene_scenes_all.bundle",
+          "asset_name": "Kingswood - Wirral Rest",
+          "asset_type": "UnityScene"
+        },
+        {
+          "bundle": "base_level_kingswood_wirralrest_assets_all.bundle",
+          "asset_name": "NavMesh-NavMesh-Player",
+          "asset_type": "NavMeshData"
+        },
+        {
+          "bundle": "base_level_kingswood_wirralrest_texture_assets_all.bundle",
+          "asset_name": "Kingswood - Rest (level scene)_GroundTexture",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "build_hades2_map.py",
+        "map_name": "Kingswood - Wirral Rest",
+        "room_name": "R_PostBoss_01",
+        "biome": "R",
+        "scale": 110.0,
+        "yaw_deg": 45.0,
+        "registry": "map_object_registry.json"
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_name": "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+        "map_text_rel_path": "Content/Maps/R_PostBoss_01.map_text",
+        "thing_bin_rel_path": "Content/Maps/bin/R_PostBoss_01.thing_bin",
+        "deployed_rel_paths": [
+          "Content/Maps/R_PostBoss_01.map_text",
+          "Content/Maps/bin/R_PostBoss_01.thing_bin"
+        ]
       }
     }
   ]

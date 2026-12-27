@@ -309,6 +309,7 @@ local SWORN_WEAPON_ALL_SUBWEAPONS = {
 
 local SWORN_ALL_ASPECT_ORDER = {
 	"StaffMonkAspect",
+	"StaffMonkTomeAspect",
 	"StaffMonkMaceAspect",
 }
 
@@ -899,7 +900,7 @@ sjson.hook(playerWeaponsFile, function(data)
 			ProjectileInterval = 0.08,
 			ChargeTime = 0.08,
 			MinChargeToFire = 0.0,
-			Cooldown = 0.16,
+			Cooldown = 0.34,
 			FireOnRelease = true,
 			ChargeSelfVelocity = 0,
 			SelfVelocity = 0,
@@ -1220,8 +1221,10 @@ if game.WeaponData then
 		WeaponSwornTome = {
 			InheritFrom = { "WeaponSworn" },
 			StartingWeapon = false,
+			ManaCost = 0,
 			ShowManaIndicator = false,
 			SkipManaIndicatorIfZeroManaCost = true,
+			IgnoreManaCostIncreasesIfFree = true,
 			OnChargeFunctionNames = { "DoWeaponCharge" },
 			ChargeWeaponData = {
 				OnChargeStartFunctionName = "SwornStartDeferredCharge",
@@ -1237,21 +1240,30 @@ if game.WeaponData then
 			InheritFrom = { "WeaponSwornSpecial" },
 			StartingWeapon = false,
 			IsModifiedByTraits = true,
-			ShowManaIndicator = true,
-			HideChargeDuration = 0.15,
-			OnChargeFunctionNames = { "DoWeaponCharge" },
+			ManaCost = 0,
+			ShowManaIndicator = false,
+			SkipManaIndicatorIfZeroManaCost = true,
+			IgnoreManaCostIncreasesIfFree = true,
+			OnChargeFunctionNames = { "SwornOnTomeSpecialAimHold" },
 			OnFiredFunctionNames = { "SwornOnAnywhereSpecialFired" },
-			ChargeWeaponData = {
-				OnChargeStartFunctionName = "SwornStartDeferredCharge",
-				OnStageReachedFunctionName = "SwornDeferredChargeStage",
-				EmptyChargeFunctionName = "SwornEmptyDeferredCharge",
-			},
+			ChargeWeaponData = {},
+			ChargeWeaponStages = {},
 			CauseImpactReaction = true,
 			DefaultKnockbackForce = 760,
 			DefaultKnockbackScale = 0.9,
 			SkipAttackNotReadySounds = true,
 		},
 	})
+
+	-- Ensure Tome Attack and Tome Special projectiles are never treated as Omega (Ex) projectiles
+	if game.ProjectileData then
+		game.ProjectileData.MonkTomeBolt = game.ProjectileData.MonkTomeBolt or {}
+		game.ProjectileData.MonkTomeBolt.IsNotExProjectile = true
+		game.ProjectileData.MonkTomeChargedBlast = game.ProjectileData.MonkTomeChargedBlast or {}
+		game.ProjectileData.MonkTomeChargedBlast.IsNotExProjectile = true
+		game.ProjectileData.MonkTomeOmegaVolleyBlast = game.ProjectileData.MonkTomeOmegaVolleyBlast or {}
+		game.ProjectileData.MonkTomeOmegaVolleyBlast.IsNotExProjectile = true
+	end
 
 	if game.EffectData then
 		game.OverwriteTableKeys(game.EffectData, {
@@ -1285,9 +1297,54 @@ if game.WeaponData then
 		})
 	end
 
+	-- Unified Tome 3/4/5-projectile fan spread & aim line sync (constant total span across 3/4/5 projectiles,
+	-- supporting both Normal convergence 90°->0° and Reading Backwards widening 10°->90° across all 8 charge stages)
+	local TOME_NORMAL_TOTAL_SPANS = { [0] = 90, 80, 70, 60, 50, 40, 30, 20, 0 }
+	local TOME_REVERSE_TOTAL_SPANS = { [0] = 10, 20, 30, 40, 50, 60, 70, 80, 90 }
+	function game.SwornSyncTomeSpread(heroId, stageIndex)
+		local hero = game.CurrentRun and game.CurrentRun.Hero
+		heroId = heroId or (hero and hero.ObjectId)
+		if not heroId or not game.IdExists or not game.IdExists({ Id = heroId }) or not game.SetWeaponProperty then
+			return
+		end
+		if not (game.HeroHasTrait and game.HeroHasTrait("StaffMonkTomeAspect")) then
+			return
+		end
+		local extra = 0
+		if game.HeroHasTrait("SwornHammer_Tome_ExtendedVolume") then
+			extra = extra + 1
+		end
+		if game.HeroHasTrait("SwornHammer_Tome_LengthyText") then
+			extra = extra + 1
+		end
+		local count = 3 + extra
+		local gaps = math.max(1, count - 1)
+		local idx = stageIndex or 0
+		local isReverse = game.HeroHasTrait("SwornHammer_Tome_ReadingBackwards") == true
+		local spans = isReverse and TOME_REVERSE_TOTAL_SPANS or TOME_NORMAL_TOTAL_SPANS
+		local totalSpanDeg = spans[idx]
+		if totalSpanDeg == nil then
+			totalSpanDeg = spans[0]
+		end
+		local intervalRad = math.rad(totalSpanDeg / gaps)
+		for _, wn in ipairs({ "WeaponSwornTome", "WeaponSworn", "WeaponSwornDash" }) do
+			game.SetWeaponProperty({ WeaponName = wn, DestinationId = heroId, Property = "NumProjectiles", Value = count })
+			game.SetWeaponProperty({ WeaponName = wn, DestinationId = heroId, Property = "ProjectileOffsetStart", Value = "CENTER" })
+			game.SetWeaponProperty({ WeaponName = wn, DestinationId = heroId, Property = "ProjectileAngleOffset", Value = intervalRad })
+			game.SetWeaponProperty({ WeaponName = wn, DestinationId = heroId, Property = "AimLineCountOverride", Value = count })
+			game.SetWeaponProperty({ WeaponName = wn, DestinationId = heroId, Property = "AimLineAngleOffsetOverride", Value = intervalRad })
+		end
+	end
+
 	local deferTokensByWeapon = {}
 	local pendingRevertByWeapon = {}
 	function game.SwornDeferredChargeStage(weaponName, stageData)
+		if weaponName == "WeaponSwornTome" and stageData then
+			local hero = game.CurrentRun and game.CurrentRun.Hero
+			if hero and hero.ObjectId and stageData.TomeStageIndex then
+				game.SwornSyncTomeSpread(hero.ObjectId, stageData.TomeStageIndex)
+			end
+		end
 	end
 	function game.SwornStartDeferredCharge(weaponData, chargeStages)
 		local wname = weaponData and weaponData.Name
@@ -1296,8 +1353,18 @@ if game.WeaponData then
 			pendingRevertByWeapon[wname] = false
 			game.RevertWeaponChanges(game.CurrentRun.Hero, weaponData)
 		end
+		if wname == "WeaponSwornTome" and game.CurrentRun and game.CurrentRun.Hero and game.CurrentRun.Hero.ObjectId then
+			local curStage = (game.MapState and game.MapState.WeaponCharge and game.MapState.WeaponCharge[wname]) or 0
+			if curStage == 0 then
+				game.SwornSyncTomeSpread(game.CurrentRun.Hero.ObjectId, 0)
+			end
+		end
 	end
 	function game.SwornEmptyDeferredCharge(weaponName, stageReached, stageData)
+		if weaponName == "WeaponSwornAnywhereSpecial" and game.CurrentRun and game.CurrentRun.SwornHammerState then
+			game.CurrentRun.SwornHammerState.anticipationToken = (game.CurrentRun.SwornHammerState.anticipationToken or 0) + 1
+			game.CurrentRun.SwornHammerState.anticipationRunning = false
+		end
 		if stageReached and stageReached >= 1 and stageData and stageData.DeferRevert and game.thread and game.wait then
 			local nextToken = (deferTokensByWeapon[weaponName] or 0) + 1
 			deferTokensByWeapon[weaponName] = nextToken
@@ -1314,8 +1381,13 @@ if game.WeaponData then
 					if wd then
 						game.RevertWeaponChanges(game.CurrentRun.Hero, wd)
 					end
+					if weaponName == "WeaponSwornTome" and game.CurrentRun.Hero.ObjectId then
+						game.SwornSyncTomeSpread(game.CurrentRun.Hero.ObjectId, 0)
+					end
 				end
 			end)
+		elseif weaponName == "WeaponSwornTome" and game.CurrentRun and game.CurrentRun.Hero and game.CurrentRun.Hero.ObjectId then
+			game.SwornSyncTomeSpread(game.CurrentRun.Hero.ObjectId, 0)
 		end
 	end
 	game.SwornTomeChargeStage = game.SwornDeferredChargeStage
@@ -1697,6 +1769,7 @@ modutil.mod.Path.Wrap("AssignWeaponKits", function(base, eventSource, args)
 				"Sworn_Pedestal_Albedo",
 				"Monk_Base_Albedo",
 				"Monk_MagicStaff_Albedo",
+				"Monk_Tome_Albedo",
 				"Monk_Mace_Albedo",
 				"JarlUlsfark-SWORNConstructs_MonkWeapons",
 				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",

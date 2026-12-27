@@ -57,7 +57,7 @@
 			RotateWithOwner = true
 			CheckUnitImpact = true
 			CheckObstacleImpact = true
-			ImpactVelocity = 0
+			ImpactVelocity = 500
 			TotalFuse = 1.6
 			Damage = 14
 			DieWithOwner = true
@@ -342,8 +342,11 @@
 			DissipateFx = "Sworn_TreantBeamEndFx"
 			Thing = {
 				Graphic = "Sworn_TreantBeamFx"
+				AttachedAnim = "Sworn_TreantBeamTipFx"
 				OffsetZ = 110
-				AttachedAnim = "null"
+				Grip = 999999
+				Tallness = 10
+				UseBoundsForSortDrawArea = true
 				Points = [
 					{ X = 28, Y = 28 }
 					{ X = 28, Y = -28 }
@@ -378,23 +381,36 @@
 		}
 		{
 			Name = "Sworn_TreantScourgeMortar"
-			InheritFrom = "BloodlessGrenadierRanged"
+			InheritFrom = "1_BaseEnemyProjectileUndestroyable"
 			Type = "LOB"
 			AutoAdjustForTarget = true
+			LaunchAngle = 0
 			Speed = 1050
+			SpeedVariance = 0
 			Gravity = 2800
 			CheckUnitImpact = false
 			CheckObstacleImpact = false
+			UseVulnerability = false
 			Damage = 20
 			DamageRadius = 240
 			DamageRadiusScaleY = 0.58
 			StartFuseOnTouchdown = true
 			Fuse = 0.75
+			ReticleGraphic = "Sworn_MortoadReticleFx"
+			TouchdownFx = "Sworn_MortoadTouchdownFx"
 			DetonateFx = "Sworn_TreantMortarImpactFx"
+			DetonateSound = "/SFX/HellFireImpactQuiet"
 			Thing = {
 				Graphic = "Sworn_TreantMortarProjFx"
-				OffsetZ = 60
-				AttachedAnim = "null"
+				Scale = 1.0
+				OffsetZ = 140
+				AttachedAnim = "Sworn_MortoadShadowFx"
+				Points = [
+					{ X = 0, Y = 24 }
+					{ X = 24, Y = 0 }
+					{ X = 0, Y = -24 }
+					{ X = -24, Y = 0 }
+				]
 			}
 		}
 		{

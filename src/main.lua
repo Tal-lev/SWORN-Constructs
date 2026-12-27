@@ -35,6 +35,29 @@ local preflight = import 'preflight_guard.lua'
 local preflight_ok = false
 local preflight_result = nil
 
+-- Register native SWORN map .pkg groups in Game/MapGroups.sjson at early plugin load time
+-- (must run before modutil.once_loaded.game so Hades II's SJSON loader sees them for World::Begin).
+if config.enabled ~= false and sjson and sjson.hook then
+	local early_pf = preflight.verify(config)
+	if early_pf and early_pf.ok then
+		local mapGroupsFile = rom.path.combine(rom.paths.Content(), "Game/MapGroups.sjson")
+		sjson.hook(mapGroupsFile, function(data)
+			if not data or not data.MapGroups then return end
+			local mapGroupsToAdd = {
+				{
+					Name = "JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+					Maps = {
+						{ Name = "R_*" },
+					},
+				},
+			}
+			for _, grp in ipairs(mapGroupsToAdd) do
+				table.insert(data.MapGroups, sjson.to_object(grp, { "Name", "Maps" }))
+			end
+		end)
+	end
+end
+
 local function on_ready()
 	if config.enabled == false then return end
 	mod = modutil.mod.Mod.Register(_PLUGIN.guid)
@@ -54,12 +77,14 @@ local function on_ready()
 	import 'SwornGodBoonVFX.lua'
 	import 'SwornHammersLogic.lua'
 	import 'SwornHammersData.lua'
+	import 'SwornDashBoons.lua'
 	import 'Enemies/EnemyProjectiles.lua'
 	import 'Enemies/EnemyWeapons.lua'
 	import 'Enemies/EnemyUnits.lua'
 	import 'Enemies/EnemySets.lua'
 	import 'Enemies/EnemyChallenges.lua'
 	import 'Enemies/EnemyEncounters.lua'
+	import 'Enemies/SwornMapObjects.lua'
 	import 'Enemies/SwornBiomes.lua'
 	import 'WeaponShop.lua'
 	import 'ready.lua'

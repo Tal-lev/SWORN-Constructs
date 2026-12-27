@@ -1,0 +1,1894 @@
+{
+	Obstacles = [
+		{
+			Name = "SwornWater_Caustics"
+			InheritFrom = "1_BaseTerrainTile"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornWater_Caustics_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				Offset = { X = 0 Y = 0 }
+			}
+		}
+		{
+			Name = "SwornWater_Waterfall"
+			InheritFrom = "1_BaseTerrainTile"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornWater_Waterfall_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				Tallness = 220.0
+				Offset = { X = 0 Y = 0 }
+			}
+		}
+		{
+			Name = "Sworn_Kingswood_AltarOfExchange"
+			InheritFrom = "1_BaseGameplayStanding"
+			DisplayInEditor = true
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "Sworn_Kingswood_AltarOfExchange_Anim"
+				StopsUnits = true
+				StopsProjectiles = true
+				StopsDrags = true
+				StopsLight = false
+				Tallness = 400.0
+				Interact = {
+					Distance = 240.0
+					DistanceZ = 120.0
+					MaxZ = 9999.0
+					OffsetX = 0.0
+					OffsetY = 20.0
+				}
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 57.5 }
+					{ X = 115.0 Y = 0 }
+					{ X = 0 Y = -57.5 }
+					{ X = -115.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ArchBrokenB"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ArchBrokenB_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 480.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 32.5 }
+					{ X = 65.0 Y = 0 }
+					{ X = 0 Y = -32.5 }
+					{ X = -65.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ArchBrokenC"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ArchBrokenC_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 480.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 29.0 }
+					{ X = 58.0 Y = 0 }
+					{ X = 0 Y = -29.0 }
+					{ X = -58.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ArchFull"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ArchFull_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 540.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 45.0 }
+					{ X = 90.0 Y = 0 }
+					{ X = 0 Y = -45.0 }
+					{ X = -90.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ArchWallInfill"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ArchWallInfill_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 520.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 40.0 }
+					{ X = 80.0 Y = 0 }
+					{ X = 0 Y = -40.0 }
+					{ X = -80.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ArrowShooter_SE"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ArrowShooter_SE_Idle"
+				StopsUnits = true
+				StopsProjectiles = false
+				StopsDrags = true
+				StopsLight = false
+				Tallness = 210.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 27.0 }
+					{ X = 54.0 Y = 0 }
+					{ X = 0 Y = -27.0 }
+					{ X = -54.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ArrowShooter_NW"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ArrowShooter_NW_Idle"
+				StopsUnits = true
+				StopsProjectiles = false
+				StopsDrags = true
+				StopsLight = false
+				Tallness = 210.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 27.0 }
+					{ X = 54.0 Y = 0 }
+					{ X = 0 Y = -27.0 }
+					{ X = -54.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ArrowShooter_SW"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ArrowShooter_SW_Idle"
+				StopsUnits = true
+				StopsProjectiles = false
+				StopsDrags = true
+				StopsLight = false
+				Tallness = 210.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 27.0 }
+					{ X = 54.0 Y = 0 }
+					{ X = 0 Y = -27.0 }
+					{ X = -54.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ArrowShooter_NE"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ArrowShooter_NE_Idle"
+				StopsUnits = true
+				StopsProjectiles = false
+				StopsDrags = true
+				StopsLight = false
+				Tallness = 210.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 27.0 }
+					{ X = 54.0 Y = 0 }
+					{ X = 0 Y = -27.0 }
+					{ X = -54.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_Banner"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_Banner_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 440.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 22.5 }
+					{ X = 45.0 Y = 0 }
+					{ X = 0 Y = -22.5 }
+					{ X = -45.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_BearSkull"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_BearSkull_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 95.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 20.0 }
+					{ X = 40.0 Y = 0 }
+					{ X = 0 Y = -20.0 }
+					{ X = -40.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_Bell"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_Bell_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 520.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 27.5 }
+					{ X = 55.0 Y = 0 }
+					{ X = 0 Y = -27.5 }
+					{ X = -55.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_BigRib"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_BigRib_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 110.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 18.0 }
+					{ X = 36.0 Y = 0 }
+					{ X = 0 Y = -18.0 }
+					{ X = -36.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_BriarRoot"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_BriarRoot_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 145.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 27.0 }
+					{ X = 54.0 Y = 0 }
+					{ X = 0 Y = -27.0 }
+					{ X = -54.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_Bush"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_Bush_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 95.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 22.5 }
+					{ X = 45.0 Y = 0 }
+					{ X = 0 Y = -22.5 }
+					{ X = -45.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ChaliceLg"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ChaliceLg_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 260.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 22.5 }
+					{ X = 45.0 Y = 0 }
+					{ X = 0 Y = -22.5 }
+					{ X = -45.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_CornerKnightShrine"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_CornerKnightShrine_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 620.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 46.0 }
+					{ X = 92.0 Y = 0 }
+					{ X = 0 Y = -46.0 }
+					{ X = -92.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_CoverHalf"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_CoverHalf_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 115.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 26.0 }
+					{ X = 52.0 Y = 0 }
+					{ X = 0 Y = -26.0 }
+					{ X = -52.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_CoverPillar"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_CoverPillar_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 260.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 29.0 }
+					{ X = 58.0 Y = 0 }
+					{ X = 0 Y = -29.0 }
+					{ X = -58.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_CoverSkull"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_CoverSkull_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 260.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 29.0 }
+					{ X = 58.0 Y = 0 }
+					{ X = 0 Y = -29.0 }
+					{ X = -58.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_CoverTallArch"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_CoverTallArch_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 460.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 29.0 }
+					{ X = 58.0 Y = 0 }
+					{ X = 0 Y = -29.0 }
+					{ X = -58.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_CoverTallStone"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_CoverTallStone_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 280.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 29.0 }
+					{ X = 58.0 Y = 0 }
+					{ X = 0 Y = -29.0 }
+					{ X = -58.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_DummyRing"
+			InheritFrom = "1_BaseTerrainTile"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_DummyRing_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				SortMode = "Id"
+				Offset = { X = 0 Y = 0 }
+			}
+		}
+		{
+			Name = "Sworn_Kingswood_ExitDoor"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = true
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "Sworn_Kingswood_ExitDoor_Locked"
+				StopsLight = false
+				Tallness = 480.0
+				ExtentScale = 1.65
+				Interact = {
+					Distance = 185.0
+				}
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = -96 Y = -25 }
+					{ X = 68 Y = 57 }
+					{ X = 97 Y = 38 }
+					{ X = -63 Y = -42 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ExitWallPanel"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ExitWallPanel_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 540.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 40.0 }
+					{ X = 80.0 Y = 0 }
+					{ X = 0 Y = -40.0 }
+					{ X = -80.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ExitWallPier"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ExitWallPier_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 520.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 31.0 }
+					{ X = 62.0 Y = 0 }
+					{ X = 0 Y = -31.0 }
+					{ X = -62.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainCastleArch"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_GawainCastleArch_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 640.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 42.5 }
+					{ X = 85.0 Y = 0 }
+					{ X = 0 Y = -42.5 }
+					{ X = -85.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_Kingswood_GawainExitDoor"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = true
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "Sworn_Kingswood_GawainExitDoor_Locked"
+				StopsLight = false
+				Tallness = 520.0
+				ExtentScale = 1.65
+				Interact = {
+					Distance = 185.0
+				}
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = -96 Y = -25 }
+					{ X = 68 Y = 57 }
+					{ X = 97 Y = 38 }
+					{ X = -63 Y = -42 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainPillar"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_GawainPillar_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 340.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 29.0 }
+					{ X = 58.0 Y = 0 }
+					{ X = 0 Y = -29.0 }
+					{ X = -58.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainRailingNE"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_GawainRailingNE_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 185.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 21.0 }
+					{ X = 42.0 Y = 0 }
+					{ X = 0 Y = -21.0 }
+					{ X = -42.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainRailingNW"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_GawainRailingNW_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 185.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 21.0 }
+					{ X = 42.0 Y = 0 }
+					{ X = 0 Y = -21.0 }
+					{ X = -42.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainStatue"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_GawainStatue_Anim"
+				StopsUnits = true
+				StopsProjectiles = true
+				StopsDrags = true
+				StopsLight = false
+				Tallness = 520.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 65.0 }
+					{ X = 130.0 Y = 0 }
+					{ X = 0 Y = -65.0 }
+					{ X = -130.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainSunstone"
+			InheritFrom = "1_BaseTerrainTile"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_GawainSunstone_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				SortMode = "Id"
+				Offset = { X = 0 Y = 0 }
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainWindowNE"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_GawainWindowNE_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 480.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 26.0 }
+					{ X = 52.0 Y = 0 }
+					{ X = 0 Y = -26.0 }
+					{ X = -52.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_GawainWindowNW"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_GawainWindowNW_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 480.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 26.0 }
+					{ X = 52.0 Y = 0 }
+					{ X = 0 Y = -26.0 }
+					{ X = -52.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_Grass"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_Grass_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 30.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 11.0 }
+					{ X = 22.0 Y = 0 }
+					{ X = 0 Y = -11.0 }
+					{ X = -22.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "Sworn_Kingswood_HealthFountain"
+			InheritFrom = "HealthFountain"
+			DisplayInEditor = true
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "Sworn_Kingswood_HealthFountain_Full"
+				Using = [
+					{ Name = "Sworn_Kingswood_HealthFountain_Empty" }
+				]
+				Tallness = 460.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 67.5 }
+					{ X = 135.0 Y = 0 }
+					{ X = 0 Y = -67.5 }
+					{ X = -135.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_MooseSkull"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_MooseSkull_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 95.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 22.0 }
+					{ X = 44.0 Y = 0 }
+					{ X = 0 Y = -22.0 }
+					{ X = -44.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_PillarConnector"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_PillarConnector_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 340.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 24.0 }
+					{ X = 48.0 Y = 0 }
+					{ X = 0 Y = -24.0 }
+					{ X = -48.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_Pillar"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_Pillar_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 420.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 29.0 }
+					{ X = 58.0 Y = 0 }
+					{ X = 0 Y = -29.0 }
+					{ X = -58.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_PineTree"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_PineTree_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 460.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 31.0 }
+					{ X = 62.0 Y = 0 }
+					{ X = 0 Y = -31.0 }
+					{ X = -62.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_PlusPlanter"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_PlusPlanter_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 340.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 57.5 }
+					{ X = 115.0 Y = 0 }
+					{ X = 0 Y = -57.5 }
+					{ X = -115.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_QBEgg"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_QBEgg_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 85.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 17.0 }
+					{ X = 34.0 Y = 0 }
+					{ X = 0 Y = -17.0 }
+					{ X = -34.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RailingSE"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RailingSE_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 165.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 22.5 }
+					{ X = 45.0 Y = 0 }
+					{ X = 0 Y = -22.5 }
+					{ X = -45.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RestBasalt"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RestBasalt_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 210.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 28.0 }
+					{ X = 56.0 Y = 0 }
+					{ X = 0 Y = -28.0 }
+					{ X = -56.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RestCampfire"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RestCampfire_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 145.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 32.5 }
+					{ X = 65.0 Y = 0 }
+					{ X = 0 Y = -32.5 }
+					{ X = -65.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RestChest"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RestChest_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 140.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 29.0 }
+					{ X = 58.0 Y = 0 }
+					{ X = 0 Y = -29.0 }
+					{ X = -58.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RestHayWagon"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RestHayWagon_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 190.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 39.0 }
+					{ X = 78.0 Y = 0 }
+					{ X = 0 Y = -39.0 }
+					{ X = -78.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RestLongGrass"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RestLongGrass_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 85.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 22.5 }
+					{ X = 45.0 Y = 0 }
+					{ X = 0 Y = -22.5 }
+					{ X = -45.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RestMantlet"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RestMantlet_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 320.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 29.0 }
+					{ X = 58.0 Y = 0 }
+					{ X = 0 Y = -29.0 }
+					{ X = -58.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RestStoneWallNE"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RestStoneWallNE_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 290.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 31.0 }
+					{ X = 62.0 Y = 0 }
+					{ X = 0 Y = -31.0 }
+					{ X = -62.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RestStoneWallNW"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RestStoneWallNW_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 290.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 31.0 }
+					{ X = 62.0 Y = 0 }
+					{ X = 0 Y = -31.0 }
+					{ X = -62.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RestTent"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RestTent_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 340.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 57.5 }
+					{ X = 115.0 Y = 0 }
+					{ X = 0 Y = -57.5 }
+					{ X = -115.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RestWallTorch"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RestWallTorch_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 360.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 34.0 }
+					{ X = 68.0 Y = 0 }
+					{ X = 0 Y = -34.0 }
+					{ X = -68.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RibCage"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RibCage_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 135.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 26.0 }
+					{ X = 52.0 Y = 0 }
+					{ X = 0 Y = -26.0 }
+					{ X = -52.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RoseIvy"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RoseIvy_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 120.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 20.0 }
+					{ X = 40.0 Y = 0 }
+					{ X = 0 Y = -20.0 }
+					{ X = -40.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RoseWallNE"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RoseWallNE_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 270.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 26.0 }
+					{ X = 52.0 Y = 0 }
+					{ X = 0 Y = -26.0 }
+					{ X = -52.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RoseWallNW"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RoseWallNW_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 270.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 26.0 }
+					{ X = 52.0 Y = 0 }
+					{ X = 0 Y = -26.0 }
+					{ X = -52.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_RoundCage"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_RoundCage_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 340.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 24.0 }
+					{ X = 48.0 Y = 0 }
+					{ X = 0 Y = -24.0 }
+					{ X = -48.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_BellArch"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_BellArch_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 680.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 47.5 }
+					{ X = 95.0 Y = 0 }
+					{ X = 0 Y = -47.5 }
+					{ X = -95.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopArchworkNE"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopArchworkNE_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 340.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 22.0 }
+					{ X = 44.0 Y = 0 }
+					{ X = 0 Y = -22.0 }
+					{ X = -44.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopArchworkNW"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopArchworkNW_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 340.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 22.0 }
+					{ X = 44.0 Y = 0 }
+					{ X = 0 Y = -22.0 }
+					{ X = -44.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopBarrel"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopBarrel_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 105.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 22.0 }
+					{ X = 44.0 Y = 0 }
+					{ X = 0 Y = -22.0 }
+					{ X = -44.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopBasalt"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopBasalt_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 95.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 26.0 }
+					{ X = 52.0 Y = 0 }
+					{ X = 0 Y = -26.0 }
+					{ X = -52.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopBrazier"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopBrazier_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 220.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 26.0 }
+					{ X = 52.0 Y = 0 }
+					{ X = 0 Y = -26.0 }
+					{ X = -52.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopCornerPillar"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopCornerPillar_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 260.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 28.0 }
+					{ X = 56.0 Y = 0 }
+					{ X = 0 Y = -28.0 }
+					{ X = -56.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopExitWall"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopExitWall_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 540.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 40.0 }
+					{ X = 80.0 Y = 0 }
+					{ X = 0 Y = -40.0 }
+					{ X = -80.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopGargoyle"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopGargoyle_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 200.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 24.0 }
+					{ X = 48.0 Y = 0 }
+					{ X = 0 Y = -24.0 }
+					{ X = -48.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopPedestal"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopPedestal_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 20.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 26.0 }
+					{ X = 52.0 Y = 0 }
+					{ X = 0 Y = -26.0 }
+					{ X = -52.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopPillar"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopPillar_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 390.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 26.0 }
+					{ X = 52.0 Y = 0 }
+					{ X = 0 Y = -26.0 }
+					{ X = -52.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopRailingNE"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopRailingNE_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 170.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 21.0 }
+					{ X = 42.0 Y = 0 }
+					{ X = 0 Y = -21.0 }
+					{ X = -42.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopRailingNW"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopRailingNW_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 170.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 21.0 }
+					{ X = 42.0 Y = 0 }
+					{ X = 0 Y = -21.0 }
+					{ X = -42.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopSunStone"
+			InheritFrom = "1_BaseTerrainTile"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopSunStone_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				SortMode = "Id"
+				Offset = { X = 0 Y = 0 }
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopTowerArch"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopTowerArch_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 580.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 41.0 }
+					{ X = 82.0 Y = 0 }
+					{ X = 0 Y = -41.0 }
+					{ X = -82.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_ShopWallTorch"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_ShopWallTorch_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 360.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 16.0 }
+					{ X = 32.0 Y = 0 }
+					{ X = 0 Y = -16.0 }
+					{ X = -32.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_SquareCage"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_SquareCage_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 185.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 26.0 }
+					{ X = 52.0 Y = 0 }
+					{ X = 0 Y = -26.0 }
+					{ X = -52.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_SquareCageWide"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_SquareCageWide_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 195.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 31.0 }
+					{ X = 62.0 Y = 0 }
+					{ X = 0 Y = -31.0 }
+					{ X = -62.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_Stalagmite"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_Stalagmite_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 320.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 27.0 }
+					{ X = 54.0 Y = 0 }
+					{ X = 0 Y = -27.0 }
+					{ X = -54.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_StonePillarChalice"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_StonePillarChalice_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 420.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 31.0 }
+					{ X = 62.0 Y = 0 }
+					{ X = 0 Y = -31.0 }
+					{ X = -62.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_StonePillarLg"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_StonePillarLg_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 360.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 31.0 }
+					{ X = 62.0 Y = 0 }
+					{ X = 0 Y = -31.0 }
+					{ X = -62.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_StoneSlopeNE"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_StoneSlopeNE_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 280.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 26.0 }
+					{ X = 52.0 Y = 0 }
+					{ X = 0 Y = -26.0 }
+					{ X = -52.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_StoneSlopeNW"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_StoneSlopeNW_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 280.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 26.0 }
+					{ X = 52.0 Y = 0 }
+					{ X = 0 Y = -26.0 }
+					{ X = -52.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_TrapCover1x3"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_TrapCover1x3_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 295.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 37.5 }
+					{ X = 75.0 Y = 0 }
+					{ X = 0 Y = -37.5 }
+					{ X = -75.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_TrapCover3x1"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_TrapCover3x1_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 295.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 37.5 }
+					{ X = 75.0 Y = 0 }
+					{ X = 0 Y = -37.5 }
+					{ X = -75.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_CanopyFG"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_CanopyFG_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 900.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 20.0 }
+					{ X = 40.0 Y = 0 }
+					{ X = 0 Y = -20.0 }
+					{ X = -40.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornDestructible_Kingswood_Vase"
+			InheritFrom = "1_BaseVulnerableObstacle"
+			DisplayInEditor = true
+			Life = {
+				HitSound = "/EmptyCue"
+				HomingEligible = false
+				JumpTargetEligible = false
+				ProjectilesAlwaysPenetrate = true
+				RequiresDamageToAffect = true
+				TriggerOnHit = true
+			}
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornDestructible_Kingswood_Vase_Anim"
+				StopsUnits = true
+				StopsProjectiles = true
+				StopsLight = false
+				Tallness = 95.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 14.0 }
+					{ X = 28.0 Y = 0 }
+					{ X = 0 Y = -14.0 }
+					{ X = -28.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_WallArchNE"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_WallArchNE_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 500.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 36.0 }
+					{ X = 72.0 Y = 0 }
+					{ X = 0 Y = -36.0 }
+					{ X = -72.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_WallArchNW"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_WallArchNW_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 500.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 36.0 }
+					{ X = 72.0 Y = 0 }
+					{ X = 0 Y = -36.0 }
+					{ X = -72.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornProp_Kingswood_WallFull"
+			InheritFrom = "1_BaseInvulnerableImpassableObstacle"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornProp_Kingswood_WallFull_Anim"
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsDrags = false
+				StopsLight = false
+				Tallness = 580.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 45.0 }
+					{ X = 90.0 Y = 0 }
+					{ X = 0 Y = -45.0 }
+					{ X = -90.0 Y = 0 }
+				]
+			}
+		}
+	]
+}

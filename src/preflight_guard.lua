@@ -13,6 +13,7 @@ local M = {}
 
 M.EXPECTED_BUILD_SCHEMA = 1
 M.EXPECTED_SLICE_ID = "monk_wirral_v1"
+M.EXPECTED_MOD_VERSION = "0.1.2"
 
 -- Exact list of generated files expected in plugins_data/<ModGUID>/ after
 -- running SwornAssetBuilder.exe (populated per slice).
@@ -23,6 +24,7 @@ M.REQUIRED_FILES = {
 	"Monk_Base_Albedo.pkg",
 	"Monk_Mace_Albedo.pkg",
 	"Monk_MagicStaff_Albedo.pkg",
+	"Monk_Tome_Albedo.pkg",
 	"JarlUlsfark-SWORNConstructs_MonkWeapons.pkg",
 	"JarlUlsfark-SWORNConstructs_MonkWeapons.pkg_manifest",
 	"Sworn_Pedestal.gpk",
@@ -68,6 +70,71 @@ M.REQUIRED_FILES = {
 	"Hell2Modding-SJSON\\Animations\\Z_SwornConstructs_PlayerAnimations.sjson",
 	"Hell2Modding-SJSON\\Projectiles\\Z_SwornConstructs_PlayerProjectiles.sjson",
 	"Hell2Modding-SJSON\\Units\\Z_SwornConstructs_Enemies.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapObstacles.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Intro_01.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Boss_01.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Boss_02.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_MiniBoss_01.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_MiniBoss_02.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Shop_01.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_PreBoss_01.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_PostBoss_01.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_01.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_02.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_03.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_04.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_05.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_06.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_07.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_08.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_09.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_10.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_11.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_12.sjson",
+	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_Combat_13.sjson",
+	"Hell2Modding-SJSON\\Units\\Z_SwornConstructs_MapUnits.sjson",
+	"Content\\Maps\\R_Intro_01.map_text",
+	"Content\\Maps\\bin\\R_Intro_01.thing_bin",
+	"Content\\Maps\\R_Boss_01.map_text",
+	"Content\\Maps\\bin\\R_Boss_01.thing_bin",
+	"Content\\Maps\\R_Boss_02.map_text",
+	"Content\\Maps\\bin\\R_Boss_02.thing_bin",
+	"Content\\Maps\\R_MiniBoss_01.map_text",
+	"Content\\Maps\\bin\\R_MiniBoss_01.thing_bin",
+	"Content\\Maps\\R_MiniBoss_02.map_text",
+	"Content\\Maps\\bin\\R_MiniBoss_02.thing_bin",
+	"Content\\Maps\\R_Shop_01.map_text",
+	"Content\\Maps\\bin\\R_Shop_01.thing_bin",
+	"Content\\Maps\\R_PreBoss_01.map_text",
+	"Content\\Maps\\bin\\R_PreBoss_01.thing_bin",
+	"Content\\Maps\\R_PostBoss_01.map_text",
+	"Content\\Maps\\bin\\R_PostBoss_01.thing_bin",
+	"Content\\Maps\\R_Combat_01.map_text",
+	"Content\\Maps\\bin\\R_Combat_01.thing_bin",
+	"Content\\Maps\\R_Combat_02.map_text",
+	"Content\\Maps\\bin\\R_Combat_02.thing_bin",
+	"Content\\Maps\\R_Combat_03.map_text",
+	"Content\\Maps\\bin\\R_Combat_03.thing_bin",
+	"Content\\Maps\\R_Combat_04.map_text",
+	"Content\\Maps\\bin\\R_Combat_04.thing_bin",
+	"Content\\Maps\\R_Combat_05.map_text",
+	"Content\\Maps\\bin\\R_Combat_05.thing_bin",
+	"Content\\Maps\\R_Combat_06.map_text",
+	"Content\\Maps\\bin\\R_Combat_06.thing_bin",
+	"Content\\Maps\\R_Combat_07.map_text",
+	"Content\\Maps\\bin\\R_Combat_07.thing_bin",
+	"Content\\Maps\\R_Combat_08.map_text",
+	"Content\\Maps\\bin\\R_Combat_08.thing_bin",
+	"Content\\Maps\\R_Combat_09.map_text",
+	"Content\\Maps\\bin\\R_Combat_09.thing_bin",
+	"Content\\Maps\\R_Combat_10.map_text",
+	"Content\\Maps\\bin\\R_Combat_10.thing_bin",
+	"Content\\Maps\\R_Combat_11.map_text",
+	"Content\\Maps\\bin\\R_Combat_11.thing_bin",
+	"Content\\Maps\\R_Combat_12.map_text",
+	"Content\\Maps\\bin\\R_Combat_12.thing_bin",
+	"Content\\Maps\\R_Combat_13.map_text",
+	"Content\\Maps\\bin\\R_Combat_13.thing_bin",
 }
 
 local function file_exists(path)
@@ -129,7 +196,8 @@ function M.verify(modConfig)
 	local statusOk = stateRaw:match('"status"%s*:%s*"ok"') ~= nil
 	local schemaNum = tonumber(stateRaw:match('"schema_version"%s*:%s*(%d+)'))
 	local sliceId = stateRaw:match('"slice_id"%s*:%s*"([^"]+)"')
-	if not statusOk or schemaNum ~= M.EXPECTED_BUILD_SCHEMA or sliceId ~= M.EXPECTED_SLICE_ID then
+	local modVer = stateRaw:match('"mod_version"%s*:%s*"([^"]+)"')
+	if not statusOk or schemaNum ~= M.EXPECTED_BUILD_SCHEMA or sliceId ~= M.EXPECTED_SLICE_ID or modVer ~= M.EXPECTED_MOD_VERSION then
 		result.reason = "outdated_build_state"
 		return result
 	end

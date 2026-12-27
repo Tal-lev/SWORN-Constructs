@@ -163,6 +163,240 @@ function game.SwornMortoadRetreatLeap(enemy, aiData, currentRun, args)
 	end
 end
 
+function game.SwornChargeRecordStart(enemy, aiData, currentRun, args)
+	if not enemy or enemy.IsDead or not game.IsAlive({ Id = enemy.ObjectId }) then
+		return
+	end
+	enemy.SwornChargeStartLoc = game.GetLocation({ Id = enemy.ObjectId })
+	enemy.SwornChargeStartTime = game._worldTime or 0
+	enemy.SwornChargeStartAngle = game.GetAngle({ Id = enemy.ObjectId }) or 0
+	enemy.SwornChargeHitTarget = false
+	enemy.SwornNeedsChargeReposition = false
+end
+
+function game.SwornChargeDetectWallHit(enemy, aiData, currentRun)
+	if not enemy or enemy.IsDead or not game.IsAlive({ Id = enemy.ObjectId }) then
+		return
+	end
+	if enemy.SwornChargeHitTarget then
+		enemy.SwornConsecutiveWallCharges = 0
+		enemy.SwornNeedsChargeReposition = false
+		return
+	end
+
+	local startLoc = enemy.SwornChargeStartLoc
+	local endLoc = game.GetLocation({ Id = enemy.ObjectId })
+	local movedDist = 9999
+	if startLoc and endLoc then
+		local dx = endLoc.X - startLoc.X
+		local dy = endLoc.Y - startLoc.Y
+		movedDist = math.sqrt(dx * dx + dy * dy)
+	end
+
+	local elapsed = (game._worldTime or 0) - (enemy.SwornChargeStartTime or 0)
+	local minTravel = (aiData and aiData.WallStuckMinTravel) or 180
+	local fuseDur = aiData and aiData.ChargeFuseDuration
+
+	local hitWall = false
+	if fuseDur ~= nil and elapsed < (fuseDur * 0.72) then
+		hitWall = true
+	elseif movedDist < minTravel then
+		hitWall = true
+	else
+		local targetId = (aiData and aiData.TargetId) or (currentRun and currentRun.Hero and currentRun.Hero.ObjectId)
+		local checkAngle = enemy.SwornChargeStartAngle or game.GetAngle({ Id = enemy.ObjectId }) or 0
+		local fwdOffset = game.CalcOffset(math.rad(checkAngle), 140)
+		local probeId = game.SpawnObstacle({
+			Name = "InvisibleTarget",
+			DestinationId = enemy.ObjectId,
+			OffsetX = fwdOffset.X,
+			OffsetY = fwdOffset.Y,
+			Group = "Scripting",
+		})
+		local wallAhead = false
+		if probeId ~= nil and probeId ~= 0 then
+			wallAhead = game.IsLocationBlocked({ Id = probeId }) or not game.HasLineOfSight({
+				Id = enemy.ObjectId,
+				DestinationId = probeId,
+				StopsUnits = true,
+				StopsProjectiles = false,
+				CheckUnits = false,
+				LineOfSightBuffer = 35,
+				LineOfSightEndBuffer = 35,
+			})
+			game.Destroy({ Id = probeId })
+		end
+		local hasPlayerLoS = true
+		if targetId ~= nil and targetId ~= 0 and game.IsAlive({ Id = targetId }) then
+			hasPlayerLoS = game.HasLineOfSight({
+				Id = enemy.ObjectId,
+				DestinationId = targetId,
+				StopsUnits = true,
+				StopsProjectiles = false,
+				CheckUnits = false,
+				LineOfSightBuffer = 60,
+				LineOfSightEndBuffer = 50,
+			})
+		end
+		if wallAhead and not hasPlayerLoS then
+			hitWall = true
+		end
+	end
+
+	if hitWall then
+		enemy.SwornConsecutiveWallCharges = (enemy.SwornConsecutiveWallCharges or 0) + 1
+		if enemy.SwornConsecutiveWallCharges >= 2 then
+			enemy.SwornNeedsChargeReposition = true
+		end
+	else
+		enemy.SwornConsecutiveWallCharges = 0
+		enemy.SwornNeedsChargeReposition = false
+	end
+end
+
+function game.SwornChargeRepositionForAngle(enemy, aiData, currentRun)
+	if not enemy or not enemy.SwornNeedsChargeReposition then
+		return
+	end
+	enemy.SwornNeedsChargeReposition = false
+	enemy.SwornConsecutiveWallCharges = 0
+
+	if enemy.IsDead or enemy.IsPolymorphed or not game.IsAlive({ Id = enemy.ObjectId }) then
+		return
+	end
+	if not game.CanMove({ Id = enemy.ObjectId }) then
+		return
+	end
+
+	local targetId = (aiData and aiData.TargetId) or (currentRun and currentRun.Hero and currentRun.Hero.ObjectId)
+	if not targetId or targetId == 0 or not game.IsAlive({ Id = targetId }) then
+		return
+	end
+
+	local attackDist = (aiData and aiData.AttackDistance) or 650
+	local idealDist = math.min(420, attackDist * 0.65)
+	local toPlayerAngle = game.GetAngleBetween({ Id = enemy.ObjectId, DestinationId = targetId })
+
+	local bestDestId = nil
+	local bestTier = 99
+	local bestScore = 1e9
+	local tempProbes = {}
+
+	local function evaluateCandidate(candId)
+		if candId == nil or candId == 0 or not game.IsAlive({ Id = candId }) then
+			return
+		end
+		if game.IsLocationBlocked({ Id = candId }) then
+			return
+		end
+		local dEnemy = game.GetDistance({ Id = enemy.ObjectId, DestinationId = candId })
+		local dPlayer = game.GetDistance({ Id = targetId, DestinationId = candId })
+		if dEnemy < 160 or dEnemy > 700 or dPlayer < 170 or dPlayer > math.max(700, attackDist + 80) then
+			return
+		end
+		local hasLoSToPlayer = game.HasLineOfSight({
+			Id = candId,
+			DestinationId = targetId,
+			StopsUnits = true,
+			StopsProjectiles = false,
+			CheckUnits = false,
+			LineOfSightBuffer = 65,
+			LineOfSightEndBuffer = 55,
+		})
+		local hasLoSFromEnemy = game.HasLineOfSight({
+			Id = enemy.ObjectId,
+			DestinationId = candId,
+			StopsUnits = true,
+			StopsProjectiles = false,
+			CheckUnits = false,
+			LineOfSightBuffer = 45,
+			LineOfSightEndBuffer = 45,
+		})
+		local tier = 99
+		if hasLoSToPlayer and hasLoSFromEnemy and dPlayer <= attackDist then
+			tier = 1
+		elseif hasLoSToPlayer and dPlayer <= attackDist then
+			tier = 2
+		elseif hasLoSToPlayer then
+			tier = 3
+		elseif hasLoSFromEnemy then
+			tier = 4
+		else
+			return
+		end
+		local score = math.abs(dPlayer - idealDist) + (dEnemy * 0.35)
+		if tier < bestTier or (tier == bestTier and score < bestScore) then
+			bestTier = tier
+			bestScore = score
+			bestDestId = candId
+		end
+	end
+
+	-- 1. Check verified arena SpawnPoints for open flanking charge angles
+	local nearbyPoints = game.GetClosestIds({ Id = targetId, DestinationName = "SpawnPoints", Distance = 1100 })
+	if nearbyPoints ~= nil then
+		for _, ptId in pairs(nearbyPoints) do
+			evaluateCandidate(ptId)
+		end
+	end
+
+	-- 2. Probe lateral / diagonal flank vectors around the enemy to step around pillars & corners
+	local angleOffsets = { 75, -75, 105, -105, 50, -50, 135, -135, 180 }
+	local probeDists = { 300, 440 }
+	for _, dist in ipairs(probeDists) do
+		for _, degOff in ipairs(angleOffsets) do
+			local off = game.CalcOffset(math.rad(toPlayerAngle + degOff), dist)
+			local probeId = game.SpawnObstacle({
+				Name = "InvisibleTarget",
+				DestinationId = enemy.ObjectId,
+				OffsetX = off.X,
+				OffsetY = off.Y,
+				Group = "Scripting",
+			})
+			if probeId ~= nil and probeId ~= 0 then
+				table.insert(tempProbes, probeId)
+				evaluateCandidate(probeId)
+			end
+		end
+	end
+
+	local moveTargetId = nil
+	if bestDestId ~= nil then
+		moveTargetId = game.SpawnObstacle({ Name = "InvisibleTarget", DestinationId = bestDestId, Group = "Scripting" })
+	end
+	for _, pid in ipairs(tempProbes) do
+		game.Destroy({ Id = pid })
+	end
+
+	if moveTargetId == nil or moveTargetId == 0 then
+		return
+	end
+
+	game.Move({
+		Id = enemy.ObjectId,
+		DestinationId = moveTargetId,
+		SuccessDistance = 55,
+		LookAheadMultiplier = 2.0,
+	})
+	enemy.AINotifyName = "SwornChargeReposition_" .. enemy.ObjectId
+	game.NotifyWithinDistance({
+		Id = enemy.ObjectId,
+		DestinationId = moveTargetId,
+		Distance = 90,
+		Notify = enemy.AINotifyName,
+		Timeout = 1.6,
+	})
+	game.waitUntil(enemy.AINotifyName, enemy.AIThreadName)
+
+	if enemy and not enemy.IsDead and game.IsAlive({ Id = enemy.ObjectId }) then
+		game.Stop({ Id = enemy.ObjectId })
+		if game.IsAlive({ Id = targetId }) then
+			game.AngleTowardTarget({ Id = enemy.ObjectId, DestinationId = targetId })
+		end
+	end
+	game.Destroy({ Id = moveTargetId })
+end
+
 local SwornWeaponSetData = {
 	-- AxeThrower: throws spinning axe that passes through obstacles
 	Sworn_AxeThrowerThrow = {
@@ -176,7 +410,7 @@ local SwornWeaponSetData = {
 			PostAttackDuration = 1.0,
 			PostAttackCooldownMin = 0.4,
 			PostAttackCooldownMax = 0.9,
-			AttackDistance = 950,
+			AttackDistance = 750,
 			RequireProjectileLoS = false,
 			PreAttackStop = true,
 			StopBeforeFire = true,
@@ -204,7 +438,7 @@ local SwornWeaponSetData = {
 			ProjectileName = "Sworn_MajorAxeThrowerAxe",
 			NumProjectiles = 3,
 			ProjectileAngleInterval = 22,
-			AttackDistance = 1050,
+			AttackDistance = 850,
 			PostAttackDuration = 1.1,
 			PreAttackAnimation = "Enemy_Sworn_MajorAxeThrower_Idle",
 			FireAnimation = "Enemy_Sworn_MajorAxeThrower_Throw",
@@ -264,6 +498,15 @@ local SwornWeaponSetData = {
 			PostAttackStop = true,
 			AttackDistance = 650,
 			MoveSuccessDistance = 25,
+			RequireUnitLoS = true,
+			LoSBuffer = 70,
+			MoveWithinRangeTimeout = 3.0,
+			SkipAttackIfMoveTimeout = true,
+			ChargeFuseDuration = 1.6,
+			WallStuckMinTravel = 180,
+			FireStartFunctionName = "SwornChargeRecordStart",
+			PostAttackFunctionName = "SwornChargeDetectWallHit",
+			PostAttackEndFunctionName = "SwornChargeRepositionForAngle",
 			PreAttackSound = "/SFX/Enemy Sounds/CorruptedShadeMedium/EmoteCharging",
 			PreAttackAnimation = "Enemy_Sworn_Boar_Windup",
 			FireAnimation = "Enemy_Sworn_Boar_Run",
@@ -293,6 +536,8 @@ local SwornWeaponSetData = {
 				},
 			},
 			WaitUntilProjectileDeath = "Sworn_MajorBoarCharge",
+			ChargeFuseDuration = 2.0,
+			LoSBuffer = 80,
 			AttackDistance = 750,
 			PreAttackAnimation = "Enemy_Sworn_MajorBoar_Windup",
 			FireAnimation = "Enemy_Sworn_MajorBoar_Run",
@@ -394,7 +639,7 @@ local SwornWeaponSetData = {
 				{ OffsetFromAttacker = true, UseAttackerAngle = true, OffsetDistance = 690, AnchorAngleOffset = 0 },
 				{ OffsetFromAttacker = true, UseAttackerAngle = true, OffsetDistance = 850, AnchorAngleOffset = 0 },
 			},
-			AttackDistance = 960,
+			AttackDistance = 760,
 			PreAttackDuration = 0.85,
 			FireDuration = 0.65,
 			PostAttackDuration = 0.95,
@@ -515,6 +760,15 @@ local SwornWeaponSetData = {
 			},
 			ExpireProjectilesOnHitStun = true,
 			AttackDistance = 420,
+			StopMoveWithinRange = true,
+			RequireUnitLoS = true,
+			LoSBuffer = 60,
+			MoveWithinRangeTimeout = 3.0,
+			SkipAttackIfMoveTimeout = true,
+			WallStuckMinTravel = 155,
+			FireStartFunctionName = "SwornChargeRecordStart",
+			PostAttackFunctionName = "SwornChargeDetectWallHit",
+			PostAttackEndFunctionName = "SwornChargeRepositionForAngle",
 			PreAttackDuration = 0.45,
 			FireDuration = 0.45,
 			PostAttackDuration = 0.65,
@@ -938,8 +1192,6 @@ local SwornWeaponSetData = {
 			PreAttackSound = "/SFX/Enemy Sounds/WretchedThug/EmoteCharging",
 			PreAttackAnimation = "Enemy_Sworn_SirGawain_WildSwingStart",
 			FireAnimation = "Enemy_Sworn_SirGawain_WildLeftSwing",
-			PreAttackFx = "SwornVFX_Gawain_CleaveArcFx",
-			EndPreAttackFx = true,
 		},
 		Sounds = {
 			FireSounds = { { Name = "/SFX/Enemy Sounds/Sword/SwordSwipe" } },

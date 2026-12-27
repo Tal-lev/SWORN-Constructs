@@ -119,6 +119,7 @@ local MONK_ANIM_TARGETS = build_sworn_anim_targets("_Run", "_SpecialSlam")
 
 local ASPECT_TO_PREFIX = {
 	StaffMonkAspect = "Monk_Player",
+	StaffMonkTomeAspect = "Monk_Tome_Player",
 	StaffMonkMaceAspect = "Monk_Mace_Player",
 }
 
@@ -190,6 +191,7 @@ local function load_monk_packages()
 			"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
 			"Monk_Base_Albedo",
 			"Monk_MagicStaff_Albedo",
+			"Monk_Tome_Albedo",
 			"Monk_Mace_Albedo",
 		},
 	})
@@ -234,9 +236,13 @@ local function is_other_custom_hero_active()
 	return game.HeroHasTrait("ChronosAspect") or game.HeroHasTrait("NemesisAspect")
 end
 
-local SWORN_ASPECT_PRIMARY_WEAPON = {}
+local SWORN_ASPECT_PRIMARY_WEAPON = {
+	StaffMonkTomeAspect = "WeaponSwornTome",
+}
 
-local SWORN_ASPECT_SPECIAL_WEAPON = {}
+local SWORN_ASPECT_SPECIAL_WEAPON = {
+	StaffMonkTomeAspect = "WeaponSwornAnywhereSpecial",
+}
 
 local function sync_sworn_subweapon_swaps(heroId, targetPrimary, targetSpecial)
 	if not game.SwapWeapon or not heroId or not game.IdExists({ Id = heroId }) then
@@ -530,6 +536,9 @@ apply_sworn_spec = function(spec, opts)
 	if game.SwornApplyActiveGodBoonVFX then
 		game.SwornApplyActiveGodBoonVFX()
 	end
+	if game.SwornSyncTomeSpread then
+		game.SwornSyncTomeSpread(heroId, 0)
+	end
 	if not opts.swapsOnly then
 		clear_sworn_mana_indicator()
 	end
@@ -572,7 +581,9 @@ function game.SetupMonkAspect()
 	run_setup_aspect("StaffMonkAspect")
 end
 
-
+function game.SetupMonkTomeAspect()
+	run_setup_aspect("StaffMonkTomeAspect")
+end
 
 function game.SetupMonkMaceAspect()
 	run_setup_aspect("StaffMonkMaceAspect")
@@ -668,6 +679,58 @@ function RegisterSwornLateWraps()
 		return
 	end
 	lateWrapsRegistered = true
+
+	local function is_sworn_no_mana_indicator_weapon(weaponName, weaponData)
+		local wn = weaponName or (weaponData and weaponData.Name)
+		if wn == "WeaponSwornTome" then
+			return true
+		end
+		if wn == "WeaponSwornAnywhereSpecial" and game.HeroHasTrait and game.HeroHasTrait("StaffMonkTomeAspect") then
+			return true
+		end
+		if weaponData and weaponData.ShowManaIndicator == false and wn and string.sub(wn, 1, 11) == "WeaponSworn" then
+			return true
+		end
+		return false
+	end
+
+	if game.HandleManaChargeIndicator then
+		modutil.mod.Path.Wrap("HandleManaChargeIndicator", function(base, triggerArgs)
+			local wn = triggerArgs and triggerArgs.name
+			local wd = (wn and game.CurrentRun and game.CurrentRun.Hero and game.GetWeaponData) and game.GetWeaponData(game.CurrentRun.Hero, wn) or nil
+			if is_sworn_no_mana_indicator_weapon(wn, wd) then
+				return
+			end
+			return base(triggerArgs)
+		end)
+	end
+
+	if game.ManaChargeCompletePresentation then
+		modutil.mod.Path.Wrap("ManaChargeCompletePresentation", function(base, weaponData, maxStage)
+			if is_sworn_no_mana_indicator_weapon(nil, weaponData) then
+				return
+			end
+			return base(weaponData, maxStage)
+		end)
+	end
+
+	if game.ManaChargeCompletePresentationThread then
+		modutil.mod.Path.Wrap("ManaChargeCompletePresentationThread", function(base, weaponData, duration)
+			if is_sworn_no_mana_indicator_weapon(nil, weaponData) then
+				return
+			end
+			return base(weaponData, duration)
+		end)
+	end
+
+	if game.WeaponChargeStageReachedPresentation then
+		modutil.mod.Path.Wrap("WeaponChargeStageReachedPresentation", function(base, triggerArgs, weaponData, args, stageData, stage, maxStage)
+			if weaponData and weaponData.Name == "WeaponSwornTome" and not (game.HeroHasTrait and game.HeroHasTrait("SwornHammer_Tome_BookMark")) then
+				return base(triggerArgs, weaponData, args, stageData, stage, (maxStage or stage) + 1)
+			end
+			return base(triggerArgs, weaponData, args, stageData, stage, maxStage)
+		end)
+	end
 
 	modutil.mod.Path.Wrap("EmptyWeaponCharge", function(base, weaponData, stageReached, stageData, args)
 		local ret = base(weaponData, stageReached, stageData, args)

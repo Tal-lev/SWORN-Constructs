@@ -40,7 +40,7 @@ if str(APP_DIR) not in sys.path:
 if not getattr(sys, "frozen", False):
     # When invoked directly from .agents/skills/sworn-mod-packager/scripts/, also locate sibling skill scripts
     _skills_root = APP_DIR.parent.parent
-    for _sib in ("sworn-to-hades2-model", "sworn-to-hades2-vfx"):
+    for _sib in ("sworn-to-hades2-model", "sworn-to-hades2-vfx", "sworn-to-hades2-map"):
         _sib_scripts = _skills_root / _sib / "scripts"
         if _sib_scripts.is_dir() and str(_sib_scripts) not in sys.path:
             sys.path.insert(0, str(_sib_scripts))
@@ -50,11 +50,13 @@ import UnityPy
 from deppth2 import deppth2 as d2_core
 from deppth2 import texpacking as d2_texpacking
 
+import build_hades2_map
 import build_sworn_audio_bank
 import extract_sworn_vfx
 import optimize_gpk_shadows
 import pack_combined_gpk
 import png_to_hades2_pkg
+import resolve_map_objects
 import transform_vfx
 import unity_to_hades2
 
@@ -435,14 +437,22 @@ def run_build(args) -> int:
         logger.log(f"Ref SDB     : {ref_sdb}")
         logger.log(f"Slice       : {slice_id} (v{mod_version}, {len(assets)} manifest recipes)")
 
-        vfx_assets = [a for a in assets if a.get("layer_role") not in {"3d_model", "attached_prop", "model_texture", "fmod_audio_bank"}]
+        vfx_assets = [a for a in assets if a.get("layer_role") not in {"3d_model", "attached_prop", "model_texture", "fmod_audio_bank", "hades2_native_map"}]
         model_assets = [a for a in assets if a.get("layer_role") in {"3d_model", "attached_prop"}]
         audio_assets = [a for a in assets if a.get("layer_role") == "fmod_audio_bank"]
+        map_assets = [a for a in assets if a.get("layer_role") == "hades2_native_map"]
+        # Biome packages that also host map Tilesets\<Biome>\ are packed ONCE after Phase C2 stages map props & terrain!
+        map_target_pkgs: set[str] = {
+            a.get("outputs", {}).get("pkg_name") or build_hades2_map.get_biome_pkg_info(a.get("transform", {}).get("biome", "R"))[0]
+            for a in map_assets
+        }
+        pkgs_to_pack: dict[str, Path] = {}
+        deferred_merge_queues: dict[str, list[Path]] = {}
 
         built_gpks: list[Path] = []
         built_files_rel: set[str] = set()
 
-        with tempfile.TemporaryDirectory(prefix="sworn_asset_build_") as tmp_str:
+        with tempfile.TemporaryDirectory(prefix="swb_") as tmp_str:
             tmp = Path(tmp_str)
 
             # -----------------------------------------------------------------
@@ -473,7 +483,6 @@ def run_build(args) -> int:
                 )
                 logger.log(f"  Extracted {len(batch_spec)} unique SWORN source textures/meshes.")
 
-                pkgs_to_pack: dict[str, Path] = {}
                 for idx, entry in enumerate(vfx_assets, 1):
                     raw_inputs = []
                     mesh_input = None
@@ -486,11 +495,14 @@ def run_build(args) -> int:
 
                     rel_paths = entry["outputs"]["processed_rel_paths"]
                     first_rel = rel_paths[0].replace("\\", "/")
+                    pkg_name = entry["outputs"].get("pkg_name")
+                    # Strip assets_generated/processed/ prefix to keep staging paths well under Windows MAX_PATH (260 chars)
+                    short_rel = first_rel[len("assets_generated/processed/"):] if first_rel.startswith("assets_generated/processed/") else first_rel
                     if len(rel_paths) > 1:
-                        base_no_ext = os.path.splitext(first_rel)[0]
-                        out_arg = str(tmp / (base_no_ext[:-4] if base_no_ext.endswith("0001") else base_no_ext))
+                        base_no_ext = os.path.splitext(short_rel)[0]
+                        out_arg = str(tmp / "p" / (base_no_ext[:-4] if base_no_ext.endswith("0001") else base_no_ext))
                     else:
-                        out_arg = str(tmp / first_rel)
+                        out_arg = str(tmp / "p" / short_rel)
 
                     tr = entry["transform"]
                     cli = list(tr["cli_args"]) + ["--inputs"] + raw_inputs + ["--out", out_arg]
@@ -502,12 +514,15 @@ def run_build(args) -> int:
                             cli += ["--overlay", str(ov_p)]
 
                     transform_vfx.run_from_argv(cli)
-                    pkg_name = entry["outputs"].get("pkg_name")
                     if pkg_name:
-                        pkgs_to_pack[pkg_name] = tmp / "assets_generated" / "processed" / pkg_name
+                        pkgs_to_pack[pkg_name] = tmp / "p" / pkg_name
 
-                logger.log(f"  Transformed all {len(vfx_assets)} 2D VFX/icon recipes. Packing {len(pkgs_to_pack)} .pkg atlases via bundled deppth2...")
-                for pkg_name, stg_dir in sorted(pkgs_to_pack.items()):
+                immediate_pkgs = {k: v for k, v in pkgs_to_pack.items() if k not in map_target_pkgs}
+                logger.log(
+                    f"  Transformed all {len(vfx_assets)} 2D VFX/icon recipes. Packing {len(immediate_pkgs)} standalone .pkg atlases "
+                    f"(deferring {len(pkgs_to_pack) - len(immediate_pkgs)} biome package(s) until map Tilesets are staged)..."
+                )
+                for pkg_name, stg_dir in sorted(immediate_pkgs.items()):
                     pcfg = packages_cfg.get(pkg_name, {})
                     codec = pcfg.get("codec", "BC7")
                     no_dir_prefix = bool(pcfg.get("no_dir_prefix", False))
@@ -582,9 +597,11 @@ def run_build(args) -> int:
                         f"  Built {gpk_src.name} ({summary['entry_count']} entries: {len(summary['meshes'])} meshes + {summary['clip_count']} clips)"
                     )
 
-                # Merge 3D textures into target biome/boss/challenge .pkg files AFTER 2D VFX packing
-                # (keeps .pkg_manifest strictly 2D-only!)
+                # Merge 3D textures into standalone .pkg files now; defer biome .pkg merges until after Phase C2!
                 for target_pkg_name, src_pkgs in sorted(merge_queues.items()):
+                    if Path(target_pkg_name).stem in map_target_pkgs:
+                        deferred_merge_queues.setdefault(target_pkg_name, []).extend(src_pkgs)
+                        continue
                     target_pkg = data_dir / target_pkg_name
                     merged = dict(png_to_hades2_pkg.read_pkg_entries(target_pkg)) if target_pkg.exists() else {}
                     added_3d = 0
@@ -621,6 +638,98 @@ def run_build(args) -> int:
                         f"{res['event_count']} events across {res['group_count']} groups, "
                         f"live fmodstudio.dll verified={res['fmod_verified']})"
                     )
+
+            # -----------------------------------------------------------------
+            # PHASE C2: Build SWORN Native Hades II Maps & Pack Unified Per-Biome .pkg
+            # -----------------------------------------------------------------
+            if map_assets:
+                logger.log(f"\n[3b/5] Building {len(map_assets)} native Hades II SWORN arena map(s) into per-biome package(s)...")
+                maps_by_biome: dict[str, list[dict]] = {}
+                for entry in map_assets:
+                    b_key = entry.get("transform", {}).get("biome", "R")
+                    maps_by_biome.setdefault(b_key, []).append(entry)
+
+                for b_key, b_entries in sorted(maps_by_biome.items()):
+                    biome_pkg, tileset_name = build_hades2_map.get_biome_pkg_info(b_key)
+                    biome_stg = pkgs_to_pack.setdefault(biome_pkg, tmp / "p" / biome_pkg)
+                    biome_stg.mkdir(parents=True, exist_ok=True)
+
+                    # Render all shared biome map props & animated water ONCE under Tilesets\<Biome>\!
+                    first_reg_name = b_entries[0].get("transform", {}).get("registry", "map_object_registry.json")
+                    first_reg_path = builder_dir / first_reg_name
+                    logger.log(f"  Rendering shared {tileset_name} map props & water once into {biome_pkg} (Tilesets\\{tileset_name}\\...)...")
+                    resolve_map_objects.resolve_and_render_objects(
+                        extracted_json=None,
+                        sworn_dir=sworn_dir,
+                        registry_path=first_reg_path,
+                        sprite_out_dir=biome_stg / "Tilesets" / tileset_name / "Props",
+                        pkg_name=biome_pkg,
+                        sjson_out_dir=None,
+                        lua_out_path=None,
+                        write_registry=False,
+                        render_all_recipes=True,
+                        tileset_name=tileset_name,
+                    )
+
+                    for entry in b_entries:
+                        tr = entry.get("transform", {})
+                        reg_name = tr.get("registry", "map_object_registry.json")
+                        reg_path = builder_dir / reg_name
+                        map_work = tmp / "maps" / entry["asset_id"]
+                        res = build_hades2_map.build_hades2_map(
+                            map_name=tr["map_name"],
+                            room_name=tr["room_name"],
+                            biome=b_key,
+                            sworn_dir=sworn_dir,
+                            hades_content=hades2_content,
+                            clean_mod_dir=builder_dir.parent,
+                            active_mod_dir=data_dir.parent,
+                            scale=float(tr.get("scale", 110.0)),
+                            yaw_deg=float(tr.get("yaw_deg", 45.0)),
+                            work_dir=map_work,
+                            runtime_only=True,
+                            registry_path=reg_path,
+                            data_dir_override=data_dir,
+                            shared_staging_dir=biome_stg,
+                            skip_props=True,
+                            skip_pack=True,
+                        )
+                        for rel_out in entry.get("outputs", {}).get("deployed_rel_paths", []):
+                            built_files_rel.add(rel_out.replace("/", "\\"))
+                        logger.log(
+                            f"  Built map {tr['room_name']} from '{tr['map_name']}' "
+                            f"({res['total_things']} things, {res['terrain_tiles']} tiles, {res['enemy_spawns']} enemy spawns)"
+                        )
+
+                    # Pack ONE unified biome .pkg + .pkg_manifest (Enemy VFX + Tilesets\<Biome>\{Props,Water,Terrain})
+                    pcfg = packages_cfg.get(biome_pkg, {})
+                    codec = pcfg.get("codec", "BC7")
+                    no_dir_prefix = bool(pcfg.get("no_dir_prefix", True))
+                    out_pkg = data_dir / f"{biome_pkg}.pkg"
+                    pack_vfx_pkg_inprocess(biome_stg, biome_pkg, out_pkg, codec=codec, no_dir_prefix=no_dir_prefix, logger=logger)
+                    built_files_rel.add(f"{biome_pkg}.pkg")
+                    built_files_rel.add(f"{biome_pkg}.pkg_manifest")
+
+                    # Merge deferred 3D GR2\ enemy textures into the unified biome .pkg (NEVER into .pkg_manifest!)
+                    src_3d_pkgs = deferred_merge_queues.pop(f"{biome_pkg}.pkg", [])
+                    if src_3d_pkgs:
+                        merged = dict(png_to_hades2_pkg.read_pkg_entries(out_pkg)) if out_pkg.exists() else {}
+                        added_3d = 0
+                        for sp in src_3d_pkgs:
+                            for ap, payload in png_to_hades2_pkg.read_pkg_entries(sp):
+                                merged[ap] = payload
+                                added_3d += 1
+                        png_to_hades2_pkg.write_pkg(out_pkg, list(merged.items()))
+                        logger.log(f"  Merged {added_3d} 3D GR2\\ textures into unified {biome_pkg}.pkg ({len(merged)} total entries)")
+
+        # Remove any obsolete per-map packages from earlier versions (0.1.1 / early 0.1.2)
+        # BEFORE Phase D scans data_dir/*.pkg for texture parity.
+        for stale_pkg in sorted(data_dir.glob("JarlUlsfark-SWORNConstructs_Map_R_*.pkg*")):
+            try:
+                stale_pkg.unlink()
+                logger.log(f"  Removed legacy per-map package: {stale_pkg.name}")
+            except OSError:
+                pass
 
         # ---------------------------------------------------------------------
         # PHASE D: Post-Build Guardrails & Verification

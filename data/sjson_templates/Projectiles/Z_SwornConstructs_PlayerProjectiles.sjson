@@ -356,5 +356,247 @@
 			DetonateFx = "MonkStaffCubeDetonateFx"
 			DetonateSound = "{446d8d64-0929-50db-8e82-7e9d507aebb9}"
 		}
+		{
+			Name = "MonkTomeBolt"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "HOMING"
+			MaxAdjustRate = 0
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = true
+			CheckObstacleImpact = true
+			ObstacleCollisionCheck = "PolygonContainsPoint"
+			UnlimitedUnitPenetration = true
+			NumPenetrations = 9999
+			UseRadialImpact = false
+			DetonateOnImpact = false
+			UseArmor = true
+			UseVulnerability = true
+			Speed = 1900
+			Acceleration = 0
+			Range = 480
+			Damage = 20
+			DamageRadius = 0
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			ImpactFx = "MonkTomeImpactFx"
+			DetonateFx = "null"
+			DetonateSound = "{11302736-610e-573b-841a-203265e081c9}"
+			Thing = {
+				Graphic = "MonkTomeBoltFx"
+				OffsetZ = 65
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 24, Y = 18 }
+					{ X = 24, Y = -18 }
+					{ X = -24, Y = -18 }
+					{ X = -24, Y = 18 }
+				]
+			}
+		}
+		{
+			Name = "SwornHammerTomePrefireBolt"
+			InheritFrom = "MonkTomeBolt"
+			Damage = 14
+			Speed = 1400
+			Range = 640
+			DamageRadius = 0
+			UseRadialImpact = false
+		}
+		{
+			Name = "MonkTomeChargedBlast"
+			InheritFrom = "1_BaseProjectile"
+			Type = "INSTANT"
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			ImpactVelocity = 250
+			NumPenetrations = 9999
+			CheckUnitImpact = true
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			MultipleUnitCollisions = false
+			MultipleObstacleCollisions = false
+			CanBeProjectileDefenseDestroyed = false
+			SilentImpactOnInvulnerable = true
+			Damage = 40
+			Fuse = 0.0
+			Range = 0
+			DamageRadius = 250
+			DamageRadiusScaleY = 0.6
+			BlastSpeed = 3000
+			BlastDuration = 0.02
+			ImpactLineOfSight = false
+			ImmunityDuration = 0.15
+			UseRadialImpact = true
+			UseArmor = true
+			UseVulnerability = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "MonkTomeVolleyImpactFx"
+			DetonateSound = "{2e319952-e34b-5d18-8d47-4f47a9f12e3f}"
+			GroupName = "FX_Standing_Add"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 48, Y = 48 }
+					{ X = 48, Y = -48 }
+					{ X = -48, Y = -48 }
+					{ X = -48, Y = 48 }
+				]
+			}
+		}
+		{
+			Name = "MonkTomeOmegaVolleyBlast"
+			InheritFrom = "MonkTomeChargedBlast"
+			Damage = 40
+			DamageRadius = 250
+			DetonateFx = "MonkTomeVolleyImpactFx"
+			DetonateSound = "{2e319952-e34b-5d18-8d47-4f47a9f12e3f}"
+		}
+		{
+			Name = "SwornRushPoseidonBlast"
+			InheritFrom = "1_BaseProjectile"
+			DetonateFx = "PoseidonCastBoonFx"
+			Type = "INSTANT"
+			Fuse = 0.02
+			Range = 0
+			Damage = 30
+			DamageRadius = 300.0
+			DamageRadiusScaleY = 0.6
+			DamageRadiusScaleX = 1.1
+			BlastSpeed = 3000
+			AutoAdjustForTarget = false
+			UseVulnerability = false
+			NumPenetrations = 999
+			IgnoreDodge = true
+			SpawnRadius = 0
+			Speed = -100
+			UseStartLocation = true
+			DetonateLineOfSight = true
+			CanHitWithoutDamage = true
+			ImpactVelocity = 1100
+			UseRadialImpact = true
+			SilentImpactOnInvulnerable = true
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 70
+				AttachedAnim = "null"
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 48, Y = 48 }
+					{ X = 48, Y = -48 }
+					{ X = -48, Y = -48 }
+					{ X = -48, Y = 48 }
+				]
+			}
+		}
+		{
+			Name = "SwornRushApolloBlast"
+			InheritFrom = "1_BaseProjectile"
+			DetonateFx = "ApolloAoEStrike"
+			Type = "INSTANT"
+			Fuse = 0.02
+			Range = 0
+			Damage = 1
+			DamageRadius = 300.0
+			DamageRadiusScaleY = 0.6
+			DamageRadiusScaleX = 1.1
+			BlastSpeed = 3000
+			AutoAdjustForTarget = false
+			UseVulnerability = false
+			NumPenetrations = 999
+			IgnoreDodge = true
+			SpawnRadius = 0
+			Speed = -100
+			UseStartLocation = true
+			DetonateLineOfSight = true
+			CanHitWithoutDamage = true
+			ImpactVelocity = 0
+			UseRadialImpact = true
+			SilentImpactOnInvulnerable = true
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 70
+				AttachedAnim = "null"
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 48, Y = 48 }
+					{ X = 48, Y = -48 }
+					{ X = -48, Y = -48 }
+					{ X = -48, Y = 48 }
+				]
+			}
+		}
+		{
+			Name = "SwornDemeterRushProjectile"
+			InheritFrom = "1_BaseProjectile"
+			Type = "HOMING"
+			HomingAllegiance = "ENEMIES"
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			AdjustRateAcceleration = -260
+			UnlimitedUnitPenetration = true
+			Range = 700
+			Speed = 2000
+			DamageRadius = 120
+			DamageRadiusScaleY = 0.7
+			DamageRadiusScaleX = 1.3
+			Damage = 30
+			ImpactVelocity = 0
+			MultiDetonate = true
+			TotalFuse = 0.5
+			Fuse = 0.1
+			ImpactFx = "DemeterWhirlwindHitspark"
+			DetonateFx = "null"
+			DissipateFx = "DemeterSprintStormFxDissipate"
+			UseVulnerability = false
+			IgnoreCoverageAngles = true
+			SilentImpactOnInvulnerable = true
+			GroupName = "Standing"
+			Thing = {
+				Graphic = "DemeterSprintStormFx"
+				AmbientSound = "/SFX/Player Sounds/TropicalCycloneWhoosh"
+				OffsetZ = 0
+				Grip = 999999
+				AttachedAnim = "null"
+				UseBoundsForSortDrawArea = true
+				Points = [
+					{ X = 90, Y = 0 }
+					{ X = 0, Y = -45 }
+					{ X = -90, Y = 0 }
+					{ X = 0, Y = 45 }
+				]
+			}
+			Effects = [
+				{
+					Name = "LegacyChillEffect"
+					IgnoreName = "_PlayerUnit"
+					Duration = 8.0
+					Stacks = true
+					ExtendDurationOnReapply = true
+					IsVulnerabilityEffect = true
+					MaxStacks = 10
+					Active = true
+					Sound = "/SFX/Player Sounds/DemeterFrozenDebuffSFX"
+					StopSoundOnFinishFade = 0.5
+					Vfx = "DemeterSlowFront"
+					FlashFrontFxWhenExpiring = true
+					TimeModifierFraction = 0
+					ExpiringRapidFlashThreshold = 0.3
+					ElapsedTimeMultiplier = 0.96
+				}
+			]
+		}
 	]
 }

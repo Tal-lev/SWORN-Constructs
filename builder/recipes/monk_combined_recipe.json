@@ -42,6 +42,21 @@
         "RIG-Monk|Secondary": "Monk_Mace_Secondary_C_00",
         "RIG-Monk|_RestPose": "Monk_Mace_RestPose_C_00"
       }
+    },
+    {
+      "bundle": "base_weapon_tome_assets_all.bundle",
+      "name_prefix": "RIG-Monk|",
+      "clip_map": {
+        "RIG-Monk|Attack 01": "Monk_Tome_Attack01_C_00",
+        "RIG-Monk|Attack 02": "Monk_Tome_Attack02_C_00",
+        "RIG-Monk|Idle": "Monk_Tome_Idle_C_00",
+        "RIG-Monk|Left Strife": "Monk_Tome_StrafeLeft_C_00",
+        "RIG-Monk|Open Door (Tome)": "Monk_Tome_OpenDoorTome_C_00",
+        "RIG-Monk|Right Strife": "Monk_Tome_StrafeRight_C_00",
+        "RIG-Monk|Run Backwards": "Monk_Tome_MoveBackwards_C_00",
+        "RIG-Monk|Run Forward": "Monk_Tome_Move_C_00",
+        "RIG-Monk|Secondary": "Monk_Tome_Secondary_C_00"
+      }
     }
   ],
   "clip_slices": [
@@ -177,6 +192,48 @@
       "t_start": 0.3,
       "t_end": 0.93333,
       "out_duration": 0.683
+    },
+    {
+      "output_clip": "Monk_Tome_Attack1_Start_C_00",
+      "source_clip": "Monk_Tome_Attack01_C_00",
+      "t_start": 0.0,
+      "t_end": 0.33333,
+      "out_duration": 0.133
+    },
+    {
+      "output_clip": "Monk_Tome_Attack1_Fire_C_00",
+      "source_clip": "Monk_Tome_Attack01_C_00",
+      "t_start": 0.23333,
+      "t_end": 1.06667,
+      "out_duration": 0.667
+    },
+    {
+      "output_clip": "Monk_Tome_Attack1_StartLoop_C_00",
+      "source_clip": "Monk_Tome_Attack01_C_00",
+      "t_start": 0.33333,
+      "t_end": 0.33333,
+      "out_duration": 0.2
+    },
+    {
+      "output_clip": "Monk_Tome_Special_Start_C_00",
+      "source_clip": "Monk_Tome_Secondary_C_00",
+      "t_start": 0.0,
+      "t_end": 0.7,
+      "out_duration": 0.25
+    },
+    {
+      "output_clip": "Monk_Tome_Special_Fire_C_00",
+      "source_clip": "Monk_Tome_Secondary_C_00",
+      "t_start": 0.73333,
+      "t_end": 1.6,
+      "out_duration": 0.55
+    },
+    {
+      "output_clip": "Monk_Tome_Special_StartLoop_C_00",
+      "source_clip": "Monk_Tome_Secondary_C_00",
+      "t_start": 0.7,
+      "t_end": 0.7,
+      "out_duration": 0.2
     }
   ],
   "attachments": [
@@ -198,6 +255,16 @@
       "mesh": "chainb1",
       "tex_asset": "T_Mace_Base_Albedo",
       "tex_name": "Monk_Mace_Albedo",
+      "shadow_target": 80
+    },
+    {
+      "out_name": "Monk_Tome",
+      "kind": "skinned",
+      "bundle": "base_weapon_tome_assets_all.bundle",
+      "tex_bundle": "base_weapon_tome_texture_assets_all.bundle",
+      "smr_filter": "Tome",
+      "tex_asset": "T_Tome_Base_Albedo",
+      "tex_name": "Monk_Tome_Albedo",
       "shadow_target": 80
     }
   ]

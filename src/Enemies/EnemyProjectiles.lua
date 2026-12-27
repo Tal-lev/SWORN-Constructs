@@ -1,16 +1,15 @@
 ---@meta _
 ---@diagnostic disable: lowercase-global
 
-function game.SwornBoarChargeSidePush(victim, victimId, triggerArgs)
-	if victimId == nil then
-		return
+function game.SwornChargeMarkHitTarget(victim, victimId, triggerArgs)
+	local attacker = triggerArgs and triggerArgs.AttackerTable
+	if attacker == nil and triggerArgs and triggerArgs.AttackerId and game.ActiveEnemies then
+		attacker = game.ActiveEnemies[triggerArgs.AttackerId]
 	end
-	local chargeAngle = (triggerArgs.AttackerId and game.GetAngle({ Id = triggerArgs.AttackerId })) or triggerArgs.ImpactAngle or 0
-	local toVictimAngle = (triggerArgs.AttackerId and game.GetAngleBetween({ Id = triggerArgs.AttackerId, DestinationId = victimId })) or chargeAngle
-	local diff = ((toVictimAngle - chargeAngle + 180) % 360) - 180
-	local sideAngle = (diff >= 0) and (chargeAngle + 90) or (chargeAngle - 90)
-	local pushSpeed = (triggerArgs.SourceProjectile == "Sworn_MajorBoarCharge") and 1650 or 1400
-	game.ApplyForce({ Id = victimId, Speed = pushSpeed, Angle = sideAngle, SelfApplied = false })
+	if attacker ~= nil then
+		attacker.SwornChargeHitTarget = true
+		attacker.SwornConsecutiveWallCharges = 0
+	end
 end
 
 local function spawn_sub_projectiles(triggerArgs, projectileName, angles)
@@ -127,11 +126,11 @@ local swornProjectileData = {
 	},
 
 	Sworn_BoarCharge = {
-		OnHitFunctionNames = { "SwornBoarChargeSidePush" },
+		OnHitFunctionNames = { "SwornChargeMarkHitTarget" },
 	},
 
 	Sworn_MajorBoarCharge = {
-		OnHitFunctionNames = { "SwornBoarChargeSidePush" },
+		OnHitFunctionNames = { "SwornChargeMarkHitTarget" },
 	},
 
 	Sworn_MajorBoarStomp = {
@@ -159,6 +158,7 @@ local swornProjectileData = {
 	},
 
 	Sworn_SnakeLunge = {
+		OnHitFunctionNames = { "SwornChargeMarkHitTarget" },
 	},
 
 	Sworn_SnakeSpit = {

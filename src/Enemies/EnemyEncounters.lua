@@ -177,11 +177,6 @@ local SWORN_ENCOUNTERS = {
 		DreamBiomeData = "nil",
 		GameStateRequirements = {
 			{
-				Path = { "CurrentRun", "BiomeDepthCache" },
-				Comparison = ">=",
-				Value = 3,
-			},
-			{
 				Path = { "CurrentRun", "EncountersOccurredCache" },
 				HasNone = { "MiniBossSwornTreantScourge" },
 			},
@@ -228,11 +223,6 @@ local SWORN_ENCOUNTERS = {
 		DreamBiomeData = "nil",
 		GameStateRequirements = {
 			{
-				Path = { "CurrentRun", "BiomeDepthCache" },
-				Comparison = ">=",
-				Value = 3,
-			},
-			{
 				Path = { "CurrentRun", "EncountersOccurredCache" },
 				HasNone = { "MiniBossSwornQuestingBeast" },
 			},
@@ -254,46 +244,25 @@ local SWORN_ENCOUNTERS = {
 		WipeEnemiesOnKill = "Sworn_QuestingBeast",
 	},
 
-	-- Boss Encounters
+	-- Boss Encounters (Dream Dive-style pre-spawned waiting boss + brief intro taunt)
 	-- Wirral Forest Biome Boss 1: Gawain, Butcher of Wirral
 	BossSwornSirGawain = {
-		InheritFrom = { "BossEncounter", "GeneratedR" },
-		PreSpawnEnemies = false,
-		SpawnAggroed = true,
-		MinWaves = 1,
-		MaxWaves = 1,
-		MinTypes = 1,
-		MaxTypes = 1,
-		TypeCountDepthRamp = 0,
-		EnemyCountDepthRamp = 0,
-		ActiveEnemyCapBase = 6,
-		ActiveEnemyCapMax = 6,
-		SpawnIntervalMin = 0.05,
-		SpawnIntervalMax = 0.05,
+		InheritFrom = { "BossEncounter" },
+		DelayedStart = true,
+		SkipLastKillPresentation = true,
 		BlockHighlightEncounter = true,
 		SkipIntroEncounterCheck = true,
 		EndMusicOnCombatOver = 20,
 		GameStateRequirements = {
-			{
-				Path = { "CurrentRun", "BiomeDepthCache" },
-				Comparison = ">=",
-				Value = 4,
-			},
-			{
-				Path = { "CurrentRun", "EncountersOccurredCache" },
-				HasNone = { "BossSwornSirGawain" },
-			},
+			-- Room depth & once-per-biome gating are enforced by R_PreBoss_01 / R_Boss_01 (matching vanilla BossHecate01)
 		},
-		ManualWaveTemplates = {
-			[1] = {
-				Spawns = {
-					{
-						Name = "Sworn_SirGawain",
-						TotalCount = 1,
-						ForceFirst = true,
-					},
+		StartRoomUnthreadedEvents = {
+			{
+				FunctionName = "SwornPreSpawnBoss",
+				Args = {
+					BossName = "Sworn_SirGawain",
+					SpawnPointId = 900250,
 				},
-				StartDelay = 0.7,
 			},
 		},
 		StartGlobalVoiceLines = "BossEncounterStartVoiceLines",
@@ -303,43 +272,22 @@ local SWORN_ENCOUNTERS = {
 
 	-- Wirral Forest Biome Boss 2: Lady Kay, Wall of Camelot
 	BossSwornLadyKay = {
-		InheritFrom = { "BossEncounter", "GeneratedR" },
-		PreSpawnEnemies = false,
-		SpawnAggroed = true,
-		MinWaves = 1,
-		MaxWaves = 1,
-		MinTypes = 1,
-		MaxTypes = 1,
-		TypeCountDepthRamp = 0,
-		EnemyCountDepthRamp = 0,
-		ActiveEnemyCapBase = 6,
-		ActiveEnemyCapMax = 6,
-		SpawnIntervalMin = 0.05,
-		SpawnIntervalMax = 0.05,
+		InheritFrom = { "BossEncounter" },
+		DelayedStart = true,
+		SkipLastKillPresentation = true,
 		BlockHighlightEncounter = true,
 		SkipIntroEncounterCheck = true,
 		EndMusicOnCombatOver = 20,
 		GameStateRequirements = {
-			{
-				Path = { "CurrentRun", "BiomeDepthCache" },
-				Comparison = ">=",
-				Value = 4,
-			},
-			{
-				Path = { "CurrentRun", "EncountersOccurredCache" },
-				HasNone = { "BossSwornLadyKay" },
-			},
+			-- Room depth & once-per-biome gating are enforced by R_PreBoss_01 / R_Boss_02 (matching vanilla BossHecate01)
 		},
-		ManualWaveTemplates = {
-			[1] = {
-				Spawns = {
-					{
-						Name = "Sworn_LadyKay",
-						TotalCount = 1,
-						ForceFirst = true,
-					},
+		StartRoomUnthreadedEvents = {
+			{
+				FunctionName = "SwornPreSpawnBoss",
+				Args = {
+					BossName = "Sworn_LadyKay",
+					SpawnPointId = 900250,
 				},
-				StartDelay = 0.7,
 			},
 		},
 		StartGlobalVoiceLines = "BossEncounterStartVoiceLines",

@@ -25,6 +25,7 @@ local SWORN_INCANTATION_IDS = {
 
 local SWORN_ALL_ASPECT_TRAITS = {
 	"StaffMonkAspect",
+	"StaffMonkTomeAspect",
 	"StaffMonkMaceAspect",
 }
 

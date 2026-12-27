@@ -272,4 +272,136 @@ return {
 		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
 		SwornHammerTag = "DamageEnemy_StaffSingularity",
 	},
+	SwornHammer_Tome_AncientEnchantment = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Tome_Blessing_Enchantment",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkTomeAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "OnWeaponFired_AncientEnchantment",
+	},
+	SwornHammer_Tome_AncientKnowledge = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Tome_Blessing_AncientKnowledge",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkTomeAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "CalculateDamageMultipliers_AncientKnowledge",
+	},
+	SwornHammer_Tome_Anticipation = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Tome_Blessing_Anticipation",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkTomeAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "DoWeaponCharge_Anticipation",
+	},
+	SwornHammer_Tome_BookMark = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Tome_Blessing_Gen_2",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkTomeAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		StagePerfectChargeWindow = 0.275,
+		AddOutgoingDamageModifiers = {
+			PerfectChargeMultiplier = {
+				BaseValue = 1.5,
+				SourceIsMultiplier = true,
+			},
+			ReportValues = { ReportedWeaponMultiplier = "PerfectChargeMultiplier" },
+		},
+		SwornHammerTag = "PerfectCharge_BookMark",
+	},
+	SwornHammer_Tome_ExtendedVolume = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Tome_Blessing_Gen_1",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkTomeAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		PropertyChanges = {
+			{ WeaponName = "WeaponSwornTome", WeaponProperty = "NumProjectiles", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+			{ WeaponName = "WeaponSwornTome", WeaponProperty = "AimLineCountOverride", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+			{ WeaponName = "WeaponSworn", WeaponProperty = "NumProjectiles", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+			{ WeaponName = "WeaponSworn", WeaponProperty = "AimLineCountOverride", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+			{ WeaponName = "WeaponSworn2", WeaponProperty = "NumProjectiles", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+			{ WeaponName = "WeaponSworn5", WeaponProperty = "NumProjectiles", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+			{ WeaponName = "WeaponSwornDash", WeaponProperty = "NumProjectiles", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+		},
+	},
+	SwornHammer_Tome_LeadenPages = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Tome_Blessing_LeadenPages",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkTomeAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		PropertyChanges = {
+			{ WeaponNames = { "WeaponSwornAnywhereSpecial", "WeaponSwornSpecial", "WeaponSwornSpecial2" }, WeaponProperty = "ProjectileScaleMultiplier", ChangeValue = 1.4, ChangeType = "Multiply", ExcludeLinked = true },
+			{ WeaponNames = { "WeaponSwornAnywhereSpecial", "WeaponSwornSpecial", "WeaponSwornSpecial2" }, WeaponProperty = "BlastRadiusMultiplier", ChangeValue = 1.4, ChangeType = "Multiply", ExcludeLinked = true },
+		},
+		AddOutgoingDamageModifiers = { ValidWeapons = { "WeaponSwornAnywhereSpecial", "WeaponSwornSpecial", "WeaponSwornSpecial2" }, ValidWeaponMultiplier = { BaseValue = 1.25, SourceIsMultiplier = true } },
+	},
+	SwornHammer_Tome_LengthyText = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Tome_Blessing_LengthyText",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkTomeAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		PropertyChanges = {
+			{ WeaponName = "WeaponSwornTome", WeaponProperty = "NumProjectiles", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+			{ WeaponName = "WeaponSwornTome", WeaponProperty = "AimLineCountOverride", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+			{ WeaponName = "WeaponSworn", WeaponProperty = "NumProjectiles", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+			{ WeaponName = "WeaponSworn", WeaponProperty = "AimLineCountOverride", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+			{ WeaponName = "WeaponSworn2", WeaponProperty = "NumProjectiles", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+			{ WeaponName = "WeaponSworn5", WeaponProperty = "NumProjectiles", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+			{ WeaponName = "WeaponSwornDash", WeaponProperty = "NumProjectiles", ChangeValue = 1, ChangeType = "Add", ExcludeLinked = true },
+		},
+	},
+	SwornHammer_Tome_PaperStorm = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Tome_Blessing_PaperStorm",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkTomeAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		AddOutgoingDamageModifiers = { ValidWeapons = { "WeaponSwornAnywhereSpecial", "WeaponSwornSpecial", "WeaponSwornSpecial2" }, ValidWeaponMultiplier = { BaseValue = 0.6, SourceIsMultiplier = true } },
+		SwornHammerTag = "OnWeaponFired_PaperStorm",
+	},
+	SwornHammer_Tome_ReadingBackwards = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Tome_Blessing_ReadingBackwards",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkTomeAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "DoWeaponCharge_ReadingBackwards",
+	},
+	SwornHammer_Tome_ScholarlyFocus = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Tome_Blessing_ScholarlyFocus",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkTomeAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		PropertyChanges = {
+			{ WeaponNames = { "WeaponSwornTome", "WeaponSworn", "WeaponSwornDash" }, ProjectileName = "MonkTomeBolt", ProjectileProperty = "Range", ChangeValue = 1.2, ChangeType = "Multiply", ExcludeLinked = true },
+		},
+		AddOutgoingDamageModifiers = { ValidWeapons = { "WeaponSwornTome", "WeaponSworn", "WeaponSworn2", "WeaponSworn3", "WeaponSworn4", "WeaponSworn5", "WeaponSwornDash" }, ValidWeaponMultiplier = { BaseValue = 1.2, SourceIsMultiplier = true } },
+	},
 }

@@ -121,5 +121,65 @@
 			DisplayName = "Singularity"
 			Description = "Your {#BoldFormat}Attack {#Prev}projectiles now implode into a nova that deals damage over time."
 		}
+		{
+			Id = "SwornHammer_Tome_AncientEnchantment"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Ancient Enchantment"
+			Description = "Hitting yourself with your {#BoldFormat}Special {#Prev}temporarily makes your {#BoldFormat}Attack {#Prev}+25% stronger."
+		}
+		{
+			Id = "SwornHammer_Tome_AncientKnowledge"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Ancient Knowledge"
+			Description = "Your {#BoldFormat}Special {#Prev}gets +0.5% stronger each Chamber."
+		}
+		{
+			Id = "SwornHammer_Tome_Anticipation"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Anticipation"
+			Description = "Your {#BoldFormat}Special {#Prev}constantly shoots small projectiles while you aim it."
+		}
+		{
+			Id = "SwornHammer_Tome_BookMark"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Book Mark"
+			Description = "Your {#BoldFormat}Attack {#Prev}has a Perfect Shot that deals +50% damage."
+		}
+		{
+			Id = "SwornHammer_Tome_ExtendedVolume"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Extended Volume"
+			Description = "Your {#BoldFormat}Attack {#Prev}fires 1 additional projectile."
+		}
+		{
+			Id = "SwornHammer_Tome_LeadenPages"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Leaden Pages"
+			Description = "Your {#BoldFormat}Special {#Prev}deals +25% more damage and affects a +40% larger area."
+		}
+		{
+			Id = "SwornHammer_Tome_LengthyText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Lengthy Text"
+			Description = "Your {#BoldFormat}Attack {#Prev}fires an extra projectile."
+		}
+		{
+			Id = "SwornHammer_Tome_PaperStorm"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Paper Storm"
+			Description = "Your {#BoldFormat}Special {#Prev}deals -40% damage but fires 3 projectiles."
+		}
+		{
+			Id = "SwornHammer_Tome_ReadingBackwards"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Reading Backwards"
+			Description = "Your {#BoldFormat}Attack {#Prev}starts narrow and widens as you charge it."
+		}
+		{
+			Id = "SwornHammer_Tome_ScholarlyFocus"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Scholarly Focus"
+			Description = "Your {#BoldFormat}Attack {#Prev}has +20% range and deals +20% more damage."
+		}
 	]
 }

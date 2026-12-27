@@ -57,9 +57,10 @@ function game.SwornCamelotVictoryExit(currentRun, exitDoor)
 		end
 	end
 
+	local curBiome = (currentRun and currentRun.CurrentRoom and currentRun.CurrentRoom.RoomSetName) or "R"
 	game.thread(game.DisplayInfoBanner, nil, {
 		TitleText = "SwornRunClearTitle",
-		SubtitleText = "Location_BiomeU",
+		SubtitleText = "Location_Biome" .. curBiome,
 		Delay = 0.15,
 		Duration = 2.0,
 		AnimationName = "InfoBannerErebusIn",
@@ -79,11 +80,122 @@ function game.SwornCamelotVictoryExit(currentRun, exitDoor)
 	game.SetPlayerVulnerable("SwornCamelotVictoryExit")
 	game.RemoveInputBlock({ Name = "SwornCamelotVictoryExit" })
 	if currentRun and currentRun.Hero then
+		currentRun.Hero.Mute = false
 		game.thread(game.Kill, currentRun.Hero)
 	end
 	game.wait(0.15)
 	game.FadeIn({ Duration = 0.5 })
 end
+
+-- -----------------------------------------------------------------------------
+-- 1b. Native SWORN 4-Pedestal Shop (No Charon + Elevated Items on Pedestal Tops)
+-- -----------------------------------------------------------------------------
+if game.StoreData and game.StoreData.WorldShop then
+	local swornShop = game.DeepCopyTable(game.StoreData.WorldShop)
+	if swornShop.GroupsOf then
+		table.insert(swornShop.GroupsOf, {
+			WeightedList = true,
+			Offers = 1,
+			OptionsData = {
+				{ Name = "MaxHealthDrop", Weight = 2.5 },
+				{ Name = "RoomRewardHealDrop", Weight = 2.0 },
+				{ Name = "ArmorBoost", Weight = 1.8 },
+				{ Name = "MaxManaDrop", Weight = 1.5 },
+				{ Name = "StackUpgrade", Cost = 100, Weight = 1.5, ReplaceRequirements = { NamedRequirements = { "StackUpgradeLegal" } } },
+			},
+		})
+	end
+	game.StoreData.SwornWorldShop = swornShop
+end
+
+local SWORN_SHOP_ROOMS = {
+	R_Shop_01 = true,
+	R_PreBoss_01 = true,
+}
+
+local SWORN_SHOP_TARGET_Z = 152
+
+local function swornApplyPedestalZ(itemId)
+	if not itemId or not game.IdExists({ Id = itemId }) then
+		return
+	end
+	-- Disable gravity and lift physical ZLocation squarely ON TOP of the circular golden pedestal dish
+	-- (still well below Interact.MaxZ = 230.0 so E BUY stays instant and price tags float cleanly above the item!)
+	if game.IgnoreGravity then
+		game.IgnoreGravity({ Id = itemId })
+	end
+	game.SetThingProperty({ Property = "Gravity", Value = 0, DestinationId = itemId })
+	if game.AdjustZLocation then
+		local curZLoc = (game.GetZLocation and game.GetZLocation({ Id = itemId })) or 0
+		if math.abs(SWORN_SHOP_TARGET_Z - curZLoc) > 2 then
+			game.AdjustZLocation({ Id = itemId, Distance = SWORN_SHOP_TARGET_Z - curZLoc, Duration = 0 })
+		end
+	end
+	game.SetThingProperty({ Property = "Tallness", Value = 280, DestinationId = itemId })
+	game.SetThingProperty({ Property = "SortBoundsScale", Value = 1.0, DestinationId = itemId })
+end
+
+function game.SwornElevateShopItem(itemId)
+	swornApplyPedestalZ(itemId)
+	-- Re-apply after initial spawn drop ticks in case CreateLoot/SpawnPresentation resets Gravity or ZLocation
+	if game.thread and game.wait then
+		game.thread(function()
+			game.wait(0.05)
+			swornApplyPedestalZ(itemId)
+			game.wait(0.25)
+			swornApplyPedestalZ(itemId)
+		end)
+	end
+end
+
+function game.SwornSetupWorldShop(source, args)
+	if not source or source.StoreDataName == nil then
+		return
+	end
+	-- Always ensure all 4 pedestal slots are generated from SwornWorldShop
+	if game.StoreData and game.StoreData.SwornWorldShop then
+		if source.Store == nil or source.Store.StoreOptions == nil or #source.Store.StoreOptions < 4 then
+			source.Store = game.FillInShopOptions({ RoomName = source.Name, StoreData = game.StoreData.SwornWorldShop })
+		end
+	end
+	-- Spawn 4 Hades II purchasable items directly on SWORN's 4 pedestals (NO Charon / NO Boat)
+	game.SpawnStoreItemsInWorld(source, args or {})
+	-- Safety-net: if any of the 4 LootPoint pedestals remained empty (e.g. ineligible boon/god on debug warp),
+	-- stock it immediately with a guaranteed valid shop consumable so 4/4 pedestals are ALWAYS filled!
+	local kitIds = game.GetIdsByType({ Name = "LootPoint" }) or {}
+	table.sort(kitIds)
+	local fallbacks = { "MaxHealthDrop", "ArmorBoost", "RoomRewardHealDrop", "MaxManaDrop" }
+	local fbIdx = 1
+	for _, kitId in ipairs(kitIds) do
+		if not (game.MapState and game.MapState.RewardPointsUsed and game.MapState.RewardPointsUsed[kitId]) then
+			local fbName = fallbacks[((fbIdx - 1) % #fallbacks) + 1]
+			fbIdx = fbIdx + 1
+			local extra = game.SpawnStoreItemInWorld({ Name = fbName, Type = "Consumable" }, kitId)
+			if extra and extra.ObjectId then
+				game.SwornElevateShopItem(extra.ObjectId)
+			end
+		end
+	end
+	if source.Store and source.Store.SpawnedStoreItems then
+		for _, item in pairs(source.Store.SpawnedStoreItems) do
+			if item and item.ObjectId then
+				game.SwornElevateShopItem(item.ObjectId)
+			end
+		end
+	end
+	if game.SwornActivatePracticeDummy then
+		game.SwornActivatePracticeDummy(source, { Id = 900164 })
+	end
+end
+
+modutil.mod.Path.Wrap("SpawnStoreItemInWorld", function(base, itemData, kitId)
+	local spawned = base(itemData, kitId)
+	local curRoom = game.CurrentRun and game.CurrentRun.CurrentRoom
+	if spawned and spawned.ObjectId and curRoom and SWORN_SHOP_ROOMS[curRoom.Name] then
+		game.SwornElevateShopItem(spawned.ObjectId)
+	end
+	return spawned
+end)
 
 -- -----------------------------------------------------------------------------
 -- 4. RoomSetData Builders for Biomes R -> S -> T -> U (F Map Replacements)
@@ -98,8 +210,8 @@ local SWORN_BIOME_META = {
 		BossForcedReward = "MixerFBossDrop",
 		BossEncounters = { "BossSwornSirGawain", "BossSwornLadyKay" },
 		Minibosses = {
-			MiniBoss01 = "MiniBossSwornTreantScourge",
-			MiniBoss02 = "MiniBossSwornQuestingBeast",
+			MiniBoss01 = "MiniBossSwornQuestingBeast",
+			MiniBoss02 = "MiniBossSwornTreantScourge",
 		},
 	},
 }
@@ -149,28 +261,36 @@ local function build_sworn_biome_rooms(biome, meta)
 		MaxAppearancesThisBiome = 1,
 	}
 
-	-- Opening / Intro Room
+	-- Opening / Intro Room (Native SWORN Kingswood - Intro -> R_Intro_01)
 	if biome == "R" then
-		set[biome .. "_Opening01"] = {
+		set["R_Intro_01"] = {
 			InheritFrom = { baseName, "BiomeStartRoom" },
-			SwornTemplateMap = "F_Opening01",
+			-- Native SWORN map: no SwornTemplateMap so Hades II loads Content\Maps\R_Intro_01.map_text + bin\R_Intro_01.thing_bin
 			Starting = true,
 			LegalEncounters = { "OpeningGeneratedR" },
 			RemoveTimerBlock = "InterBiome",
 			ForcedRewardStore = "RunProgress",
 			EligibleRewards = { "Boon" },
 			IneligibleRewards = game.RewardSets and game.RewardSets.OpeningRoomBans or { "Money", "RoomRewardMaxHealthDrop" },
-			SpawnRewardOnId = 40055,
+			SpawnRewardOnId = 900101,
 			BlockRunProgressUI = true,
 			TeleportCatFamiliarOnEncounterStart = true,
 			DistanceTriggersPostCombatReload = true,
 			MaxAppearancesThisBiome = 1,
 			EntranceFunctionName = "RoomEntranceMaterialize",
-			EntranceFunctionArgs = { HeroGoalAngle = 225, ZoomStartFraction = 0.55 },
-			ZoomFraction = 0.85,
+			EntranceFunctionArgs = { HeroGoalAngle = 45, ZoomStartFraction = 0.65 },
+			EntranceDirection = "Right",
+			ZoomFraction = 0.82,
 			FlipHorizontalChance = 0.0,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
 			StartUnthreadedEvents = {
-				{ FunctionName = "SwornCleanupTemplateMapUnits" },
 				{ FunctionName = "MusicPlayerEvent", Args = { TrackName = "/Music/MusicRunstart_MC" } },
 			},
 			ThreadedEvents = {
@@ -223,27 +343,324 @@ local function build_sworn_biome_rooms(biome, meta)
 		}
 	end
 
-	-- 16 Combat Chambers (mapped to F_Combat01..F_Combat16)
-	for i = 1, 16 do
-		local tmplName = string.format("F_Combat%02d", i)
-		local roomName = string.format("%s_Combat%02d", biome, i)
-		local refRoom = game.RoomData and game.RoomData[tmplName]
-		local fallback = F_COMBAT_TEMPLATE_FALLBACKS[i] or {}
-		set[roomName] = {
+	-- Native SWORN Wirral Combat Chambers (Kingswood - Barracks -> R_Combat_01, Kingswood - Dodgeball -> R_Combat_02)
+	if biome == "R" then
+		set["R_Combat_01"] = {
 			InheritFrom = { baseName },
-			SwornTemplateMap = tmplName,
-			EntranceDirection = (refRoom and refRoom.EntranceDirection) or fallback.EntranceDirection or "LeftRight",
-			ZoomFraction = (refRoom and refRoom.ZoomFraction) or fallback.ZoomFraction or 0.85,
-			RushMaxRangeOverride = (refRoom and refRoom.RushMaxRangeOverride) or fallback.RushMaxRangeOverride,
+			-- Native SWORN map: no SwornTemplateMap so Hades II loads Content\Maps\R_Combat_01.map_text + bin\R_Combat_01.thing_bin
+			EntranceDirection = "LeftRight",
+			ZoomFraction = 0.80,
 			FlipHorizontalChance = 0.0,
+			SpawnRewardOnId = 900101,
 			LegalEncounters = defaultEncounters,
 			GameStateRequirements = {},
 			MaxAppearancesThisBiome = 1,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+		}
+		set["R_Combat_02"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map: no SwornTemplateMap so Hades II loads Content\Maps\R_Combat_02.map_text + bin\R_Combat_02.thing_bin
+			EntranceDirection = "LeftRight",
+			ZoomFraction = 0.82,
+			FlipHorizontalChance = 0.0,
+			SpawnRewardOnId = 900101,
+			LegalEncounters = defaultEncounters,
+			GameStateRequirements = {},
+			MaxAppearancesThisBiome = 1,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+		}
+		set["R_Combat_03"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Dragon Bones): loads Content\Maps\R_Combat_03.map_text + bin\R_Combat_03.thing_bin
+			EntranceDirection = "LeftRight",
+			ZoomFraction = 0.80,
+			FlipHorizontalChance = 0.0,
+			SpawnRewardOnId = 900101,
+			LegalEncounters = defaultEncounters,
+			GameStateRequirements = {},
+			MaxAppearancesThisBiome = 1,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+		}
+		set["R_Combat_04"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Figure 8): loads Content\Maps\R_Combat_04.map_text + bin\R_Combat_04.thing_bin
+			EntranceDirection = "LeftRight",
+			ZoomFraction = 0.78,
+			FlipHorizontalChance = 0.0,
+			SpawnRewardOnId = 900101,
+			LegalEncounters = defaultEncounters,
+			GameStateRequirements = {},
+			MaxAppearancesThisBiome = 1,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+		}
+		set["R_Combat_05"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Floodgates): loads Content\Maps\R_Combat_05.map_text + bin\R_Combat_05.thing_bin
+			EntranceDirection = "LeftRight",
+			ZoomFraction = 0.78,
+			FlipHorizontalChance = 0.0,
+			SpawnRewardOnId = 900101,
+			LegalEncounters = defaultEncounters,
+			GameStateRequirements = {},
+			MaxAppearancesThisBiome = 1,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+		}
+		set["R_Combat_06"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Island): loads Content\Maps\R_Combat_06.map_text + bin\R_Combat_06.thing_bin
+			EntranceDirection = "LeftRight",
+			ZoomFraction = 0.78,
+			FlipHorizontalChance = 0.0,
+			SpawnRewardOnId = 900101,
+			LegalEncounters = defaultEncounters,
+			GameStateRequirements = {},
+			MaxAppearancesThisBiome = 1,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+		}
+		set["R_Combat_07"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Narrows): loads Content\Maps\R_Combat_07.map_text + bin\R_Combat_07.thing_bin
+			EntranceDirection = "LeftRight",
+			ZoomFraction = 0.80,
+			FlipHorizontalChance = 0.0,
+			SpawnRewardOnId = 900101,
+			LegalEncounters = defaultEncounters,
+			GameStateRequirements = {},
+			MaxAppearancesThisBiome = 1,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+		}
+		set["R_Combat_08"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Nexus): loads Content\Maps\R_Combat_08.map_text + bin\R_Combat_08.thing_bin
+			EntranceDirection = "LeftRight",
+			ZoomFraction = 0.76,
+			FlipHorizontalChance = 0.0,
+			SpawnRewardOnId = 900101,
+			LegalEncounters = defaultEncounters,
+			GameStateRequirements = {},
+			MaxAppearancesThisBiome = 1,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+		}
+		set["R_Combat_09"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Nook): loads Content\Maps\R_Combat_09.map_text + bin\R_Combat_09.thing_bin
+			EntranceDirection = "LeftRight",
+			ZoomFraction = 0.78,
+			FlipHorizontalChance = 0.0,
+			SpawnRewardOnId = 900101,
+			LegalEncounters = defaultEncounters,
+			GameStateRequirements = {},
+			MaxAppearancesThisBiome = 1,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+		}
+		set["R_Combat_10"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Overlook): loads Content\Maps\R_Combat_10.map_text + bin\R_Combat_10.thing_bin
+			EntranceDirection = "LeftRight",
+			ZoomFraction = 0.76,
+			FlipHorizontalChance = 0.0,
+			SpawnRewardOnId = 900101,
+			LegalEncounters = defaultEncounters,
+			GameStateRequirements = {},
+			MaxAppearancesThisBiome = 1,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+		}
+		set["R_Combat_11"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Pit): loads Content\Maps\R_Combat_11.map_text + bin\R_Combat_11.thing_bin
+			EntranceDirection = "LeftRight",
+			ZoomFraction = 0.80,
+			FlipHorizontalChance = 0.0,
+			SpawnRewardOnId = 900101,
+			LegalEncounters = defaultEncounters,
+			GameStateRequirements = {},
+			MaxAppearancesThisBiome = 1,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+		}
+		set["R_Combat_12"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Plus): loads Content\Maps\R_Combat_12.map_text + bin\R_Combat_12.thing_bin
+			EntranceDirection = "LeftRight",
+			ZoomFraction = 0.78,
+			FlipHorizontalChance = 0.0,
+			SpawnRewardOnId = 900101,
+			LegalEncounters = defaultEncounters,
+			GameStateRequirements = {},
+			MaxAppearancesThisBiome = 1,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+		}
+		set["R_Combat_13"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Three Halls): loads Content\Maps\R_Combat_13.map_text + bin\R_Combat_13.thing_bin
+			EntranceDirection = "LeftRight",
+			ZoomFraction = 0.78,
+			FlipHorizontalChance = 0.0,
+			SpawnRewardOnId = 900101,
+			LegalEncounters = defaultEncounters,
+			GameStateRequirements = {},
+			MaxAppearancesThisBiome = 1,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
 		}
 	end
 
-	-- Miniboss Chambers (R, S, T)
-	if meta.Minibosses then
+	-- Template Combat Chambers for future unported biomes only (Wirral biome "R" uses 100% native SWORN R_Combat_01..R_Combat_13)
+	if biome ~= "R" then
+		for i = 1, 16 do
+			local tmplName = string.format("F_Combat%02d", i)
+			local roomName = string.format("%s_Combat%02d", biome, i)
+			local refRoom = game.RoomData and game.RoomData[tmplName]
+			local fallback = F_COMBAT_TEMPLATE_FALLBACKS[i] or {}
+			set[roomName] = {
+				InheritFrom = { baseName },
+				SwornTemplateMap = tmplName,
+				EntranceDirection = (refRoom and refRoom.EntranceDirection) or fallback.EntranceDirection or "LeftRight",
+				ZoomFraction = (refRoom and refRoom.ZoomFraction) or fallback.ZoomFraction or 0.85,
+				RushMaxRangeOverride = (refRoom and refRoom.RushMaxRangeOverride) or fallback.RushMaxRangeOverride,
+				FlipHorizontalChance = 0.0,
+				LegalEncounters = defaultEncounters,
+				GameStateRequirements = {},
+				MaxAppearancesThisBiome = 1,
+			}
+		end
+	end
+
+	-- Miniboss Chambers (Native SWORN Kingswood - Questing Beast Arena -> R_MiniBoss_01, Kingswood - Bane Of Crows Arena -> R_MiniBoss_02)
+	if biome == "R" and meta.Minibosses then
+		local nativeMbSpecs = {
+			{ name = "R_MiniBoss_01", enc = meta.Minibosses.MiniBoss01, other = "R_MiniBoss_02" },
+			{ name = "R_MiniBoss_02", enc = meta.Minibosses.MiniBoss02, other = "R_MiniBoss_01" },
+		}
+		for _, mb in ipairs(nativeMbSpecs) do
+			set[mb.name] = {
+				InheritFrom = { baseName },
+				-- Native SWORN map: no SwornTemplateMap so Hades II loads Content\Maps\<Room>.map_text + bin\<Room>.thing_bin
+				RewardPreviewIcon = "RoomRewardSubIcon_Miniboss",
+				HasFishingPoint = false,
+				SecretSpawnChance = 0.0,
+				FlipHorizontalChance = 0.0,
+				ZoomFraction = 0.78,
+				SpawnRewardOnId = 900101,
+				LegalEncounters = { mb.enc },
+				ForcedRewardStore = "RunProgress",
+				EligibleRewards = { "Boon" },
+				BoonRaritiesOverride = { Legendary = 0.05, Epic = 0.07, Rare = 0.90 },
+				MaxCreationsThisRun = 1,
+				ForceAtBiomeDepthMin = 4,
+				ForceAtBiomeDepthMax = 5,
+				MaxAppearancesThisBiome = 1,
+				EntranceDirection = "Right",
+				MusicSection = 2,
+				MusicActiveStems = { "Guitar", "Bass", "Drums" },
+				EndMusicOnCombatOver = 20,
+				SwornMapPackages = {
+					"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				},
+				LoadPackages = {
+					"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+					"JarlUlsfark-SWORNConstructs_Challenges",
+					"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+				},
+				GameStateRequirements = {
+					{
+						Path = { "CurrentRun", "RoomsEntered" },
+						HasNone = { mb.other },
+					},
+				},
+				StartUnthreadedEvents = {},
+			}
+		end
+	elseif meta.Minibosses then
 		local mb1 = biome .. "_MiniBoss01"
 		local mb2 = biome .. "_MiniBoss02"
 		local mbPairs = {
@@ -284,101 +701,356 @@ local function build_sworn_biome_rooms(biome, meta)
 		end
 	end
 
-	-- Mid-Biome Charon Shop
-	set[biome .. "_Shop01"] = {
-		InheritFrom = { baseName },
-		SwornTemplateMap = "F_Shop01",
-		MaxCreationsThisRun = 1,
-		ForceAtBiomeDepthMin = 3,
-		ForceAtBiomeDepthMax = 5,
-		MaxAppearancesThisBiome = 1,
-		LegalEncounters = { "Shop" },
-		ForcedReward = "Shop",
-		StoreDataName = "WorldShop",
-		StartUnthreadedEvents = game.EncounterSets.ShopRoomEvents,
-		SpawnRewardOnId = 486418,
-		DisableRewardMagnetisim = true,
-		NoReroll = true,
-		SecretSpawnChance = 0.0,
-		FlipHorizontalChance = 0.0,
-		ZoomFraction = 0.85,
-		EntranceDirection = "LeftRight",
-		GameStateRequirements = {
-			{
-				FunctionName = "RequiredMinExits",
-				FunctionArgs = { Count = 2 },
+	-- Mid-Biome SWORN Shop (Native SWORN Kingswood - Mini Boss Shop -> R_Shop_01 with 4 Pedestals, No Charon)
+	if biome == "R" then
+		set["R_Shop_01"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Mini Boss Shop): loads Content\Maps\R_Shop_01.map_text + bin\R_Shop_01.thing_bin
+			MaxCreationsThisRun = 1,
+			ForceAtBiomeDepthMin = 3,
+			ForceAtBiomeDepthMax = 5,
+			MaxAppearancesThisBiome = 1,
+			LegalEncounters = { "Shop" },
+			ForcedReward = "Shop",
+			StoreDataName = "SwornWorldShop",
+			StartUnthreadedEvents = {
+				{ FunctionName = "SwornSetupWorldShop", Args = {} },
+				{ FunctionName = "SwornActivatePracticeDummy", Args = { Id = 900164 } },
 			},
-			{
-				Path = { "CurrentRun", "BiomeDepthCache" },
-				Comparison = "<=",
-				Value = 5,
+			SpawnRewardOnId = 900101,
+			DisableRewardMagnetisim = true,
+			NoReroll = true,
+			SecretSpawnChance = 0.0,
+			FlipHorizontalChance = 0.0,
+			ZoomFraction = 0.80,
+			EntranceDirection = "LeftRight",
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
 			},
-		},
-	}
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+			GameStateRequirements = {
+				{
+					FunctionName = "RequiredMinExits",
+					FunctionArgs = { Count = 2 },
+				},
+				{
+					Path = { "CurrentRun", "BiomeDepthCache" },
+					Comparison = "<=",
+					Value = 5,
+				},
+			},
+		}
+	else
+		set[biome .. "_Shop01"] = {
+			InheritFrom = { baseName },
+			SwornTemplateMap = "F_Shop01",
+			MaxCreationsThisRun = 1,
+			ForceAtBiomeDepthMin = 3,
+			ForceAtBiomeDepthMax = 5,
+			MaxAppearancesThisBiome = 1,
+			LegalEncounters = { "Shop" },
+			ForcedReward = "Shop",
+			StoreDataName = "WorldShop",
+			StartUnthreadedEvents = game.EncounterSets.ShopRoomEvents,
+			SpawnRewardOnId = 486418,
+			DisableRewardMagnetisim = true,
+			NoReroll = true,
+			SecretSpawnChance = 0.0,
+			FlipHorizontalChance = 0.0,
+			ZoomFraction = 0.85,
+			EntranceDirection = "LeftRight",
+			GameStateRequirements = {
+				{
+					FunctionName = "RequiredMinExits",
+					FunctionArgs = { Count = 2 },
+				},
+				{
+					Path = { "CurrentRun", "BiomeDepthCache" },
+					Comparison = "<=",
+					Value = 5,
+				},
+			},
+		}
+	end
 
-	-- Pre-Boss Charon Shop (links directly into Boss01)
+	-- Pre-Boss SWORN Shop (Native SWORN Kingswood - Boss Shop -> R_PreBoss_01 linking to R_Boss_01 [Sir Gawain] or R_Boss_02 [Lady Kay], No Charon)
 	local bossRoomName = biome .. "_Boss01"
-	set[biome .. "_PreBoss01"] = {
-		InheritFrom = { baseName },
-		SwornTemplateMap = "F_PreBoss01",
-		LinkedRoom = bossRoomName,
-		ForceAtBiomeDepthMin = meta.PreBossDepth,
-		ForceAtBiomeDepthMax = meta.PreBossDepth,
-		MaxAppearancesThisBiome = 1,
-		RewardPreviewIcon = "RoomRewardSubIcon_PreBoss",
-		SecretSpawnChance = 0.0,
-		WellShopSpawnChance = 0.0,
-		ChallengeSpawnChance = 0.0,
-		SkipLastKillPresentation = true,
-		LegalEncounters = { "Shop" },
-		ForcedFirstReward = "Shop",
-		StartUnthreadedEvents = game.EncounterSets.ShopRoomEvents,
-		ForcedRewardStore = "RunProgress",
-		IneligibleRewards = { "Devotion", "RoomMoneyDrop" },
-		SpawnRewardOnId = 561331,
-		DisableRewardMagnetisim = true,
-		NoReroll = true,
-		FlipHorizontalChance = 0.0,
-		ZoomFraction = 0.85,
-		EntranceDirection = "LeftRight",
-		GameStateRequirements = {},
-	}
+	if biome == "R" then
+		set["R_PreBoss_01"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Boss Shop): loads Content\Maps\R_PreBoss_01.map_text + bin\R_PreBoss_01.thing_bin
+			LinkedRooms = { "R_Boss_01", "R_Boss_02" },
+			ForceAtBiomeDepthMin = meta.PreBossDepth,
+			ForceAtBiomeDepthMax = meta.PreBossDepth,
+			MaxAppearancesThisBiome = 1,
+			RewardPreviewIcon = "RoomRewardSubIcon_PreBoss",
+			SecretSpawnChance = 0.0,
+			WellShopSpawnChance = 0.0,
+			ChallengeSpawnChance = 0.0,
+			SkipLastKillPresentation = true,
+			LegalEncounters = { "Shop" },
+			ForcedFirstReward = "Shop",
+			StoreDataName = "SwornWorldShop",
+			StartUnthreadedEvents = {
+				{ FunctionName = "SwornSetupWorldShop", Args = {} },
+				{ FunctionName = "SwornActivatePracticeDummy", Args = { Id = 900164 } },
+			},
+			ForcedRewardStore = "RunProgress",
+			IneligibleRewards = { "Devotion", "RoomMoneyDrop" },
+			SpawnRewardOnId = 900101,
+			DisableRewardMagnetisim = true,
+			NoReroll = true,
+			FlipHorizontalChance = 0.0,
+			ZoomFraction = 0.80,
+			EntranceDirection = "LeftRight",
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+			GameStateRequirements = {},
+		}
+	else
+		set[biome .. "_PreBoss01"] = {
+			InheritFrom = { baseName },
+			SwornTemplateMap = "F_PreBoss01",
+			LinkedRoom = bossRoomName,
+			ForceAtBiomeDepthMin = meta.PreBossDepth,
+			ForceAtBiomeDepthMax = meta.PreBossDepth,
+			MaxAppearancesThisBiome = 1,
+			RewardPreviewIcon = "RoomRewardSubIcon_PreBoss",
+			SecretSpawnChance = 0.0,
+			WellShopSpawnChance = 0.0,
+			ChallengeSpawnChance = 0.0,
+			SkipLastKillPresentation = true,
+			LegalEncounters = { "Shop" },
+			ForcedFirstReward = "Shop",
+			StartUnthreadedEvents = game.EncounterSets.ShopRoomEvents,
+			ForcedRewardStore = "RunProgress",
+			IneligibleRewards = { "Devotion", "RoomMoneyDrop" },
+			SpawnRewardOnId = 561331,
+			DisableRewardMagnetisim = true,
+			NoReroll = true,
+			FlipHorizontalChance = 0.0,
+			ZoomFraction = 0.85,
+			EntranceDirection = "LeftRight",
+			GameStateRequirements = {},
+		}
+	end
 
-	-- Biome Boss Chamber (F_Boss01 with Hecate 510167 removed on entry)
-	local postBossName = meta.NextBiome and (biome .. "_PostBoss01") or nil
-	set[bossRoomName] = {
-		InheritFrom = { baseName },
-		SwornTemplateMap = "F_Boss01",
-		RequiresLinked = true,
-		LinkedRoom = postBossName,
-		ExitFunctionName = (meta.NextBiome == nil) and "SwornCamelotVictoryExit" or nil,
-		SkipLoadNextMap = (meta.NextBiome == nil) or nil,
-		RewardPreviewIcon = "RoomRewardSubIcon_Boss",
-		ExitPreviewAnim = "ExitDownPreview",
-		LegalEncounters = meta.BossEncounters,
-		ForcedReward = meta.BossForcedReward,
-		SkipTimedDropResourceInDream = true,
-		CanSpawnDreamReward = true,
-		IgnoreForRewardStoreCount = true,
-		NoReroll = true,
-		SecretSpawnChance = 0.0,
-		HasFishingPoint = false,
-		ResetBinksOnEnter = true,
-		ResetBinksOnExit = true,
-		EntranceFunctionName = "RoomEntranceStandard",
-		ZoomFraction = 0.80,
-		FlipHorizontalChance = 0.0,
-		MusicSection = 2,
-		MusicActiveStems = { "Guitar", "Bass", "Drums" },
-		EndMusicOnCombatOver = 20,
-		StartUnthreadedEvents = {
-			{ FunctionName = "SwornCleanupTemplateMapUnits" },
-		},
-		GameStateRequirements = {},
-	}
+	-- Biome Boss Chamber(s)
+	local postBossName = (biome == "R") and "R_PostBoss_01" or (meta.NextBiome and (biome .. "_PostBoss01") or nil)
+	if biome == "R" then
+		-- Native SWORN Kingswood - Gawain Arena Final -> R_Boss_01 (Sir Gawain boss arena)
+		set["R_Boss_01"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map: no SwornTemplateMap so Hades II loads Content\Maps\R_Boss_01.map_text + bin\R_Boss_01.thing_bin
+			RequiresLinked = true,
+			LinkedRoom = postBossName,
+			RewardPreviewIcon = "RoomRewardSubIcon_Boss",
+			ExitPreviewAnim = "ExitDownPreview",
+			LegalEncounters = { "BossSwornSirGawain" },
+			ForcedReward = meta.BossForcedReward,
+			SpawnRewardOnId = 900101,
+			SkipTimedDropResourceInDream = true,
+			CanSpawnDreamReward = true,
+			IgnoreForRewardStoreCount = true,
+			NoReroll = true,
+			SecretSpawnChance = 0.0,
+			HasFishingPoint = false,
+			ResetBinksOnEnter = true,
+			ResetBinksOnExit = true,
+			EntranceFunctionName = "RoomEntranceBoss",
+			EntranceFunctionArgs = { BossType = "Sworn_SirGawain", EnterWait = 0.75, DreamEnterWait = 0.75, DreamIntroSequenceDuration = 1.4 },
+			IntroSequenceDuration = 1.8,
+			BlockCameraReattach = true,
+			EntranceDirection = "Right",
+			ZoomFraction = 0.78,
+			FlipHorizontalChance = 0.0,
+			MusicSection = 2,
+			MusicActiveStems = { "Guitar", "Bass", "Drums" },
+			EndMusicOnCombatOver = 20,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_BossGawain",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+			StartUnthreadedEvents = {},
+			UnthreadedEvents = {
+				{
+					FunctionName = "SwornBossRoomIntro",
+					Args = { BossType = "Sworn_SirGawain" },
+				},
+			},
+			GameStateRequirements = {
+				NamedRequirementsFalse = { "BossDifficultyActive" },
+			},
+		}
+		-- Native SWORN Kingswood - Lady Kay Arena Final -> R_Boss_02 (Lady Kay rose garden boss arena)
+		set["R_Boss_02"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map: no SwornTemplateMap so Hades II loads Content\Maps\R_Boss_02.map_text + bin\R_Boss_02.thing_bin
+			RequiresLinked = true,
+			LinkedRoom = postBossName,
+			RewardPreviewIcon = "RoomRewardSubIcon_Boss",
+			ExitPreviewAnim = "ExitDownPreview",
+			LegalEncounters = { "BossSwornLadyKay" },
+			ForcedReward = meta.BossForcedReward,
+			SpawnRewardOnId = 900101,
+			SkipTimedDropResourceInDream = true,
+			CanSpawnDreamReward = true,
+			IgnoreForRewardStoreCount = true,
+			NoReroll = true,
+			SecretSpawnChance = 0.0,
+			HasFishingPoint = false,
+			ResetBinksOnEnter = true,
+			ResetBinksOnExit = true,
+			EntranceFunctionName = "RoomEntranceBoss",
+			EntranceFunctionArgs = { BossType = "Sworn_LadyKay", EnterWait = 0.75, DreamEnterWait = 0.75, DreamIntroSequenceDuration = 1.4 },
+			IntroSequenceDuration = 1.8,
+			BlockCameraReattach = true,
+			EntranceDirection = "Right",
+			ZoomFraction = 0.78,
+			FlipHorizontalChance = 0.0,
+			MusicSection = 2,
+			MusicActiveStems = { "Guitar", "Bass", "Drums" },
+			EndMusicOnCombatOver = 20,
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_BossLadyKay",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+			StartUnthreadedEvents = {},
+			UnthreadedEvents = {
+				{
+					FunctionName = "SwornBossRoomIntro",
+					Args = { BossType = "Sworn_LadyKay" },
+				},
+			},
+			GameStateRequirements = {
+				NamedRequirements = { "BossDifficultyActive" },
+			},
+		}
+	else
+		-- Template Biome Boss Chamber for future biomes
+		set[bossRoomName] = {
+			InheritFrom = { baseName },
+			SwornTemplateMap = "F_Boss01",
+			RequiresLinked = true,
+			LinkedRoom = postBossName,
+			ExitFunctionName = (meta.NextBiome == nil) and "SwornCamelotVictoryExit" or nil,
+			SkipLoadNextMap = (meta.NextBiome == nil) or nil,
+			RewardPreviewIcon = "RoomRewardSubIcon_Boss",
+			ExitPreviewAnim = "ExitDownPreview",
+			LegalEncounters = meta.BossEncounters,
+			ForcedReward = meta.BossForcedReward,
+			SkipTimedDropResourceInDream = true,
+			CanSpawnDreamReward = true,
+			IgnoreForRewardStoreCount = true,
+			NoReroll = true,
+			SecretSpawnChance = 0.0,
+			HasFishingPoint = false,
+			ResetBinksOnEnter = true,
+			ResetBinksOnExit = true,
+			EntranceFunctionName = "RoomEntranceBoss",
+			EntranceFunctionArgs = { BossType = "Sworn_LadyKay", EnterWait = 0.75, DreamEnterWait = 0.75, DreamIntroSequenceDuration = 1.4 },
+			IntroSequenceDuration = 1.8,
+			BlockCameraReattach = true,
+			ZoomFraction = 0.80,
+			FlipHorizontalChance = 0.0,
+			MusicSection = 2,
+			MusicActiveStems = { "Guitar", "Bass", "Drums" },
+			EndMusicOnCombatOver = 20,
+			StartUnthreadedEvents = {
+				{ FunctionName = "SwornCleanupTemplateMapUnits" },
+			},
+			UnthreadedEvents = {
+				{
+					FunctionName = "SwornBossRoomIntro",
+					Args = { BossType = "Sworn_LadyKay" },
+				},
+			},
+			GameStateRequirements = {},
+		}
+	end
 
-	-- Post-Boss Intermission Room (R -> S, S -> T, T -> U)
-	if meta.NextBiome and postBossName then
+	-- Post-Boss Recovery / Rest Room (Native SWORN Kingswood - Wirral Rest -> R_PostBoss_01 with SWORN Healing Fountain + GiftRack!)
+	if biome == "R" then
+		set["R_PostBoss_01"] = {
+			InheritFrom = { baseName },
+			-- Native SWORN map (Kingswood - Wirral Rest): loads Content\Maps\R_PostBoss_01.map_text + bin\R_PostBoss_01.thing_bin
+			RequiresLinked = true,
+			NextRoomSet = meta.NextBiome and { meta.NextBiome } or nil,
+			PredeterminedDoorRooms = (meta.NextBiome == nil) and { [900110] = "R_PostBoss_01" } or nil,
+			HideRewardPreview = (meta.NextBiome == nil) or nil,
+			ExitFunctionName = (meta.NextBiome == nil) and "SwornCamelotVictoryExit" or nil,
+			SkipLoadNextMap = (meta.NextBiome == nil) or nil,
+			LegalEncounters = { "Empty" },
+			UnthreadedEvents = game.EncounterSets.EncounterEventsNonCombat,
+			ExitPreviewAnim = "ExitDownPreview",
+			IgnoreMusic = true,
+			BlockRunProgressUI = true,
+			EntranceDirection = "Right",
+			NoReward = true,
+			NoReroll = true,
+			IgnoreForRewardStoreCount = true,
+			SkipLastKillPresentation = true,
+			SecretSpawnChance = 0.0,
+			HasFishingPoint = false,
+			IntroSequenceDuration = 0.9,
+			ZoomFraction = 0.78,
+			FlipHorizontalChance = 0.0,
+			LeavePostPresentationEvents = {},
+			ObstacleData = {
+				[900160] = {
+					Template = "Sworn_Kingswood_HealthFountain",
+					Activate = true,
+					SetupGameStateRequirements = {},
+				},
+				[900161] = {
+					Template = "GiftRack",
+					Activate = true,
+					SetupGameStateRequirements = {
+						{
+							PathTrue = { "GameState", "WorldUpgrades", "WorldUpgradePostBossGiftRack" },
+						},
+					},
+				},
+				[900162] = {
+					Template = "Sworn_Kingswood_AltarOfExchange",
+					Activate = true,
+					SetupGameStateRequirements = {},
+				},
+			},
+			SwornMapPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+			},
+			LoadPackages = {
+				"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
+				"JarlUlsfark-SWORNConstructs_Challenges",
+				"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
+			},
+			StartUnthreadedEvents = {
+				{ FunctionName = "SwornActivatePracticeDummy", Args = { Id = 900164 } },
+			},
+			GameStateRequirements = {},
+		}
+	elseif meta.NextBiome and postBossName then
 		set[postBossName] = {
 			InheritFrom = { baseName },
 			SwornTemplateMap = "F_PostBoss01",
@@ -518,6 +1190,9 @@ end
 modutil.mod.Path.Wrap("LoadMap", function(base, args)
 	if args and args.Name then
 		local rd = game.RoomData[args.Name]
+		if rd and rd.SwornMapPackages then
+			game.LoadPackages({ Names = rd.SwornMapPackages })
+		end
 		if rd and rd.SwornTemplateMap then
 			local flipped = (game.CurrentRun and game.CurrentRun.CurrentRoom and game.CurrentRun.CurrentRoom.Flipped) or false
 			game.SetConfigOption({ Name = "FlipMapThings", Value = flipped })
@@ -544,11 +1219,34 @@ end)
 -- -----------------------------------------------------------------------------
 -- 6. Hub_PreRun Carmarthen Descending Gate (On Line from Scrying/Silver Pool to Fear Shrine)
 -- -----------------------------------------------------------------------------
+function game.SwornDebugLoadRoom(roomName)
+	roomName = roomName or "R_Intro_01"
+	local rd = game.RoomData and game.RoomData[roomName]
+	if not rd then
+		print("[JarlUlsfark-SWORNConstructs] Unknown room: " .. tostring(roomName))
+		return false
+	end
+	game.ForceNextRoom = roomName
+	if rd.LegalEncounters and #rd.LegalEncounters == 1 then
+		game.ForceNextEncounter = rd.LegalEncounters[1]
+	end
+	if game.CurrentRun and game.LeaveRoom then
+		if roomName == "R_PreBoss_01" or roomName == "R_Boss_01" or roomName == "R_Boss_02" then
+			game.CurrentRun.BiomeDepthCache = math.max(game.CurrentRun.BiomeDepthCache or 0, 7)
+		elseif roomName == "R_Shop_01" or roomName == "R_MiniBoss_01" or roomName == "R_MiniBoss_02" then
+			game.CurrentRun.BiomeDepthCache = math.max(game.CurrentRun.BiomeDepthCache or 0, 4)
+		end
+		local fakeDoor = { Room = game.CreateRoom(rd) }
+		game.thread(game.LeaveRoom, game.CurrentRun, fakeDoor)
+	end
+	return true
+end
+
 function game.UseSwornHubGate(usee, args)
 	game.PlaySound({ Name = "/SFX/Menu Sounds/SecretDoorExitShimmer", Id = usee and usee.ObjectId })
 	game.UseEscapeDoor(usee, {
 		StartingBiome = "R",
-		StartingRoomName = "R_Opening01",
+		StartingRoomName = "R_Intro_01",
 	})
 end
 
@@ -621,7 +1319,7 @@ function game.SwornSpawnHubDescendingGate(source, args)
 		OnUsedFunctionName = "UseSwornHubGate",
 		OnUsedFunctionArgs = {
 			StartingBiome = "R",
-			StartingRoomName = "R_Opening01",
+			StartingRoomName = "R_Intro_01",
 		},
 	}
 	game.SetupObstacle(gateObj)

@@ -100,5 +100,55 @@
 			InheritFrom = "BoonIcon"
 			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Staff_Blessing_Singularity"
 		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_AncientKnowledge"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_AncientKnowledge"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_Anticipation"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_Anticipation"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_Enchantment"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_Enchantment"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_Gen_1"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_Gen_1"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_Gen_2"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_Gen_2"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_LeadenPages"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_LeadenPages"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_LengthyText"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_LengthyText"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_PaperStorm"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_PaperStorm"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_ReadingBackwards"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_ReadingBackwards"
+		}
+		{
+			Name = "SwornHammerIcon_Tome_Blessing_ScholarlyFocus"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_ScholarlyFocus"
+		}
 	]
 }

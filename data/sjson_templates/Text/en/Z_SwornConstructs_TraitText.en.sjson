@@ -80,5 +80,70 @@
 			InheritFrom = "BaseBoonMultiline"
 			DisplayName = "A consecrated mace forged to shatter darkness with overwhelming force."
 		}
+		{
+			Id = "StaffMonkTomeAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Monk's Tome"
+			Description = "Channel the form and arcane tome of the Monk."
+		}
+		{
+			Id = "MonkTomeAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Monk (Tome)"
+		}
+		{
+			Id = "StaffMonkTomeAspect_Shop"
+			InheritFrom = "StaffMonkTomeAspect"
+			DisplayName = "Knightsworn Armaments, Aspect of the Monk's Tome"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkTomeAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Monk's Tome {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkTomeAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Ancient scriptures bound in iron focus the Monk's incantations."
+		}
+		{
+			Id = "SwornZeusSprintBoon"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Thunder Dash"
+			Description = "Your {$Keywords.Dash} causes surrounding foes to be struck by two lightning bolts."
+		}
+		{
+			Id = "SwornHeraSprintBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Nexus Dash"
+			Description = "Your {$Keywords.Dash} creates a fissure that deals damage in a long line."
+		}
+		{
+			Id = "SwornPoseidonSprintBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Breaker Dash"
+			Description = "After your {$Keywords.Dash}, create a wave blast that knocks foes away."
+		}
+		{
+			Id = "SwornDemeterSprintBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Frigid Dash"
+			Description = "Your {$Keywords.Dash} creates a gust of wind that slows enemies."
+		}
+		{
+			Id = "SwornApolloSprintBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Blinding Dash"
+			Description = "Before and after your {$Keywords.Dash}, create a blinding blast."
+		}
+		{
+			Id = "SwornHestiaSprintBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Heat Dash"
+			Description = "Your {$Keywords.Dash} leaves a cinder trail, and any damage you take from burning is reduced to {#UpgradeFormat}{$TraitData.SwornHestiaSprintBoon.DamageClamps.Value}{#Prev}."
+		}
 	]
 }

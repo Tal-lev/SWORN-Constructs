@@ -1,0 +1,57 @@
+{
+	Projectiles = [
+		{
+			Name = "SwornTrap_Kingswood_ArrowTrap_Proj"
+			InheritFrom = "1_BaseTrapProjectile"
+			Type = "STRAIGHT"
+			Speed = 1050.0
+			Range = 1350.0
+			Fuse = 2.5
+			Damage = 14
+			DamageRadius = 0
+			UseRadialImpact = false
+			AffectsSelf = false
+			AffectsFriends = true
+			AffectsEnemies = true
+			DetonateAtTarget = false
+			DetonateOnImpact = true
+			CheckObstacleImpact = true
+			CheckUnitImpact = true
+			ObstacleCollisionCheck = "PolygonContainsPoint"
+			UnlimitedUnitPenetration = false
+			UnlimitedObstaclePenetration = false
+			NumPenetrations = 0
+			CanBeReflected = false
+			UseArmor = false
+			UseVulnerability = false
+			ImpactFx = "EnemyLightSlash"
+			DetonateFx = "RadialNova"
+			DissipateFx = "RadialNova"
+			DetonateSound = "/SFX/ArrowImpact"
+			Thing = {
+				Graphic = "SwornTrap_Kingswood_ArrowTrap_Arrow"
+				OffsetZ = 55.0
+				Tallness = 60.0
+				Grip = 999999
+				RotateGeometry = true
+				Scale = 1.0
+				Points = [
+					{ X = -32, Y = 16 }
+					{ X = 32, Y = 16 }
+					{ X = 32, Y = -16 }
+					{ X = -32, Y = -16 }
+				]
+			}
+		}
+		{
+			Name = "SwornTrap_Kingswood_SpikeTrap_Proj"
+			InheritFrom = "SpikeTrapWeapon"
+			DetonateFx = "SwornTrap_Kingswood_SpikeTrap_Fired"
+			Damage = 15
+			DamageRadius = 185.0
+			DamageRadiusScaleY = 0.50
+			AffectsSelf = false
+			AffectsFriends = true
+		}
+	]
+}

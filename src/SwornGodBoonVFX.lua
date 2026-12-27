@@ -42,6 +42,14 @@ local SWORN_BOON_VFX_MAP = {
 			{ proj = "MonkMaceOmegaSpecialThunderLine", prop = "DetonateFx", base = "MonkMaceOmegaThunderExplosionFx_" },
 		},
 	},
+	StaffMonkTomeAspect = {
+		attack = {
+			{ proj = "MonkTomeBolt", prop = "Graphic", base = "MonkTomeBoltFx_" },
+		},
+		special = {
+			{ proj = "MonkTomeChargedBlast", prop = "DetonateFx", base = "MonkTomeVolleyImpactFx_" },
+		},
+	},
 }
 
 if game.TraitData then
@@ -167,6 +175,9 @@ if modutil and modutil.mod and modutil.mod.Path and game.AddTraitData then
 		local ret = base(unit, traitData, args)
 		if unit == (game.CurrentRun and game.CurrentRun.Hero) then
 			game.SwornApplyActiveGodBoonVFX()
+			if game.SwornSyncTomeSpread then
+				game.SwornSyncTomeSpread(unit.ObjectId, 0)
+			end
 		end
 		return ret
 	end)

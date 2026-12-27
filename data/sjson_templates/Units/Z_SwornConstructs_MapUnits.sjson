@@ -1,0 +1,82 @@
+{
+	Units = [
+		{
+			Name = "SwornTrap_Kingswood_ArrowTrap"
+			InheritFrom = "SpikeTrap"
+			DisplayInEditor = true
+			PathfindersPreferAvoid = true
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornTrap_Kingswood_ArrowTrap_Idle"
+				Scale = 1.0
+				Tallness = 24.0
+				Points = [
+					{ X = 200.0 Y = 0 }
+					{ X = 0 Y = -100.0 }
+					{ X = -200.0 Y = 0 }
+					{ X = 0 Y = 100.0 }
+					{ X = 200.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornTrap_Kingswood_ExplosiveBarrel"
+			InheritFrom = "FireBarrel"
+			DisplayInEditor = true
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornTrap_Kingswood_ExplosiveBarrel_Idle"
+				Tallness = 110.0
+			}
+		}
+		{
+			Name = "Sworn_Kingswood_PracticeDummy"
+			InheritFrom = "1_BaseVulnerableEnemy"
+			DisplayInEditor = true
+			NoAllegiance = true
+			Life = {
+				HomingEligible = true
+				TriggerOnHit = true
+				RequiresDamageToAffect = false
+				HitSound = "/SFX/SkellyEmoteOnHit"
+			}
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "Sworn_Kingswood_PracticeDummy_Idle"
+				ExternalForceMultiplier = 0.0
+				Grip = 20000.0
+				StopsUnits = true
+				StopsProjectiles = true
+				StopsDrags = true
+				StopsLight = false
+				Tallness = 165.0
+				Offset = { X = 0 Y = 0 }
+				Points = [
+					{ X = 0 Y = 24.0 }
+					{ X = 48.0 Y = 0 }
+					{ X = 0 Y = -24.0 }
+					{ X = -48.0 Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornTrap_Kingswood_SpikeTrap"
+			InheritFrom = "SpikeTrap"
+			DisplayInEditor = true
+			PathfindersPreferAvoid = true
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "SwornTrap_Kingswood_SpikeTrap_Idle"
+				Scale = 1.0
+				Tallness = 24.0
+				Points = [
+					{ X = 215.0 Y = 0 }
+					{ X = 0 Y = -107.5 }
+					{ X = -215.0 Y = 0 }
+					{ X = 0 Y = 107.5 }
+					{ X = 215.0 Y = 0 }
+				]
+			}
+		}
+	]
+}

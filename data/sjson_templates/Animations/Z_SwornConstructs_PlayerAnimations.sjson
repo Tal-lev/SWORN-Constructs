@@ -9421,5 +9421,1458 @@
 				{ Name = "MonkStaffSpecialCoreFlareFx" }
 			]
 		}
+		{
+			Name = "MonkIcon_Tome"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkWeaponIcons\\T_TomeIcon_Base"
+		}
+		{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			GrannyModel = "Monk_Tome_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Monk_Tome_Player_Idle"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Run"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack1"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack2"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack3"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_SpecialCharge"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_SecondaryCharge_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_SpecialSlam"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Secondary_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Interact"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_OpenDoorTome_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Tome_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_KitModel"
+			GrannyModel = "Monk_Tome_Mesh"
+		}
+		{
+			Name = "Monk_Tome_Player_Attack1_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack1_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Special_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Special_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Special_StartLoop"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Special_StartLoop_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Special_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Special_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack2_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack2_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack3_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack3_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack4_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack4_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack5_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Attack5_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_AttackDash_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_AttackDash_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_AttackEx_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_AttackEx_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Attack1_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Special2_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Special_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_Special2_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Special_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_SpecialEx_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Special_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "Monk_Tome_Player_SpecialEx_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Tome_Special_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Tome_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+			{
+			Name = "Monk_Tome_Player_WeaponAttachment"
+			ToBone = "hand.r"
+			}
+			]
+		}
+		{
+			Name = "MonkTomeTrailFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeTrail"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			LocationFromOwner = "Ignore"
+			LocationZFromOwner = "Take"
+			StartRed = 0.72
+			StartGreen = 0.94
+			StartBlue = 1.0
+			EndRed = 0.45
+			EndGreen = 0.78
+			EndBlue = 0.96
+			StartScale = 0.24
+			EndScale = 0.06
+			StartAlpha = 0.62
+			EndAlpha = 0.0
+			Duration = 0.16
+		}
+		{
+			Name = "MonkTomeStarSparkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeStarSpark"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			LocationFromOwner = "Ignore"
+			LocationZFromOwner = "Take"
+			RandomRotation = true
+			StartRed = 0.95
+			StartGreen = 0.97
+			StartBlue = 1.0
+			EndRed = 0.55
+			EndGreen = 0.85
+			EndBlue = 1.0
+			StartScale = 0.18
+			EndScale = 0.03
+			StartAlpha = 0.85
+			EndAlpha = 0.0
+			Duration = 0.20
+		}
+		{
+			Name = "MonkTomeSmallSparkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeSmallSpark"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			LocationFromOwner = "Ignore"
+			LocationZFromOwner = "Take"
+			RandomRotation = true
+			OffsetZ = 30
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.72
+			EndRed = 0.70
+			EndGreen = 0.90
+			EndBlue = 1.0
+			StartScale = 0.22
+			EndScale = 0.04
+			StartAlpha = 0.90
+			EndAlpha = 0.0
+			Duration = 0.26
+		}
+		{
+			Name = "MonkTomePageFlutterFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomePageFlutter"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			LocationFromOwner = "Ignore"
+			LocationZFromOwner = "Take"
+			RandomRotation = true
+			RotationSpeed = 420.0
+			RandomSpeedMin = 120.0
+			RandomSpeedMax = 340.0
+			ScaleX = 0.19
+			ScaleY = 0.13
+			StartScale = 1.0
+			EndScale = 0.55
+			StartRed = 0.92
+			StartGreen = 0.96
+			StartBlue = 1.0
+			EndRed = 0.64
+			EndGreen = 0.78
+			EndBlue = 0.88
+			StartAlpha = 0.92
+			EndAlpha = 0.0
+			Duration = 0.56
+		}
+		{
+			Name = "MonkTomeBoltDarkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomePageBoltDark"
+			Material = "Unlit"
+			GroupName = "FX_Dark"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Take"
+			AngleFromOwner = "Take"
+			DieWithOwner = true
+			Loop = true
+			Red = 0.0
+			Green = 0.0
+			Blue = 0.0
+			ScaleX = 0.30
+			ScaleY = 0.21
+			Alpha = 0.42
+			Duration = 0.40
+		}
+		{
+			Name = "MonkTomeBoltFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomePageBolt"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Take"
+			AngleFromOwner = "Take"
+			Loop = true
+			StartRed = 0.88
+			StartGreen = 0.96
+			StartBlue = 1.0
+			EndRed = 0.72
+			EndGreen = 0.90
+			EndBlue = 1.0
+			ScaleX = 0.28
+			ScaleY = 0.19
+			Alpha = 0.96
+			Duration = 0.40
+			ChildAnimation = "MonkTomeBoltDarkFx"
+			VisualFx = "MonkTomeTrailFx"
+			VisualFxIntervalMin = 0.025
+			VisualFxIntervalMax = 0.035
+			VisualFxCap = 12
+		}
+		{
+			Name = "MonkTomeImpactRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeShockwaveRing"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			RandomRotation = true
+			StartRed = 0.82
+			StartGreen = 0.96
+			StartBlue = 1.0
+			EndRed = 0.48
+			EndGreen = 0.78
+			EndBlue = 0.95
+			StartScale = 0.10
+			EndScale = 0.24
+			StartAlpha = 0.80
+			EndAlpha = 0.0
+			Duration = 0.16
+		}
+		{
+			Name = "MonkTomeImpactFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeStarSpark"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			RandomRotation = true
+			StartRed = 1.0
+			StartGreen = 0.96
+			StartBlue = 0.85
+			EndRed = 0.62
+			EndGreen = 0.88
+			EndBlue = 1.0
+			StartScale = 0.22
+			EndScale = 0.06
+			StartAlpha = 0.88
+			EndAlpha = 0.0
+			Duration = 0.15
+			CreateAnimations = [
+				{ Name = "MonkTomeImpactRingFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+			]
+		}
+		{
+			Name = "MonkTomeVolleyReticle"
+			InheritFrom = "BlastWarningDecal"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeVolleyReticle"
+			GroupName = "FX_Terrain_Add"
+			Material = "Unlit"
+			AddColor = false
+			ScaleRadius = 228.0
+			Scale = 1.10
+			PostRotateScaleY = 0.60
+			Color = { Red = 0.86 Green = 0.94 Blue = 0.98 }
+			StartAlpha = 0.56
+			EndAlpha = 0.76
+			PingPongColor = true
+			Loop = true
+			Duration = 0.90
+			RotationSpeed = 0.0
+		}
+		{
+			Name = "MonkTomeGroundGlowFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeGroundGlow"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Take"
+			PostRotateScaleY = 0.60
+			StartRed = 0.72
+			StartGreen = 0.86
+			StartBlue = 0.94
+			EndRed = 0.42
+			EndGreen = 0.64
+			EndBlue = 0.78
+			StartScale = 1.10
+			EndScale = 1.65
+			StartAlpha = 0.22
+			EndAlpha = 0.0
+			Duration = 0.36
+		}
+		{
+			Name = "MonkTomeOuterRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeOuterRing"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Take"
+			PostRotateScaleY = 0.60
+			RotationSpeed = 110.0
+			StartRed = 0.78
+			StartGreen = 0.90
+			StartBlue = 0.96
+			EndRed = 0.50
+			EndGreen = 0.70
+			EndBlue = 0.82
+			StartScale = 0.42
+			EndScale = 1.06
+			StartAlpha = 0.45
+			EndAlpha = 0.0
+			Duration = 0.34
+		}
+		{
+			Name = "MonkTomeRuneBurstFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeRuneBurst"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Take"
+			OffsetZ = 45
+			StartRed = 0.92
+			StartGreen = 0.98
+			StartBlue = 1.0
+			EndRed = 0.52
+			EndGreen = 0.86
+			EndBlue = 1.0
+			StartScale = 0.40
+			EndScale = 0.64
+			StartAlpha = 0.85
+			EndAlpha = 0.0
+			Duration = 0.28
+		}
+		{
+			Name = "MonkTomeWindVortexDarkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeWindVortexDark"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Dark"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Take"
+			PostRotateScaleY = 0.60
+			RotationSpeed = -260.0
+			Red = 0.0
+			Green = 0.0
+			Blue = 0.0
+			StartScale = 0.38
+			EndScale = 1.10
+			StartAlpha = 0.26
+			EndAlpha = 0.0
+			Duration = 0.44
+		}
+		{
+			Name = "MonkTomeConeWaveFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeConeWave"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Take"
+			PostRotateScaleY = 0.60
+			RotationSpeed = 150.0
+			StartRed = 0.88
+			StartGreen = 0.94
+			StartBlue = 0.98
+			EndRed = 0.58
+			EndGreen = 0.76
+			EndBlue = 0.86
+			StartScale = 0.28
+			EndScale = 1.08
+			StartAlpha = 0.58
+			EndAlpha = 0.0
+			Duration = 0.34
+		}
+		{
+			Name = "MonkTomeOrigamiBirdDarkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeOrigamiBirdDark"
+			Material = "Unlit"
+			GroupName = "FX_Dark"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Take"
+			StartOffsetZ = 340
+			EndOffsetZ = 18
+			Red = 0.0
+			Green = 0.0
+			Blue = 0.0
+			StartScale = 0.60
+			EndScale = 0.46
+			StartAlpha = 0.82
+			EndAlpha = 0.0
+			Duration = 0.18
+		}
+		{
+			Name = "MonkTomeOrigamiBirdFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeOrigamiBird"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Take"
+			StartOffsetZ = 340
+			EndOffsetZ = 18
+			StartRed = 0.84
+			StartGreen = 0.95
+			StartBlue = 0.98
+			EndRed = 0.62
+			EndGreen = 0.84
+			EndBlue = 0.92
+			StartScale = 0.56
+			EndScale = 0.42
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.18
+		}
+		{
+			Name = "MonkTomeVolleyFlareFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeShellFlare"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			OffsetZ = 24
+			StartRed = 1.0
+			StartGreen = 0.90
+			StartBlue = 0.56
+			EndRed = 0.86
+			EndGreen = 0.94
+			EndBlue = 1.0
+			StartScale = 0.52
+			EndScale = 0.14
+			StartAlpha = 0.90
+			EndAlpha = 0.0
+			Duration = 0.22
+		}
+		{
+			Name = "MonkTomeVolleyImpactFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeWindVortex"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Take"
+			PostRotateScaleY = 0.60
+			RotationSpeed = -260.0
+			StartRed = 0.92
+			StartGreen = 0.96
+			StartBlue = 0.99
+			EndRed = 0.68
+			EndGreen = 0.82
+			EndBlue = 0.90
+			StartScale = 0.36
+			EndScale = 1.08
+			StartAlpha = 0.78
+			EndAlpha = 0.0
+			Duration = 0.44
+			CreateAnimations = [
+				{ Name = "MonkTomeWindVortexDarkFx" }
+				{ Name = "MonkTomeGroundGlowFx" }
+				{ Name = "MonkTomeConeWaveFx" }
+				{ Name = "MonkTomeOrigamiBirdDarkFx" }
+				{ Name = "MonkTomeOrigamiBirdFx" }
+				{ Name = "MonkTomeVolleyFlareFx" }
+				{ Name = "MonkTomeSmallSparkFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+			]
+			VisualFx = "MonkTomePageFlutterFx"
+			VisualFxIntervalMin = 0.012
+			VisualFxIntervalMax = 0.022
+			VisualFxRadialOffsetLength = 145
+			VisualFxCap = 16
+		}
+		{
+			Name = "MonkTomeOmegaVolleyImpactFx"
+			InheritFrom = "MonkTomeVolleyImpactFx"
+		}
+		{
+			Name = "MonkTomePerfectRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeShockwaveRing"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			OffsetZ = 82
+			StartRed = 1.0
+			StartGreen = 1.0
+			StartBlue = 1.0
+			EndRed = 1.0
+			EndGreen = 1.0
+			EndBlue = 1.0
+			StartScale = 0.16
+			EndScale = 0.48
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.24
+		}
+		{
+			Name = "MonkTomePerfectFlashFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeShellFlare"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			OffsetZ = 82
+			StartRed = 1.0
+			StartGreen = 1.0
+			StartBlue = 1.0
+			EndRed = 1.0
+			EndGreen = 1.0
+			EndBlue = 1.0
+			StartScale = 0.56
+			EndScale = 0.06
+			StartAlpha = 1.0
+			EndAlpha = 0.0
+			Duration = 0.26
+			CreateAnimations = [
+				{ Name = "MonkTomePerfectRingFx" }
+			]
+		}
+		{
+			Name = "MonkTomeAncientEnchantBuffFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkTomeOuterRing"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = true
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			PostRotateScaleY = 0.60
+			RotationSpeed = 120.0
+			Loop = true
+			PingPongColor = true
+			StartRed = 1.0
+			StartGreen = 0.88
+			StartBlue = 0.42
+			EndRed = 0.58
+			EndGreen = 0.94
+			EndBlue = 1.0
+			Scale = 0.34
+			StartAlpha = 0.68
+			EndAlpha = 0.90
+			Duration = 0.70
+		}
+		{
+			Name = "MonkTomeTrailFx_Zeus"
+			InheritFrom = "MonkTomeTrailFx"
+			StartRed = 1.0
+			StartGreen = 0.96
+			StartBlue = 0.25
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.08
+		}
+		{
+			Name = "MonkTomeBoltFx_Zeus"
+			InheritFrom = "MonkTomeBoltFx"
+			StartRed = 1.0
+			StartGreen = 0.96
+			StartBlue = 0.25
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.08
+			VisualFx = "MonkTomeTrailFx_Zeus"
+		}
+		{
+			Name = "MonkTomeConeWaveFx_Zeus"
+			InheritFrom = "MonkTomeConeWaveFx"
+			StartRed = 1.0
+			StartGreen = 0.96
+			StartBlue = 0.25
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.08
+		}
+		{
+			Name = "MonkTomeVolleyImpactFx_Zeus"
+			InheritFrom = "MonkTomeVolleyImpactFx"
+			StartRed = 1.0
+			StartGreen = 0.96
+			StartBlue = 0.25
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.08
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkTomeWindVortexDarkFx" }
+				{ Name = "MonkTomeGroundGlowFx" }
+				{ Name = "MonkTomeConeWaveFx_Zeus" }
+				{ Name = "MonkTomeOrigamiBirdDarkFx" }
+				{ Name = "MonkTomeOrigamiBirdFx" }
+				{ Name = "MonkTomeVolleyFlareFx" }
+				{ Name = "MonkTomeSmallSparkFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+			]
+		}
+		{
+			Name = "MonkTomeOmegaVolleyImpactFx_Zeus"
+			InheritFrom = "MonkTomeVolleyImpactFx_Zeus"
+		}
+		{
+			Name = "MonkTomeTrailFx_Hera"
+			InheritFrom = "MonkTomeTrailFx"
+			StartRed = 0.0
+			StartGreen = 1.0
+			StartBlue = 0.1
+			EndRed = 0.1
+			EndGreen = 0.3
+			EndBlue = 1.0
+		}
+		{
+			Name = "MonkTomeBoltFx_Hera"
+			InheritFrom = "MonkTomeBoltFx"
+			StartRed = 0.0
+			StartGreen = 1.0
+			StartBlue = 0.1
+			EndRed = 0.1
+			EndGreen = 0.3
+			EndBlue = 1.0
+			VisualFx = "MonkTomeTrailFx_Hera"
+		}
+		{
+			Name = "MonkTomeConeWaveFx_Hera"
+			InheritFrom = "MonkTomeConeWaveFx"
+			StartRed = 0.0
+			StartGreen = 1.0
+			StartBlue = 0.1
+			EndRed = 0.1
+			EndGreen = 0.3
+			EndBlue = 1.0
+		}
+		{
+			Name = "MonkTomeVolleyImpactFx_Hera"
+			InheritFrom = "MonkTomeVolleyImpactFx"
+			StartRed = 0.0
+			StartGreen = 1.0
+			StartBlue = 0.1
+			EndRed = 0.1
+			EndGreen = 0.3
+			EndBlue = 1.0
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkTomeWindVortexDarkFx" }
+				{ Name = "MonkTomeGroundGlowFx" }
+				{ Name = "MonkTomeConeWaveFx_Hera" }
+				{ Name = "MonkTomeOrigamiBirdDarkFx" }
+				{ Name = "MonkTomeOrigamiBirdFx" }
+				{ Name = "MonkTomeVolleyFlareFx" }
+				{ Name = "MonkTomeSmallSparkFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+			]
+		}
+		{
+			Name = "MonkTomeOmegaVolleyImpactFx_Hera"
+			InheritFrom = "MonkTomeVolleyImpactFx_Hera"
+		}
+		{
+			Name = "MonkTomeTrailFx_Poseidon"
+			InheritFrom = "MonkTomeTrailFx"
+			StartRed = 0.1
+			StartGreen = 1.0
+			StartBlue = 0.8
+			EndRed = 0.0
+			EndGreen = 0.6
+			EndBlue = 1.0
+		}
+		{
+			Name = "MonkTomeBoltFx_Poseidon"
+			InheritFrom = "MonkTomeBoltFx"
+			StartRed = 0.1
+			StartGreen = 1.0
+			StartBlue = 0.8
+			EndRed = 0.0
+			EndGreen = 0.6
+			EndBlue = 1.0
+			VisualFx = "MonkTomeTrailFx_Poseidon"
+		}
+		{
+			Name = "MonkTomeConeWaveFx_Poseidon"
+			InheritFrom = "MonkTomeConeWaveFx"
+			StartRed = 0.1
+			StartGreen = 1.0
+			StartBlue = 0.8
+			EndRed = 0.0
+			EndGreen = 0.6
+			EndBlue = 1.0
+		}
+		{
+			Name = "MonkTomeVolleyImpactFx_Poseidon"
+			InheritFrom = "MonkTomeVolleyImpactFx"
+			StartRed = 0.1
+			StartGreen = 1.0
+			StartBlue = 0.8
+			EndRed = 0.0
+			EndGreen = 0.6
+			EndBlue = 1.0
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkTomeWindVortexDarkFx" }
+				{ Name = "MonkTomeGroundGlowFx" }
+				{ Name = "MonkTomeConeWaveFx_Poseidon" }
+				{ Name = "MonkTomeOrigamiBirdDarkFx" }
+				{ Name = "MonkTomeOrigamiBirdFx" }
+				{ Name = "MonkTomeVolleyFlareFx" }
+				{ Name = "MonkTomeSmallSparkFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+			]
+		}
+		{
+			Name = "MonkTomeOmegaVolleyImpactFx_Poseidon"
+			InheritFrom = "MonkTomeVolleyImpactFx_Poseidon"
+		}
+		{
+			Name = "MonkTomeTrailFx_Demeter"
+			InheritFrom = "MonkTomeTrailFx"
+			StartRed = 0.55
+			StartGreen = 0.78
+			StartBlue = 1.0
+			EndRed = 0.35
+			EndGreen = 0.55
+			EndBlue = 0.85
+		}
+		{
+			Name = "MonkTomeBoltFx_Demeter"
+			InheritFrom = "MonkTomeBoltFx"
+			StartRed = 0.55
+			StartGreen = 0.78
+			StartBlue = 1.0
+			EndRed = 0.35
+			EndGreen = 0.55
+			EndBlue = 0.85
+			VisualFx = "MonkTomeTrailFx_Demeter"
+		}
+		{
+			Name = "MonkTomeConeWaveFx_Demeter"
+			InheritFrom = "MonkTomeConeWaveFx"
+			StartRed = 0.55
+			StartGreen = 0.78
+			StartBlue = 1.0
+			EndRed = 0.35
+			EndGreen = 0.55
+			EndBlue = 0.85
+		}
+		{
+			Name = "MonkTomeVolleyImpactFx_Demeter"
+			InheritFrom = "MonkTomeVolleyImpactFx"
+			StartRed = 0.55
+			StartGreen = 0.78
+			StartBlue = 1.0
+			EndRed = 0.35
+			EndGreen = 0.55
+			EndBlue = 0.85
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkTomeWindVortexDarkFx" }
+				{ Name = "MonkTomeGroundGlowFx" }
+				{ Name = "MonkTomeConeWaveFx_Demeter" }
+				{ Name = "MonkTomeOrigamiBirdDarkFx" }
+				{ Name = "MonkTomeOrigamiBirdFx" }
+				{ Name = "MonkTomeVolleyFlareFx" }
+				{ Name = "MonkTomeSmallSparkFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+			]
+		}
+		{
+			Name = "MonkTomeOmegaVolleyImpactFx_Demeter"
+			InheritFrom = "MonkTomeVolleyImpactFx_Demeter"
+		}
+		{
+			Name = "MonkTomeTrailFx_Apollo"
+			InheritFrom = "MonkTomeTrailFx"
+			StartRed = 1.0
+			StartGreen = 0.9
+			StartBlue = 0.35
+			EndRed = 1.0
+			EndGreen = 0.55
+			EndBlue = 0.05
+		}
+		{
+			Name = "MonkTomeBoltFx_Apollo"
+			InheritFrom = "MonkTomeBoltFx"
+			StartRed = 1.0
+			StartGreen = 0.9
+			StartBlue = 0.35
+			EndRed = 1.0
+			EndGreen = 0.55
+			EndBlue = 0.05
+			VisualFx = "MonkTomeTrailFx_Apollo"
+		}
+		{
+			Name = "MonkTomeConeWaveFx_Apollo"
+			InheritFrom = "MonkTomeConeWaveFx"
+			StartRed = 1.0
+			StartGreen = 0.9
+			StartBlue = 0.35
+			EndRed = 1.0
+			EndGreen = 0.55
+			EndBlue = 0.05
+		}
+		{
+			Name = "MonkTomeVolleyImpactFx_Apollo"
+			InheritFrom = "MonkTomeVolleyImpactFx"
+			StartRed = 1.0
+			StartGreen = 0.9
+			StartBlue = 0.35
+			EndRed = 1.0
+			EndGreen = 0.55
+			EndBlue = 0.05
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkTomeWindVortexDarkFx" }
+				{ Name = "MonkTomeGroundGlowFx" }
+				{ Name = "MonkTomeConeWaveFx_Apollo" }
+				{ Name = "MonkTomeOrigamiBirdDarkFx" }
+				{ Name = "MonkTomeOrigamiBirdFx" }
+				{ Name = "MonkTomeVolleyFlareFx" }
+				{ Name = "MonkTomeSmallSparkFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+			]
+		}
+		{
+			Name = "MonkTomeOmegaVolleyImpactFx_Apollo"
+			InheritFrom = "MonkTomeVolleyImpactFx_Apollo"
+		}
+		{
+			Name = "MonkTomeTrailFx_Aphrodite"
+			InheritFrom = "MonkTomeTrailFx"
+			StartRed = 1.0
+			StartGreen = 0.42
+			StartBlue = 0.78
+			EndRed = 0.85
+			EndGreen = 0.15
+			EndBlue = 0.58
+		}
+		{
+			Name = "MonkTomeBoltFx_Aphrodite"
+			InheritFrom = "MonkTomeBoltFx"
+			StartRed = 1.0
+			StartGreen = 0.42
+			StartBlue = 0.78
+			EndRed = 0.85
+			EndGreen = 0.15
+			EndBlue = 0.58
+			VisualFx = "MonkTomeTrailFx_Aphrodite"
+		}
+		{
+			Name = "MonkTomeConeWaveFx_Aphrodite"
+			InheritFrom = "MonkTomeConeWaveFx"
+			StartRed = 1.0
+			StartGreen = 0.42
+			StartBlue = 0.78
+			EndRed = 0.85
+			EndGreen = 0.15
+			EndBlue = 0.58
+		}
+		{
+			Name = "MonkTomeVolleyImpactFx_Aphrodite"
+			InheritFrom = "MonkTomeVolleyImpactFx"
+			StartRed = 1.0
+			StartGreen = 0.42
+			StartBlue = 0.78
+			EndRed = 0.85
+			EndGreen = 0.15
+			EndBlue = 0.58
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkTomeWindVortexDarkFx" }
+				{ Name = "MonkTomeGroundGlowFx" }
+				{ Name = "MonkTomeConeWaveFx_Aphrodite" }
+				{ Name = "MonkTomeOrigamiBirdDarkFx" }
+				{ Name = "MonkTomeOrigamiBirdFx" }
+				{ Name = "MonkTomeVolleyFlareFx" }
+				{ Name = "MonkTomeSmallSparkFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+			]
+		}
+		{
+			Name = "MonkTomeOmegaVolleyImpactFx_Aphrodite"
+			InheritFrom = "MonkTomeVolleyImpactFx_Aphrodite"
+		}
+		{
+			Name = "MonkTomeTrailFx_Hephaestus"
+			InheritFrom = "MonkTomeTrailFx"
+			StartRed = 1.0
+			StartGreen = 0.62
+			StartBlue = 0.12
+			EndRed = 1.0
+			EndGreen = 0.22
+			EndBlue = 0.0
+		}
+		{
+			Name = "MonkTomeBoltFx_Hephaestus"
+			InheritFrom = "MonkTomeBoltFx"
+			StartRed = 1.0
+			StartGreen = 0.62
+			StartBlue = 0.12
+			EndRed = 1.0
+			EndGreen = 0.22
+			EndBlue = 0.0
+			VisualFx = "MonkTomeTrailFx_Hephaestus"
+		}
+		{
+			Name = "MonkTomeConeWaveFx_Hephaestus"
+			InheritFrom = "MonkTomeConeWaveFx"
+			StartRed = 1.0
+			StartGreen = 0.62
+			StartBlue = 0.12
+			EndRed = 1.0
+			EndGreen = 0.22
+			EndBlue = 0.0
+		}
+		{
+			Name = "MonkTomeVolleyImpactFx_Hephaestus"
+			InheritFrom = "MonkTomeVolleyImpactFx"
+			StartRed = 1.0
+			StartGreen = 0.62
+			StartBlue = 0.12
+			EndRed = 1.0
+			EndGreen = 0.22
+			EndBlue = 0.0
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkTomeWindVortexDarkFx" }
+				{ Name = "MonkTomeGroundGlowFx" }
+				{ Name = "MonkTomeConeWaveFx_Hephaestus" }
+				{ Name = "MonkTomeOrigamiBirdDarkFx" }
+				{ Name = "MonkTomeOrigamiBirdFx" }
+				{ Name = "MonkTomeVolleyFlareFx" }
+				{ Name = "MonkTomeSmallSparkFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+			]
+		}
+		{
+			Name = "MonkTomeOmegaVolleyImpactFx_Hephaestus"
+			InheritFrom = "MonkTomeVolleyImpactFx_Hephaestus"
+		}
+		{
+			Name = "MonkTomeTrailFx_Hestia"
+			InheritFrom = "MonkTomeTrailFx"
+			StartRed = 1.0
+			StartGreen = 0.35
+			StartBlue = 0.05
+			EndRed = 0.99
+			EndGreen = 0.15
+			EndBlue = 0.0
+		}
+		{
+			Name = "MonkTomeBoltFx_Hestia"
+			InheritFrom = "MonkTomeBoltFx"
+			StartRed = 1.0
+			StartGreen = 0.35
+			StartBlue = 0.05
+			EndRed = 0.99
+			EndGreen = 0.15
+			EndBlue = 0.0
+			VisualFx = "MonkTomeTrailFx_Hestia"
+		}
+		{
+			Name = "MonkTomeConeWaveFx_Hestia"
+			InheritFrom = "MonkTomeConeWaveFx"
+			StartRed = 1.0
+			StartGreen = 0.35
+			StartBlue = 0.05
+			EndRed = 0.99
+			EndGreen = 0.15
+			EndBlue = 0.0
+		}
+		{
+			Name = "MonkTomeVolleyImpactFx_Hestia"
+			InheritFrom = "MonkTomeVolleyImpactFx"
+			StartRed = 1.0
+			StartGreen = 0.35
+			StartBlue = 0.05
+			EndRed = 0.99
+			EndGreen = 0.15
+			EndBlue = 0.0
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkTomeWindVortexDarkFx" }
+				{ Name = "MonkTomeGroundGlowFx" }
+				{ Name = "MonkTomeConeWaveFx_Hestia" }
+				{ Name = "MonkTomeOrigamiBirdDarkFx" }
+				{ Name = "MonkTomeOrigamiBirdFx" }
+				{ Name = "MonkTomeVolleyFlareFx" }
+				{ Name = "MonkTomeSmallSparkFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+			]
+		}
+		{
+			Name = "MonkTomeOmegaVolleyImpactFx_Hestia"
+			InheritFrom = "MonkTomeVolleyImpactFx_Hestia"
+		}
+		{
+			Name = "MonkTomeTrailFx_Ares"
+			InheritFrom = "MonkTomeTrailFx"
+			StartRed = 1.0
+			StartGreen = 0.12
+			StartBlue = 0.08
+			EndRed = 0.95
+			EndGreen = 0.0
+			EndBlue = 0.02
+		}
+		{
+			Name = "MonkTomeBoltFx_Ares"
+			InheritFrom = "MonkTomeBoltFx"
+			StartRed = 1.0
+			StartGreen = 0.12
+			StartBlue = 0.08
+			EndRed = 0.95
+			EndGreen = 0.0
+			EndBlue = 0.02
+			VisualFx = "MonkTomeTrailFx_Ares"
+		}
+		{
+			Name = "MonkTomeConeWaveFx_Ares"
+			InheritFrom = "MonkTomeConeWaveFx"
+			StartRed = 1.0
+			StartGreen = 0.12
+			StartBlue = 0.08
+			EndRed = 0.95
+			EndGreen = 0.0
+			EndBlue = 0.02
+		}
+		{
+			Name = "MonkTomeVolleyImpactFx_Ares"
+			InheritFrom = "MonkTomeVolleyImpactFx"
+			StartRed = 1.0
+			StartGreen = 0.12
+			StartBlue = 0.08
+			EndRed = 0.95
+			EndGreen = 0.0
+			EndBlue = 0.02
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkTomeWindVortexDarkFx" }
+				{ Name = "MonkTomeGroundGlowFx" }
+				{ Name = "MonkTomeConeWaveFx_Ares" }
+				{ Name = "MonkTomeOrigamiBirdDarkFx" }
+				{ Name = "MonkTomeOrigamiBirdFx" }
+				{ Name = "MonkTomeVolleyFlareFx" }
+				{ Name = "MonkTomeSmallSparkFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+				{ Name = "MonkTomePageFlutterFx" }
+			]
+		}
+		{
+			Name = "MonkTomeOmegaVolleyImpactFx_Ares"
+			InheritFrom = "MonkTomeVolleyImpactFx_Ares"
+		}
 	]
 }

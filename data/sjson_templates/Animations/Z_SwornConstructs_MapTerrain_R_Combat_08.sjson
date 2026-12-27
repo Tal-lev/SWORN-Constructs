@@ -1,0 +1,100 @@
+{
+	Animations = [
+		{
+			Name = "SwornMap_R_Combat_08_Tile_0_0_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Combat_08\\Tile_0_0"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Combat_08_Tile_0_1_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Combat_08\\Tile_0_1"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Combat_08_Tile_0_2_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Combat_08\\Tile_0_2"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Combat_08_Tile_0_3_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Combat_08\\Tile_0_3"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Combat_08_Tile_0_4_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Combat_08\\Tile_0_4"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Combat_08_Tile_1_0_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Combat_08\\Tile_1_0"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Combat_08_Tile_1_1_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Combat_08\\Tile_1_1"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Combat_08_Tile_1_2_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Combat_08\\Tile_1_2"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Combat_08_Tile_1_3_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Combat_08\\Tile_1_3"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Combat_08_Tile_1_4_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Combat_08\\Tile_1_4"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Combat_08_Tile_2_1_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Combat_08\\Tile_2_1"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+		{
+			Name = "SwornMap_R_Combat_08_Tile_2_2_Anim"
+			FilePath = "Tilesets\\Wirral\\Terrain\\R_Combat_08\\Tile_2_2"
+			Type = "Constant"
+			Scale = 1.0
+			Ambient = 0.0
+			SortMode = "Id"
+		}
+	]
+}

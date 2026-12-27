@@ -6,6 +6,140 @@ local SWORN_PKG_BOSS_GAWAIN = "JarlUlsfark-SWORNConstructs_BossGawain"
 local SWORN_PKG_BOSS_LADY_KAY = "JarlUlsfark-SWORNConstructs_BossLadyKay"
 local SWORN_PKG_CHALLENGES = "JarlUlsfark-SWORNConstructs_Challenges"
 
+function game.SwornPreSpawnBoss(encounter, args)
+	args = args or {}
+	local bossName = args.BossName
+	if not bossName or not game.EnemyData or not game.EnemyData[bossName] then
+		return
+	end
+
+	-- Capture template boss position (e.g. Hecate 510167 on F_Boss01) before cleaning up template units
+	local savedLoc = nil
+	if args.TemplateBossId and game.IdExists({ Id = args.TemplateBossId }) then
+		savedLoc = game.GetLocation({ Id = args.TemplateBossId })
+	end
+	if args.CleanupTemplateUnits and game.SwornCleanupTemplateMapUnits then
+		game.SwornCleanupTemplateMapUnits()
+	end
+
+	local spawnId = nil
+	if args.SpawnPointId and game.IdExists({ Id = args.SpawnPointId }) then
+		spawnId = args.SpawnPointId
+	end
+	if not spawnId then
+		local pts = game.GetIdsByType({ Name = "EnemyPointMelee" })
+		if pts and #pts > 0 then
+			spawnId = pts[1]
+		end
+	end
+	if not spawnId then
+		local pts = game.GetIdsByType({ Name = "EnemyPoint" })
+		if pts and #pts > 0 then
+			spawnId = pts[1]
+		end
+	end
+	if not spawnId and game.CurrentRun and game.CurrentRun.Hero then
+		spawnId = game.CurrentRun.Hero.ObjectId
+	end
+	if not spawnId then
+		return
+	end
+
+	local newEnemy = game.DeepCopyTable(game.EnemyData[bossName])
+	newEnemy.ObjectId = game.SpawnUnit({ Name = bossName, Group = "Standing", DestinationId = spawnId })
+	if savedLoc then
+		game.Teleport({ Id = newEnemy.ObjectId, OffsetX = savedLoc.X, OffsetY = savedLoc.Y })
+	end
+	newEnemy.Encounter = encounter
+	newEnemy.RequiredKill = true
+	if encounter then
+		encounter.ActiveSpawns = encounter.ActiveSpawns or {}
+		encounter.ActiveSpawns[newEnemy.ObjectId] = true
+	end
+	game.SetupUnit(newEnemy, game.CurrentRun, { IgnoreAI = true, SkipPresentation = true })
+	game.SetUnitInvulnerable(newEnemy, "SwornBossIntro")
+	if game.CurrentRun and game.CurrentRun.Hero then
+		game.AngleTowardTarget({ Id = newEnemy.ObjectId, DestinationId = game.CurrentRun.Hero.ObjectId })
+	end
+	if game.CurrentRun and game.CurrentRun.CurrentRoom then
+		game.CurrentRun.CurrentRoom.SwornPreSpawnedBossId = newEnemy.ObjectId
+	end
+end
+
+function game.SwornBossRoomIntro(eventSource, args)
+	args = args or {}
+	local currentRun = game.CurrentRun
+	local currentRoom = currentRun and currentRun.CurrentRoom
+	if not currentRoom or (currentRoom.Encounter and currentRoom.Encounter.SpawnsSkipped) then
+		return
+	end
+
+	local bossId = currentRoom.SwornPreSpawnedBossId
+	if not bossId and args.BossType then
+		local ids = game.GetIdsByType({ Name = args.BossType })
+		if ids and #ids > 0 then
+			bossId = ids[1]
+		end
+	end
+	local boss = bossId and game.ActiveEnemies and game.ActiveEnemies[bossId]
+	if not boss or boss.IsDead then
+		return
+	end
+
+	game.HideCombatUI("SwornBossIntro")
+	game.AddInputBlock({ Name = "SwornBossIntro" })
+	game.AddTimerBlock(currentRun, "SwornBossIntro")
+	game.ToggleCombatControl({ "AdvancedTooltip" }, false, "SwornBossIntro")
+	if game.SessionMapState then
+		game.SessionMapState.BlockInfoBanners = true
+	end
+
+	if currentRun.Hero then
+		game.AngleTowardTarget({ Id = bossId, DestinationId = currentRun.Hero.ObjectId })
+		game.AngleTowardTarget({ Id = currentRun.Hero.ObjectId, DestinationId = bossId })
+	end
+	game.PanCamera({ Id = bossId, Duration = 0.72, EaseIn = 0.05, EaseOut = 0.12 })
+	if game.StartBossRoomMusic then
+		game.StartBossRoomMusic()
+	end
+	game.wait(0.28)
+
+	if not boss.IsDead then
+		if boss.BossIntroAnimation ~= nil then
+			game.SetAnimation({ DestinationId = bossId, Name = boss.BossIntroAnimation })
+		end
+		if boss.BossIntroFx ~= nil then
+			game.CreateAnimation({ Name = boss.BossIntroFx, DestinationId = bossId })
+		end
+		local introSfx = boss.BossIntroSound or "/SFX/Enemy Sounds/WretchedThug/EmoteAlerted"
+		game.PlaySound({ Name = introSfx, Id = bossId })
+		game.ShakeScreen({ Speed = 500, Distance = 5, FalloffSpeed = 2000, Duration = 0.55 })
+		game.wait(boss.BossIntroDreamWait or 1.0)
+	end
+
+	boss.SwornIntroPlayed = true
+	if not boss.IsDead then
+		game.SetUnitVulnerable(boss, "SwornBossIntro")
+		currentRoom.BossId = bossId
+		game.thread(game.SetupBoss, boss)
+	end
+
+	if currentRun.Hero then
+		game.LockCamera({ Id = currentRun.Hero.ObjectId, Duration = 0.65, EaseIn = 0.05, EaseOut = 0.25 })
+	end
+
+	if game.SessionMapState then
+		game.SessionMapState.BlockInfoBanners = false
+	end
+	game.RemoveInputBlock({ Name = "SwornBossIntro" })
+	game.RemoveTimerBlock(currentRun, "SwornBossIntro")
+	game.ToggleCombatControl({ "AdvancedTooltip" }, true, "SwornBossIntro")
+	game.ShowCombatUI("SwornBossIntro")
+	if game.StartEncounterEffects then
+		game.StartEncounterEffects()
+	end
+end
+
 function game.SwornBossStagedAI(enemy)
 	if not enemy or enemy.IsDead then
 		return
@@ -13,15 +147,18 @@ function game.SwornBossStagedAI(enemy)
 	if enemy.UseBossHealthBar and not enemy.HasHealthBar then
 		game.thread(game.CreateBossHealthBar, enemy)
 	end
-	if enemy.BossIntroAnimation ~= nil then
-		game.SetUnitInvulnerable(enemy)
+	if enemy.SwornIntroPlayed then
+		-- Brief reaction grace beat right after the Dream Dive boss intro completes
+		game.wait(0.32, enemy.AIThreadName)
+	elseif enemy.BossIntroAnimation ~= nil then
+		game.SetUnitInvulnerable(enemy, "SwornBossIntro")
 		game.SetAnimation({ DestinationId = enemy.ObjectId, Name = enemy.BossIntroAnimation })
 		if enemy.BossIntroFx ~= nil then
 			game.CreateAnimation({ Name = enemy.BossIntroFx, DestinationId = enemy.ObjectId })
 		end
 		game.wait(enemy.BossIntroDuration or 1.4, enemy.AIThreadName)
 		if not enemy.IsDead then
-			game.SetUnitVulnerable(enemy)
+			game.SetUnitVulnerable(enemy, "SwornBossIntro")
 		end
 	end
 	if not enemy.IsDead then
@@ -289,7 +426,6 @@ game.UnitSetData.SwornEnemies = {
 		},
 		WeaponOptions = {
 			"Sworn_SnakeLunge",
-			"Sworn_SnakeSpit",
 		},
 		GeneratorData = {
 			DifficultyRating = 30,
@@ -445,7 +581,9 @@ game.UnitSetData.SwornEnemies = {
 		StunAnimations = {},
 		BossIntroAnimation = "Enemy_Sworn_SirGawain_Intro",
 		BossIntroFx = "SwornVFX_Gawain_SummonRoarFx",
+		BossIntroSound = "/SFX/Enemy Sounds/WretchedThug/EmoteAlerted",
 		BossIntroDuration = 1.6,
+		BossIntroDreamWait = 1.05,
 		DefaultAIData = {
 			DeepInheritance = true,
 			MoveWithinRangeTimeout = 2.5,
@@ -581,7 +719,9 @@ game.UnitSetData.SwornEnemies = {
 		StunAnimations = {},
 		BossIntroAnimation = "Enemy_Sworn_LadyKay_Intro",
 		BossIntroFx = "SwornVFX_Kay_StanceSigilFx",
+		BossIntroSound = "/SFX/Enemy Sounds/Hecate/EmoteCharging",
 		BossIntroDuration = 1.6,
+		BossIntroDreamWait = 1.05,
 		DefaultAIData = {
 			DeepInheritance = true,
 			MoveWithinRangeTimeout = 2.5,

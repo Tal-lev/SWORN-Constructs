@@ -7,6 +7,7 @@
 
 local SWORN_SHOP_ASPECTS = {
 	"StaffMonkAspect",
+	"StaffMonkTomeAspect",
 	"StaffMonkMaceAspect",
 }
 
@@ -16,6 +17,7 @@ for _, name in ipairs(SWORN_SHOP_ASPECTS) do
 end
 
 local SWORN_ASPECT_COSTS = {
+	StaffMonkTomeAspect = { MetaCardPointsCommon = 1 },
 	StaffMonkMaceAspect = { MetaCardPointsCommon = 2 },
 }
 
