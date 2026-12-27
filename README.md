@@ -50,13 +50,15 @@ https://store.steampowered.com/app/1763250/SWORN/
    - Open `ReturnOfModding\plugins\JarlUlsfark-SWORNConstructs\builder\`.
    - Double-click **`SwornAssetBuilder.exe`** and wait for `BUILD COMPLETE`.
    - *(If SWORN is in a non-default library folder and not auto-detected, edit `SwornInstallPath` in `ReturnOfModding\config\JarlUlsfark-SWORNConstructs.cfg` or paste the path when prompted.)*
-4. Click **Start Modded** in r2modman.
+4. Until Hell2Modding is updated it is required to cut all .gpk and .sdb from `plugins_data\JarlUlsfark-SWORNConstructs` into the base Hades2 directory `Hades II\Content\GR2\_Optimized`
+5. Click **Start Modded** in r2modman.
 
 ## Safe Uninstall
 
 1. Ensure you are at the crossroads and your save is not equipping one of the sworn weapons.
 2. Uninstall using r2modman
-3. in r2modmanPlus-local\HadesII\cache delete the JarlUlsfark-SWORNConstructs (required for a 2nd install of the same version of the mod). 
+3. in r2modmanPlus-local\HadesII\cache delete the JarlUlsfark-SWORNConstructs (required for a 2nd install of the same version of the mod).
+4. Remove all .gpk and .sdb from of the this mod from the base Hades2 directory `Hades II\Content\GR2\_Optimized`, be careful not to delete any of the base Hades2 assets.
 
 ## Troubleshooting
 
