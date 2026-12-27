@@ -27,11 +27,17 @@ https://store.steampowered.com/app/1763250/SWORN/
       <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
         <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/MonkMagicStaff.PNG" alt="MonkMagicStaff" width="60%">
      </div>
-- **20 Daedalus Hammers** (10 Magic Staff + 10 Mace) with full Olympian God boon VFX & scaling support.
+#### Tome
+- Attack: chargeable multi-projectile volley
+- Special: manual-aim arcane burst.
+     <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/MonkTome.PNG" alt="MonkTome" width="60%">
+     </div>
+- **30 Daedalus Hammers** (10 Magic Staff + 10 Mace + 10 Tome) with full Olympian God boon VFX & scaling support.
 - **Route Avalon — Biome 1 (`Wirral Forest`):**
   - Crossroads Cauldron incantations to unlock the Gate to Avalon, Knightsworn Armaments Pedestal, Treasure Goblins, and Crystal Cocoons.
-  - Full Wirral Forest roster (regular enemies, major variants, Treant Scourge & Questing Beast minibosses, Sir Gawain & Lady Kay bosses).
-  - In this version Wirral Forest maps are not included and the biome is set to Erebus.
+  - Full Wirral Forest roster (regular enemies, major variants, Treant Scourge & Questing Beast minibosses, Sir Gawain & Lady Kay bosses with Vow of Rivals routing).
+  - **All 21 playable SWORN Wirral Forest arenas** (`R_Intro_01`, `R_Combat_01`–`R_Combat_13`, `R_MiniBoss_01`–`02`, `R_Shop_01`, `R_PreBoss_01`, `R_Boss_01`–`02`, and `R_PostBoss_01`)
 
 - **Safe Pre-Flight Asset Guard:** If you launch Hades II before running `SwornAssetBuilder.exe`, the mod cleanly pauses itself and shows an in-game reminder so vanilla Hades II runs without crashing.
 
@@ -46,7 +52,7 @@ https://store.steampowered.com/app/1763250/SWORN/
    - *(If SWORN is in a non-default library folder and not auto-detected, edit `SwornInstallPath` in `ReturnOfModding\config\JarlUlsfark-SWORNConstructs.cfg` or paste the path when prompted.)*
 4. Click **Start Modded** in r2modman.
 
-## Save Uninstall
+## Safe Uninstall
 
 1. Ensure you are at the crossroads and your save is not equipping one of the sworn weapons.
 2. Uninstall using r2modman
