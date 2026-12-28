@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Monk — Chimes Weapon & 10 Daedalus Hammers:** Ported the Monk Chimes aspect with its 3D model, animations, weapon icons, SWORN audio & VFX, 3-hit resonant note Attack combo (1/2/3 notes with overlapping detonation spread), dual-arc intersecting Special blast, and all 10 Chimes Daedalus Hammers.
+- **Monk — 4 SWORN Spells, 12 Spell Hammers, 2nd Hub Pedestal & Spell Menu:** Ported **Storm Call**, **Crystal Turret**, **Black Hole**, and **Arcane Shield** replacing Cast (50 Magick each), complete with an animated Motif Book 2nd Hub pedestal beside the SWORN weapon pedestal, an aspect-style Spell selection menu (with vanilla & Zagreus' Journey Victory/Fear stat banner and Escape-to-exit), unpurgeable Spell boon integration, and all 12 Spell Daedalus Hammers.
+- **9 Olympian SWORN Spell Cast Boons & God-Colored Spell VFX:** Disabled all 23 vanilla binding-circle Cast & Cast-synergy boons when playing Monk and added 9 tailored `Slot = "Ranged"` Olympian Cast Boons (*Flutter Spell*, *Nova Spell*, *Vicious Spell*, *Ice Spell*, *Volcanic Spell*, *Sworn Spell*, *Flame Spell*, *Wave Spell*, *Heaven Spell*) with `Special + (Special - Attack)` scaling, Apollo 40% area scaling, Duo/Legendary prerequisites, and full 9-god Spell VFX recoloring across all 4 Monk Spells.
+- **MelSkin Integration & Monk Outfits:** Added `zerp-MelSkin` soft dependency registering Monk and all 4 weapons, plus animated SWORN **Paladin** and **Tempest** outfits and color-matched **Arachne Dress** costumes with Monk-specific Arachne boons.
+
+### Changed
+- **SWORN Weapon Select Screen:** Reordered aspects to `Mace -> Magic Staff -> Tome -> Chimes`, shortened bottom-left banner text to prevent clipping, aligned upright Weapon Kit poses for Mace/Magic Staff/Tome, and tuned Magic Staff preview framing in the aspect select menu.
+
+### Fixed
+- **Permanent Attack/Special Lockouts:** Overhauled Monk weapon control/cooldown handling against base Hades II & Hades I patterns to eliminate permanent Attack/Special lockouts across all 4 weapons (including dash-attack/special chains).
+- **Weapon Aspect Switching & Grips:** Isolated Tome aspect overrides so switching from Tome to Mace or Magic Staff restores exact Attack/Special behaviors; fixed Chimes upright orientation, Mace/Magic Staff/Tome palm grip alignment, and back-foot idle tilt on Chimes & Mace.
+- **Crystal Turret Shards:** Fixed Crystal Turret shards dissipating prematurely before hitting targets while preserving straight-line flight.
+- **GitHub Release Workflow:** Updated `release.yaml` to Node.js 24-compatible `actions/setup-python@v6` and `actions/download-artifact@v8`.
+
+## [0.1.2] - 2026-12-24
+
+### Added
 - **Monk — Tome Weapon & 10 Daedalus Hammers:** Ported the Monk Tome aspect with its 3D model, animations, SWORN attack/special VFX, icons, zero-mana chargeable Attack, manual-aim `CastAnywhere`-style Special, and all 10 Tome Daedalus Hammers (including `BookMark` perfect-attack timing, `Ancient Enchantment` attack buff, `Scholarly Focus` range boost, and `Lengthy Text` + `Extended Volume` 4/5-projectile scaling with `Reading Backwards`).
 - **Complete Native SWORN Wirral Forest Map Suite (21 Arenas):** Replaced all remaining Erebus template rooms with native SWORN arenas built locally by `SwornAssetBuilder.exe`—all 13 combat arenas (`R_Combat_01`–`R_Combat_13`), `R_MiniBoss_01` (*Questing Beast Arena*), `R_MiniBoss_02` (*Bane Of Crows Arena*), `R_Shop_01` (*Mini Boss Shop*), `R_PreBoss_01` (*Boss Shop*), `R_Boss_02` (*Lady Kay Arena Final*), and `R_PostBoss_01` (*Wirral Rest* with Healing Fountain, Keepsake Rack, Altar of Exchange Purge Station, Campfire, Tent, Chest & Practice Dummy).
 - **Monk Dash-Compatible Sprint Boons:** Replaced Olympian Sprint boons when playing Monk so they trigger cleanly off Monk's double dash.
