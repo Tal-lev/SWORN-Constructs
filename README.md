@@ -12,7 +12,7 @@ https://store.steampowered.com/app/1763250/SWORN/
 
 ### Playable Character Monk
 
-   - Monk Construct with custom 3D model, animations, and two distinct weapons:
+   - Monk Construct with custom 3D model, animations, and four distinct weapons and four distinct Spell Casts:
 
 #### Mace
 
@@ -33,7 +33,20 @@ https://store.steampowered.com/app/1763250/SWORN/
      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
         <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/MonkTome.PNG" alt="MonkTome" width="60%">
      </div>
-- **30 Daedalus Hammers** (10 per weapon) with full Olympian God boon VFX & scaling support.
+
+#### Chimes 
+
+- Attack: 1/2/3 resonant note detonations.
+- Special: dual-arc intersecting sonic blast.
+
+#### Monk Spell Casts**
+
+- Storm Call: Creates a thunder storm at target location.
+- Crystal Turret: Conjures a friendly turret that fires on nearby enemies.
+- Black Hole: fire a black hole that pulls enemies in before exploding for large damage.
+- Arcane Shield: Creates a shield that reduces incoming damage of the next hit by 50% and deals damage and its destroyed.
+
+- **52 Daedalus Hammers** (10 Mace + 10 Magic Staff + 10 Tome + 10 Chimes + 12 Spell Casts Hammers) with full Olympian God boon VFX & scaling support.
 - **Route Avalon — Biome 1 (`Wirral Forest`):**
   - Crossroads Cauldron incantations to unlock the Gate to Avalon, Knightsworn Armaments Pedestal, Treasure Goblins, and Crystal Cocoons.
   - Full Wirral Forest roster (regular enemies, major variants, Treant Scourge & Questing Beast minibosses, Sir Gawain & Lady Kay bosses with Vow of Rivals routing).
