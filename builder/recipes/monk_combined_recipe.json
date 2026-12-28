@@ -30,6 +30,8 @@
     {
       "bundle": "base_weapon_mace_assets_all.bundle",
       "name_prefix": "RIG-Monk|",
+      "root_euler_deg": [-23.9, 0.0, 0.0],
+      "root_offset": [0.0, 13.0, 42.0],
       "clip_map": {
         "RIG-Monk|Attack 01": "Monk_Mace_Attack01_C_00",
         "RIG-Monk|Attack 02": "Monk_Mace_Attack02_C_00",
@@ -56,6 +58,25 @@
         "RIG-Monk|Run Backwards": "Monk_Tome_MoveBackwards_C_00",
         "RIG-Monk|Run Forward": "Monk_Tome_Move_C_00",
         "RIG-Monk|Secondary": "Monk_Tome_Secondary_C_00"
+      }
+    },
+    {
+      "bundle": "base_weapon_chimes_assets_all.bundle",
+      "name_prefix": "RIG-Monk|",
+      "root_euler_deg": [-17.6, 0.0, 0.0],
+      "root_offset": [0.0, 6.5, 22.0],
+      "clip_map": {
+        "RIG-Monk|Attack 01": "Monk_Chimes_Attack01_C_00",
+        "RIG-Monk|Attack 02": "Monk_Chimes_Attack02_C_00",
+        "RIG-Monk|Attack 03": "Monk_Chimes_Attack03_C_00",
+        "RIG-Monk|Door Open (Chimes)": "Monk_Chimes_DoorOpenChimes_C_00",
+        "RIG-Monk|Idle": "Monk_Chimes_Idle_C_00",
+        "RIG-Monk|Left Strife": "Monk_Chimes_StrafeLeft_C_00",
+        "RIG-Monk|Right Strife": "Monk_Chimes_StrafeRight_C_00",
+        "RIG-Monk|Run Backwards": "Monk_Chimes_MoveBackwards_C_00",
+        "RIG-Monk|Run Forward": "Monk_Chimes_Move_C_00",
+        "RIG-Monk|Secondary": "Monk_Chimes_Secondary_C_00",
+        "RIG-Monk|_RestPose": "Monk_Chimes_RestPose_C_00"
       }
     }
   ],
@@ -234,6 +255,62 @@
       "t_start": 0.7,
       "t_end": 0.7,
       "out_duration": 0.2
+    },
+    {
+      "output_clip": "Monk_Chimes_Attack1_Start_C_00",
+      "source_clip": "Monk_Chimes_Attack01_C_00",
+      "t_start": 0.0,
+      "t_end": 0.46667,
+      "out_duration": 0.167
+    },
+    {
+      "output_clip": "Monk_Chimes_Attack1_Fire_C_00",
+      "source_clip": "Monk_Chimes_Attack01_C_00",
+      "t_start": 0.46667,
+      "t_end": 0.93333,
+      "out_duration": 0.4
+    },
+    {
+      "output_clip": "Monk_Chimes_Attack2_Start_C_00",
+      "source_clip": "Monk_Chimes_Attack02_C_00",
+      "t_start": 0.13333,
+      "t_end": 0.33333,
+      "out_duration": 0.133
+    },
+    {
+      "output_clip": "Monk_Chimes_Attack2_Fire_C_00",
+      "source_clip": "Monk_Chimes_Attack02_C_00",
+      "t_start": 0.33333,
+      "t_end": 1.0,
+      "out_duration": 0.634
+    },
+    {
+      "output_clip": "Monk_Chimes_Attack3_Start_C_00",
+      "source_clip": "Monk_Chimes_Attack03_C_00",
+      "t_start": 0.0,
+      "t_end": 0.43333,
+      "out_duration": 0.167
+    },
+    {
+      "output_clip": "Monk_Chimes_Attack3_Fire_C_00",
+      "source_clip": "Monk_Chimes_Attack03_C_00",
+      "t_start": 0.43333,
+      "t_end": 1.0,
+      "out_duration": 0.766
+    },
+    {
+      "output_clip": "Monk_Chimes_Special_Start_C_00",
+      "source_clip": "Monk_Chimes_Secondary_C_00",
+      "t_start": 0.0,
+      "t_end": 0.36667,
+      "out_duration": 0.2
+    },
+    {
+      "output_clip": "Monk_Chimes_Special_Fire_C_00",
+      "source_clip": "Monk_Chimes_Secondary_C_00",
+      "t_start": 0.36667,
+      "t_end": 0.9,
+      "out_duration": 0.733
     }
   ],
   "attachments": [
@@ -245,6 +322,16 @@
       "mesh": "Staff",
       "tex_asset": "T_MagicStaff_Base_Albedo",
       "tex_name": "Monk_MagicStaff_Albedo",
+      "euler": [
+        358.774323,
+        359.100006,
+        -3.3
+      ],
+      "pos": [
+        -0.03979686,
+        0.11586975,
+        -0.06734745
+      ],
       "shadow_target": 80
     },
     {
@@ -255,16 +342,158 @@
       "mesh": "chainb1",
       "tex_asset": "T_Mace_Base_Albedo",
       "tex_name": "Monk_Mace_Albedo",
+      "euler": [
+        9.389533,
+        257.700592,
+        357.634247
+      ],
+      "pos": [
+        0.27930781,
+        0.155,
+        0.005
+      ],
       "shadow_target": 80
     },
     {
       "out_name": "Monk_Tome",
-      "kind": "skinned",
+      "kind": "rigid",
       "bundle": "base_weapon_tome_assets_all.bundle",
       "tex_bundle": "base_weapon_tome_texture_assets_all.bundle",
-      "smr_filter": "Tome",
+      "mesh": "Tome",
       "tex_asset": "T_Tome_Base_Albedo",
       "tex_name": "Monk_Tome_Albedo",
+      "euler": [
+        1.811789,
+        164.844708,
+        -159.721181
+      ],
+      "pos": [
+        0.04,
+        0.22,
+        -0.12
+      ],
+      "shadow_target": 80
+    },
+    {
+      "out_name": "Monk_Chimes",
+      "kind": "rigid",
+      "bundle": "base_weapon_chimes_assets_all.bundle",
+      "tex_bundle": "base_weapon_chimes_texture_assets_all.bundle",
+      "mesh": "Bell",
+      "tex_asset": "T_Chimes_Base_Albedo",
+      "tex_name": "Monk_Chimes_Albedo",
+      "pre_euler": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "pre_pos": [
+        0.0,
+        0.069,
+        0.0
+      ],
+      "euler": [
+        6.449097,
+        279.492035,
+        219.16037
+      ],
+      "pos": [
+        -0.08726672,
+        0.63806969,
+        -0.45787197
+      ],
+      "shadow_target": 80
+    },
+    {
+      "out_name": "Monk_Chimes_Kit",
+      "kind": "rigid",
+      "bundle": "base_weapon_chimes_assets_all.bundle",
+      "tex_bundle": "base_weapon_chimes_texture_assets_all.bundle",
+      "mesh": "Bell",
+      "tex_asset": "T_Chimes_Base_Albedo",
+      "tex_name": "Monk_Chimes_Albedo",
+      "pre_euler": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "shadow_target": 80
+    },
+    {
+      "out_name": "Monk_Paladin",
+      "kind": "skinned",
+      "share_primary_rig": true,
+      "bundle": "base_player_character_heavymagical_model_assets_all.bundle",
+      "tex_bundle": "base_player_character_heavymagical_texture_assets_all.bundle",
+      "smr_filter": "Valeria",
+      "tex_asset": "T_Monk_Paladin_Albedo",
+      "tex_name": "Monk_Paladin_Albedo",
+      "shadow_target": 250
+    },
+    {
+      "out_name": "Monk_Tempest",
+      "kind": "skinned",
+      "share_primary_rig": true,
+      "bundle": "base_player_character_heavymagical_model_assets_all.bundle",
+      "tex_bundle": "base_player_character_heavymagical_texture_assets_all.bundle",
+      "smr_filter": "Valeria_Cosmetics01",
+      "tex_asset": "T_Monk_Prayer_Albedo",
+      "tex_name": "Monk_Tempest_Albedo",
+      "shadow_target": 250
+    },
+    {
+      "out_name": "Monk_MagicStaff_Kit",
+      "kind": "rigid",
+      "bundle": "base_weapon_magicstaff_assets_all.bundle",
+      "tex_bundle": "base_weapon_magicstaff_texture_assets_all.bundle",
+      "mesh": "Staff",
+      "tex_asset": "T_MagicStaff_Base_Albedo",
+      "tex_name": "Monk_MagicStaff_Albedo",
+      "euler": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "pos": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "shadow_target": 80
+    },
+    {
+      "out_name": "Monk_Mace_Kit",
+      "kind": "rigid",
+      "bundle": "base_weapon_mace_assets_all.bundle",
+      "tex_bundle": "base_weapon_mace_texture_assets_all.bundle",
+      "mesh": "chainb1",
+      "tex_asset": "T_Mace_Base_Albedo",
+      "tex_name": "Monk_Mace_Albedo",
+      "euler": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "shadow_target": 80
+    },
+    {
+      "out_name": "Monk_Tome_Kit",
+      "kind": "rigid",
+      "bundle": "base_weapon_tome_assets_all.bundle",
+      "tex_bundle": "base_weapon_tome_texture_assets_all.bundle",
+      "mesh": "Tome",
+      "tex_asset": "T_Tome_Base_Albedo",
+      "tex_name": "Monk_Tome_Albedo",
+      "pre_euler": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "euler": [
+        90.0,
+        0.0,
+        0.0
+      ],
       "shadow_target": 80
     }
   ]

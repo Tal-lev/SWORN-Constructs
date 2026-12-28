@@ -473,6 +473,7 @@ def mode_polar_radial_burst(args) -> List[str]:
     return [args.out]
 
 
+
 def _rasterize_textured_quad(
     canvas_luma: np.ndarray,
     pts_2d: np.ndarray,
@@ -1060,6 +1061,7 @@ def mode_charge_bow_arc(args) -> List[str]:
     return [args.out]
 
 
+
 def mode_tapered_bolt(args) -> List[str]:
     """Deterministically shape a SWORN trail/mask texture into a sleek directional tapered
     spear/streak/horn pointing +X with smooth tip & tail fade and zero square edges.
@@ -1103,6 +1105,7 @@ def mode_tapered_bolt(args) -> List[str]:
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     im.save(args.out, format="PNG", optimize=False)
     return [args.out]
+
 
 
 def mode_icon_rgba(args) -> List[str]:
@@ -1308,6 +1311,7 @@ def mode_shockwave_ring(args) -> List[str]:
     return [args.out]
 
 
+
 def mode_vertical_pillar_beam(args) -> List[str]:
     """Deterministically shape SWORN streak/mask textures into a dramatic tall tapered vertical
     energy eruption pillar/lance (rising from ground base at bottom to blazing spire at top)
@@ -1367,9 +1371,150 @@ def mode_vertical_pillar_beam(args) -> List[str]:
     return [args.out]
 
 
+def mode_spell_orb_medallion(args) -> List[str]:
+    """Circular golden medallion orb from a square SWORN Spell Icon (matches Hub Spell Select pedestal orb)."""
+    S = args.canvas_size
+    src = Image.open(args.inputs[0]).convert("RGBA")
+    inner_d = max(16, int(round(S * 0.78)))
+    src_r = src.resize((inner_d, inner_d), Image.Resampling.LANCZOS)
+    canvas = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    off = (S - inner_d) // 2
+    canvas.paste(src_r, (off, off))
+    arr = np.asarray(canvas, dtype=np.float32) / 255.0
+
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    nx = (xx + 0.5 - S * 0.5) / (S * 0.5)
+    ny = (yy + 0.5 - S * 0.5) / (S * 0.5)
+    r = np.sqrt(nx * nx + ny * ny)
+
+    r_orb = 0.76
+    orb_mask = np.clip((r_orb - r) / 0.035, 0.0, 1.0)
+    # 3D spherical lighting: bright warm highlight at upper-left, deeper amber at lower-right
+    nz = np.sqrt(np.clip(1.0 - np.minimum(r / r_orb, 1.0) ** 2, 0.0, 1.0))
+    light = np.clip(0.72 + 0.42 * (-0.35 * nx - 0.55 * ny + 0.75 * nz), 0.52, 1.25)
+    spec = np.exp(-((nx + 0.25) ** 2 + (ny + 0.28) ** 2) / 0.14) * 0.22 * orb_mask
+
+    # Crisp dark ink border + bright golden bevel rim + soft warm outer aura
+    rim_gold = np.exp(-((r - (r_orb - 0.035)) / 0.035) ** 2) * 0.55
+    rim_ink = np.exp(-((r - (r_orb + 0.005)) / 0.022) ** 2)
+    outer_glow = np.exp(-((np.maximum(0.0, r - r_orb)) / 0.12) ** 2) * 0.42 * (r >= r_orb - 0.02)
+
+    out_r = arr[..., 0] * light + spec + rim_gold * 1.00
+    out_g = arr[..., 1] * light + spec * 0.92 + rim_gold * 0.82
+    out_b = arr[..., 2] * light + spec * 0.55 + rim_gold * 0.28
+
+    # Blend ink outline cleanly on orb boundary
+    ink_f = np.clip(rim_ink * 0.88, 0.0, 0.92)
+    out_r = out_r * (1.0 - ink_f) + 0.06 * ink_f
+    out_g = out_g * (1.0 - ink_f) + 0.04 * ink_f
+    out_b = out_b * (1.0 - ink_f) + 0.02 * ink_f
+
+    alpha = np.clip(np.maximum(orb_mask, np.maximum(rim_ink * 0.95, outer_glow)), 0.0, 1.0)
+    # Outside orb, tint outer glow warm golden
+    out_r = np.where(orb_mask > 0.05, out_r, 1.00 * outer_glow)
+    out_g = np.where(orb_mask > 0.05, out_g, 0.78 * outer_glow)
+    out_b = np.where(orb_mask > 0.05, out_b, 0.24 * outer_glow)
+
+    if args.premultiply_alpha:
+        out_r = np.minimum(np.clip(out_r, 0.0, 1.0), alpha)
+        out_g = np.minimum(np.clip(out_g, 0.0, 1.0), alpha)
+        out_b = np.minimum(np.clip(out_b, 0.0, 1.0), alpha)
+    else:
+        out_r = np.clip(out_r, 0.0, 1.0)
+        out_g = np.clip(out_g, 0.0, 1.0)
+        out_b = np.clip(out_b, 0.0, 1.0)
+
+    rgba = np.zeros((S, S, 4), dtype=np.uint8)
+    rgba[..., 0] = np.round(out_r * 255.0).astype(np.uint8)
+    rgba[..., 1] = np.round(out_g * 255.0).astype(np.uint8)
+    rgba[..., 2] = np.round(out_b * 255.0).astype(np.uint8)
+    rgba[..., 3] = np.round(alpha * 255.0).astype(np.uint8)
+    im = Image.fromarray(rgba, mode="RGBA")
+    im = composite_overlay(im, args.overlay)
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    im.save(args.out, format="PNG", optimize=False)
+    return [args.out]
+
+
+def mode_fresnel_bubble_sequence(args) -> List[str]:
+    """Seamless animated translucent 3D Fresnel glass/energy bubble sphere (e.g. Arcane Shield)."""
+    S = args.canvas_size
+    n_frames = max(1, args.frames)
+    n1 = load_luma(args.inputs[0])
+    n2 = load_luma(args.inputs[1]) if len(args.inputs) > 1 else n1
+
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    nx = (xx + 0.5 - S * 0.5) / (S * 0.5)
+    ny = (yy + 0.5 - S * 0.5) / (S * 0.5)
+    r = np.sqrt(nx * nx + ny * ny)
+    r_sph = 0.86
+    rn = r / r_sph
+    inside = np.clip((1.0 - rn) / 0.035, 0.0, 1.0)
+    nz = np.sqrt(np.clip(1.0 - np.minimum(rn, 1.0) ** 2, 0.0, 1.0))
+
+    # Spherical UV coordinates for scrolling noise caustics
+    theta = np.arctan2(ny, nx) / (2.0 * math.pi) + 0.5
+    phi = np.arccos(np.clip(nz, 0.0, 1.0)) / (0.5 * math.pi)
+    fresnel = np.power(1.0 - nz, 2.15) * inside
+    rim_ring = np.exp(-((rn - 0.96) / 0.045) ** 2)
+    spec_hi = np.exp(-((nx + 0.32) ** 2 + (ny + 0.34) ** 2) / 0.10) * 0.45 * inside
+
+    def sample_wrap(tex, u, v):
+        th, tw = tex.shape
+        ux = np.mod(u, 1.0) * (tw - 1)
+        vy = np.mod(v, 1.0) * (th - 1)
+        x0 = np.floor(ux).astype(np.int32)
+        y0 = np.floor(vy).astype(np.int32)
+        x1 = (x0 + 1) % tw
+        y1 = (y0 + 1) % th
+        fx = ux - x0
+        fy = vy - y0
+        return (
+            tex[y0, x0] * (1 - fx) * (1 - fy)
+            + tex[y0, x1] * fx * (1 - fy)
+            + tex[y1, x0] * (1 - fx) * fy
+            + tex[y1, x1] * fx * fy
+        )
+
+    out_paths = []
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    for fi in range(n_frames):
+        phase = fi / float(n_frames)
+        s1 = sample_wrap(n1, theta * 2.0 + phase, phi * 1.4 - phase * 0.5)
+        s2 = sample_wrap(n2, theta * 1.5 - phase, phi * 1.8 + phase)
+        caustic = np.clip(s1 * 0.65 + s2 * 0.55, 0.0, 1.0)
+        # Translucent glassy interior + crisp shimmering Fresnel rim
+        luma = np.clip(
+            inside * (0.08 + 0.24 * caustic + 0.72 * fresnel * (0.65 + 0.55 * caustic) + spec_hi)
+            + rim_ring * (0.65 + 0.35 * caustic),
+            0.0,
+            1.0,
+        )
+        im = apply_curve_and_color(
+            luma,
+            gamma=args.gamma,
+            alpha_power=args.alpha_power,
+            glow_boost=args.glow_boost,
+            threshold=args.threshold,
+            halo_radius=args.halo_radius,
+            halo_strength=args.halo_strength,
+            grayscale_neutral=args.grayscale_neutral,
+            tint_hex=args.tint_hex,
+            core_hex=args.core_hex,
+            dark_backing=args.dark_backing,
+            dark_dilate_radius=args.dark_dilate_radius,
+            premultiply_alpha=args.premultiply_alpha,
+        )
+        im = composite_overlay(im, args.overlay)
+        out_p = f"{args.out}{fi + 1:04d}.png"
+        im.save(out_p, format="PNG", optimize=False)
+        out_paths.append(out_p)
+    return out_paths
+
+
 def run_from_argv(argv: List[str]) -> dict:
     p = argparse.ArgumentParser(description="Deterministic SWORN -> Hades 2 VFX sprite transform engine.")
-    p.add_argument("--mode", required=True, choices=["luminance_mask", "slice_sheet", "slash_arc_sequence", "polar_radial_burst", "cube_3d_sequence", "barrier_wall_sequence", "spin_mesh_sequence", "charge_bow_arc", "tapered_bolt", "icon_rgba", "shockwave_ring", "vertical_pillar_beam"])
+    p.add_argument("--mode", required=True, choices=["luminance_mask", "slice_sheet", "slash_arc_sequence", "polar_radial_burst", "cube_3d_sequence", "barrier_wall_sequence", "spin_mesh_sequence", "charge_bow_arc", "tapered_bolt", "icon_rgba", "shockwave_ring", "vertical_pillar_beam", "spell_orb_medallion", "fresnel_bubble_sequence"])
     p.add_argument("--inputs", nargs="+", required=True, help="One or more raw input PNG paths extracted from SWORN.")
     p.add_argument("--mesh-input", default=None, help="Optional extracted OBJ mesh path (spin_mesh_sequence).")
     p.add_argument("--out", required=True, help="Output PNG path (single) or filename prefix (sequence modes).")
@@ -1444,6 +1589,8 @@ def run_from_argv(argv: List[str]) -> dict:
         "icon_rgba": mode_icon_rgba,
         "shockwave_ring": mode_shockwave_ring,
         "vertical_pillar_beam": mode_vertical_pillar_beam,
+        "spell_orb_medallion": mode_spell_orb_medallion,
+        "fresnel_bubble_sequence": mode_fresnel_bubble_sequence,
     }
     outputs = dispatch[args.mode](args)
     with Image.open(outputs[0]) as sample:

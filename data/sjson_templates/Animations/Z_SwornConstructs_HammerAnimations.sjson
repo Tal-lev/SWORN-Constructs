@@ -150,5 +150,50 @@
 			InheritFrom = "BoonIcon"
 			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Tome_Blessing_ScholarlyFocus"
 		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_Capriccio"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_Capriccio"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_Coda"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_Coda"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_EchoingNotes"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_EchoingNotes"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_Grazioso"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_Grazioso"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_HollowPitch"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_HollowPitch"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_Jitterbug"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_Jitterbug"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_OrnamentalNote"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_OrnamentalNote"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_ResonantBlast"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_ResonantBlast"
+		}
+		{
+			Name = "SwornHammerIcon_Chimes_Blessing_Reverberate"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_Reverberate"
+		}
 	]
 }

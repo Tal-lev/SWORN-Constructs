@@ -68,6 +68,18 @@ ALL_CLIP_SPECS = [
     ("Chimes_Primary_Explode", "plyr_localplayer_weapons_chimes_primary_projectile_explode", 2, BUS_PLAYER_SFX, 1.8),
     ("Chimes_Secondary_Throw", "plyr_localplayer_weapons_chimes_secondary_projectile_throw", 1, BUS_PLAYER_SFX, 1.8),
     ("Chimes_Secondary_Explode", "plyr_localplayer_weapons_chimes_secondary_projectile_explode", 2, BUS_PLAYER_SFX, 2.0),
+    # --- Monk Spells (Storm Call, Crystal Turret, Black Hole, Arcane Shield) ---
+    ("StormCall_Release", "plyr_localplayer_abilities_monk_stormcaller_release", 1, BUS_PLAYER_SFX, 1.5),
+    ("StormCall_Strike", "plyr_localplayer_abilities_monk_stormcaller_aoe_lightningstrike", 1, BUS_PLAYER_SFX, 1.5),
+    ("StormCall_Thunder", "plyr_localplayer_abilities_monk_stormcaller_aoe_thunder", 1, BUS_PLAYER_SFX, 2.0),
+    ("StormCall_End", "plyr_localplayer_abilities_monk_stormcaller_aoe_end", 1, BUS_PLAYER_SFX, 1.5),
+    ("CrystalTurret_Start", "plyr_localplayer_abilities_monk_summoner_start", 1, BUS_PLAYER_SFX, 1.5),
+    ("CrystalTurret_Pulse", "plyr_localplayer_abilities_monk_summoner_lp", 1, BUS_PLAYER_SFX, 1.2),
+    ("CrystalTurret_End", "plyr_localplayer_abilities_monk_summoner_end", 1, BUS_PLAYER_SFX, 1.5),
+    ("BlackHole_Start", "plyr_localplayer_abilities_monk_gravitysnap_start", 1, BUS_PLAYER_SFX, 1.5),
+    ("BlackHole_Explode", "plyr_localplayer_abilities_monk_gravitysnap_explode", 3, BUS_PLAYER_SFX, 1.8),
+    ("ArcaneShield_Start", "plyr_localplayer_abilities_monk_cleric_start", 1, BUS_PLAYER_SFX, 1.8),
+    ("ArcaneShield_End", "plyr_localplayer_abilities_monk_cleric_shield_end", 1, BUS_PLAYER_SFX, 1.8),
 ]
 
 MONK_MACE_STAFF_GROUPS = [
@@ -83,6 +95,10 @@ MONK_MACE_STAFF_GROUPS = [
     "MagicStaff_Charge_Release_Large", "MagicStaff_Special_Explode",
     "Mace_Primary_Swing", "Mace_Primary_Slam",
     "Mace_Secondary_Summon", "Mace_Secondary_Lightning",
+    "StormCall_Release", "StormCall_Strike", "StormCall_Thunder", "StormCall_End",
+    "CrystalTurret_Start", "CrystalTurret_Pulse", "CrystalTurret_End",
+    "BlackHole_Start", "BlackHole_Explode",
+    "ArcaneShield_Start", "ArcaneShield_End",
 ]
 
 

@@ -1,0 +1,58 @@
+{
+  "out_name": "Sworn_MotifBook",
+  "write_sdb": false,
+  "primary": {
+    "kind": "skinned",
+    "bundle": "base_prop_general_assets_all.bundle",
+    "tex_bundle": "base_prop_general_texture_assets_all.bundle",
+    "smr_filter": "MotifBook_Mesh",
+    "parent_filter": "Motif Book (animated prop)",
+    "tex_asset": "MotifBook_Primary",
+    "tint": [0.72, 0.85, 1.38],
+    "region_tints": [
+      {
+        "rect": [0.30, 0.01, 0.96, 0.285],
+        "mul": [1.85, 0.65, 1.85],
+        "add": [82, 12, 74]
+      },
+      {
+        "rect": [0.31, 0.30, 0.99, 0.99],
+        "mul": [0.62, 0.88, 1.65],
+        "add": [0, 12, 34]
+      }
+    ],
+    "emissive_asset": "MotifBook_Emission",
+    "bake_emissive": 1.25,
+    "emissive_color": [1.0, 0.65, 1.0],
+    "tex_name": "Sworn_MotifBook_Albedo",
+    "pkg_name": "Sworn_MotifBook_Albedo",
+    "shadow_target": 60
+  },
+  "clip_sets": [
+    {
+      "bundle": "base_prop_general_assets_all.bundle",
+      "clip_map": {
+        "MotifBook@Open": "Sworn_MotifBook_OpenClip",
+        "MotifBook@Close": "Sworn_MotifBook_CloseClip"
+      }
+    }
+  ],
+  "clip_slices": [
+    {
+      "output_clip": "Sworn_MotifBook_OpenIdle",
+      "source_clip": "Sworn_MotifBook_OpenClip",
+      "t_start": 0.45,
+      "t_end": 0.5,
+      "out_duration": 1.0,
+      "fps": 10.0
+    },
+    {
+      "output_clip": "Sworn_MotifBook_ClosedIdle",
+      "source_clip": "Sworn_MotifBook_CloseClip",
+      "t_start": 0.43,
+      "t_end": 0.48,
+      "out_duration": 1.0,
+      "fps": 10.0
+    }
+  ]
+}

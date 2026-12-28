@@ -51,14 +51,57 @@ from unity_to_hades2 import (
     _build_bone_hash_map,
     _count_clip_bone_matches,
     build_granny_mesh_fi,
+    build_smr_ancestor_hash_map,
     extract_skeleton_from_smr,
     find_granny_dll,
     find_ref_sdb,
     make_anim_fi_builder,
     q_to_mat4,
+    qmul,
     sample_clip,
     slice_sampled_clip,
 )
+
+
+def _apply_clip_root_transform(bpos, bori, bone_parents, root_euler_deg=None, root_offset=None):
+    """
+    Apply a rigid Granny world-space rotation (XYZ intrinsic degrees) and translation
+    offset (cm) to every root bone (parent == -1) across all sampled frames.
+    In Granny row-vector convention: L_new = L_old @ R_row(q_rot), where
+    R_row(q_a) @ R_row(q_b) = R_row(qmul(q_b, q_a)), so q_new = qmul(q_rot, q_old)
+    and p_new = (p_old @ R_row) + offset.
+    """
+    ex, ey, ez = [float(v) for v in (root_euler_deg or (0.0, 0.0, 0.0))]
+    ox, oy, oz = [float(v) for v in (root_offset or (0.0, 0.0, 0.0))]
+    if ex == 0.0 and ey == 0.0 and ez == 0.0 and ox == 0.0 and oy == 0.0 and oz == 0.0:
+        return bpos, bori
+
+    rx, ry, rz = math.radians(ex), math.radians(ey), math.radians(ez)
+    qx = np.array([math.sin(0.5 * rx), 0.0, 0.0, math.cos(0.5 * rx)], dtype=np.float64)
+    qy = np.array([0.0, math.sin(0.5 * ry), 0.0, math.cos(0.5 * ry)], dtype=np.float64)
+    qz = np.array([0.0, 0.0, math.sin(0.5 * rz), math.cos(0.5 * rz)], dtype=np.float64)
+    q_rot = qmul(qz, qmul(qy, qx))
+    qn = float(np.linalg.norm(q_rot))
+    if qn > 1e-12:
+        q_rot /= qn
+    R_row = q_to_mat4(q_rot)[:3, :3]
+    off = np.array([ox, oy, oz], dtype=np.float64)
+
+    out_pos = [list(tr) for tr in bpos]
+    out_ori = [list(tr) for tr in bori]
+    root_indices = [bi for bi, pidx in enumerate(bone_parents) if pidx < 0]
+    for rbi in root_indices:
+        for f in range(len(out_pos[rbi])):
+            p = np.array(out_pos[rbi][f], dtype=np.float64)
+            pn = (p @ R_row) + off
+            q = np.array(out_ori[rbi][f], dtype=np.float64)
+            q_new = qmul(q_rot, q)
+            qnn = float(np.linalg.norm(q_new))
+            if qnn > 1e-12:
+                q_new /= qnn
+            out_pos[rbi][f] = (float(pn[0]), float(pn[1]), float(pn[2]))
+            out_ori[rbi][f] = (float(q_new[0]), float(q_new[1]), float(q_new[2]), float(q_new[3]))
+    return out_pos, out_ori
 
 
 def _resolve_sworn_bundle(sworn_dir: pathlib.Path, rel_or_abs: str) -> str:
@@ -476,6 +519,7 @@ def _extract_and_write_texture(
     emissive_asset: str | None = None,
     bake_emissive: float = 0.0,
     emissive_color: list[float] | None = None,
+    region_tints: list[dict] | None = None,
     overlay_path: str | None = None,
     pkg_name: str | None = None,
     merge_pkg: str | None = None,
@@ -503,12 +547,28 @@ def _extract_and_write_texture(
         img = atlas
         submesh_u_split = True
 
-    if tint is not None or (bake_emissive and bake_emissive > 0.0):
+    if tint is not None or (bake_emissive and bake_emissive > 0.0) or region_tints:
         arr = np.array(img, dtype=np.float32)
         if tint is not None:
             arr[:, :, 0] *= float(tint[0])
             arr[:, :, 1] *= float(tint[1])
             arr[:, :, 2] *= float(tint[2])
+        if region_tints:
+            H, W = arr.shape[:2]
+            for rt in region_tints:
+                u0, v0, u1, v1 = [float(x) for x in rt.get("rect", [0.0, 0.0, 1.0, 1.0])]
+                x0, x1 = max(0, int(round(u0 * W))), min(W, int(round(u1 * W)))
+                y0, y1 = max(0, int(round(v0 * H))), min(H, int(round(v1 * H)))
+                mul = rt.get("mul")
+                add = rt.get("add")
+                if mul is not None:
+                    arr[y0:y1, x0:x1, 0] *= float(mul[0])
+                    arr[y0:y1, x0:x1, 1] *= float(mul[1])
+                    arr[y0:y1, x0:x1, 2] *= float(mul[2])
+                if add is not None:
+                    arr[y0:y1, x0:x1, 0] += float(add[0])
+                    arr[y0:y1, x0:x1, 1] += float(add[1])
+                    arr[y0:y1, x0:x1, 2] += float(add[2])
         if bake_emissive > 0.0 and emissive_asset and emissive_asset in all_tex:
             em = all_tex[emissive_asset].image.convert("RGBA").resize(img.size, Image.Resampling.LANCZOS)
             em_arr = np.array(em, dtype=np.float32)
@@ -583,6 +643,7 @@ def build_combined_from_recipe(
             emissive_asset=prim.get("emissive_asset"),
             bake_emissive=float(prim.get("bake_emissive", 0.0)),
             emissive_color=prim.get("emissive_color"),
+            region_tints=prim.get("region_tints"),
             overlay_path=_resolve_mod_path(mod_dir, prim.get("overlay")),
             pkg_name=prim.get("pkg_name"),
             merge_pkg=_resolve_mod_path(mod_dir, prim.get("merge_pkg")),
@@ -636,6 +697,7 @@ def build_combined_from_recipe(
         rig_pos = (0.0, 0.0, 0.0)
         rig_ori = (0.0, 0.0, 0.0, 1.0)
         av = None
+        smr = None
     elif prim.get("quad_atlas_parts"):
         # Multi-SMR combined-skeleton UV atlas (2x2 quadrants by default, or explicit px_rect/uv_rect)
         env_t = UnityPy.load(prim_tex_path)
@@ -708,6 +770,7 @@ def build_combined_from_recipe(
             emissive_asset=prim.get("emissive_asset"),
             bake_emissive=float(prim.get("bake_emissive", 0.0)),
             emissive_color=prim.get("emissive_color"),
+            region_tints=prim.get("region_tints"),
             overlay_path=_resolve_mod_path(mod_dir, prim.get("overlay")),
             pkg_name=prim.get("pkg_name"),
             merge_pkg=_resolve_mod_path(mod_dir, prim.get("merge_pkg")),
@@ -756,7 +819,8 @@ def build_combined_from_recipe(
     pkg_paths = [str(prim_pkg)]
 
     # 2. Sample primary + multi-bundle clips
-    hash_to_bi = _build_bone_hash_map(bone_names, bone_parents, av)
+    extra_bone_hashes = build_smr_ancestor_hash_map(smr)
+    hash_to_bi = _build_bone_hash_map(bone_names, bone_parents, av, extra_bone_hashes=extra_bone_hashes)
     sampled_clips: dict[str, tuple[float, list[float], list, list]] = {}
     clip_order: list[str] = []
 
@@ -766,6 +830,10 @@ def build_combined_from_recipe(
         clip_map: dict[str, str] = cset.get("clip_map", {})
         prefix = cset.get("prefix", f"{prim_out_name}_")
         rig_filter = cset.get("name_prefix")  # e.g. "RIG-Monk|"
+        cset_root_euler = cset.get("root_euler_deg")
+        if cset_root_euler is None and cset.get("root_pitch_x_deg") is not None:
+            cset_root_euler = [float(cset["root_pitch_x_deg"]), 0.0, 0.0]
+        cset_root_offset = cset.get("root_offset")
 
         clips_found = {}
         for obj in env_c.objects:
@@ -786,7 +854,11 @@ def build_combined_from_recipe(
                 if unity_name not in clips_found:
                     raise RuntimeError(f"AnimationClip '{unity_name}' not found in {cset['bundle']} (available: {sorted(clips_found)})")
                 ac = clips_found[unity_name]
-                dur, times, bpos, bori = sample_clip(ac, av, bone_names, bone_rest_pos, bone_rest_ori, rig_pos, rig_ori, bone_parents=bone_parents)
+                dur, times, bpos, bori = sample_clip(
+                    ac, av, bone_names, bone_rest_pos, bone_rest_ori, rig_pos, rig_ori,
+                    bone_parents=bone_parents, extra_bone_hashes=extra_bone_hashes,
+                )
+                bpos, bori = _apply_clip_root_transform(bpos, bori, bone_parents, cset_root_euler, cset_root_offset)
                 sampled_clips[entry_name] = (dur, times, bpos, bori)
                 clip_order.append(entry_name)
         else:
@@ -808,7 +880,11 @@ def build_combined_from_recipe(
                 if prev is None or score > prev[0]:
                     best_clips[entry_name] = (score, cname, ac)
             for entry_name, (_, cname, ac) in sorted(best_clips.items()):
-                dur, times, bpos, bori = sample_clip(ac, av, bone_names, bone_rest_pos, bone_rest_ori, rig_pos, rig_ori, bone_parents=bone_parents)
+                dur, times, bpos, bori = sample_clip(
+                    ac, av, bone_names, bone_rest_pos, bone_rest_ori, rig_pos, rig_ori,
+                    bone_parents=bone_parents, extra_bone_hashes=extra_bone_hashes,
+                )
+                bpos, bori = _apply_clip_root_transform(bpos, bori, bone_parents, cset_root_euler, cset_root_offset)
                 sampled_clips[entry_name] = (dur, times, bpos, bori)
                 clip_order.append(entry_name)
 
@@ -970,10 +1046,14 @@ def build_combined_from_recipe(
             atr = a_smr.m_GameObject.read().m_Transform.read()
             aq = np.array([atr.m_LocalRotation.x, atr.m_LocalRotation.y, atr.m_LocalRotation.z, atr.m_LocalRotation.w], dtype=np.float64)
             arot = q_to_mat4(aq)[:3, :3].T
+            share_rig = bool(att.get("share_primary_rig", False))
+            att_model_name = att.get("model_name") or (prim_out_name if share_rig else None)
+            att_skel_name = att.get("skel_name") or (f"RIG-{prim_out_name}" if share_rig else None)
             att_builder, avc, atc = build_granny_mesh_fi(
                 gl, att_name, att_tex_name, a_mesh, arot,
                 ab_names, ab_parents, ab_rpos, ab_rori, ab_invw,
                 submesh_u_split=att_u_split, shadow_target_override=att_shadow,
+                model_name_override=att_model_name, skel_name_override=att_skel_name,
             )
             builders.append((f"{att_name}_Mesh", att_builder))
             mesh_summaries.append({

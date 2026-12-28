@@ -600,7 +600,7 @@ end
 -- =============================================================================
 -- Codex TraitRequirements + LinkedTraitData + Duo Prerequisites
 -- =============================================================================
-local MONK_ASPECTS = { "StaffMonkAspect", "StaffMonkTomeAspect", "StaffMonkMaceAspect" }
+local MONK_ASPECTS = { "StaffMonkAspect", "StaffMonkTomeAspect", "StaffMonkChimesAspect", "StaffMonkMaceAspect" }
 
 if game.TraitRequirements then
 	game.OverwriteTableKeys(game.TraitRequirements, {

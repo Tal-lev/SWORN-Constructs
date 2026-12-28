@@ -181,5 +181,131 @@
 			DisplayName = "Scholarly Focus"
 			Description = "Your {#BoldFormat}Attack {#Prev}has +20% range and deals +20% more damage."
 		}
+		{
+			Id = "SwornHammer_Chimes_Cappriccio"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Capriccio"
+			Description = "Your {#BoldFormat}Attack {#Prev}launches an additional Note at a random nearby foe."
+		}
+		{
+			Id = "SwornHammer_Chimes_Coda"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Coda"
+			Description = "Replace the final hit of your {#BoldFormat}Attack {#Prev}with a 5-Note finisher."
+		}
+		{
+			Id = "SwornHammer_Chimes_EchoingNotes"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Echoing Notes"
+			Description = "After a short delay, your {#BoldFormat}Attack {#Prev}Notes explode a second time for 65% damage."
+		}
+		{
+			Id = "SwornHammer_Chimes_Grazioso"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Grazioso"
+			Description = "Your {#BoldFormat}Special {#Prev}homes in on the nearest foe and deals +50% damage."
+		}
+		{
+			Id = "SwornHammer_Chimes_HollowPitch"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Hollow Pitch"
+			Description = "Your {#BoldFormat}Attack {#Prev}Notes explode immediately on arrival and deal +25% bonus damage."
+		}
+		{
+			Id = "SwornHammer_Chimes_Jitterbug"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Jitterbug"
+			Description = "Your {#BoldFormat}Special {#Prev}fires 3 Notes in random directions when it explodes."
+		}
+		{
+			Id = "SwornHammer_Chimes_OrnamentalNote"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Ornamental Note"
+			Description = "Your {#BoldFormat}Special {#Prev}gains a third projectile flying straight down the center."
+		}
+		{
+			Id = "SwornHammer_Chimes_ResonantBlast"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Resonant Blast"
+			Description = "Your {#BoldFormat}Attack {#Prev}also creates a Note at the position of your weapon."
+		}
+		{
+			Id = "SwornHammer_Chimes_Reverberate"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Reverberate"
+			Description = "Your {#BoldFormat}Special {#Prev}bounces into a second arc and explodes a second time."
+		}
+		{
+			Id = "SwornHammer_Spell_StormCall_Maelstrom"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Maelstrom"
+			Description = "Your {#BoldFormat}Storm Call {#Prev}deals {#UpgradeFormat}+20% {#Prev}damage and strikes in a {#UpgradeFormat}+50% {#Prev}larger area."
+		}
+		{
+			Id = "SwornHammer_Spell_StormCall_PursuingStorm"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Pursuing Storm"
+			Description = "Your {#BoldFormat}Storm Call {#Prev}now slowly tracks the nearest foe."
+		}
+		{
+			Id = "SwornHammer_Spell_StormCall_StormSurge"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Storm Surge"
+			Description = "Each strike of your {#BoldFormat}Storm Call {#Prev}is faster and deals {#UpgradeFormat}+3 {#Prev}more damage than the last."
+		}
+		{
+			Id = "SwornHammer_Spell_CrystalTurret_DualCore"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Dual Core"
+			Description = "Your {#BoldFormat}Crystal Turret {#Prev}lasts {#UpgradeFormat}+50% {#Prev}longer and fires an additional shard."
+		}
+		{
+			Id = "SwornHammer_Spell_CrystalTurret_PiercingShards"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Piercing Shards"
+			Description = "Your {#BoldFormat}Crystal Turret {#Prev}deals {#UpgradeFormat}+25% {#Prev}bonus damage and pierces foes."
+		}
+		{
+			Id = "SwornHammer_Spell_CrystalTurret_RapidFire"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Rapid Fire"
+			Description = "Your {#BoldFormat}Crystal Turret {#Prev}deals {#PenaltyFormat}-45% {#Prev}damage, but attacks {#UpgradeFormat}2.5x {#Prev}faster."
+		}
+		{
+			Id = "SwornHammer_Spell_BlackHole_Collapse"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Collapse"
+			Description = "Your {#BoldFormat}Black Hole {#Prev}deals {#UpgradeFormat}+20 {#Prev}bonus explosion damage for each foe caught within it."
+		}
+		{
+			Id = "SwornHammer_Spell_BlackHole_EventHorizon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Event Horizon"
+			Description = "Your {#BoldFormat}Black Hole {#Prev}triggers a second time for {#PenaltyFormat}-20% {#Prev}damage after a short delay."
+		}
+		{
+			Id = "SwornHammer_Spell_BlackHole_Supermassive"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Supermassive"
+			Description = "Your {#BoldFormat}Black Hole {#Prev}has {#UpgradeFormat}+25% {#Prev}increased area and {#UpgradeFormat}+15% {#Prev}increased damage."
+		}
+		{
+			Id = "SwornHammer_Spell_ArcaneShield_ArcanePower"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Arcane Power"
+			Description = "While your {#BoldFormat}Arcane Shield {#Prev}holds, you deal {#UpgradeFormat}+15% {#Prev}bonus damage."
+		}
+		{
+			Id = "SwornHammer_Spell_ArcaneShield_DivineShielding"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Divine Shielding"
+			Description = "Your {#BoldFormat}Arcane Shield {#Prev}now fully blocks the next instance of damage."
+		}
+		{
+			Id = "SwornHammer_Spell_ArcaneShield_MidnightPulse"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Midnight Pulse"
+			Description = "While your {#BoldFormat}Arcane Shield {#Prev}holds, it pulses every {#BoldFormat}1s {#Prev}dealing {#UpgradeFormat}18 {#Prev}damage to nearby foes."
+		}
 	]
 }

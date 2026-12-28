@@ -7,6 +7,20 @@
 local CORE_GODS = { "Aphrodite", "Apollo", "Ares", "Demeter", "Hephaestus", "Hera", "Hestia", "Poseidon", "Zeus" }
 local SWORN_ATTACK_WEAPONS = { "WeaponSworn", "WeaponSworn2", "WeaponSworn3", "WeaponSworn4", "WeaponSwornCombo5", "WeaponSworn5", "WeaponSwornDash", "WeaponSwornBow", "WeaponSwornTome" }
 local SWORN_SPECIAL_WEAPONS = { "WeaponSwornSpecial", "WeaponSwornSpecial2", "WeaponSwornBlinkSpecial", "WeaponSwornAnywhereSpecial" }
+local SWORN_SPELL_WEAPONS = { "WeaponSwornSpellAim", "WeaponSwornSpellInstant" }
+
+local SWORN_SPELL_VFX_ITEMS = {
+	{ proj = "SwornStormCallStrike", prop = "DetonateFx", base = "SwornStormCallStrikeFx_" },
+	{ proj = "SwornCrystalTurretShard", prop = "Graphic", base = "SwornCrystalTurretShardFx_" },
+	{ proj = "SwornCrystalTurretShard", prop = "ImpactFx", base = "SwornCrystalTurretImpactFx_" },
+	{ proj = "SwornCrystalTurretShard", prop = "DetonateFx", base = "SwornCrystalTurretImpactFx_" },
+	{ proj = "SwornCrystalTurretShardPiercing", prop = "Graphic", base = "SwornCrystalTurretShardFx_" },
+	{ proj = "SwornCrystalTurretShardPiercing", prop = "ImpactFx", base = "SwornCrystalTurretImpactFx_" },
+	{ proj = "SwornCrystalTurretShardPiercing", prop = "DetonateFx", base = "SwornCrystalTurretImpactFx_" },
+	{ proj = "SwornBlackHoleExplosion", prop = "DetonateFx", base = "SwornBlackHoleExplodeFx_" },
+	{ proj = "SwornArcaneShieldShatter", prop = "DetonateFx", base = "SwornArcaneShieldShatterFx_" },
+	{ proj = "SwornArcaneShieldMidnightPulse", prop = "DetonateFx", base = "SwornArcaneShieldMidnightPulseFx_" },
+}
 
 local SWORN_BOON_VFX_MAP = {
 	StaffMonkAspect = {
@@ -48,6 +62,15 @@ local SWORN_BOON_VFX_MAP = {
 		},
 		special = {
 			{ proj = "MonkTomeChargedBlast", prop = "DetonateFx", base = "MonkTomeVolleyImpactFx_" },
+		},
+	},
+	StaffMonkChimesAspect = {
+		attack = {
+			{ proj = "MonkChimesLightBlast", prop = "DetonateFx", base = "MonkChimesLightExplodeFx_" },
+		},
+		special = {
+			{ proj = "MonkChimesSpecialNote", prop = "Graphic", base = "MonkChimesSpecialNoteFx_" },
+			{ proj = "MonkChimesSpecialBlast", prop = "DetonateFx", base = "MonkChimesSpecialExplodeFx_" },
 		},
 	},
 }
@@ -156,6 +179,20 @@ function game.SwornApplyActiveGodBoonVFX()
 		if game.HeroHasTrait(god .. "SpecialBoon") then
 			for _, item in ipairs(activeSlots.special) do
 				for _, wn in ipairs(SWORN_SPECIAL_WEAPONS) do
+					game.SetProjectileProperty({
+						WeaponName = wn,
+						ProjectileName = item.proj,
+						DestinationId = hero.ObjectId,
+						Property = item.prop,
+						Value = item.base .. god,
+						ValueChangeType = "Absolute",
+					})
+				end
+			end
+		end
+		if game.HeroHasTrait("Sworn" .. god .. "CastBoon") then
+			for _, item in ipairs(SWORN_SPELL_VFX_ITEMS) do
+				for _, wn in ipairs(SWORN_SPELL_WEAPONS) do
 					game.SetProjectileProperty({
 						WeaponName = wn,
 						ProjectileName = item.proj,

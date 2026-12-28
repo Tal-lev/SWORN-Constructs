@@ -462,6 +462,142 @@
 			DetonateSound = "{2e319952-e34b-5d18-8d47-4f47a9f12e3f}"
 		}
 		{
+			Name = "SwornChimesDummy"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "INSTANT"
+			StartDelay = 0.0
+			Fuse = 0.01
+			Range = 0
+			Damage = 0
+			DamageRadius = 0
+			AttachToOwner = false
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			AffectsEnemies = false
+			AffectsFriends = false
+			AffectsSelf = false
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "null"
+			DetonateSound = "null"
+			Thing = { Graphic = "null" }
+		}
+		{
+			Name = "MonkChimesLightBlast"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "INSTANT"
+			StartDelay = 0.0
+			Fuse = 0.01
+			Range = 0
+			AttachToOwner = false
+			UseStartLocation = true
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			MultiDetonate = false
+			Damage = 15
+			DamageRadius = 155
+			DamageRadiusScaleY = 0.6
+			BlastSpeed = 3000
+			UseRadialImpact = true
+			UseArmor = true
+			UseVulnerability = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "MonkChimesLightExplodeFx"
+			DetonateSound = "{bba382fc-1aa5-5d40-aacc-197f05ccc055}"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				Grip = 999999
+			}
+		}
+		{
+			Name = "MonkChimesSpecialNote"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "STRAIGHT"
+			StartDelay = 0.0
+			Speed = 0
+			Range = 0
+			Fuse = 1.8
+			AttachToOwner = false
+			IgnoreCancelAttachedProjectiles = true
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = true
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			UnlimitedObstaclePenetration = true
+			NumPenetrations = 9999
+			MultipleUnitCollisions = false
+			DetonateOnImpact = false
+			UseRadialImpact = false
+			UseArmor = true
+			UseVulnerability = true
+			Damage = 15
+			DamageRadius = 0
+			StartFx = "null"
+			ImpactFx = "MonkChimesSparkFx"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "null"
+			DetonateSound = "null"
+			Thing = {
+				Graphic = "MonkChimesSpecialNoteFx"
+				Scale = 1.0
+				OffsetZ = 65
+				RotateGeometry = false
+				Grip = 999999
+				Points = [
+					{ X = 54, Y = 42 }
+					{ X = 54, Y = -42 }
+					{ X = -54, Y = -42 }
+					{ X = -54, Y = 42 }
+				]
+			}
+		}
+		{
+			Name = "MonkChimesSpecialBlast"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "INSTANT"
+			StartDelay = 0.0
+			Fuse = 0.01
+			Range = 0
+			AttachToOwner = false
+			UseStartLocation = true
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			MultiDetonate = false
+			Damage = 45
+			DamageRadius = 225
+			DamageRadiusScaleY = 0.6
+			BlastSpeed = 3000
+			ImpactVelocity = 320
+			UseRadialImpact = true
+			UseArmor = true
+			UseVulnerability = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "MonkChimesSpecialExplodeFx"
+			DetonateSound = "{403759d3-0908-57db-8e33-cb58dcfd3a25}"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				Grip = 999999
+			}
+		}
+		{
 			Name = "SwornRushPoseidonBlast"
 			InheritFrom = "1_BaseProjectile"
 			DetonateFx = "PoseidonCastBoonFx"
@@ -597,6 +733,267 @@
 					ElapsedTimeMultiplier = 0.96
 				}
 			]
+		}
+		{
+			Name = "SwornSpellDummyCast"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "INSTANT"
+			StartDelay = 0.0
+			Fuse = 0.01
+			Range = 0
+			Damage = 0
+			DamageRadius = 230
+			DamageRadiusScaleY = 0.58
+			AttachToOwner = false
+			UseStartLocation = false
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			AffectsEnemies = false
+			AffectsFriends = false
+			AffectsSelf = false
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "null"
+			DetonateSound = "null"
+			Thing = { Graphic = "null" }
+		}
+		{
+			Name = "SwornStormCallStrike"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "INSTANT"
+			StartDelay = 0.0
+			Fuse = 0.01
+			Range = 0
+			AttachToOwner = false
+			UseStartLocation = true
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			MultiDetonate = false
+			Damage = 25
+			DamageRadius = 230
+			DamageRadiusScaleY = 0.58
+			BlastSpeed = 3000
+			ImpactVelocity = 120
+			UseRadialImpact = true
+			UseArmor = true
+			UseVulnerability = true
+			ImmunityDuration = 0.04
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "SwornStormCallStrikeFx"
+			DetonateSound = "{9eb6237d-c2a5-5e04-a925-5133228e5ca2}"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				Grip = 999999
+			}
+		}
+		{
+			Name = "SwornCrystalTurretShard"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "HOMING"
+			MaxAdjustRate = 0
+			AdjustRateAcceleration = 0
+			StartDelay = 0.0
+			Speed = 1450
+			Range = 1800
+			AttachToOwner = false
+			AutoAdjustForTarget = false
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = true
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = false
+			NumPenetrations = 0
+			DetonateOnImpact = false
+			UseRadialImpact = false
+			ImpactLineOfSight = false
+			ImpactLineOfSightFromOwner = false
+			IgnoreCoverageAngles = true
+			CanBeProjectileDefenseDestroyed = false
+			IgnoreDodge = true
+			MaxVictimZ = 9999
+			UseArmor = true
+			UseVulnerability = true
+			Damage = 22
+			DamageRadius = 0
+			ImpactVelocity = 140
+			StartFx = "null"
+			ImpactFx = "SwornCrystalTurretImpactFx"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "SwornCrystalTurretImpactFx"
+			SimpleImpactSound = "{b1904f41-5bcf-58ba-ad1f-f1e8522a39b9}"
+			DetonateSound = "{b1904f41-5bcf-58ba-ad1f-f1e8522a39b9}"
+			Thing = {
+				Graphic = "SwornCrystalTurretShardFx"
+				Scale = 1.0
+				OffsetZ = 65
+				RotateGeometry = true
+				Grip = 999999
+				Points = [
+					{ X = 42, Y = 26 }
+					{ X = 42, Y = -26 }
+					{ X = -32, Y = -26 }
+					{ X = -32, Y = 26 }
+				]
+			}
+		}
+		{
+			Name = "SwornCrystalTurretShardPiercing"
+			InheritFrom = "SwornCrystalTurretShard"
+			Range = 1400
+			Damage = 28
+			UnlimitedUnitPenetration = true
+			NumPenetrations = 999
+			DetonateOnImpact = false
+		}
+		{
+			Name = "SwornBlackHolePullHit"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "INSTANT"
+			StartDelay = 0.0
+			Fuse = 0.01
+			Range = 0
+			AttachToOwner = false
+			UseStartLocation = true
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			MultiDetonate = false
+			Damage = 30
+			DamageRadius = 330
+			DamageRadiusScaleY = 0.58
+			BlastSpeed = 3000
+			ImpactVelocity = 0
+			UseRadialImpact = false
+			UseArmor = true
+			UseVulnerability = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "null"
+			DetonateSound = "null"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				Grip = 999999
+			}
+		}
+		{
+			Name = "SwornBlackHoleExplosion"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "INSTANT"
+			StartDelay = 0.0
+			Fuse = 0.01
+			Range = 0
+			AttachToOwner = false
+			UseStartLocation = true
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			MultiDetonate = false
+			Damage = 105
+			DamageRadius = 330
+			DamageRadiusScaleY = 0.58
+			BlastSpeed = 3000
+			ImpactVelocity = 620
+			UseRadialImpact = true
+			UseArmor = true
+			UseVulnerability = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "SwornBlackHoleExplodeFx"
+			DetonateSound = "{58482d8c-8dff-56ce-be4f-dc0aea61f1ee}"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				Grip = 999999
+			}
+		}
+		{
+			Name = "SwornArcaneShieldShatter"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "INSTANT"
+			StartDelay = 0.0
+			Fuse = 0.01
+			Range = 0
+			AttachToOwner = false
+			UseStartLocation = true
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			MultiDetonate = false
+			Damage = 75
+			DamageRadius = 400
+			DamageRadiusScaleY = 0.58
+			BlastSpeed = 3000
+			ImpactVelocity = 480
+			UseRadialImpact = true
+			UseArmor = true
+			UseVulnerability = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "SwornArcaneShieldShatterFx"
+			DetonateSound = "{f49baa31-5d37-50f0-ab52-ceb6ece7840f}"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				Grip = 999999
+			}
+		}
+		{
+			Name = "SwornArcaneShieldMidnightPulse"
+			InheritFrom = "1_BaseDamagingProjectile"
+			Type = "INSTANT"
+			StartDelay = 0.0
+			Fuse = 0.01
+			Range = 0
+			AttachToOwner = false
+			UseStartLocation = true
+			AffectsEnemies = true
+			AffectsFriends = false
+			AffectsSelf = false
+			CheckUnitImpact = false
+			CheckObstacleImpact = false
+			UnlimitedUnitPenetration = true
+			MultiDetonate = false
+			Damage = 18
+			DamageRadius = 320
+			DamageRadiusScaleY = 0.58
+			BlastSpeed = 3000
+			ImpactVelocity = 140
+			UseRadialImpact = true
+			UseArmor = true
+			UseVulnerability = true
+			StartFx = "null"
+			DissipateFx = "null"
+			DeathFx = "null"
+			DetonateFx = "SwornArcaneShieldMidnightPulseFx"
+			DetonateSound = "{b00b7c3e-c582-52ca-b954-d07c398b735f}"
+			Thing = {
+				Graphic = "null"
+				OffsetZ = 0
+				Grip = 999999
+			}
 		}
 	]
 }

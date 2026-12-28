@@ -613,6 +613,8 @@ def build_granny_mesh_fi(
     bone_inv_world,
     submesh_u_split: bool = False,
     shadow_target_override: int | None = None,
+    model_name_override: str | None = None,
+    skel_name_override: str | None = None,
 ):
     """
     Build GrannyFileInfo for <out_name>_Mesh + decimated <out_name>ShadowMesh_MeshShape.
@@ -741,7 +743,8 @@ def build_granny_mesh_fi(
         keep.append(bones_buf)
 
         skel_buf = (ctypes.c_uint8 * 40)()
-        struct.pack_into("<QiQiQQ", skel_buf, 0, gl.cstr(f"RIG-{out_name}"), nbones, ctypes.addressof(bones_buf), 1, 0, 0)
+        skel_name = skel_name_override or f"RIG-{out_name}"
+        struct.pack_into("<QiQiQQ", skel_buf, 0, gl.cstr(skel_name), nbones, ctypes.addressof(bones_buf), 1, 0, 0)
         keep.append(skel_buf)
         skel_arr = (ctypes.c_uint64 * 1)(ctypes.addressof(skel_buf)); keep.append(skel_arr)
 
@@ -825,9 +828,10 @@ def build_granny_mesh_fi(
         meshb_buf = (ctypes.c_uint64 * 2)(ctypes.addressof(mesh_buf), ctypes.addressof(shadow_buf)); keep.append(meshb_buf)
 
         mod_buf = (ctypes.c_uint8 * 112)()
+        model_name = model_name_override or out_name
         struct.pack_into(
             "<QQ68siQQQ", mod_buf, 0,
-            gl.cstr(out_name), ctypes.addressof(skel_buf), pack_transform((0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 1.0)),
+            gl.cstr(model_name), ctypes.addressof(skel_buf), pack_transform((0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 1.0)),
             2, ctypes.addressof(meshb_buf), 0, 0,
         )
         keep.append(mod_buf)
@@ -930,7 +934,44 @@ def _fix_quat_continuity(bone_ori) -> None:
                 bone_ori[bi][fi_t] = (-c[0], -c[1], -c[2], -c[3])
 
 
-def _build_bone_hash_map(bone_names, bone_parents=None, av=None) -> dict[int, int]:
+def build_smr_ancestor_hash_map(smr) -> dict[int, int]:
+    """Build Unity CRC32 transform path hashes for every bone in smr.m_Bones including ancestor rig prefixes."""
+    extra: dict[int, int] = {}
+    if smr is None or not getattr(smr, "m_Bones", None):
+        return extra
+    for bi, bp in enumerate(smr.m_Bones):
+        try:
+            cur = bp.read()
+        except Exception:
+            continue
+        chain = []
+        seen = set()
+        while cur is not None:
+            pid = getattr(cur, "path_id", None)
+            if pid is not None and pid in seen:
+                break
+            if pid is not None:
+                seen.add(pid)
+            try:
+                chain.append(cur.m_GameObject.read().m_Name)
+            except Exception:
+                break
+            father = getattr(cur, "m_Father", None)
+            if father and getattr(father, "path_id", 0):
+                try:
+                    cur = father.read()
+                except Exception:
+                    break
+            else:
+                break
+        chain.reverse()
+        for s in range(len(chain)):
+            sub = "/".join(chain[s:])
+            extra.setdefault(zlib.crc32(sub.encode("utf-8")) & 0xFFFFFFFF, bi)
+    return extra
+
+
+def _build_bone_hash_map(bone_names, bone_parents=None, av=None, extra_bone_hashes=None) -> dict[int, int]:
     """Map Unity CRC32 transform path hashes in AnimationClip bindings to skeleton bone indices."""
     name_to_bi = {n: i for i, n in enumerate(bone_names)}
     hash_to_bi: dict[int, int] = {}
@@ -939,6 +980,11 @@ def _build_bone_hash_map(bone_names, bone_parents=None, av=None) -> dict[int, in
             leaf = path.split("/")[-1]
             if leaf in name_to_bi:
                 hash_to_bi[h & 0xFFFFFFFF] = name_to_bi[leaf]
+
+    if extra_bone_hashes:
+        for h, bi in extra_bone_hashes.items():
+            if 0 <= bi < len(bone_names):
+                hash_to_bi.setdefault(h & 0xFFFFFFFF, bi)
 
     if bone_parents is not None and len(bone_parents) == len(bone_names):
         full_paths = []
@@ -1134,14 +1180,22 @@ def sample_humanoid_clip(ac, av, bone_names, bone_rest_pos, bone_rest_ori):
 
 
 def sample_generic_clip(
-    ac, av, bone_names, bone_rest_pos, bone_rest_ori, rig_pos=(0.0, 0.0, 0.0), rig_ori=(0.0, 0.0, 0.0, 1.0), bone_parents=None
+    ac,
+    av,
+    bone_names,
+    bone_rest_pos,
+    bone_rest_ori,
+    rig_pos=(0.0, 0.0, 0.0),
+    rig_ori=(0.0, 0.0, 0.0, 1.0),
+    bone_parents=None,
+    extra_bone_hashes=None,
 ):
     """Evaluate a Unity Generic transform AnimationClip onto the target skeleton bones."""
     dur, nframes, times, eval_curve = _make_clip_evaluator(ac)
     nbones = len(bone_names)
     bone_pos = [[bone_rest_pos[bi] for _ in range(nframes)] for bi in range(nbones)]
     bone_ori = [[bone_rest_ori[bi] for _ in range(nframes)] for bi in range(nbones)]
-    hash_to_bi = _build_bone_hash_map(bone_names, bone_parents, av)
+    hash_to_bi = _build_bone_hash_map(bone_names, bone_parents, av, extra_bone_hashes=extra_bone_hashes)
 
     pos_curves, rot_curves = {}, {}
     cidx = 0
@@ -1187,11 +1241,31 @@ def sample_generic_clip(
     return dur, times, bone_pos, bone_ori
 
 
-def sample_clip(ac, av, bone_names, bone_rest_pos, bone_rest_ori, rig_pos=(0.0, 0.0, 0.0), rig_ori=(0.0, 0.0, 0.0, 1.0), bone_parents=None):
+def sample_clip(
+    ac,
+    av,
+    bone_names,
+    bone_rest_pos,
+    bone_rest_ori,
+    rig_pos=(0.0, 0.0, 0.0),
+    rig_ori=(0.0, 0.0, 0.0, 1.0),
+    bone_parents=None,
+    extra_bone_hashes=None,
+):
     is_human = av is not None and any(x >= 0 for x in getattr(getattr(getattr(av.m_Avatar, "m_Human", None), "data", None), "m_HumanBoneIndex", []))
     if is_human and any(gb.path == 0 and gb.typeID in (1, 95) and gb.attribute >= 7 for gb in ac.m_ClipBindingConstant.genericBindings):
         return sample_humanoid_clip(ac, av, bone_names, bone_rest_pos, bone_rest_ori)
-    return sample_generic_clip(ac, av, bone_names, bone_rest_pos, bone_rest_ori, rig_pos, rig_ori, bone_parents=bone_parents)
+    return sample_generic_clip(
+        ac,
+        av,
+        bone_names,
+        bone_rest_pos,
+        bone_rest_ori,
+        rig_pos,
+        rig_ori,
+        bone_parents=bone_parents,
+        extra_bone_hashes=extra_bone_hashes,
+    )
 
 
 def slice_sampled_clip(

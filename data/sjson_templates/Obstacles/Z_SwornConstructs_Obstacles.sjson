@@ -156,5 +156,59 @@
 				]
 			}
 		}
+		{
+			Name = "SwornSpellPedestal"
+			InheritFrom = "1_BaseGameplayStanding"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "Sworn_Pedestal_Idle"
+				GrannyModel = "Sworn_Pedestal_Mesh"
+				StopsUnits = true
+				StopsProjectiles = false
+				StopsLight = false
+				Tallness = 110
+				Interact = {
+					Distance = 175.0
+					OffsetY = -45
+				}
+				Points = [
+					{ X = 0, Y = 32 }
+					{ X = 46, Y = 0 }
+					{ X = 0, Y = -32 }
+					{ X = -46, Y = 0 }
+				]
+			}
+		}
+		{
+			Name = "SwornSpellPedestalBook"
+			InheritFrom = "1_BaseGameplayStanding"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "Sworn_MotifBook_Closed"
+				GrannyModel = "Sworn_MotifBook_Mesh"
+				OffsetZ = 118
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				Tallness = 120
+			}
+		}
+		{
+			Name = "SwornCrystalTurretUnit"
+			InheritFrom = "1_BaseGameplayStanding"
+			DisplayInEditor = false
+			Thing = {
+				EditorOutlineDrawBounds = false
+				Graphic = "Sworn_CrystalTurret_Idle"
+				GrannyModel = "Sworn_CrystalTurret_Mesh"
+				OffsetZ = 0
+				StopsUnits = false
+				StopsProjectiles = false
+				StopsLight = false
+				Tallness = 110
+			}
+		}
 	]
 }

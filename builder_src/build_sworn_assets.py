@@ -439,6 +439,7 @@ def run_build(args) -> int:
 
         vfx_assets = [a for a in assets if a.get("layer_role") not in {"3d_model", "attached_prop", "model_texture", "fmod_audio_bank", "hades2_native_map"}]
         model_assets = [a for a in assets if a.get("layer_role") in {"3d_model", "attached_prop"}]
+        model_texture_assets = [a for a in assets if a.get("layer_role") == "model_texture"]
         audio_assets = [a for a in assets if a.get("layer_role") == "fmod_audio_bank"]
         map_assets = [a for a in assets if a.get("layer_role") == "hades2_native_map"]
         # Biome packages that also host map Tilesets\<Biome>\ are packed ONCE after Phase C2 stages map props & terrain!
@@ -612,6 +613,57 @@ def run_build(args) -> int:
                     png_to_hades2_pkg.write_pkg(target_pkg, list(merged.items()))
                     built_files_rel.add(target_pkg_name)
                     logger.log(f"  Merged {added_3d} 3D GR2\\ textures into {target_pkg_name} ({len(merged)} total entries)")
+
+            # -----------------------------------------------------------------
+            # PHASE B2: Build Standalone 3D Recolor Texture Packages (.pkg)
+            # -----------------------------------------------------------------
+            if model_texture_assets:
+                import UnityPy
+                UnityPy.config.FALLBACK_UNITY_VERSION = "2022.3.28f1"
+                logger.log(f"\n[2b/5] Building {len(model_texture_assets)} standalone 3D texture package(s)...")
+                for entry in model_texture_assets:
+                    tr = entry.get("transform", {})
+                    mode = tr.get("mode", "")
+                    if mode != "cloth_recolor_pkg":
+                        raise RuntimeError(f"Unsupported model_texture mode {mode!r} in {entry.get('asset_id')}")
+                    src = entry["sources"][0]
+                    bundle_path = sworn_aa_dir / src["bundle"]
+                    env_t = UnityPy.load(str(bundle_path))
+                    base_tex = None
+                    for obj in env_t.objects:
+                        if obj.type.name == "Texture2D":
+                            tx = obj.read()
+                            if tx.m_Name == src["asset_name"]:
+                                base_tex = tx.image.convert("RGBA")
+                                break
+                    if base_tex is None:
+                        raise RuntimeError(f"Texture2D '{src['asset_name']}' not found in {bundle_path}")
+
+                    mask_cfg = tr.get("mask", {})
+                    pkg_entries_out: list[tuple[str, bytes]] = []
+                    for var in tr.get("variants", []):
+                        tex_name = var["tex_name"]
+                        rgb = tuple(int(c) for c in var["rgb"])
+                        boost = float(var.get("brightness_boost", 1.05))
+                        recol_img = png_to_hades2_pkg.apply_white_cloth_recolor(
+                            base_tex,
+                            rgb,
+                            lum_min=float(mask_cfg.get("lum_min", 0.46)),
+                            lum_ramp=float(mask_cfg.get("lum_ramp", 0.10)),
+                            sat_max=float(mask_cfg.get("sat_max", 0.25)),
+                            sat_ramp=float(mask_cfg.get("sat_ramp", 0.07)),
+                            brightness_boost=boost,
+                            exclude_rects=mask_cfg.get("exclude_rects"),
+                        )
+                        xnb_bytes = png_to_hades2_pkg.build_xnbw_bc7(recol_img)
+                        pkg_entries_out.append((f"GR2\\{tex_name}", xnb_bytes))
+
+                    out_pkg_rel = entry["outputs"].get("pkg_rel_path") or f"{entry['asset_id']}.pkg"
+                    out_pkg_name = Path(out_pkg_rel).name
+                    out_pkg_path = data_dir / out_pkg_name
+                    png_to_hades2_pkg.write_pkg(out_pkg_path, pkg_entries_out)
+                    built_files_rel.add(out_pkg_name)
+                    logger.log(f"  Built {out_pkg_name} ({len(pkg_entries_out)} 512x512 BC7 3D textures)")
 
             # -----------------------------------------------------------------
             # PHASE C: Build SWORN FMOD Studio Audio Bank

@@ -6,9 +6,10 @@
 -- =============================================================================
 
 local SWORN_SHOP_ASPECTS = {
+	"StaffMonkMaceAspect",
 	"StaffMonkAspect",
 	"StaffMonkTomeAspect",
-	"StaffMonkMaceAspect",
+	"StaffMonkChimesAspect",
 }
 
 local SWORN_ASPECT_SET = {}
@@ -18,6 +19,7 @@ end
 
 local SWORN_ASPECT_COSTS = {
 	StaffMonkTomeAspect = { MetaCardPointsCommon = 1 },
+	StaffMonkChimesAspect = { MetaCardPointsCommon = 2 },
 	StaffMonkMaceAspect = { MetaCardPointsCommon = 2 },
 }
 

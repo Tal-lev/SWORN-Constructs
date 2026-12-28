@@ -239,6 +239,48 @@ def apply_overlay_image(base_img: Image.Image, overlay_path: str | pathlib.Path 
     return Image.alpha_composite(base, ov)
 
 
+def apply_white_cloth_recolor(
+    base_img: Image.Image,
+    target_rgb: tuple[int, int, int],
+    *,
+    lum_min: float = 0.46,
+    lum_ramp: float = 0.10,
+    sat_max: float = 0.25,
+    sat_ramp: float = 0.07,
+    brightness_boost: float = 1.05,
+    exclude_rects: list[list[float]] | None = None,
+) -> Image.Image:
+    """Deterministically recolor neutral white/off-white cloth regions while preserving shading, trim, skin, and excluded rects."""
+    img = base_img.convert("RGBA")
+    arr = np.array(img, dtype=np.float32) / 255.0
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    cmax = np.maximum(np.maximum(r, g), b)
+    cmin = np.minimum(np.minimum(r, g), b)
+    sat = np.where(cmax > 1e-6, (cmax - cmin) / np.maximum(cmax, 1e-6), 0.0)
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+
+    lum_w = np.clip((lum - float(lum_min)) / max(float(lum_ramp), 1e-6), 0.0, 1.0)
+    sat_w = np.clip((float(sat_max) - sat) / max(float(sat_ramp), 1e-6), 0.0, 1.0)
+    mask = lum_w * sat_w
+
+    if exclude_rects:
+        h, w = arr.shape[:2]
+        yy, xx = np.mgrid[0:h, 0:w]
+        u = xx / float(w)
+        v = yy / float(h)
+        for rect in exclude_rects:
+            u0, v0, u1, v1 = [float(x) for x in rect]
+            mask[(u >= u0) & (u <= u1) & (v >= v0) & (v <= v1)] = 0.0
+
+    tr = np.array(target_rgb, dtype=np.float32) / 255.0
+    norm_l = np.clip(lum / 0.82, 0.0, 1.15) * float(brightness_boost)
+    recol = np.clip(norm_l[:, :, None] * tr[None, None, :], 0.0, 1.0)
+    m3 = mask[:, :, None]
+    out = arr.copy()
+    out[:, :, :3] = arr[:, :, :3] * (1.0 - m3) + recol * m3
+    return Image.fromarray((np.clip(out, 0.0, 1.0) * 255.0).astype(np.uint8), "RGBA")
+
+
 def write_single_texture_pkg(pil_img: Image.Image, tex_base_name: str, out_pkg_path: pathlib.Path) -> None:
     """Convenience helper: convert a PIL image (resized to 512x512 BC7) into a single-entry .pkg."""
     xnb = build_xnbw_bc7(pil_img, size=512, mip_count=6)

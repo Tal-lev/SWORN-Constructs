@@ -1340,7 +1340,7 @@
 		}
 		{
 			Name = "Monk_Player_KitModel"
-			GrannyModel = "Monk_MagicStaff_Mesh"
+			GrannyModel = "Monk_MagicStaff_Kit_Mesh"
 		}
 		{
 			Name = "Monk_Mace_Player_WeaponAttachment"
@@ -1466,7 +1466,7 @@
 		}
 		{
 			Name = "Monk_Mace_Player_KitModel"
-			GrannyModel = "Monk_Mace_Mesh"
+			GrannyModel = "Monk_Mace_Kit_Mesh"
 		}
 		{
 			Name = "Sworn_Pedestal_Idle"
@@ -9550,7 +9550,7 @@
 		}
 		{
 			Name = "Monk_Tome_Player_KitModel"
-			GrannyModel = "Monk_Tome_Mesh"
+			GrannyModel = "Monk_Tome_Kit_Mesh"
 		}
 		{
 			Name = "Monk_Tome_Player_Attack1_Start"
@@ -10873,6 +10873,2045 @@
 		{
 			Name = "MonkTomeOmegaVolleyImpactFx_Ares"
 			InheritFrom = "MonkTomeVolleyImpactFx_Ares"
+		}
+		{
+			Name = "MonkIcon_Chimes"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkWeaponIcons\\T_ChimesIcon_Base"
+		}
+		{
+			Name = "Monk_Chimes_Player_WeaponAttachment"
+			GrannyModel = "Monk_Chimes_Mesh"
+			Loop = true
+		}
+		{
+			Name = "Monk_Chimes_Player_KitModel"
+			GrannyModel = "Monk_Chimes_Kit_Mesh"
+		}
+		{
+			Name = "Monk_Chimes_Player_Idle"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Idle_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Run"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Move_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack1"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack01_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack2"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack02_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack3"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack03_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_SpecialCharge"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Base_SecondaryCharge_C_00"
+			GrannyAnimationSpeed = 1.0
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_SpecialSlam"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Secondary_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Interact"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_DoorOpenChimes_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack1_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack1_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack1_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack1_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack2_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack2_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack2_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack2_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack3_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack3_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack3_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack3_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack4_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack3_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack4_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack3_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack5_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack3_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Attack5_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack3_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_AttackDash_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack3_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_AttackDash_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Attack3_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_AttackEx_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Special_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_AttackEx_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Special_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Special_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Special_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Special_StartLoop"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Special_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			Loop = true
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Special_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Special_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Special2_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Special_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_Special2_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Special_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_SpecialEx_Start"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Special_Start_C_00"
+			GrannyAnimationSpeed = 1.0
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "Monk_Chimes_Player_SpecialEx_Fire"
+			GrannyModel = "Monk_Mesh"
+			GrannyAnimation = "Monk_Chimes_Special_Fire_C_00"
+			GrannyAnimationSpeed = 1.0
+			ChainTo = "Monk_Chimes_Player_Idle"
+			CancelOnOwnerMove = true
+			Enable3DShadow = true
+			Attachments = [
+				{
+					Name = "Monk_Chimes_Player_WeaponAttachment"
+					ToBone = "hand.r"
+				}
+			]
+		}
+		{
+			Name = "MonkChimesSparkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesSpark"
+			GroupName = "FX_Standing_Add"
+			Duration = 0.24
+			StartScale = 0.36
+			EndScale = 0.08
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			StartRed = 1.0
+			StartGreen = 0.98
+			StartBlue = 0.88
+			EndRed = 0.62
+			EndGreen = 0.90
+			EndBlue = 1.0
+			VelocityMin = 80
+			VelocityMax = 190
+			RandomAcceleration = -220
+			AngleMin = 0
+			AngleMax = 360
+			RandomFlipHorizontal = true
+			LocationFromOwner = "Ignore"
+			LocationZFromOwner = "Take"
+		}
+		{
+			Name = "MonkChimesTrailFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesTrail"
+			GroupName = "FX_Standing_Add"
+			Duration = 0.28
+			StartScale = 0.42
+			EndScale = 0.16
+			StartAlpha = 0.62
+			EndAlpha = 0.0
+			StartRed = 0.78
+			StartGreen = 0.96
+			StartBlue = 1.0
+			EndRed = 0.45
+			EndGreen = 0.68
+			EndBlue = 0.80
+			AngleFromOwner = "Take"
+			LocationFromOwner = "Ignore"
+			LocationZFromOwner = "Take"
+		}
+		{
+			Name = "MonkChimesCastRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesRing"
+			GroupName = "FX_Standing_Add"
+			Duration = 0.22
+			StartScale = 0.14
+			EndScale = 0.36
+			StartAlpha = 0.85
+			EndAlpha = 0.0
+			StartRed = 0.85
+			StartGreen = 0.98
+			StartBlue = 1.0
+			EndRed = 0.50
+			EndGreen = 0.78
+			EndBlue = 0.90
+			PostRotateScaleY = 0.65
+			OffsetZ = 75
+			LocationFromOwner = "Ignore"
+		}
+		{
+			Name = "MonkChimesCastFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesRune"
+			GroupName = "FX_Standing_Add"
+			Duration = 0.22
+			StartScale = 0.18
+			EndScale = 0.38
+			StartAlpha = 0.92
+			EndAlpha = 0.0
+			StartRed = 0.90
+			StartGreen = 0.99
+			StartBlue = 1.0
+			EndRed = 0.56
+			EndGreen = 0.84
+			EndBlue = 0.95
+			AngleChangePerSecond = 120
+			PostRotateScaleY = 0.68
+			OffsetZ = 75
+			LocationFromOwner = "Ignore"
+			CreateAnimations = [
+				{ Name = "MonkChimesCastRingFx" }
+				{ Name = "MonkChimesSparkFx" }
+				{ Name = "MonkChimesSparkFx" }
+			]
+		}
+		{
+			Name = "MonkChimesNoteDarkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesMusicNoteDark\\MonkChimesMusicNoteDark"
+			Type = "Book"
+			EndFrame = 4
+			NumFrames = 4
+			PlaySpeed = 6
+			Loop = true
+			GroupName = "FX_Dark"
+			Scale = 0.48
+			StartAlpha = 0.58
+			EndAlpha = 0.58
+			Red = 0.0
+			Green = 0.0
+			Blue = 0.0
+			DieWithOwner = true
+		}
+		{
+			Name = "MonkChimesNoteFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesMusicNote\\MonkChimesMusicNote"
+			Type = "Book"
+			EndFrame = 4
+			NumFrames = 4
+			PlaySpeed = 6
+			Loop = true
+			GroupName = "FX_Standing_Add"
+			Scale = 0.46
+			OffsetZ = 65
+			StartAlpha = 1.0
+			EndAlpha = 1.0
+			StartRed = 0.88
+			StartGreen = 0.98
+			StartBlue = 1.0
+			EndRed = 0.72
+			EndGreen = 0.92
+			EndBlue = 0.98
+			ChildAnimation = "MonkChimesNoteDarkFx"
+			VisualFx = "MonkChimesTrailFx"
+			VisualFxIntervalMin = 0.024
+			VisualFxIntervalMax = 0.032
+			VisualFxCap = 14
+		}
+		{
+			Name = "MonkChimesSpecialNoteDarkFx"
+			InheritFrom = "MonkChimesNoteDarkFx"
+			Scale = 0.64
+			StartAlpha = 0.62
+			EndAlpha = 0.62
+		}
+		{
+			Name = "MonkChimesSpecialNoteFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesMusicNote\\MonkChimesMusicNote"
+			Type = "Book"
+			EndFrame = 4
+			NumFrames = 4
+			PlaySpeed = 8
+			Loop = true
+			GroupName = "FX_Standing_Add"
+			Scale = 0.62
+			StartAlpha = 1.0
+			EndAlpha = 1.0
+			StartRed = 0.92
+			StartGreen = 1.0
+			StartBlue = 1.0
+			EndRed = 0.72
+			EndGreen = 0.94
+			EndBlue = 1.0
+			ChildAnimation = "MonkChimesSpecialNoteDarkFx"
+			VisualFx = "MonkChimesTrailFx"
+			VisualFxIntervalMin = 0.020
+			VisualFxIntervalMax = 0.028
+			VisualFxCap = 18
+		}
+		{
+			Name = "MonkChimesLandingRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesShockwave"
+			GroupName = "FX_Terrain_Add"
+			Duration = 0.55
+			StartScale = 0.54
+			EndScale = 0.64
+			StartAlpha = 0.45
+			EndAlpha = 0.62
+			StartRed = 0.72
+			StartGreen = 0.92
+			StartBlue = 0.98
+			EndRed = 0.96
+			EndGreen = 0.88
+			EndBlue = 0.55
+			PostRotateScaleY = 0.58
+			AngleChangePerSecond = -70
+			DieWithOwner = true
+		}
+		{
+			Name = "MonkChimesLandingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesLandingCrest"
+			GroupName = "FX_Terrain_Add"
+			Duration = 0.55
+			StartScale = 0.46
+			EndScale = 0.58
+			StartAlpha = 0.52
+			EndAlpha = 0.78
+			StartRed = 0.78
+			StartGreen = 0.95
+			StartBlue = 1.0
+			EndRed = 1.0
+			EndGreen = 0.90
+			EndBlue = 0.50
+			PostRotateScaleY = 0.58
+			AngleChangePerSecond = 85
+			ChildAnimation = "MonkChimesLandingRingFx"
+			DieWithOwner = true
+		}
+		{
+			Name = "MonkChimesSoundwaveDarkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesSoundwaveDark"
+			GroupName = "FX_Terrain_Dark"
+			Duration = 0.24
+			StartScale = 0.34
+			EndScale = 0.68
+			StartAlpha = 0.52
+			EndAlpha = 0.0
+			Red = 0.0
+			Green = 0.0
+			Blue = 0.0
+			PostRotateScaleY = 0.58
+			RandomRotation = true
+			LocationFromOwner = "Ignore"
+		}
+		{
+			Name = "MonkChimesSoundwaveDarkBigFx"
+			InheritFrom = "MonkChimesSoundwaveDarkFx"
+			Duration = 0.30
+			StartScale = 0.48
+			EndScale = 0.98
+			StartAlpha = 0.56
+		}
+		{
+			Name = "MonkChimesLightRuneFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesRune"
+			GroupName = "FX_Terrain_Add"
+			Duration = 0.30
+			StartScale = 0.24
+			EndScale = 0.66
+			StartAlpha = 0.96
+			EndAlpha = 0.0
+			StartRed = 1.0
+			StartGreen = 0.96
+			StartBlue = 0.75
+			EndRed = 0.88
+			EndGreen = 0.68
+			EndBlue = 0.22
+			PostRotateScaleY = 0.58
+			AngleChangePerSecond = 95
+			LocationFromOwner = "Ignore"
+		}
+		{
+			Name = "MonkChimesLightRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesRing"
+			GroupName = "FX_Terrain_Add"
+			Duration = 0.36
+			StartScale = 0.22
+			EndScale = 0.76
+			StartAlpha = 0.88
+			EndAlpha = 0.0
+			StartRed = 0.82
+			StartGreen = 0.96
+			StartBlue = 1.0
+			EndRed = 0.48
+			EndGreen = 0.72
+			EndBlue = 0.85
+			PostRotateScaleY = 0.58
+			LocationFromOwner = "Ignore"
+		}
+		{
+			Name = "MonkChimesBlastFlareFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesBlastFlare"
+			GroupName = "FX_Standing_Add"
+			Duration = 0.18
+			StartScale = 0.18
+			EndScale = 0.34
+			StartAlpha = 0.96
+			EndAlpha = 0.0
+			StartRed = 1.0
+			StartGreen = 0.98
+			StartBlue = 0.85
+			EndRed = 0.95
+			EndGreen = 0.78
+			EndBlue = 0.28
+			OffsetZ = 32
+			RandomFlipHorizontal = true
+			LocationFromOwner = "Ignore"
+		}
+		{
+			Name = "MonkChimesBlastFlareBigFx"
+			InheritFrom = "MonkChimesBlastFlareFx"
+			Duration = 0.22
+			StartScale = 0.26
+			EndScale = 0.46
+			OffsetZ = 42
+		}
+		{
+			Name = "MonkChimesBurstNoteFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesMusicNote\\MonkChimesMusicNote"
+			Type = "Book"
+			EndFrame = 4
+			NumFrames = 4
+			PlaySpeed = 8
+			Loop = true
+			GroupName = "FX_Standing_Add"
+			Duration = 0.48
+			StartScale = 0.26
+			EndScale = 0.16
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			StartRed = 1.0
+			StartGreen = 0.95
+			StartBlue = 0.72
+			EndRed = 0.72
+			EndGreen = 0.92
+			EndBlue = 0.96
+			VelocityMin = 120
+			VelocityMax = 260
+			RandomAcceleration = -280
+			AngleMin = 0
+			AngleMax = 360
+			OffsetZ = 45
+			UpwardVelocityMin = 90
+			UpwardVelocityMax = 180
+			LocationFromOwner = "Ignore"
+		}
+		{
+			Name = "MonkChimesLightExplodeFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesShockwave"
+			GroupName = "FX_Terrain_Add"
+			Duration = 0.34
+			StartScale = 0.30
+			EndScale = 0.72
+			StartAlpha = 0.92
+			EndAlpha = 0.0
+			StartRed = 1.0
+			StartGreen = 0.92
+			StartBlue = 0.62
+			EndRed = 0.85
+			EndGreen = 0.65
+			EndBlue = 0.20
+			PostRotateScaleY = 0.58
+			LocationFromOwner = "Ignore"
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkFx" }
+				{ Name = "MonkChimesLightRuneFx" }
+				{ Name = "MonkChimesLightRingFx" }
+				{ Name = "MonkChimesBlastFlareFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesSpecialRuneFx"
+			InheritFrom = "MonkChimesLightRuneFx"
+			Duration = 0.36
+			StartScale = 0.34
+			EndScale = 0.96
+			AngleChangePerSecond = -110
+		}
+		{
+			Name = "MonkChimesSpecialRingFx"
+			InheritFrom = "MonkChimesLightRingFx"
+			Duration = 0.44
+			StartScale = 0.32
+			EndScale = 1.08
+		}
+		{
+			Name = "MonkChimesSpecialExplodeFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesShockwave"
+			GroupName = "FX_Terrain_Add"
+			Duration = 0.42
+			StartScale = 0.42
+			EndScale = 1.02
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			StartRed = 1.0
+			StartGreen = 0.95
+			StartBlue = 0.70
+			EndRed = 0.90
+			EndGreen = 0.72
+			EndBlue = 0.24
+			PostRotateScaleY = 0.58
+			LocationFromOwner = "Ignore"
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkBigFx" }
+				{ Name = "MonkChimesSpecialRuneFx" }
+				{ Name = "MonkChimesSpecialRingFx" }
+				{ Name = "MonkChimesBlastFlareBigFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesTrailFx_Zeus"
+			InheritFrom = "MonkChimesTrailFx"
+			StartRed = 1.0
+			StartGreen = 0.95
+			StartBlue = 0.55
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.18
+		}
+		{
+			Name = "MonkChimesNoteFx_Zeus"
+			InheritFrom = "MonkChimesNoteFx"
+			StartRed = 1.0
+			StartGreen = 0.95
+			StartBlue = 0.55
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.18
+			VisualFx = "MonkChimesTrailFx_Zeus"
+		}
+		{
+			Name = "MonkChimesSpecialNoteFx_Zeus"
+			InheritFrom = "MonkChimesSpecialNoteFx"
+			StartRed = 1.0
+			StartGreen = 0.95
+			StartBlue = 0.55
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.18
+			VisualFx = "MonkChimesTrailFx_Zeus"
+		}
+		{
+			Name = "MonkChimesLandingRingFx_Zeus"
+			InheritFrom = "MonkChimesLandingRingFx"
+			StartRed = 1.0
+			StartGreen = 0.95
+			StartBlue = 0.55
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.18
+		}
+		{
+			Name = "MonkChimesLandingFx_Zeus"
+			InheritFrom = "MonkChimesLandingFx"
+			StartRed = 1.0
+			StartGreen = 0.95
+			StartBlue = 0.55
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.18
+			ChildAnimation = "MonkChimesLandingRingFx_Zeus"
+		}
+		{
+			Name = "MonkChimesLightRuneFx_Zeus"
+			InheritFrom = "MonkChimesLightRuneFx"
+			StartRed = 1.0
+			StartGreen = 0.95
+			StartBlue = 0.55
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.18
+		}
+		{
+			Name = "MonkChimesLightRingFx_Zeus"
+			InheritFrom = "MonkChimesLightRingFx"
+			StartRed = 1.0
+			StartGreen = 0.95
+			StartBlue = 0.55
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.18
+		}
+		{
+			Name = "MonkChimesLightExplodeFx_Zeus"
+			InheritFrom = "MonkChimesLightExplodeFx"
+			StartRed = 1.0
+			StartGreen = 0.95
+			StartBlue = 0.55
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.18
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkFx" }
+				{ Name = "MonkChimesLightRuneFx_Zeus" }
+				{ Name = "MonkChimesLightRingFx_Zeus" }
+				{ Name = "MonkChimesBlastFlareFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesSpecialRuneFx_Zeus"
+			InheritFrom = "MonkChimesSpecialRuneFx"
+			StartRed = 1.0
+			StartGreen = 0.95
+			StartBlue = 0.55
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.18
+		}
+		{
+			Name = "MonkChimesSpecialRingFx_Zeus"
+			InheritFrom = "MonkChimesSpecialRingFx"
+			StartRed = 1.0
+			StartGreen = 0.95
+			StartBlue = 0.55
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.18
+		}
+		{
+			Name = "MonkChimesSpecialExplodeFx_Zeus"
+			InheritFrom = "MonkChimesSpecialExplodeFx"
+			StartRed = 1.0
+			StartGreen = 0.95
+			StartBlue = 0.55
+			EndRed = 1.0
+			EndGreen = 0.78
+			EndBlue = 0.18
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkBigFx" }
+				{ Name = "MonkChimesSpecialRuneFx_Zeus" }
+				{ Name = "MonkChimesSpecialRingFx_Zeus" }
+				{ Name = "MonkChimesBlastFlareBigFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesTrailFx_Hera"
+			InheritFrom = "MonkChimesTrailFx"
+			StartRed = 0.88
+			StartGreen = 0.35
+			StartBlue = 1.0
+			EndRed = 0.55
+			EndGreen = 0.15
+			EndBlue = 0.95
+		}
+		{
+			Name = "MonkChimesNoteFx_Hera"
+			InheritFrom = "MonkChimesNoteFx"
+			StartRed = 0.88
+			StartGreen = 0.35
+			StartBlue = 1.0
+			EndRed = 0.55
+			EndGreen = 0.15
+			EndBlue = 0.95
+			VisualFx = "MonkChimesTrailFx_Hera"
+		}
+		{
+			Name = "MonkChimesSpecialNoteFx_Hera"
+			InheritFrom = "MonkChimesSpecialNoteFx"
+			StartRed = 0.88
+			StartGreen = 0.35
+			StartBlue = 1.0
+			EndRed = 0.55
+			EndGreen = 0.15
+			EndBlue = 0.95
+			VisualFx = "MonkChimesTrailFx_Hera"
+		}
+		{
+			Name = "MonkChimesLandingRingFx_Hera"
+			InheritFrom = "MonkChimesLandingRingFx"
+			StartRed = 0.88
+			StartGreen = 0.35
+			StartBlue = 1.0
+			EndRed = 0.55
+			EndGreen = 0.15
+			EndBlue = 0.95
+		}
+		{
+			Name = "MonkChimesLandingFx_Hera"
+			InheritFrom = "MonkChimesLandingFx"
+			StartRed = 0.88
+			StartGreen = 0.35
+			StartBlue = 1.0
+			EndRed = 0.55
+			EndGreen = 0.15
+			EndBlue = 0.95
+			ChildAnimation = "MonkChimesLandingRingFx_Hera"
+		}
+		{
+			Name = "MonkChimesLightRuneFx_Hera"
+			InheritFrom = "MonkChimesLightRuneFx"
+			StartRed = 0.88
+			StartGreen = 0.35
+			StartBlue = 1.0
+			EndRed = 0.55
+			EndGreen = 0.15
+			EndBlue = 0.95
+		}
+		{
+			Name = "MonkChimesLightRingFx_Hera"
+			InheritFrom = "MonkChimesLightRingFx"
+			StartRed = 0.88
+			StartGreen = 0.35
+			StartBlue = 1.0
+			EndRed = 0.55
+			EndGreen = 0.15
+			EndBlue = 0.95
+		}
+		{
+			Name = "MonkChimesLightExplodeFx_Hera"
+			InheritFrom = "MonkChimesLightExplodeFx"
+			StartRed = 0.88
+			StartGreen = 0.35
+			StartBlue = 1.0
+			EndRed = 0.55
+			EndGreen = 0.15
+			EndBlue = 0.95
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkFx" }
+				{ Name = "MonkChimesLightRuneFx_Hera" }
+				{ Name = "MonkChimesLightRingFx_Hera" }
+				{ Name = "MonkChimesBlastFlareFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesSpecialRuneFx_Hera"
+			InheritFrom = "MonkChimesSpecialRuneFx"
+			StartRed = 0.88
+			StartGreen = 0.35
+			StartBlue = 1.0
+			EndRed = 0.55
+			EndGreen = 0.15
+			EndBlue = 0.95
+		}
+		{
+			Name = "MonkChimesSpecialRingFx_Hera"
+			InheritFrom = "MonkChimesSpecialRingFx"
+			StartRed = 0.88
+			StartGreen = 0.35
+			StartBlue = 1.0
+			EndRed = 0.55
+			EndGreen = 0.15
+			EndBlue = 0.95
+		}
+		{
+			Name = "MonkChimesSpecialExplodeFx_Hera"
+			InheritFrom = "MonkChimesSpecialExplodeFx"
+			StartRed = 0.88
+			StartGreen = 0.35
+			StartBlue = 1.0
+			EndRed = 0.55
+			EndGreen = 0.15
+			EndBlue = 0.95
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkBigFx" }
+				{ Name = "MonkChimesSpecialRuneFx_Hera" }
+				{ Name = "MonkChimesSpecialRingFx_Hera" }
+				{ Name = "MonkChimesBlastFlareBigFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesTrailFx_Poseidon"
+			InheritFrom = "MonkChimesTrailFx"
+			StartRed = 0.25
+			StartGreen = 1.0
+			StartBlue = 0.9
+			EndRed = 0.05
+			EndGreen = 0.65
+			EndBlue = 1.0
+		}
+		{
+			Name = "MonkChimesNoteFx_Poseidon"
+			InheritFrom = "MonkChimesNoteFx"
+			StartRed = 0.25
+			StartGreen = 1.0
+			StartBlue = 0.9
+			EndRed = 0.05
+			EndGreen = 0.65
+			EndBlue = 1.0
+			VisualFx = "MonkChimesTrailFx_Poseidon"
+		}
+		{
+			Name = "MonkChimesSpecialNoteFx_Poseidon"
+			InheritFrom = "MonkChimesSpecialNoteFx"
+			StartRed = 0.25
+			StartGreen = 1.0
+			StartBlue = 0.9
+			EndRed = 0.05
+			EndGreen = 0.65
+			EndBlue = 1.0
+			VisualFx = "MonkChimesTrailFx_Poseidon"
+		}
+		{
+			Name = "MonkChimesLandingRingFx_Poseidon"
+			InheritFrom = "MonkChimesLandingRingFx"
+			StartRed = 0.25
+			StartGreen = 1.0
+			StartBlue = 0.9
+			EndRed = 0.05
+			EndGreen = 0.65
+			EndBlue = 1.0
+		}
+		{
+			Name = "MonkChimesLandingFx_Poseidon"
+			InheritFrom = "MonkChimesLandingFx"
+			StartRed = 0.25
+			StartGreen = 1.0
+			StartBlue = 0.9
+			EndRed = 0.05
+			EndGreen = 0.65
+			EndBlue = 1.0
+			ChildAnimation = "MonkChimesLandingRingFx_Poseidon"
+		}
+		{
+			Name = "MonkChimesLightRuneFx_Poseidon"
+			InheritFrom = "MonkChimesLightRuneFx"
+			StartRed = 0.25
+			StartGreen = 1.0
+			StartBlue = 0.9
+			EndRed = 0.05
+			EndGreen = 0.65
+			EndBlue = 1.0
+		}
+		{
+			Name = "MonkChimesLightRingFx_Poseidon"
+			InheritFrom = "MonkChimesLightRingFx"
+			StartRed = 0.25
+			StartGreen = 1.0
+			StartBlue = 0.9
+			EndRed = 0.05
+			EndGreen = 0.65
+			EndBlue = 1.0
+		}
+		{
+			Name = "MonkChimesLightExplodeFx_Poseidon"
+			InheritFrom = "MonkChimesLightExplodeFx"
+			StartRed = 0.25
+			StartGreen = 1.0
+			StartBlue = 0.9
+			EndRed = 0.05
+			EndGreen = 0.65
+			EndBlue = 1.0
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkFx" }
+				{ Name = "MonkChimesLightRuneFx_Poseidon" }
+				{ Name = "MonkChimesLightRingFx_Poseidon" }
+				{ Name = "MonkChimesBlastFlareFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesSpecialRuneFx_Poseidon"
+			InheritFrom = "MonkChimesSpecialRuneFx"
+			StartRed = 0.25
+			StartGreen = 1.0
+			StartBlue = 0.9
+			EndRed = 0.05
+			EndGreen = 0.65
+			EndBlue = 1.0
+		}
+		{
+			Name = "MonkChimesSpecialRingFx_Poseidon"
+			InheritFrom = "MonkChimesSpecialRingFx"
+			StartRed = 0.25
+			StartGreen = 1.0
+			StartBlue = 0.9
+			EndRed = 0.05
+			EndGreen = 0.65
+			EndBlue = 1.0
+		}
+		{
+			Name = "MonkChimesSpecialExplodeFx_Poseidon"
+			InheritFrom = "MonkChimesSpecialExplodeFx"
+			StartRed = 0.25
+			StartGreen = 1.0
+			StartBlue = 0.9
+			EndRed = 0.05
+			EndGreen = 0.65
+			EndBlue = 1.0
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkBigFx" }
+				{ Name = "MonkChimesSpecialRuneFx_Poseidon" }
+				{ Name = "MonkChimesSpecialRingFx_Poseidon" }
+				{ Name = "MonkChimesBlastFlareBigFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesTrailFx_Demeter"
+			InheritFrom = "MonkChimesTrailFx"
+			StartRed = 0.75
+			StartGreen = 0.92
+			StartBlue = 1.0
+			EndRed = 0.4
+			EndGreen = 0.68
+			EndBlue = 0.95
+		}
+		{
+			Name = "MonkChimesNoteFx_Demeter"
+			InheritFrom = "MonkChimesNoteFx"
+			StartRed = 0.75
+			StartGreen = 0.92
+			StartBlue = 1.0
+			EndRed = 0.4
+			EndGreen = 0.68
+			EndBlue = 0.95
+			VisualFx = "MonkChimesTrailFx_Demeter"
+		}
+		{
+			Name = "MonkChimesSpecialNoteFx_Demeter"
+			InheritFrom = "MonkChimesSpecialNoteFx"
+			StartRed = 0.75
+			StartGreen = 0.92
+			StartBlue = 1.0
+			EndRed = 0.4
+			EndGreen = 0.68
+			EndBlue = 0.95
+			VisualFx = "MonkChimesTrailFx_Demeter"
+		}
+		{
+			Name = "MonkChimesLandingRingFx_Demeter"
+			InheritFrom = "MonkChimesLandingRingFx"
+			StartRed = 0.75
+			StartGreen = 0.92
+			StartBlue = 1.0
+			EndRed = 0.4
+			EndGreen = 0.68
+			EndBlue = 0.95
+		}
+		{
+			Name = "MonkChimesLandingFx_Demeter"
+			InheritFrom = "MonkChimesLandingFx"
+			StartRed = 0.75
+			StartGreen = 0.92
+			StartBlue = 1.0
+			EndRed = 0.4
+			EndGreen = 0.68
+			EndBlue = 0.95
+			ChildAnimation = "MonkChimesLandingRingFx_Demeter"
+		}
+		{
+			Name = "MonkChimesLightRuneFx_Demeter"
+			InheritFrom = "MonkChimesLightRuneFx"
+			StartRed = 0.75
+			StartGreen = 0.92
+			StartBlue = 1.0
+			EndRed = 0.4
+			EndGreen = 0.68
+			EndBlue = 0.95
+		}
+		{
+			Name = "MonkChimesLightRingFx_Demeter"
+			InheritFrom = "MonkChimesLightRingFx"
+			StartRed = 0.75
+			StartGreen = 0.92
+			StartBlue = 1.0
+			EndRed = 0.4
+			EndGreen = 0.68
+			EndBlue = 0.95
+		}
+		{
+			Name = "MonkChimesLightExplodeFx_Demeter"
+			InheritFrom = "MonkChimesLightExplodeFx"
+			StartRed = 0.75
+			StartGreen = 0.92
+			StartBlue = 1.0
+			EndRed = 0.4
+			EndGreen = 0.68
+			EndBlue = 0.95
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkFx" }
+				{ Name = "MonkChimesLightRuneFx_Demeter" }
+				{ Name = "MonkChimesLightRingFx_Demeter" }
+				{ Name = "MonkChimesBlastFlareFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesSpecialRuneFx_Demeter"
+			InheritFrom = "MonkChimesSpecialRuneFx"
+			StartRed = 0.75
+			StartGreen = 0.92
+			StartBlue = 1.0
+			EndRed = 0.4
+			EndGreen = 0.68
+			EndBlue = 0.95
+		}
+		{
+			Name = "MonkChimesSpecialRingFx_Demeter"
+			InheritFrom = "MonkChimesSpecialRingFx"
+			StartRed = 0.75
+			StartGreen = 0.92
+			StartBlue = 1.0
+			EndRed = 0.4
+			EndGreen = 0.68
+			EndBlue = 0.95
+		}
+		{
+			Name = "MonkChimesSpecialExplodeFx_Demeter"
+			InheritFrom = "MonkChimesSpecialExplodeFx"
+			StartRed = 0.75
+			StartGreen = 0.92
+			StartBlue = 1.0
+			EndRed = 0.4
+			EndGreen = 0.68
+			EndBlue = 0.95
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkBigFx" }
+				{ Name = "MonkChimesSpecialRuneFx_Demeter" }
+				{ Name = "MonkChimesSpecialRingFx_Demeter" }
+				{ Name = "MonkChimesBlastFlareBigFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesTrailFx_Apollo"
+			InheritFrom = "MonkChimesTrailFx"
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.62
+			EndRed = 1.0
+			EndGreen = 0.8
+			EndBlue = 0.1
+		}
+		{
+			Name = "MonkChimesNoteFx_Apollo"
+			InheritFrom = "MonkChimesNoteFx"
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.62
+			EndRed = 1.0
+			EndGreen = 0.8
+			EndBlue = 0.1
+			VisualFx = "MonkChimesTrailFx_Apollo"
+		}
+		{
+			Name = "MonkChimesSpecialNoteFx_Apollo"
+			InheritFrom = "MonkChimesSpecialNoteFx"
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.62
+			EndRed = 1.0
+			EndGreen = 0.8
+			EndBlue = 0.1
+			VisualFx = "MonkChimesTrailFx_Apollo"
+		}
+		{
+			Name = "MonkChimesLandingRingFx_Apollo"
+			InheritFrom = "MonkChimesLandingRingFx"
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.62
+			EndRed = 1.0
+			EndGreen = 0.8
+			EndBlue = 0.1
+		}
+		{
+			Name = "MonkChimesLandingFx_Apollo"
+			InheritFrom = "MonkChimesLandingFx"
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.62
+			EndRed = 1.0
+			EndGreen = 0.8
+			EndBlue = 0.1
+			ChildAnimation = "MonkChimesLandingRingFx_Apollo"
+		}
+		{
+			Name = "MonkChimesLightRuneFx_Apollo"
+			InheritFrom = "MonkChimesLightRuneFx"
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.62
+			EndRed = 1.0
+			EndGreen = 0.8
+			EndBlue = 0.1
+		}
+		{
+			Name = "MonkChimesLightRingFx_Apollo"
+			InheritFrom = "MonkChimesLightRingFx"
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.62
+			EndRed = 1.0
+			EndGreen = 0.8
+			EndBlue = 0.1
+		}
+		{
+			Name = "MonkChimesLightExplodeFx_Apollo"
+			InheritFrom = "MonkChimesLightExplodeFx"
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.62
+			EndRed = 1.0
+			EndGreen = 0.8
+			EndBlue = 0.1
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkFx" }
+				{ Name = "MonkChimesLightRuneFx_Apollo" }
+				{ Name = "MonkChimesLightRingFx_Apollo" }
+				{ Name = "MonkChimesBlastFlareFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesSpecialRuneFx_Apollo"
+			InheritFrom = "MonkChimesSpecialRuneFx"
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.62
+			EndRed = 1.0
+			EndGreen = 0.8
+			EndBlue = 0.1
+		}
+		{
+			Name = "MonkChimesSpecialRingFx_Apollo"
+			InheritFrom = "MonkChimesSpecialRingFx"
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.62
+			EndRed = 1.0
+			EndGreen = 0.8
+			EndBlue = 0.1
+		}
+		{
+			Name = "MonkChimesSpecialExplodeFx_Apollo"
+			InheritFrom = "MonkChimesSpecialExplodeFx"
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.62
+			EndRed = 1.0
+			EndGreen = 0.8
+			EndBlue = 0.1
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkBigFx" }
+				{ Name = "MonkChimesSpecialRuneFx_Apollo" }
+				{ Name = "MonkChimesSpecialRingFx_Apollo" }
+				{ Name = "MonkChimesBlastFlareBigFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesTrailFx_Aphrodite"
+			InheritFrom = "MonkChimesTrailFx"
+			StartRed = 1.0
+			StartGreen = 0.55
+			StartBlue = 0.82
+			EndRed = 0.98
+			EndGreen = 0.15
+			EndBlue = 0.78
+		}
+		{
+			Name = "MonkChimesNoteFx_Aphrodite"
+			InheritFrom = "MonkChimesNoteFx"
+			StartRed = 1.0
+			StartGreen = 0.55
+			StartBlue = 0.82
+			EndRed = 0.98
+			EndGreen = 0.15
+			EndBlue = 0.78
+			VisualFx = "MonkChimesTrailFx_Aphrodite"
+		}
+		{
+			Name = "MonkChimesSpecialNoteFx_Aphrodite"
+			InheritFrom = "MonkChimesSpecialNoteFx"
+			StartRed = 1.0
+			StartGreen = 0.55
+			StartBlue = 0.82
+			EndRed = 0.98
+			EndGreen = 0.15
+			EndBlue = 0.78
+			VisualFx = "MonkChimesTrailFx_Aphrodite"
+		}
+		{
+			Name = "MonkChimesLandingRingFx_Aphrodite"
+			InheritFrom = "MonkChimesLandingRingFx"
+			StartRed = 1.0
+			StartGreen = 0.55
+			StartBlue = 0.82
+			EndRed = 0.98
+			EndGreen = 0.15
+			EndBlue = 0.78
+		}
+		{
+			Name = "MonkChimesLandingFx_Aphrodite"
+			InheritFrom = "MonkChimesLandingFx"
+			StartRed = 1.0
+			StartGreen = 0.55
+			StartBlue = 0.82
+			EndRed = 0.98
+			EndGreen = 0.15
+			EndBlue = 0.78
+			ChildAnimation = "MonkChimesLandingRingFx_Aphrodite"
+		}
+		{
+			Name = "MonkChimesLightRuneFx_Aphrodite"
+			InheritFrom = "MonkChimesLightRuneFx"
+			StartRed = 1.0
+			StartGreen = 0.55
+			StartBlue = 0.82
+			EndRed = 0.98
+			EndGreen = 0.15
+			EndBlue = 0.78
+		}
+		{
+			Name = "MonkChimesLightRingFx_Aphrodite"
+			InheritFrom = "MonkChimesLightRingFx"
+			StartRed = 1.0
+			StartGreen = 0.55
+			StartBlue = 0.82
+			EndRed = 0.98
+			EndGreen = 0.15
+			EndBlue = 0.78
+		}
+		{
+			Name = "MonkChimesLightExplodeFx_Aphrodite"
+			InheritFrom = "MonkChimesLightExplodeFx"
+			StartRed = 1.0
+			StartGreen = 0.55
+			StartBlue = 0.82
+			EndRed = 0.98
+			EndGreen = 0.15
+			EndBlue = 0.78
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkFx" }
+				{ Name = "MonkChimesLightRuneFx_Aphrodite" }
+				{ Name = "MonkChimesLightRingFx_Aphrodite" }
+				{ Name = "MonkChimesBlastFlareFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesSpecialRuneFx_Aphrodite"
+			InheritFrom = "MonkChimesSpecialRuneFx"
+			StartRed = 1.0
+			StartGreen = 0.55
+			StartBlue = 0.82
+			EndRed = 0.98
+			EndGreen = 0.15
+			EndBlue = 0.78
+		}
+		{
+			Name = "MonkChimesSpecialRingFx_Aphrodite"
+			InheritFrom = "MonkChimesSpecialRingFx"
+			StartRed = 1.0
+			StartGreen = 0.55
+			StartBlue = 0.82
+			EndRed = 0.98
+			EndGreen = 0.15
+			EndBlue = 0.78
+		}
+		{
+			Name = "MonkChimesSpecialExplodeFx_Aphrodite"
+			InheritFrom = "MonkChimesSpecialExplodeFx"
+			StartRed = 1.0
+			StartGreen = 0.55
+			StartBlue = 0.82
+			EndRed = 0.98
+			EndGreen = 0.15
+			EndBlue = 0.78
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkBigFx" }
+				{ Name = "MonkChimesSpecialRuneFx_Aphrodite" }
+				{ Name = "MonkChimesSpecialRingFx_Aphrodite" }
+				{ Name = "MonkChimesBlastFlareBigFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesTrailFx_Hephaestus"
+			InheritFrom = "MonkChimesTrailFx"
+			StartRed = 1.0
+			StartGreen = 0.68
+			StartBlue = 0.25
+			EndRed = 0.98
+			EndGreen = 0.22
+			EndBlue = 0.04
+		}
+		{
+			Name = "MonkChimesNoteFx_Hephaestus"
+			InheritFrom = "MonkChimesNoteFx"
+			StartRed = 1.0
+			StartGreen = 0.68
+			StartBlue = 0.25
+			EndRed = 0.98
+			EndGreen = 0.22
+			EndBlue = 0.04
+			VisualFx = "MonkChimesTrailFx_Hephaestus"
+		}
+		{
+			Name = "MonkChimesSpecialNoteFx_Hephaestus"
+			InheritFrom = "MonkChimesSpecialNoteFx"
+			StartRed = 1.0
+			StartGreen = 0.68
+			StartBlue = 0.25
+			EndRed = 0.98
+			EndGreen = 0.22
+			EndBlue = 0.04
+			VisualFx = "MonkChimesTrailFx_Hephaestus"
+		}
+		{
+			Name = "MonkChimesLandingRingFx_Hephaestus"
+			InheritFrom = "MonkChimesLandingRingFx"
+			StartRed = 1.0
+			StartGreen = 0.68
+			StartBlue = 0.25
+			EndRed = 0.98
+			EndGreen = 0.22
+			EndBlue = 0.04
+		}
+		{
+			Name = "MonkChimesLandingFx_Hephaestus"
+			InheritFrom = "MonkChimesLandingFx"
+			StartRed = 1.0
+			StartGreen = 0.68
+			StartBlue = 0.25
+			EndRed = 0.98
+			EndGreen = 0.22
+			EndBlue = 0.04
+			ChildAnimation = "MonkChimesLandingRingFx_Hephaestus"
+		}
+		{
+			Name = "MonkChimesLightRuneFx_Hephaestus"
+			InheritFrom = "MonkChimesLightRuneFx"
+			StartRed = 1.0
+			StartGreen = 0.68
+			StartBlue = 0.25
+			EndRed = 0.98
+			EndGreen = 0.22
+			EndBlue = 0.04
+		}
+		{
+			Name = "MonkChimesLightRingFx_Hephaestus"
+			InheritFrom = "MonkChimesLightRingFx"
+			StartRed = 1.0
+			StartGreen = 0.68
+			StartBlue = 0.25
+			EndRed = 0.98
+			EndGreen = 0.22
+			EndBlue = 0.04
+		}
+		{
+			Name = "MonkChimesLightExplodeFx_Hephaestus"
+			InheritFrom = "MonkChimesLightExplodeFx"
+			StartRed = 1.0
+			StartGreen = 0.68
+			StartBlue = 0.25
+			EndRed = 0.98
+			EndGreen = 0.22
+			EndBlue = 0.04
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkFx" }
+				{ Name = "MonkChimesLightRuneFx_Hephaestus" }
+				{ Name = "MonkChimesLightRingFx_Hephaestus" }
+				{ Name = "MonkChimesBlastFlareFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesSpecialRuneFx_Hephaestus"
+			InheritFrom = "MonkChimesSpecialRuneFx"
+			StartRed = 1.0
+			StartGreen = 0.68
+			StartBlue = 0.25
+			EndRed = 0.98
+			EndGreen = 0.22
+			EndBlue = 0.04
+		}
+		{
+			Name = "MonkChimesSpecialRingFx_Hephaestus"
+			InheritFrom = "MonkChimesSpecialRingFx"
+			StartRed = 1.0
+			StartGreen = 0.68
+			StartBlue = 0.25
+			EndRed = 0.98
+			EndGreen = 0.22
+			EndBlue = 0.04
+		}
+		{
+			Name = "MonkChimesSpecialExplodeFx_Hephaestus"
+			InheritFrom = "MonkChimesSpecialExplodeFx"
+			StartRed = 1.0
+			StartGreen = 0.68
+			StartBlue = 0.25
+			EndRed = 0.98
+			EndGreen = 0.22
+			EndBlue = 0.04
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkBigFx" }
+				{ Name = "MonkChimesSpecialRuneFx_Hephaestus" }
+				{ Name = "MonkChimesSpecialRingFx_Hephaestus" }
+				{ Name = "MonkChimesBlastFlareBigFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesTrailFx_Hestia"
+			InheritFrom = "MonkChimesTrailFx"
+			StartRed = 1.0
+			StartGreen = 0.38
+			StartBlue = 0.06
+			EndRed = 0.98
+			EndGreen = 0.12
+			EndBlue = 0.0
+		}
+		{
+			Name = "MonkChimesNoteFx_Hestia"
+			InheritFrom = "MonkChimesNoteFx"
+			StartRed = 1.0
+			StartGreen = 0.38
+			StartBlue = 0.06
+			EndRed = 0.98
+			EndGreen = 0.12
+			EndBlue = 0.0
+			VisualFx = "MonkChimesTrailFx_Hestia"
+		}
+		{
+			Name = "MonkChimesSpecialNoteFx_Hestia"
+			InheritFrom = "MonkChimesSpecialNoteFx"
+			StartRed = 1.0
+			StartGreen = 0.38
+			StartBlue = 0.06
+			EndRed = 0.98
+			EndGreen = 0.12
+			EndBlue = 0.0
+			VisualFx = "MonkChimesTrailFx_Hestia"
+		}
+		{
+			Name = "MonkChimesLandingRingFx_Hestia"
+			InheritFrom = "MonkChimesLandingRingFx"
+			StartRed = 1.0
+			StartGreen = 0.38
+			StartBlue = 0.06
+			EndRed = 0.98
+			EndGreen = 0.12
+			EndBlue = 0.0
+		}
+		{
+			Name = "MonkChimesLandingFx_Hestia"
+			InheritFrom = "MonkChimesLandingFx"
+			StartRed = 1.0
+			StartGreen = 0.38
+			StartBlue = 0.06
+			EndRed = 0.98
+			EndGreen = 0.12
+			EndBlue = 0.0
+			ChildAnimation = "MonkChimesLandingRingFx_Hestia"
+		}
+		{
+			Name = "MonkChimesLightRuneFx_Hestia"
+			InheritFrom = "MonkChimesLightRuneFx"
+			StartRed = 1.0
+			StartGreen = 0.38
+			StartBlue = 0.06
+			EndRed = 0.98
+			EndGreen = 0.12
+			EndBlue = 0.0
+		}
+		{
+			Name = "MonkChimesLightRingFx_Hestia"
+			InheritFrom = "MonkChimesLightRingFx"
+			StartRed = 1.0
+			StartGreen = 0.38
+			StartBlue = 0.06
+			EndRed = 0.98
+			EndGreen = 0.12
+			EndBlue = 0.0
+		}
+		{
+			Name = "MonkChimesLightExplodeFx_Hestia"
+			InheritFrom = "MonkChimesLightExplodeFx"
+			StartRed = 1.0
+			StartGreen = 0.38
+			StartBlue = 0.06
+			EndRed = 0.98
+			EndGreen = 0.12
+			EndBlue = 0.0
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkFx" }
+				{ Name = "MonkChimesLightRuneFx_Hestia" }
+				{ Name = "MonkChimesLightRingFx_Hestia" }
+				{ Name = "MonkChimesBlastFlareFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesSpecialRuneFx_Hestia"
+			InheritFrom = "MonkChimesSpecialRuneFx"
+			StartRed = 1.0
+			StartGreen = 0.38
+			StartBlue = 0.06
+			EndRed = 0.98
+			EndGreen = 0.12
+			EndBlue = 0.0
+		}
+		{
+			Name = "MonkChimesSpecialRingFx_Hestia"
+			InheritFrom = "MonkChimesSpecialRingFx"
+			StartRed = 1.0
+			StartGreen = 0.38
+			StartBlue = 0.06
+			EndRed = 0.98
+			EndGreen = 0.12
+			EndBlue = 0.0
+		}
+		{
+			Name = "MonkChimesSpecialExplodeFx_Hestia"
+			InheritFrom = "MonkChimesSpecialExplodeFx"
+			StartRed = 1.0
+			StartGreen = 0.38
+			StartBlue = 0.06
+			EndRed = 0.98
+			EndGreen = 0.12
+			EndBlue = 0.0
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkBigFx" }
+				{ Name = "MonkChimesSpecialRuneFx_Hestia" }
+				{ Name = "MonkChimesSpecialRingFx_Hestia" }
+				{ Name = "MonkChimesBlastFlareBigFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesTrailFx_Ares"
+			InheritFrom = "MonkChimesTrailFx"
+			StartRed = 1.0
+			StartGreen = 0.14
+			StartBlue = 0.08
+			EndRed = 0.92
+			EndGreen = 0.0
+			EndBlue = 0.02
+		}
+		{
+			Name = "MonkChimesNoteFx_Ares"
+			InheritFrom = "MonkChimesNoteFx"
+			StartRed = 1.0
+			StartGreen = 0.14
+			StartBlue = 0.08
+			EndRed = 0.92
+			EndGreen = 0.0
+			EndBlue = 0.02
+			VisualFx = "MonkChimesTrailFx_Ares"
+		}
+		{
+			Name = "MonkChimesSpecialNoteFx_Ares"
+			InheritFrom = "MonkChimesSpecialNoteFx"
+			StartRed = 1.0
+			StartGreen = 0.14
+			StartBlue = 0.08
+			EndRed = 0.92
+			EndGreen = 0.0
+			EndBlue = 0.02
+			VisualFx = "MonkChimesTrailFx_Ares"
+		}
+		{
+			Name = "MonkChimesLandingRingFx_Ares"
+			InheritFrom = "MonkChimesLandingRingFx"
+			StartRed = 1.0
+			StartGreen = 0.14
+			StartBlue = 0.08
+			EndRed = 0.92
+			EndGreen = 0.0
+			EndBlue = 0.02
+		}
+		{
+			Name = "MonkChimesLandingFx_Ares"
+			InheritFrom = "MonkChimesLandingFx"
+			StartRed = 1.0
+			StartGreen = 0.14
+			StartBlue = 0.08
+			EndRed = 0.92
+			EndGreen = 0.0
+			EndBlue = 0.02
+			ChildAnimation = "MonkChimesLandingRingFx_Ares"
+		}
+		{
+			Name = "MonkChimesLightRuneFx_Ares"
+			InheritFrom = "MonkChimesLightRuneFx"
+			StartRed = 1.0
+			StartGreen = 0.14
+			StartBlue = 0.08
+			EndRed = 0.92
+			EndGreen = 0.0
+			EndBlue = 0.02
+		}
+		{
+			Name = "MonkChimesLightRingFx_Ares"
+			InheritFrom = "MonkChimesLightRingFx"
+			StartRed = 1.0
+			StartGreen = 0.14
+			StartBlue = 0.08
+			EndRed = 0.92
+			EndGreen = 0.0
+			EndBlue = 0.02
+		}
+		{
+			Name = "MonkChimesLightExplodeFx_Ares"
+			InheritFrom = "MonkChimesLightExplodeFx"
+			StartRed = 1.0
+			StartGreen = 0.14
+			StartBlue = 0.08
+			EndRed = 0.92
+			EndGreen = 0.0
+			EndBlue = 0.02
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkFx" }
+				{ Name = "MonkChimesLightRuneFx_Ares" }
+				{ Name = "MonkChimesLightRingFx_Ares" }
+				{ Name = "MonkChimesBlastFlareFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
+		}
+		{
+			Name = "MonkChimesSpecialRuneFx_Ares"
+			InheritFrom = "MonkChimesSpecialRuneFx"
+			StartRed = 1.0
+			StartGreen = 0.14
+			StartBlue = 0.08
+			EndRed = 0.92
+			EndGreen = 0.0
+			EndBlue = 0.02
+		}
+		{
+			Name = "MonkChimesSpecialRingFx_Ares"
+			InheritFrom = "MonkChimesSpecialRingFx"
+			StartRed = 1.0
+			StartGreen = 0.14
+			StartBlue = 0.08
+			EndRed = 0.92
+			EndGreen = 0.0
+			EndBlue = 0.02
+		}
+		{
+			Name = "MonkChimesSpecialExplodeFx_Ares"
+			InheritFrom = "MonkChimesSpecialExplodeFx"
+			StartRed = 1.0
+			StartGreen = 0.14
+			StartBlue = 0.08
+			EndRed = 0.92
+			EndGreen = 0.0
+			EndBlue = 0.02
+			ClearCreateAnimations = true
+			CreateAnimations = [
+				{ Name = "MonkChimesSoundwaveDarkBigFx" }
+				{ Name = "MonkChimesSpecialRuneFx_Ares" }
+				{ Name = "MonkChimesSpecialRingFx_Ares" }
+				{ Name = "MonkChimesBlastFlareBigFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+				{ Name = "MonkChimesBurstNoteFx" }
+			]
 		}
 	]
 }

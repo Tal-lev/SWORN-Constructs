@@ -404,4 +404,217 @@ return {
 		},
 		AddOutgoingDamageModifiers = { ValidWeapons = { "WeaponSwornTome", "WeaponSworn", "WeaponSworn2", "WeaponSworn3", "WeaponSworn4", "WeaponSworn5", "WeaponSwornDash" }, ValidWeaponMultiplier = { BaseValue = 1.2, SourceIsMultiplier = true } },
 	},
+	SwornHammer_Chimes_Cappriccio = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Chimes_Blessing_Capriccio",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkChimesAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "OnWeaponFired_ChimesCappriccio",
+	},
+	SwornHammer_Chimes_Coda = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Chimes_Blessing_Coda",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkChimesAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "OnWeaponFired_ChimesCoda",
+	},
+	SwornHammer_Chimes_EchoingNotes = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Chimes_Blessing_EchoingNotes",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkChimesAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "OnWeaponFired_ChimesEchoingNotes",
+	},
+	SwornHammer_Chimes_Grazioso = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Chimes_Blessing_Grazioso",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkChimesAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		AddOutgoingDamageModifiers = { ValidWeapons = { "WeaponSwornSpecial", "WeaponSwornSpecial2" }, ValidWeaponMultiplier = { BaseValue = 1.5, SourceIsMultiplier = true } },
+		SwornHammerTag = "OnWeaponFired_ChimesGrazioso",
+	},
+	SwornHammer_Chimes_HollowPitch = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Chimes_Blessing_HollowPitch",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkChimesAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		AddOutgoingDamageModifiers = { ValidWeapons = { "WeaponSworn", "WeaponSworn2", "WeaponSworn3", "WeaponSworn4", "WeaponSworn5", "WeaponSwornDash" }, ValidWeaponMultiplier = { BaseValue = 1.25, SourceIsMultiplier = true } },
+		SwornHammerTag = "OnWeaponFired_ChimesHollowPitch",
+	},
+	SwornHammer_Chimes_Jitterbug = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Chimes_Blessing_Jitterbug",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkChimesAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "OnWeaponFired_ChimesJitterbug",
+	},
+	SwornHammer_Chimes_OrnamentalNote = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Chimes_Blessing_OrnamentalNote",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkChimesAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "OnWeaponFired_ChimesOrnamentalNote",
+	},
+	SwornHammer_Chimes_ResonantBlast = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Chimes_Blessing_ResonantBlast",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkChimesAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "OnWeaponFired_ChimesResonantBlast",
+	},
+	SwornHammer_Chimes_Reverberate = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Chimes_Blessing_Reverberate",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "StaffMonkChimesAspect" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "OnWeaponFired_ChimesReverberate",
+	},
+	-- Monk Spell Hammers (12 total: 3 per Spell)
+	SwornHammer_Spell_StormCall_Maelstrom = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Spell_StormCall_Maelstrom",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "SwornSpell_StormCall" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "MonkSpell_StormCall_Maelstrom",
+	},
+	SwornHammer_Spell_StormCall_PursuingStorm = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Spell_StormCall_PursuingStorm",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "SwornSpell_StormCall" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "MonkSpell_StormCall_PursuingStorm",
+	},
+	SwornHammer_Spell_StormCall_StormSurge = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Spell_StormCall_StormSurge",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "SwornSpell_StormCall" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "MonkSpell_StormCall_StormSurge",
+	},
+	SwornHammer_Spell_CrystalTurret_DualCore = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Spell_CrystalTurret_DualCore",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "SwornSpell_CrystalTurret" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "MonkSpell_CrystalTurret_DualCore",
+	},
+	SwornHammer_Spell_CrystalTurret_PiercingShards = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Spell_CrystalTurret_PiercingShards",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "SwornSpell_CrystalTurret" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "MonkSpell_CrystalTurret_PiercingShards",
+	},
+	SwornHammer_Spell_CrystalTurret_RapidFire = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Spell_CrystalTurret_RapidFire",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "SwornSpell_CrystalTurret" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "MonkSpell_CrystalTurret_RapidFire",
+	},
+	SwornHammer_Spell_BlackHole_Collapse = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Spell_BlackHole_Collapse",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "SwornSpell_BlackHole" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "MonkSpell_BlackHole_Collapse",
+	},
+	SwornHammer_Spell_BlackHole_EventHorizon = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Spell_BlackHole_EventHorizon",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "SwornSpell_BlackHole" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "MonkSpell_BlackHole_EventHorizon",
+	},
+	SwornHammer_Spell_BlackHole_Supermassive = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Spell_BlackHole_Supermassive",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "SwornSpell_BlackHole" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "MonkSpell_BlackHole_Supermassive",
+	},
+	SwornHammer_Spell_ArcaneShield_ArcanePower = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Spell_ArcaneShield_ArcanePower",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "SwornSpell_ArcaneShield" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "MonkSpell_ArcaneShield_ArcanePower",
+	},
+	SwornHammer_Spell_ArcaneShield_DivineShielding = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Spell_ArcaneShield_DivineShielding",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "SwornSpell_ArcaneShield" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "MonkSpell_ArcaneShield_DivineShielding",
+	},
+	SwornHammer_Spell_ArcaneShield_MidnightPulse = {
+		InheritFrom = { "WeaponTrait", "SwornHammerTrait" },
+		Icon = "SwornHammerIcon_Spell_ArcaneShield_MidnightPulse",
+		GameStateRequirements = {
+			{ Path = { "CurrentRun", "Hero", "Weapons" }, HasAll = { "WeaponSworn" } },
+			{ Path = { "CurrentRun", "Hero", "TraitDictionary" }, HasAny = { "SwornSpell_ArcaneShield" } },
+		},
+		RarityLevels = { Common = { Multiplier = 1.0 }, Legendary = { Multiplier = 1.33 } },
+		SwornHammerTag = "MonkSpell_ArcaneShield_MidnightPulse",
+	},
 }

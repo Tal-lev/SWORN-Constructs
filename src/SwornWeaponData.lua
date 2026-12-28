@@ -299,18 +299,15 @@ local SWORN_WEAPON_ALL_SUBWEAPONS = {
 	"WeaponSwornCombo5",
 	"WeaponSworn5",
 	"WeaponSwornDash",
-	"WeaponSwornBow",
-	"WeaponSwornTome",
 	"WeaponSwornSpecial",
 	"WeaponSwornSpecial2",
-	"WeaponSwornBlinkSpecial",
-	"WeaponSwornAnywhereSpecial",
 }
 
 local SWORN_ALL_ASPECT_ORDER = {
+	"StaffMonkMaceAspect",
 	"StaffMonkAspect",
 	"StaffMonkTomeAspect",
-	"StaffMonkMaceAspect",
+	"StaffMonkChimesAspect",
 }
 
 local SWORN_ANIM_FALLBACKS = {
@@ -420,7 +417,7 @@ sjson.hook(playerWeaponsFile, function(data)
 			BlockMoveInput = true,
 			CancelMovement = true,
 			ChargeCancelMovement = true,
-			FullyAutomatic = false,
+			FullyAutomatic = true,
 			AutoLock = true,
 			AutoLockRange = 550,
 			AutoLockArcDistance = 140,
@@ -429,12 +426,15 @@ sjson.hook(playerWeaponsFile, function(data)
 			FireGraphic = "Sworn_Attack1_Fire",
 			ChargeCancelGraphic = "Sworn_Attack1_End",
 			FireFx = "null",
-			LockTrigger = true,
-			LockTriggerForCharge = true,
-			LockTriggerTransferFromOnSwap = true,
-			CancelChargeOnRelease = true,
+			LockTrigger = false,
+			LockTriggerForCharge = false,
+			LockTriggerTransferFromOnSwap = false,
+			AcceptTriggerLockRequests = false,
+			CancelChargeOnRelease = false,
 			ChargeStartAnimationUseCharge = true,
-			ForceReleaseOnSwap = true,
+			ForceReleaseOnSwap = false,
+			AllowExternalForceRelease = false,
+			IgnoreTriggerLockDuringCooldown = true,
 			SwapOnFire = "WeaponSworn2",
 			NumProjectiles = 1,
 			ChargeTime = 0.22,
@@ -444,11 +444,12 @@ sjson.hook(playerWeaponsFile, function(data)
 			ChargeFx = "null",
 			ChargeSelfVelocity = 0,
 			SelfVelocity = 0,
-			CanCancelDisables = false,
+			CanCancelDisables = true,
+			CanCancelOwnDisables = false,
 			CanCancelRotateDisables = true,
 			SetCompleteAngleOnFire = true,
 			SetCompleteAngleOnCharge = true,
-			AddOnFire = "WeaponSworn5",
+			AddOnFire = "null",
 			Effects = make_attack_effects("SwornAtk1", 5, 8, 12),
 		},
 		{
@@ -462,7 +463,7 @@ sjson.hook(playerWeaponsFile, function(data)
 			BlockMoveInput = true,
 			CancelMovement = true,
 			ChargeCancelMovement = true,
-			FullyAutomatic = false,
+			FullyAutomatic = true,
 			AutoLock = true,
 			AutoLockRange = 550,
 			AutoLockArcDistance = 140,
@@ -474,25 +475,29 @@ sjson.hook(playerWeaponsFile, function(data)
 			ChargeFx = "null",
 			ChargeSelfVelocity = 0,
 			SelfVelocity = 0,
-			CanCancelDisables = false,
+			CanCancelDisables = true,
+			CanCancelOwnDisables = false,
 			CanCancelRotateDisables = true,
 			SetCompleteAngleOnFire = true,
 			SetCompleteAngleOnCharge = true,
-			ForceReleaseOnSwap = true,
+			ForceReleaseOnSwap = false,
+			AllowExternalForceRelease = false,
+			AcceptTriggerLockRequests = false,
+			IgnoreTriggerLockDuringCooldown = true,
 			FireOnRelease = false,
 			MinChargeToFire = 1.0,
 			NumProjectiles = 1,
 			SwapOnFire = "WeaponSworn3",
-			AddOnFire = "WeaponSworn5",
+			AddOnFire = "null",
 			ControlWindow = 0.50,
 			ChargeTime = 0.22,
 			Cooldown = 0.08,
-			LockTrigger = true,
-			LockTriggerForCharge = true,
-			LockTriggerTransferFromOnSwap = true,
-			CancelChargeOnRelease = true,
+			LockTrigger = false,
+			LockTriggerForCharge = false,
+			LockTriggerTransferFromOnSwap = false,
+			CancelChargeOnRelease = false,
 			ChargeStartAnimationUseCharge = true,
-			CancelChargeOnControlRemoved = true,
+			CancelChargeOnControlRemoved = false,
 			Effects = make_attack_effects("SwornAtk2", 5, 8, 12),
 		},
 		{
@@ -506,7 +511,7 @@ sjson.hook(playerWeaponsFile, function(data)
 			BlockMoveInput = true,
 			CancelMovement = true,
 			ChargeCancelMovement = true,
-			FullyAutomatic = false,
+			FullyAutomatic = true,
 			AutoLock = true,
 			AutoLockRange = 550,
 			AutoLockArcDistance = 140,
@@ -518,25 +523,29 @@ sjson.hook(playerWeaponsFile, function(data)
 			ChargeFx = "null",
 			ChargeSelfVelocity = 0,
 			SelfVelocity = 0,
-			CanCancelDisables = false,
+			CanCancelDisables = true,
+			CanCancelOwnDisables = false,
 			CanCancelRotateDisables = true,
 			SetCompleteAngleOnFire = true,
 			SetCompleteAngleOnCharge = true,
-			ForceReleaseOnSwap = true,
+			ForceReleaseOnSwap = false,
+			AllowExternalForceRelease = false,
+			AcceptTriggerLockRequests = false,
+			IgnoreTriggerLockDuringCooldown = true,
 			FireOnRelease = false,
 			MinChargeToFire = 1.0,
 			NumProjectiles = 1,
-			SwapOnFire = "null",
-			AddOnFire = "WeaponSworn5",
+			SwapOnFire = "WeaponSworn",
+			AddOnFire = "null",
 			ControlWindow = 0.55,
 			ChargeTime = 0.24,
 			Cooldown = 0.12,
-			LockTrigger = true,
-			LockTriggerForCharge = true,
-			LockTriggerTransferFromOnSwap = true,
-			CancelChargeOnRelease = true,
+			LockTrigger = false,
+			LockTriggerForCharge = false,
+			LockTriggerTransferFromOnSwap = false,
+			CancelChargeOnRelease = false,
 			ChargeStartAnimationUseCharge = true,
-			CancelChargeOnControlRemoved = true,
+			CancelChargeOnControlRemoved = false,
 			Effects = make_attack_effects("SwornAtk3", 6, 10, 15),
 		},
 		{
@@ -550,7 +559,7 @@ sjson.hook(playerWeaponsFile, function(data)
 			BlockMoveInput = true,
 			CancelMovement = true,
 			ChargeCancelMovement = true,
-			FullyAutomatic = false,
+			FullyAutomatic = true,
 			AutoLock = true,
 			AutoLockRange = 550,
 			AutoLockArcDistance = 140,
@@ -562,25 +571,29 @@ sjson.hook(playerWeaponsFile, function(data)
 			ChargeFx = "null",
 			ChargeSelfVelocity = 0,
 			SelfVelocity = 0,
-			CanCancelDisables = false,
+			CanCancelDisables = true,
+			CanCancelOwnDisables = false,
 			CanCancelRotateDisables = true,
 			SetCompleteAngleOnFire = true,
 			SetCompleteAngleOnCharge = true,
-			ForceReleaseOnSwap = true,
+			ForceReleaseOnSwap = false,
+			AllowExternalForceRelease = false,
+			AcceptTriggerLockRequests = false,
+			IgnoreTriggerLockDuringCooldown = true,
 			FireOnRelease = false,
 			MinChargeToFire = 1.0,
 			NumProjectiles = 1,
 			SwapOnFire = "null",
-			AddOnFire = "WeaponSworn5",
+			AddOnFire = "null",
 			ControlWindow = 0.50,
 			ChargeTime = 0.08,
 			Cooldown = 0.04,
-			LockTrigger = true,
-			LockTriggerForCharge = true,
-			LockTriggerTransferFromOnSwap = true,
-			CancelChargeOnRelease = true,
+			LockTrigger = false,
+			LockTriggerForCharge = false,
+			LockTriggerTransferFromOnSwap = false,
+			CancelChargeOnRelease = false,
 			ChargeStartAnimationUseCharge = true,
-			CancelChargeOnControlRemoved = true,
+			CancelChargeOnControlRemoved = false,
 			Effects = make_attack_effects("SwornAtk4", 4, 7, 10),
 		},
 		{
@@ -594,7 +607,7 @@ sjson.hook(playerWeaponsFile, function(data)
 			BlockMoveInput = true,
 			CancelMovement = true,
 			ChargeCancelMovement = true,
-			FullyAutomatic = false,
+			FullyAutomatic = true,
 			AutoLock = true,
 			AutoLockRange = 550,
 			AutoLockArcDistance = 140,
@@ -606,25 +619,29 @@ sjson.hook(playerWeaponsFile, function(data)
 			ChargeFx = "null",
 			ChargeSelfVelocity = 0,
 			SelfVelocity = 0,
-			CanCancelDisables = false,
+			CanCancelDisables = true,
+			CanCancelOwnDisables = false,
 			CanCancelRotateDisables = true,
 			SetCompleteAngleOnFire = true,
 			SetCompleteAngleOnCharge = true,
-			ForceReleaseOnSwap = true,
+			ForceReleaseOnSwap = false,
+			AllowExternalForceRelease = false,
+			AcceptTriggerLockRequests = false,
+			IgnoreTriggerLockDuringCooldown = true,
 			FireOnRelease = false,
 			MinChargeToFire = 1.0,
 			NumProjectiles = 1,
 			SwapOnFire = "null",
-			AddOnFire = "WeaponSworn5",
+			AddOnFire = "null",
 			ControlWindow = 0.55,
 			ChargeTime = 0.15,
 			Cooldown = 0.14,
-			LockTrigger = true,
-			LockTriggerForCharge = true,
-			LockTriggerTransferFromOnSwap = true,
-			CancelChargeOnRelease = true,
+			LockTrigger = false,
+			LockTriggerForCharge = false,
+			LockTriggerTransferFromOnSwap = false,
+			CancelChargeOnRelease = false,
 			ChargeStartAnimationUseCharge = true,
-			CancelChargeOnControlRemoved = true,
+			CancelChargeOnControlRemoved = false,
 			Effects = make_attack_effects("SwornAtk3", 6, 10, 15),
 		},
 		{
@@ -687,15 +704,22 @@ sjson.hook(playerWeaponsFile, function(data)
 			ChargeCancelGraphic = "Sworn_AttackDash_End",
 			Enabled = true,
 			SwapOnFire = "WeaponSworn",
-			AddOnFire = "WeaponSworn5",
+			AddOnFire = "null",
+			ControlWindow = 0.45,
+			FullyAutomatic = false,
 			ForceReleaseOnSwap = false,
 			ChargeTime = 0.14,
 			Cooldown = 0.06,
 			CanCancelDisables = true,
 			CanCancelOwnDisables = false,
-			LockTriggerTransferFromOnSwap = false,
-			AllowExternalForceRelease = false,
 			LockTrigger = false,
+			LockTriggerForCharge = false,
+			LockTriggerTransferFromOnSwap = false,
+			AcceptTriggerLockRequests = false,
+			CancelChargeOnRelease = false,
+			CancelChargeOnControlRemoved = false,
+			AllowExternalForceRelease = false,
+			IgnoreTriggerLockDuringCooldown = true,
 			DefaultControl = false,
 			Effects = make_attack_effects("SwornDash", 4, 8, 12),
 		},
@@ -722,9 +746,11 @@ sjson.hook(playerWeaponsFile, function(data)
 			FireGraphic = "Sworn_Special_Fire",
 			ChargeCancelGraphic = "Sworn_Special_End",
 			FireEndGraphic = "null",
+			LockTrigger = false,
 			LockTriggerForCharge = false,
-			LockTriggerForMinCharge = true,
+			LockTriggerForMinCharge = false,
 			AllowExternalForceRelease = true,
+			AllowExternalForceReleaseIfAnyCharged = true,
 			FireOnRelease = true,
 			CancelChargeOnRelease = false,
 			ChargeStartAnimationUseCharge = true,
@@ -741,6 +767,7 @@ sjson.hook(playerWeaponsFile, function(data)
 			ProjectileSpacing = 0,
 			CanCancelDisables = true,
 			CanCancelOwnDisables = false,
+			IgnoreTriggerLockDuringCooldown = true,
 			SetCompleteAngleOnFire = true,
 			SetCompleteAngleOnCharge = true,
 			CanUseKeyboardAim = true,
@@ -749,6 +776,7 @@ sjson.hook(playerWeaponsFile, function(data)
 			BarrelLength = 0,
 			ForceReleaseOnSwap = false,
 			LockTriggerTransferFromOnSwap = false,
+			AcceptTriggerLockRequests = false,
 			Effects = make_attack_effects("SwornSpc", 8, 16, 22),
 		},
 		{
@@ -890,10 +918,12 @@ sjson.hook(playerWeaponsFile, function(data)
 			ChargeFx = "null",
 			LockTrigger = false,
 			LockTriggerForCharge = false,
+			LockTriggerTransferFromOnSwap = false,
 			CancelChargeOnRelease = false,
 			ChargeStartAnimationUseCharge = true,
 			ForceReleaseOnSwap = false,
 			SwapOnFire = "null",
+			AddOnFire = "null",
 			NumProjectiles = 3,
 			ProjectileOffsetStart = "CENTER",
 			ProjectileAngleOffset = 45,
@@ -905,8 +935,10 @@ sjson.hook(playerWeaponsFile, function(data)
 			ChargeSelfVelocity = 0,
 			SelfVelocity = 0,
 			CanCancelDisables = true,
+			CanCancelOwnDisables = false,
 			CanCancelRotateDisables = true,
 			AcceptTriggerLockRequests = false,
+			IgnoreTriggerLockDuringCooldown = true,
 			AllowExternalForceRelease = true,
 			AllowExternalForceReleaseIfAnyCharged = true,
 			SetCompleteAngleOnFire = true,
@@ -923,7 +955,7 @@ sjson.hook(playerWeaponsFile, function(data)
 			Control = "Attack3",
 			DefaultControl = false,
 			Type = "GUN",
-			Projectile = "VigilanteBowBomb",
+			Projectile = "MonkTomeChargedBlast",
 			ClipSize = 1,
 			ClipRegenInterval = 0.15,
 			ConsumeClipOnRelease = true,
@@ -936,7 +968,7 @@ sjson.hook(playerWeaponsFile, function(data)
 			WeaponRange = 650,
 			BarrelLength = 32,
 			ShowFreeAimLine = true,
-			TargetReticleAnimation = "CastProjectileReticle",
+			TargetReticleAnimation = "MonkTomeVolleyReticle",
 			ManualAiming = true,
 			ManualAimingInitialOffset = 420,
 			ChargeRangeMultiplier = 1.0,
@@ -948,22 +980,115 @@ sjson.hook(playerWeaponsFile, function(data)
 			FireFx = "null",
 			ChargeStartFx = "null",
 			ChargeFinishFx = "null",
+			LockTrigger = false,
 			LockTriggerForCharge = false,
 			CancelChargeOnRelease = false,
+			AcceptTriggerLockRequests = false,
+			AllowExternalForceRelease = true,
+			AllowExternalForceReleaseIfAnyCharged = true,
+			FireOnRelease = true,
+			MinChargeToFire = 0.0,
+			ChargeTime = 0.25,
+			Cooldown = 0.90,
+			SwapOnFire = "null",
+			ProjectileSpacing = 0,
+			SelfVelocity = 0,
+			CanCancelDisables = true,
+			CanCancelOwnDisables = false,
+			IgnoreTriggerLockDuringCooldown = true,
+			SetCompleteAngleOnFire = true,
+			SetCompleteAngleOnCharge = true,
+			IgnoreUnitChargeMultiplier = true,
+			Effects = make_attack_effects("SwornSpc", 8, 16, 22),
+		},
+		{
+			Name = "WeaponSwornSpellAim",
+			InheritFrom = "1_BaseDamagingWeapon",
+			Control = "Attack1",
+			DefaultControl = false,
+			Type = "GUN",
+			Projectile = "SwornSpellDummyCast",
+			RootOwnerWhileFiring = true,
+			BlockMoveInput = true,
+			CancelMovement = true,
+			ChargeCancelMovement = true,
+			FullyAutomatic = false,
+			AutoLock = false,
+			WeaponRange = 750,
+			BarrelLength = 32,
+			ShowFreeAimLine = true,
+			TargetReticleAnimation = "SwornSpellAimReticle_StormCall",
+			ManualAiming = true,
+			ManualAimingInitialOffset = 320,
+			ChargeRangeMultiplier = 1.0,
+			ChargeSpeedMultiplier = 1.0,
+			ChargeStartAnimation = "Melinoe_Cast_Start",
+			FireGraphic = "Melinoe_Cast_Fire_Quick",
+			ChargeCancelGraphic = "Melinoe_Cast_End",
+			FireEndGraphic = "null",
+			FireFx = "null",
+			ChargeStartFx = "null",
+			ChargeFinishFx = "null",
+			LockTriggerForCharge = false,
 			AcceptTriggerLockRequests = false,
 			AllowExternalForceRelease = true,
 			FireOnRelease = true,
 			MinChargeToFire = 0.0,
 			ChargeTime = 0.22,
-			Cooldown = 0.85,
+			Cooldown = 0.35,
 			SwapOnFire = "null",
 			ProjectileSpacing = 0,
 			SelfVelocity = 0,
 			CanCancelDisables = true,
+			CanCancelOwnDisables = false,
+			IgnoreTriggerLockDuringCooldown = true,
+			PriorityFireRequest = true,
 			SetCompleteAngleOnFire = true,
 			SetCompleteAngleOnCharge = true,
 			IgnoreUnitChargeMultiplier = true,
-			Effects = make_attack_effects("SwornSpc", 8, 16, 22),
+			Effects = make_attack_effects("SwornSpc", 6, 12, 18),
+		},
+		{
+			Name = "WeaponSwornSpellInstant",
+			InheritFrom = "1_BaseDamagingWeapon",
+			Control = "Attack1",
+			DefaultControl = false,
+			Type = "GUN",
+			Projectile = "SwornSpellDummyCast",
+			RootOwnerWhileFiring = false,
+			BlockMoveInput = false,
+			CancelMovement = false,
+			ChargeCancelMovement = false,
+			FullyAutomatic = false,
+			AutoLock = false,
+			WeaponRange = 900,
+			BarrelLength = 0,
+			ShowFreeAimLine = false,
+			ManualAiming = false,
+			ChargeStartAnimation = "Melinoe_Cast_Start",
+			FireGraphic = "Melinoe_Cast_Fire_Quick",
+			ChargeCancelGraphic = "Melinoe_Cast_End",
+			FireEndGraphic = "null",
+			FireFx = "null",
+			ChargeStartFx = "null",
+			ChargeFinishFx = "null",
+			LockTriggerForCharge = false,
+			AcceptTriggerLockRequests = false,
+			AllowExternalForceRelease = true,
+			FireOnRelease = false,
+			MinChargeToFire = 1.0,
+			ChargeTime = 0.14,
+			Cooldown = 0.45,
+			SwapOnFire = "null",
+			ProjectileSpacing = 0,
+			SelfVelocity = 0,
+			CanCancelDisables = true,
+			CanCancelOwnDisables = false,
+			IgnoreTriggerLockDuringCooldown = true,
+			PriorityFireRequest = true,
+			SetCompleteAngleOnFire = true,
+			SetCompleteAngleOnCharge = true,
+			IgnoreUnitChargeMultiplier = true,
 		},
 	}
 
@@ -987,7 +1112,7 @@ sjson.hook(weaponAnimFile, function(data)
 	table.insert(data.Animations, {
 		Name = "WeaponSwornFloatingIdle",
 		InheritFrom = "BaseWeaponKit",
-		GrannyModel = "Monk_MagicStaff_Mesh",
+		GrannyModel = "Monk_MagicStaff_Kit_Mesh",
 		OffsetZ = 145,
 		ExtraGrannyAnimations = extras,
 	})
@@ -1048,7 +1173,7 @@ if game.WeaponData then
 	game.OverwriteTableKeys(game.WeaponData, {
 		WeaponSworn = {
 			InheritFrom = { "BaseUnlockableWeapon" },
-			GrannyModel = "Monk_MagicStaff_Mesh",
+			GrannyModel = "Monk_MagicStaff_Kit_Mesh",
 			EquippedKitAnimation = "WeaponSwornFloatingIdleOff",
 			UnequippedKitAnimation = "WeaponSwornFloatingIdle",
 			UpgradeScreenKitAnimation = "WeaponSwornFloatingIdleVertical",
@@ -1087,6 +1212,7 @@ if game.WeaponData then
 			WeaponInteractAnimation = "Monk_Player_Interact",
 			ExpireDashWeaponOnDash = true,
 			DashWeapon = "WeaponSwornDash",
+			DashSwaps = { "WeaponSworn", "WeaponSworn2", "WeaponSworn3", "WeaponSworn4", "WeaponSwornCombo5" },
 			SecondaryWeapon = "WeaponSwornSpecial",
 			DefaultKnockbackForce = 720,
 			DefaultKnockbackScale = 0.9,
@@ -1161,15 +1287,24 @@ if game.WeaponData then
 			HideChargeDuration = 0.25,
 		},
 		WeaponSwornDash = {
-			InheritFrom = { "WeaponSworn" },
 			StartingWeapon = false,
 			SkipAttackNotReadySounds = true,
 			CauseImpactReaction = true,
+			DefaultKnockbackForce = 720,
+			DefaultKnockbackScale = 0.9,
+			ManaChanges = { Disabled = {}, Enabled = {} },
+			HitSimSlowParameters = {
+				{ ScreenPreWait = 0.03, Fraction = 0.1, LerpTime = 0.0 },
+				{ ScreenPreWait = 0.02, Fraction = 1.0, LerpTime = 0.05 },
+			},
+			HitRumbleParameters = {
+				{ ScreenPreWait = 0.02, LeftFraction = 0.125, Duration = 0.15 },
+			},
 		},
 		WeaponSwornSpecial = {
-			InheritFrom = { "WeaponSworn" },
 			StartingWeapon = false,
-			ShowManaIndicator = true,
+			ShowManaIndicator = false,
+			SkipManaIndicatorIfZeroManaCost = true,
 			HideChargeDuration = 0.25,
 			OnChargeFunctionNames = { "DoWeaponCharge" },
 			ChargeWeaponData = {
@@ -1180,6 +1315,16 @@ if game.WeaponData then
 			DefaultKnockbackForce = 760,
 			DefaultKnockbackScale = 0.9,
 			SkipAttackNotReadySounds = true,
+			ManaChanges = { Disabled = {}, Enabled = {} },
+			HitSimSlowCooldown = 0.25,
+			HitSimSlowParameters = {
+				{ ScreenPreWait = 0.02, Fraction = 0.08, LerpTime = 0 },
+				{ ScreenPreWait = 0.01, Fraction = 1.00, LerpTime = 0.02 },
+			},
+			HitRumbleParameters = {
+				{ ScreenPreWait = 0.02, RightFraction = 0.17, Duration = 0.18 },
+			},
+			HitScreenshake = { Distance = 4, Speed = 250, FalloffSpeed = 0, Duration = 0.08, Angle = 0 },
 		},
 		WeaponSwornSpecial2 = {
 			InheritFrom = { "WeaponSwornSpecial" },
@@ -1221,6 +1366,7 @@ if game.WeaponData then
 		WeaponSwornTome = {
 			InheritFrom = { "WeaponSworn" },
 			StartingWeapon = false,
+			DashSwaps = { "WeaponSwornTome", "WeaponSworn" },
 			ManaCost = 0,
 			ShowManaIndicator = false,
 			SkipManaIndicatorIfZeroManaCost = true,
@@ -1253,16 +1399,59 @@ if game.WeaponData then
 			DefaultKnockbackScale = 0.9,
 			SkipAttackNotReadySounds = true,
 		},
+		WeaponSwornSpellAim = {
+			StartingWeapon = false,
+			IsModifiedByTraits = true,
+			ShowManaIndicator = false,
+			SkipManaIndicatorIfZeroManaCost = true,
+			IgnoreManaCostIncreasesIfFree = true,
+			SkipManaDisableCheck = true,
+			OnChargeFunctionNames = { "SwornOnMonkSpellAimStart" },
+			OnFiredFunctionNames = { "SwornOnMonkSpellFired" },
+			ChargeWeaponData = {},
+			ChargeWeaponStages = {},
+			CauseImpactReaction = true,
+			DefaultKnockbackForce = 320,
+			DefaultKnockbackScale = 0.7,
+			SkipAttackNotReadySounds = true,
+			Sounds = {},
+		},
+		WeaponSwornSpellInstant = {
+			StartingWeapon = false,
+			IsModifiedByTraits = true,
+			ShowManaIndicator = false,
+			SkipManaIndicatorIfZeroManaCost = true,
+			IgnoreManaCostIncreasesIfFree = true,
+			SkipManaDisableCheck = true,
+			OnFiredFunctionNames = { "SwornOnMonkSpellFired" },
+			ChargeWeaponData = {},
+			ChargeWeaponStages = {},
+			CauseImpactReaction = true,
+			DefaultKnockbackForce = 240,
+			DefaultKnockbackScale = 0.6,
+			SkipAttackNotReadySounds = true,
+			Sounds = {},
+		},
 	})
 
-	-- Ensure Tome Attack and Tome Special projectiles are never treated as Omega (Ex) projectiles
+	-- Ensure Tome Attack, Tome Special, and Monk Spell projectiles are never treated as Omega (Ex) projectiles
 	if game.ProjectileData then
-		game.ProjectileData.MonkTomeBolt = game.ProjectileData.MonkTomeBolt or {}
-		game.ProjectileData.MonkTomeBolt.IsNotExProjectile = true
-		game.ProjectileData.MonkTomeChargedBlast = game.ProjectileData.MonkTomeChargedBlast or {}
-		game.ProjectileData.MonkTomeChargedBlast.IsNotExProjectile = true
-		game.ProjectileData.MonkTomeOmegaVolleyBlast = game.ProjectileData.MonkTomeOmegaVolleyBlast or {}
-		game.ProjectileData.MonkTomeOmegaVolleyBlast.IsNotExProjectile = true
+		for _, pn in ipairs({
+			"MonkTomeBolt",
+			"MonkTomeChargedBlast",
+			"MonkTomeOmegaVolleyBlast",
+			"SwornSpellDummyCast",
+			"SwornStormCallStrike",
+			"SwornCrystalTurretShard",
+			"SwornCrystalTurretShardPiercing",
+			"SwornBlackHolePullHit",
+			"SwornBlackHoleExplosion",
+			"SwornArcaneShieldShatter",
+			"SwornArcaneShieldMidnightPulse",
+		}) do
+			game.ProjectileData[pn] = game.ProjectileData[pn] or {}
+			game.ProjectileData[pn].IsNotExProjectile = true
+		end
 	end
 
 	if game.EffectData then
@@ -1327,7 +1516,7 @@ if game.WeaponData then
 			totalSpanDeg = spans[0]
 		end
 		local intervalRad = math.rad(totalSpanDeg / gaps)
-		for _, wn in ipairs({ "WeaponSwornTome", "WeaponSworn", "WeaponSwornDash" }) do
+		for _, wn in ipairs({ "WeaponSwornTome", "WeaponSwornDash" }) do
 			game.SetWeaponProperty({ WeaponName = wn, DestinationId = heroId, Property = "NumProjectiles", Value = count })
 			game.SetWeaponProperty({ WeaponName = wn, DestinationId = heroId, Property = "ProjectileOffsetStart", Value = "CENTER" })
 			game.SetWeaponProperty({ WeaponName = wn, DestinationId = heroId, Property = "ProjectileAngleOffset", Value = intervalRad })
@@ -1464,6 +1653,7 @@ if game.WeaponData then
 		"WeaponSwornCombo5", "WeaponSworn5", "WeaponSwornDash",
 		"WeaponSwornBow", "WeaponSwornTome",
 		"WeaponSwornSpecial", "WeaponSwornSpecial2", "WeaponSwornBlinkSpecial", "WeaponSwornAnywhereSpecial",
+		"WeaponSwornSpellAim", "WeaponSwornSpellInstant",
 	}
 	for _, wname in ipairs(allSwornNames) do
 		if game.WeaponData[wname] then
@@ -1479,6 +1669,7 @@ if game.GameData and game.GameData.MissingPackages then
 		"WeaponSwornCombo5", "WeaponSworn5", "WeaponSwornDash",
 		"WeaponSwornBow", "WeaponSwornTome",
 		"WeaponSwornSpecial", "WeaponSwornSpecial2", "WeaponSwornBlinkSpecial", "WeaponSwornAnywhereSpecial",
+		"WeaponSwornSpellAim", "WeaponSwornSpellInstant",
 	}) do
 		game.GameData.MissingPackages[wname] = true
 	end
@@ -1493,11 +1684,29 @@ local function append_unique(list, item)
 	table.insert(list, item)
 end
 
+if game.BlinkControlReleaseWeapons then
+	for _, w in ipairs({
+		"WeaponSworn",
+		"WeaponSworn2",
+		"WeaponSworn3",
+		"WeaponSwornDash",
+		"WeaponSwornTome",
+		"WeaponSwornSpecial",
+		"WeaponSwornAnywhereSpecial",
+		"WeaponSwornSpellAim",
+		"WeaponSwornSpellInstant",
+	}) do
+		append_unique(game.BlinkControlReleaseWeapons, w)
+	end
+end
+
 if game.WeaponSets then
 	append_unique(game.WeaponSets.HeroPrimaryWeapons, "WeaponSworn")
 	append_unique(game.WeaponSets.HeroSecondaryWeapons, "WeaponSwornSpecial")
 	append_unique(game.WeaponSets.HeroSecondaryWeapons, "WeaponSwornBlinkSpecial")
 	append_unique(game.WeaponSets.HeroSecondaryWeapons, "WeaponSwornAnywhereSpecial")
+	append_unique(game.WeaponSets.HeroRangedWeapons, "WeaponSwornSpellAim")
+	append_unique(game.WeaponSets.HeroRangedWeapons, "WeaponSwornSpellInstant")
 	append_unique(game.WeaponSets.HeroPrimarySecondaryWeapons, "WeaponSworn")
 	append_unique(game.WeaponSets.HeroPrimarySecondaryWeapons, "WeaponSwornBow")
 	append_unique(game.WeaponSets.HeroPrimarySecondaryWeapons, "WeaponSwornTome")
@@ -1511,16 +1720,20 @@ if game.WeaponSets then
 	append_unique(game.WeaponSets.HeroAllWeapons, "WeaponSwornSpecial")
 	append_unique(game.WeaponSets.HeroAllWeapons, "WeaponSwornBlinkSpecial")
 	append_unique(game.WeaponSets.HeroAllWeapons, "WeaponSwornAnywhereSpecial")
+	append_unique(game.WeaponSets.HeroAllWeapons, "WeaponSwornSpellAim")
+	append_unique(game.WeaponSets.HeroAllWeapons, "WeaponSwornSpellInstant")
 	append_unique(game.WeaponSets.HeroAllWeaponsAndSprint, "WeaponSworn")
 	append_unique(game.WeaponSets.HeroAllWeaponsAndSprint, "WeaponSwornBow")
 	append_unique(game.WeaponSets.HeroAllWeaponsAndSprint, "WeaponSwornTome")
 	append_unique(game.WeaponSets.HeroAllWeaponsAndSprint, "WeaponSwornSpecial")
 	append_unique(game.WeaponSets.HeroAllWeaponsAndSprint, "WeaponSwornBlinkSpecial")
 	append_unique(game.WeaponSets.HeroAllWeaponsAndSprint, "WeaponSwornAnywhereSpecial")
+	append_unique(game.WeaponSets.HeroAllWeaponsAndSprint, "WeaponSwornSpellAim")
+	append_unique(game.WeaponSets.HeroAllWeaponsAndSprint, "WeaponSwornSpellInstant")
 	for _, w in ipairs({ "WeaponSworn", "WeaponSworn2", "WeaponSworn3", "WeaponSworn4", "WeaponSwornCombo5", "WeaponSworn5", "WeaponSwornDash", "WeaponSwornBow", "WeaponSwornTome" }) do
 		append_unique(game.WeaponSets.HeroMeleeRangeWeapons, w)
 	end
-	for _, w in ipairs({ "WeaponSworn", "WeaponSworn2", "WeaponSworn3", "WeaponSworn4", "WeaponSwornCombo5", "WeaponSwornDash", "WeaponSwornBow", "WeaponSwornTome", "WeaponSwornSpecial", "WeaponSwornSpecial2", "WeaponSwornBlinkSpecial", "WeaponSwornAnywhereSpecial" }) do
+	for _, w in ipairs({ "WeaponSworn", "WeaponSworn2", "WeaponSworn3", "WeaponSworn4", "WeaponSwornCombo5", "WeaponSwornDash", "WeaponSwornBow", "WeaponSwornTome", "WeaponSwornSpecial", "WeaponSwornSpecial2", "WeaponSwornBlinkSpecial", "WeaponSwornAnywhereSpecial", "WeaponSwornSpellAim", "WeaponSwornSpellInstant" }) do
 		append_unique(game.WeaponSets.HeroNonExWeapons, w)
 	end
 
@@ -1759,6 +1972,9 @@ function game.SwornRefreshWeaponKitState()
 		end
 	end
 	sync_sworn_pedestal_visibility()
+	if game.SwornSyncSpellPedestal then
+		game.SwornSyncSpellPedestal()
+	end
 end
 
 modutil.mod.Path.Wrap("AssignWeaponKits", function(base, eventSource, args)
@@ -1815,3 +2031,46 @@ modutil.mod.Path.Wrap("IsWeaponUnlocked", function(base, weaponName)
 	end
 	return base(weaponName)
 end)
+
+-- Scale Magic Staff kit preview to 80% (2.0 instead of 2.5) and lower its Y position ONLY inside the Weapon Select Menu
+local function apply_sworn_upgrade_screen_staff_scale(screen, duration)
+	if not screen or not screen.Components or not screen.Components.WeaponImage then
+		return
+	end
+	if not (game.CurrentRun and game.CurrentRun.Hero and game.CurrentRun.Hero.Weapons and game.CurrentRun.Hero.Weapons.WeaponSworn) then
+		return
+	end
+	local activeAspect = game.GameState and game.GameState.LastWeaponUpgradeName and game.GameState.LastWeaponUpgradeName.WeaponSworn
+	local isStaff = (activeAspect == "StaffMonkAspect")
+	local targetScale = isStaff and 2.0 or 2.5
+	local targetX = 200 + (game.ScreenCenterNativeOffsetX or 0)
+	local targetY = (isStaff and 725 or 500) + (game.ScreenCenterNativeOffsetY or 0)
+	if game.Teleport then
+		game.Teleport({ Id = screen.Components.WeaponImage.Id, OffsetX = targetX, OffsetY = targetY })
+	end
+	game.SetScale({
+		Id = screen.Components.WeaponImage.Id,
+		Fraction = targetScale,
+		Duration = duration or 0.0,
+		EaseIn = 0.9,
+		EaseOut = 1.0,
+	})
+end
+
+if game.UpdateWeaponUpgradeButtons then
+	modutil.mod.Path.Wrap("UpdateWeaponUpgradeButtons", function(base, screen, weaponName)
+		local ret = base(screen, weaponName)
+		apply_sworn_upgrade_screen_staff_scale(screen, 0.0)
+		return ret
+	end)
+end
+
+if game.HandleWeaponUpgradeSelection then
+	modutil.mod.Path.Wrap("HandleWeaponUpgradeSelection", function(base, screen, button)
+		local ret = base(screen, button)
+		if button and button.WeaponName == "WeaponSworn" then
+			apply_sworn_upgrade_screen_staff_scale(screen, 0.15)
+		end
+		return ret
+	end)
+end

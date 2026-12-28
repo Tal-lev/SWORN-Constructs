@@ -1,0 +1,54 @@
+{
+  "out_name": "Sworn_CrystalTurret",
+  "write_sdb": false,
+  "primary": {
+    "kind": "rigid",
+    "bundle": "base_player_character_lightmagical_model_assets_all.bundle",
+    "tex_bundle": "base_player_character_lightmagical_texture_assets_all.bundle",
+    "mesh": "MESH_Turret_Crystal_Full",
+    "min_verts": 60,
+    "scale": [1.45, 1.45, 1.45],
+    "tex_asset": "Arcaneturret_crystal_emissive",
+    "tint": [0.76, 0.95, 1.0],
+    "emissive_asset": "Arcaneturret_crystal_emissive",
+    "bake_emissive": 0.65,
+    "emissive_color": [0.45, 0.88, 1.0],
+    "tex_name": "Sworn_CrystalTurret_Albedo",
+    "pkg_name": "Sworn_CrystalTurret_Albedo",
+    "root_bone_name": "Root",
+    "root_rest_pos": [0.0, 95.0, 0.0],
+    "shadow_target": 55
+  },
+  "procedural_clips": [
+    {
+      "entry_name": "Sworn_CrystalTurret_Idle",
+      "duration": 2.4,
+      "dt": 0.1,
+      "base_y": 95.0,
+      "bob_amp": 12.0,
+      "bob_cycles": 1.0,
+      "yaw_mode": "linear",
+      "yaw_deg": 360.0
+    },
+    {
+      "entry_name": "Sworn_CrystalTurret_Fire",
+      "duration": 0.35,
+      "dt": 0.05,
+      "base_y": 95.0,
+      "rise_amp": 16.0,
+      "yaw_mode": "linear",
+      "yaw_deg": 45.0,
+      "wobble_deg": 6.0,
+      "wobble_cycles": 1.0
+    },
+    {
+      "entry_name": "Sworn_CrystalTurret_Death",
+      "duration": 0.45,
+      "dt": 0.05,
+      "base_y": 95.0,
+      "drop_amp": 180.0,
+      "yaw_mode": "linear",
+      "yaw_deg": 360.0
+    }
+  ]
+}

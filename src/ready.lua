@@ -120,6 +120,7 @@ local MONK_ANIM_TARGETS = build_sworn_anim_targets("_Run", "_SpecialSlam")
 local ASPECT_TO_PREFIX = {
 	StaffMonkAspect = "Monk_Player",
 	StaffMonkTomeAspect = "Monk_Tome_Player",
+	StaffMonkChimesAspect = "Monk_Chimes_Player",
 	StaffMonkMaceAspect = "Monk_Mace_Player",
 }
 
@@ -183,15 +184,22 @@ local function load_monk_packages()
 	game.LoadPackages({
 		Names = {
 			"Sworn_Pedestal_Albedo",
+			"Sworn_MotifBook_Albedo",
+			"Sworn_CrystalTurret_Albedo",
 			"JarlUlsfark-SWORNConstructs_MonkWeapons",
+			"JarlUlsfark-SWORNConstructs_MonkSpells",
 			"JarlUlsfark-SWORNConstructs_BiomeWirralForest",
 			"JarlUlsfark-SWORNConstructs_BossGawain",
 			"JarlUlsfark-SWORNConstructs_BossLadyKay",
 			"JarlUlsfark-SWORNConstructs_Challenges",
 			"JarlUlsfark-SWORNConstructs_DreamDiveBiomeIcons",
 			"Monk_Base_Albedo",
+			"Monk_Paladin_Albedo",
+			"Monk_Tempest_Albedo",
+			"Monk_Arachne_Albedos",
 			"Monk_MagicStaff_Albedo",
 			"Monk_Tome_Albedo",
+			"Monk_Chimes_Albedo",
 			"Monk_Mace_Albedo",
 		},
 	})
@@ -244,28 +252,154 @@ local SWORN_ASPECT_SPECIAL_WEAPON = {
 	StaffMonkTomeAspect = "WeaponSwornAnywhereSpecial",
 }
 
+local function scrub_stale_sworn_aspect_property_changes()
+	local pcl = game.SessionState and game.SessionState.PropertyChangeList
+	if not pcl then
+		return
+	end
+	local function is_stale_aspect(parentName)
+		return parentName ~= nil and SWORN_ASPECTS[parentName] ~= nil and not (game.HeroHasTrait and game.HeroHasTrait(parentName))
+	end
+	local function prune_list(arr)
+		if type(arr) ~= "table" then
+			return
+		end
+		for i = #arr, 1, -1 do
+			if arr[i] and is_stale_aspect(arr[i].ParentTraitName) then
+				table.remove(arr, i)
+			end
+		end
+	end
+	for _, propMap in pairs(pcl.WeaponChanges or {}) do
+		for _, arr in pairs(propMap or {}) do
+			prune_list(arr)
+		end
+	end
+	for _, propMap in pairs(pcl.ProjectileChanges or {}) do
+		for _, arr in pairs(propMap or {}) do
+			prune_list(arr)
+		end
+	end
+	for _, effMap in pairs(pcl.EffectChanges or {}) do
+		for _, propMap in pairs(effMap or {}) do
+			for _, arr in pairs(propMap or {}) do
+				prune_list(arr)
+			end
+		end
+	end
+end
+
 local function sync_sworn_subweapon_swaps(heroId, targetPrimary, targetSpecial)
-	if not game.SwapWeapon or not heroId or not game.IdExists({ Id = heroId }) then
+	if not heroId or not game.IdExists({ Id = heroId }) then
 		return
 	end
+	scrub_stale_sworn_aspect_property_changes()
+
 	local hero = game.CurrentRun and game.CurrentRun.Hero
-	local weapons = hero and hero.Weapons
-	if not weapons then
-		return
-	end
-	for _, w in ipairs({ "WeaponSworn", "WeaponSwornBow", "WeaponSwornTome" }) do
-		if w ~= targetPrimary and weapons[w] then
-			game.SwapWeapon({ Name = w, SwapWeaponName = targetPrimary, DestinationId = heroId, StompOriginalWeapon = true })
+	local mapEquipped = game.MapState and game.MapState.EquippedWeapons
+	local hasSwornBase = hero and hero.Weapons and hero.Weapons["WeaponSworn"] == true
+	local didSwap = false
+
+	if targetPrimary == "WeaponSwornTome" then
+		-- Equip and swap ONLY for StaffMonkTomeAspect
+		if game.EquipWeapon and not (mapEquipped and mapEquipped["WeaponSwornTome"]) then
+			game.EquipWeapon({ Name = "WeaponSwornTome", DestinationId = heroId, LoadPackages = false })
+			didSwap = true
+		end
+		if game.SwapWeapon and (not mapEquipped or mapEquipped["WeaponSworn"]) then
+			game.SwapWeapon({ Name = "WeaponSworn", SwapWeaponName = "WeaponSwornTome", DestinationId = heroId, StompOriginalWeapon = true })
+			didSwap = true
+		end
+		if mapEquipped then
+			mapEquipped["WeaponSworn"] = nil
+			mapEquipped["WeaponSwornTome"] = true
+		end
+	else
+		-- For Mace, Magic Staff, Chimes, or unequipping SWORN: unconditionally strip Tome weapons!
+		local hadTome = mapEquipped and mapEquipped["WeaponSwornTome"]
+		if hadTome and hasSwornBase and not mapEquipped["WeaponSworn"] and game.SwapWeapon then
+			game.SwapWeapon({ Name = "WeaponSwornTome", SwapWeaponName = targetPrimary, DestinationId = heroId, StompOriginalWeapon = true })
+			didSwap = true
+		end
+		if game.UnequipWeapon then
+			game.UnequipWeapon({ Name = "WeaponSwornTome", DestinationId = heroId, UnloadPackages = false })
+		end
+		if mapEquipped then
+			mapEquipped["WeaponSwornTome"] = nil
+		end
+		if hasSwornBase then
+			if mapEquipped and not mapEquipped[targetPrimary] then
+				if game.EquipWeapon then
+					game.EquipWeapon({ Name = targetPrimary, DestinationId = heroId, LoadPackages = false })
+				end
+				mapEquipped[targetPrimary] = true
+				didSwap = true
+			end
+			if hadTome then
+				if game.ResetWeapon then
+					game.ResetWeapon({ DestinationId = heroId, Name = targetPrimary })
+					game.ResetWeapon({ DestinationId = heroId, Name = "WeaponSwornDash" })
+				end
+				if game.AddWeaponControl then
+					game.AddWeaponControl({ DestinationId = heroId, Name = targetPrimary })
+				end
+				didSwap = true
+			end
 		end
 	end
-	for _, w in ipairs({ "WeaponSwornSpecial", "WeaponSwornBlinkSpecial", "WeaponSwornAnywhereSpecial" }) do
-		if w ~= targetSpecial and weapons[w] then
-			game.SwapWeapon({ Name = w, SwapWeaponName = targetSpecial, DestinationId = heroId, StompOriginalWeapon = true })
+
+	if targetSpecial == "WeaponSwornAnywhereSpecial" then
+		if game.EquipWeapon and not (mapEquipped and mapEquipped["WeaponSwornAnywhereSpecial"]) then
+			game.EquipWeapon({ Name = "WeaponSwornAnywhereSpecial", DestinationId = heroId, LoadPackages = false })
+			didSwap = true
+		end
+		if game.SwapWeapon and (not mapEquipped or mapEquipped["WeaponSwornSpecial"]) then
+			game.SwapWeapon({ Name = "WeaponSwornSpecial", SwapWeaponName = "WeaponSwornAnywhereSpecial", DestinationId = heroId, StompOriginalWeapon = true })
+			didSwap = true
+		end
+		if mapEquipped then
+			mapEquipped["WeaponSwornSpecial"] = nil
+			mapEquipped["WeaponSwornAnywhereSpecial"] = true
+		end
+	else
+		local hadAnywhere = mapEquipped and mapEquipped["WeaponSwornAnywhereSpecial"]
+		if hadAnywhere and hasSwornBase and not mapEquipped["WeaponSwornSpecial"] and game.SwapWeapon then
+			game.SwapWeapon({ Name = "WeaponSwornAnywhereSpecial", SwapWeaponName = targetSpecial, DestinationId = heroId, StompOriginalWeapon = true })
+			didSwap = true
+		end
+		if game.UnequipWeapon then
+			game.UnequipWeapon({ Name = "WeaponSwornAnywhereSpecial", DestinationId = heroId, UnloadPackages = false })
+		end
+		if mapEquipped then
+			mapEquipped["WeaponSwornAnywhereSpecial"] = nil
+		end
+		if hasSwornBase then
+			if mapEquipped and not mapEquipped[targetSpecial] then
+				if game.EquipWeapon then
+					game.EquipWeapon({ Name = targetSpecial, DestinationId = heroId, LoadPackages = false })
+				end
+				mapEquipped[targetSpecial] = true
+				didSwap = true
+			end
+			if hadAnywhere then
+				if game.ResetWeapon then
+					game.ResetWeapon({ DestinationId = heroId, Name = targetSpecial })
+				end
+				if game.AddWeaponControl then
+					game.AddWeaponControl({ DestinationId = heroId, Name = targetSpecial })
+				end
+				didSwap = true
+			end
 		end
 	end
-	if game.MapState and game.MapState.EquippedWeapons then
-		game.MapState.EquippedWeapons[targetPrimary] = true
-		game.MapState.EquippedWeapons[targetSpecial] = true
+
+	-- Re-apply Aspect/Boon/Hammer PropertyChanges whenever SwapWeapon/EquipWeapon changed an active weapon
+	if didSwap and hasSwornBase and game.OrderAndApplyPropertyChanges and game.ToLookup then
+		game.OrderAndApplyPropertyChanges(game.ToLookup({
+			"WeaponSworn", "WeaponSworn2", "WeaponSworn3", "WeaponSworn4",
+			"WeaponSwornCombo5", "WeaponSworn5", "WeaponSwornDash", "WeaponSwornTome",
+			"WeaponSwornSpecial", "WeaponSwornSpecial2", "WeaponSwornAnywhereSpecial",
+		}))
 	end
 end
 
@@ -282,8 +416,12 @@ local function apply_sworn_dash_mode(heroId, forceProps)
 			game.UnequipWeapon({ Name = "WeaponSprint", DestinationId = heroId, UnloadPackages = false })
 		end
 		hero.Weapons["WeaponSprint"] = nil
+		if game.MapState and game.MapState.EquippedWeapons then
+			game.MapState.EquippedWeapons["WeaponSprint"] = nil
+		end
 	end
 	if (forceProps or didUnequip) and game.SetWeaponProperty then
+		-- Mirror Hades 1 RushWeapon (2 charges, no Sprint, no DashAttackQueue attack-disable effect)
 		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "ClipSize", Value = 2 })
 		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "ChargeTime", Value = 0 })
 		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "BlinkDuration", Value = 0.21 })
@@ -293,6 +431,12 @@ local function apply_sworn_dash_mode(heroId, forceProps)
 		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "BlockMoveInput", Value = true })
 		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "SwapOnFire", Value = "null" })
 		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "FullyAutomatic", Value = false })
+		if game.SetEffectProperty then
+			game.SetEffectProperty({ WeaponName = "WeaponBlink", EffectName = "DashAttackQueue", DestinationId = heroId, Property = "Active", Value = false })
+		end
+		if game.RunWeaponMethod then
+			game.RunWeaponMethod({ Id = heroId, Weapon = "WeaponBlink", Method = "forceReload" })
+		end
 	end
 end
 
@@ -308,6 +452,9 @@ local function restore_vanilla_dash_mode(heroId)
 		if game.EquipWeapon then
 			game.EquipWeapon({ Name = "WeaponSprint", DestinationId = heroId })
 		end
+		if game.MapState and game.MapState.EquippedWeapons then
+			game.MapState.EquippedWeapons["WeaponSprint"] = true
+		end
 		if game.SessionMapState and game.SessionMapState.WeaponsDisabled and game.SetWeaponProperty then
 			game.SetWeaponProperty({ WeaponName = "WeaponSprint", DestinationId = heroId, Property = "Enabled", Value = false })
 		end
@@ -322,12 +469,19 @@ local function restore_vanilla_dash_mode(heroId)
 		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "BlockMoveInput", Value = false })
 		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "SwapOnFire", Value = "WeaponSprint" })
 		game.SetWeaponProperty({ WeaponName = "WeaponBlink", DestinationId = heroId, Property = "FullyAutomatic", Value = true })
+		if game.SetEffectProperty then
+			game.SetEffectProperty({ WeaponName = "WeaponBlink", EffectName = "DashAttackQueue", DestinationId = heroId, Property = "Active", Value = true })
+		end
+		if game.RunWeaponMethod then
+			game.RunWeaponMethod({ Id = heroId, Weapon = "WeaponBlink", Method = "forceReload" })
+		end
 	end
 end
 
 local SWORN_CHARGE_INDICATOR_WEAPONS = {
 	"WeaponSworn", "WeaponSwornBow", "WeaponSwornTome", "WeaponSworn5",
 	"WeaponSwornSpecial", "WeaponSwornSpecial2", "WeaponSwornBlinkSpecial", "WeaponSwornAnywhereSpecial",
+	"WeaponSwornSpellAim", "WeaponSwornSpellInstant",
 }
 
 local function clear_sworn_mana_indicator(specificWeapon)
@@ -362,6 +516,9 @@ local function clear_sworn_variant(fallbackTargets, skipSetIdle)
 	if game.CurrentRun and game.CurrentRun.Hero and game.CurrentRun.Hero.ObjectId then
 		local heroId = game.CurrentRun.Hero.ObjectId
 		sync_sworn_subweapon_swaps(heroId, "WeaponSworn", "WeaponSwornSpecial")
+		if game.SwornRestoreVanillaCast then
+			game.SwornRestoreVanillaCast(heroId)
+		end
 		restore_vanilla_dash_mode(heroId)
 		restore_base_weapon_swaps()
 		if game.SwornSyncCannonHeatUI then
@@ -378,6 +535,9 @@ local function clear_sworn_variant(fallbackTargets, skipSetIdle)
 			game.SetUnitProperty({ Property = "StartGraphic", Value = "MelinoeStart", DestinationId = heroId })
 			game.SetUnitProperty({ Property = "MoveGraphic", Value = "MelinoeRun", DestinationId = heroId })
 			game.SetUnitProperty({ Property = "StopGraphic", Value = "MelinoeStop", DestinationId = heroId })
+			if melskin and game.SetupCostume then
+				pcall(game.SetupCostume)
+			end
 			if not skipSetIdle then
 				game.SetAnimation({ Name = "MelinoeIdle", DestinationId = heroId })
 			end
@@ -472,6 +632,39 @@ local function schedule_swap_reassert(expectedPrefix)
 	end
 end
 
+local MONK_MELSKIN_MODELS = {
+	["Paladin Outfit"] = "Monk_Paladin_Mesh",
+	["Tempest Outfit"] = "Monk_Tempest_Mesh",
+}
+
+local function has_active_monk_arachne_costume()
+	if not game.HeroHasTrait or not game.SwornMonkCostumeSet then
+		return false
+	end
+	for cname, _ in pairs(game.SwornMonkCostumeSet) do
+		if game.HeroHasTrait(cname) then
+			return true
+		end
+	end
+	return false
+end
+
+local function get_effective_sworn_model(spec)
+	if spec and spec.heroClass == "Monk" then
+		-- Active Arachne Boon costume always renders on Monk_Mesh (matching T_Monk_Base_Albedo UVs)
+		if has_active_monk_arachne_costume() then
+			return "Monk_Mesh"
+		end
+		if melskin and melskin.GetCurrentDress then
+			local ok, dress = pcall(melskin.GetCurrentDress)
+			if ok and dress and MONK_MELSKIN_MODELS[dress] then
+				return MONK_MELSKIN_MODELS[dress]
+			end
+		end
+	end
+	return spec and spec.model or "Monk_Mesh"
+end
+
 apply_sworn_spec = function(spec, opts)
 	if is_sworn_blocked() then
 		if activeSworn ~= nil then
@@ -510,11 +703,15 @@ apply_sworn_spec = function(spec, opts)
 	if not opts.swapsOnly then
 		-- Always re-apply model, graphics, and idle because other hero mods
 		-- (e.g. MelinoeCallsForAid) reset Melinoe defaults during EquipWeaponUpgrade.
-		game.SetThingProperty({ Property = "GrannyModel", Value = spec.model, DestinationId = heroId })
+		local targetModel = get_effective_sworn_model(spec)
+		game.SetThingProperty({ Property = "GrannyModel", Value = targetModel, DestinationId = heroId })
 		game.SetThingProperty({ Property = "Graphic", Value = spec.prefix .. "_Idle", DestinationId = heroId })
 		game.SetUnitProperty({ Property = "StartGraphic", Value = spec.prefix .. "_Run", DestinationId = heroId })
 		game.SetUnitProperty({ Property = "MoveGraphic", Value = spec.prefix .. "_Run", DestinationId = heroId })
 		game.SetUnitProperty({ Property = "StopGraphic", Value = spec.prefix .. "_Idle", DestinationId = heroId })
+		if melskin and game.SetupCostume then
+			pcall(game.SetupCostume)
+		end
 		game.SetAnimation({ Name = spec.prefix .. "_Idle", DestinationId = heroId })
 		schedule_swap_reassert(spec.prefix)
 	end
@@ -526,10 +723,18 @@ apply_sworn_spec = function(spec, opts)
 		targets = spec.targets,
 		heroClass = spec.heroClass,
 	}
-	local targetPrimary = SWORN_ASPECT_PRIMARY_WEAPON[spec.name] or "WeaponSworn"
-	local targetSpecial = SWORN_ASPECT_SPECIAL_WEAPON[spec.name] or "WeaponSwornSpecial"
-	sync_sworn_subweapon_swaps(heroId, targetPrimary, targetSpecial)
+	if not opts.swapsOnly then
+		local targetPrimary = SWORN_ASPECT_PRIMARY_WEAPON[spec.name] or "WeaponSworn"
+		local targetSpecial = SWORN_ASPECT_SPECIAL_WEAPON[spec.name] or "WeaponSwornSpecial"
+		sync_sworn_subweapon_swaps(heroId, targetPrimary, targetSpecial)
+		if game.SwornApplySelectedMonkSpell then
+			game.SwornApplySelectedMonkSpell(heroId)
+		end
+	end
 	apply_sworn_dash_mode(heroId, not opts.swapsOnly)
+	if game.SwornSyncSpellPedestal then
+		game.SwornSyncSpellPedestal()
+	end
 	if game.SwornSyncCannonHeatUI then
 		game.SwornSyncCannonHeatUI()
 	end
@@ -583,6 +788,10 @@ end
 
 function game.SetupMonkTomeAspect()
 	run_setup_aspect("StaffMonkTomeAspect")
+end
+
+function game.SetupMonkChimesAspect()
+	run_setup_aspect("StaffMonkChimesAspect")
 end
 
 function game.SetupMonkMaceAspect()
@@ -680,9 +889,45 @@ function RegisterSwornLateWraps()
 	end
 	lateWrapsRegistered = true
 
+	-- When WeaponSprint is unequipped (Monk's Hades-1-style 2-charge dash),
+	-- skip vanilla CheckAutoSprint / HoldSprintUntilInput so SessionMapState.SprintActive
+	-- is never stuck true (which would prevent vanilla CheckDashManeuverEnd from running).
+	local function is_sworn_no_sprint_active()
+		local hero = game.CurrentRun and game.CurrentRun.Hero
+		return hero ~= nil and hero.Weapons ~= nil and hero.Weapons["WeaponSworn"] ~= nil and not hero.Weapons["WeaponSprint"]
+	end
+
+	local function clear_phantom_sprint_state()
+		if game.SessionMapState then
+			game.SessionMapState.SprintActive = nil
+			game.SessionMapState.LockSprintActive = nil
+			game.SessionMapState.WaitUntilAutoSprintInput = nil
+		end
+	end
+
+	if game.CheckAutoSprint then
+		modutil.mod.Path.Wrap("CheckAutoSprint", function(base, ...)
+			if is_sworn_no_sprint_active() then
+				clear_phantom_sprint_state()
+				return
+			end
+			return base(...)
+		end)
+	end
+
+	if game.HoldSprintUntilInput then
+		modutil.mod.Path.Wrap("HoldSprintUntilInput", function(base, ...)
+			if is_sworn_no_sprint_active() then
+				clear_phantom_sprint_state()
+				return
+			end
+			return base(...)
+		end)
+	end
+
 	local function is_sworn_no_mana_indicator_weapon(weaponName, weaponData)
 		local wn = weaponName or (weaponData and weaponData.Name)
-		if wn == "WeaponSwornTome" then
+		if wn == "WeaponSwornTome" or wn == "WeaponSwornSpellAim" or wn == "WeaponSwornSpellInstant" then
 			return true
 		end
 		if wn == "WeaponSwornAnywhereSpecial" and game.HeroHasTrait and game.HeroHasTrait("StaffMonkTomeAspect") then
@@ -807,6 +1052,21 @@ function RegisterSwornLateWraps()
 	modutil.mod.Path.Wrap("SetupHeroObject", function(base, room, applyLuaUpgrades)
 		local ret = base(room, applyLuaUpgrades)
 		sync_sworn_variant({})
+		return ret
+	end)
+
+	modutil.mod.Path.Wrap("SetupCostume", function(base, skipCostume)
+		local ret = base(skipCostume)
+		if activeSworn ~= nil and activeSworn.heroClass == "Monk" and game.CurrentRun and game.CurrentRun.Hero and game.CurrentRun.Hero.ObjectId then
+			local heroId = game.CurrentRun.Hero.ObjectId
+			local targetModel = get_effective_sworn_model(activeSworn)
+			if game.GetThingDataValue then
+				local curModel = game.GetThingDataValue({ Id = heroId, Property = "GrannyModel" })
+				if curModel ~= targetModel then
+					game.SetThingProperty({ Property = "GrannyModel", Value = targetModel, DestinationId = heroId })
+				end
+			end
+		end
 		return ret
 	end)
 

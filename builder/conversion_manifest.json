@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "slice_id": "monk_wirral_v1",
-  "mod_version": "0.1.2",
+  "mod_version": "0.1.3",
   "sworn_unity_version": "2022.3.28f1",
   "scale_conversion": {
     "sworn_hero_height_720p_px": 92,
@@ -38,6 +38,11 @@
       "codec": "BC7",
       "staging_dir": "assets_generated/processed/JarlUlsfark-SWORNConstructs_BiomeWirralForest",
       "no_dir_prefix": true
+    },
+    "JarlUlsfark-SWORNConstructs_MonkSpells": {
+      "target_pkg": "data/JarlUlsfark-SWORNConstructs_MonkSpells.pkg",
+      "codec": "BC7",
+      "staging_dir": "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells"
     }
   },
   "required_runtime_files": [
@@ -45,9 +50,13 @@
     "Monk.gpk",
     "Monk.sdb",
     "Monk_Base_Albedo.pkg",
+    "Monk_Paladin_Albedo.pkg",
+    "Monk_Tempest_Albedo.pkg",
+    "Monk_Arachne_Albedos.pkg",
     "Monk_Mace_Albedo.pkg",
     "Monk_MagicStaff_Albedo.pkg",
     "Monk_Tome_Albedo.pkg",
+    "Monk_Chimes_Albedo.pkg",
     "JarlUlsfark-SWORNConstructs_MonkWeapons.pkg",
     "JarlUlsfark-SWORNConstructs_MonkWeapons.pkg_manifest",
     "Sworn_Pedestal.gpk",
@@ -157,7 +166,14 @@
     "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_MiniBoss_01.sjson",
     "Content\\Maps\\R_MiniBoss_02.map_text",
     "Content\\Maps\\bin\\R_MiniBoss_02.thing_bin",
-    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_MiniBoss_02.sjson"
+    "Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapTerrain_R_MiniBoss_02.sjson",
+    "Sworn_MotifBook.gpk",
+    "Sworn_MotifBook_Albedo.pkg",
+    "Sworn_CrystalTurret.gpk",
+    "Sworn_CrystalTurret_Albedo.pkg",
+    "JarlUlsfark-SWORNConstructs_MonkSpells.pkg",
+    "JarlUlsfark-SWORNConstructs_MonkSpells.pkg_manifest",
+    "Hell2Modding-SJSON\\Animations\\Z_SwornConstructs_MonkSpellAnimations.sjson"
   ],
   "assets": [
     {
@@ -2504,6 +2520,21 @@
           "bundle": "base_weapon_mace_texture_assets_all.bundle",
           "asset_name": "T_Mace_Base_Albedo",
           "asset_type": "Texture2D"
+        },
+        {
+          "bundle": "base_player_character_heavymagical_texture_assets_all.bundle",
+          "asset_name": "T_Monk_Paladin_Albedo",
+          "asset_type": "Texture2D"
+        },
+        {
+          "bundle": "base_player_character_heavymagical_model_assets_all.bundle",
+          "asset_name": "Valeria_Cosmetics01",
+          "asset_type": "SkinnedMeshRenderer"
+        },
+        {
+          "bundle": "base_player_character_heavymagical_texture_assets_all.bundle",
+          "asset_name": "T_Monk_Prayer_Albedo",
+          "asset_type": "Texture2D"
         }
       ],
       "transform": {
@@ -2522,7 +2553,10 @@
           "assets_generated/models/Monk/Monk_Base_Albedo.pkg",
           "assets_generated/models/Monk/Monk_MagicStaff_Albedo.pkg",
           "assets_generated/models/Monk/Monk_Mace_Albedo.pkg",
-          "assets_generated/models/Monk/Monk_Tome_Albedo.pkg"
+          "assets_generated/models/Monk/Monk_Tome_Albedo.pkg",
+          "assets_generated/models/Monk/Monk_Chimes_Albedo.pkg",
+          "assets_generated/models/Monk/Monk_Paladin_Albedo.pkg",
+          "assets_generated/models/Monk/Monk_Tempest_Albedo.pkg"
         ],
         "deployed_rel_paths": [
           "data/Monk.gpk",
@@ -2530,11 +2564,14 @@
           "data/Monk_Base_Albedo.pkg",
           "data/Monk_MagicStaff_Albedo.pkg",
           "data/Monk_Mace_Albedo.pkg",
-          "data/Monk_Tome_Albedo.pkg"
+          "data/Monk_Tome_Albedo.pkg",
+          "data/Monk_Chimes_Albedo.pkg",
+          "data/Monk_Paladin_Albedo.pkg",
+          "data/Monk_Tempest_Albedo.pkg"
         ]
       },
       "verification": {
-        "entry_count": 58,
+        "entry_count": 84,
         "mesh_entries": [
           {
             "entry": "Monk_Mesh",
@@ -2563,12 +2600,61 @@
             "verts": 1016,
             "shadow_verts": 69,
             "bones": 8
+          },
+          {
+            "entry": "Monk_Chimes_Mesh",
+            "tex": "GR2/Monk_Chimes_Albedo.png",
+            "verts": 3104,
+            "shadow_verts": 74,
+            "bones": 1
+          },
+          {
+            "entry": "Monk_Chimes_Kit_Mesh",
+            "tex": "GR2/Monk_Chimes_Albedo.png",
+            "verts": 3104,
+            "shadow_verts": 74,
+            "bones": 1
+          },
+          {
+            "entry": "Monk_Paladin_Mesh",
+            "tex": "GR2/Monk_Paladin_Albedo.png",
+            "verts": 6866,
+            "shadow_verts": 222,
+            "bones": 60
+          },
+          {
+            "entry": "Monk_Tempest_Mesh",
+            "tex": "GR2/Monk_Tempest_Albedo.png",
+            "verts": 14044,
+            "shadow_verts": 221,
+            "bones": 60
+          },
+          {
+            "entry": "Monk_MagicStaff_Kit_Mesh",
+            "tex": "GR2/Monk_MagicStaff_Albedo.png",
+            "verts": 1571,
+            "shadow_verts": 69,
+            "bones": 1
+          },
+          {
+            "entry": "Monk_Mace_Kit_Mesh",
+            "tex": "GR2/Monk_Mace_Albedo.png",
+            "verts": 1070,
+            "shadow_verts": 76,
+            "bones": 1
+          },
+          {
+            "entry": "Monk_Tome_Kit_Mesh",
+            "tex": "GR2/Monk_Tome_Albedo.png",
+            "verts": 1016,
+            "shadow_verts": 69,
+            "bones": 1
           }
         ],
-        "clip_count": 54,
-        "animated_clip_count": 50,
+        "clip_count": 73,
+        "animated_clip_count": 68,
         "has_sdb": true,
-        "sdb_crc": 2044820303,
+        "sdb_crc": 320324856,
         "pkg_entries": [
           {
             "pkg": "Monk_Base_Albedo.pkg",
@@ -2613,9 +2699,248 @@
             "mips": 6,
             "format": 28,
             "payload_bytes": 349440
+          },
+          {
+            "pkg": "Monk_Chimes_Albedo.pkg",
+            "key": "GR2\\Monk_Chimes_Albedo",
+            "size": [
+              512,
+              512
+            ],
+            "mips": 6,
+            "format": 28,
+            "payload_bytes": 349440
+          },
+          {
+            "pkg": "Monk_Paladin_Albedo.pkg",
+            "key": "GR2\\Monk_Paladin_Albedo",
+            "size": [
+              512,
+              512
+            ],
+            "mips": 6,
+            "format": 28,
+            "payload_bytes": 349440
+          },
+          {
+            "pkg": "Monk_Tempest_Albedo.pkg",
+            "key": "GR2\\Monk_Tempest_Albedo",
+            "size": [
+              512,
+              512
+            ],
+            "mips": 6,
+            "format": 28,
+            "payload_bytes": 349440
           }
         ],
-        "sha256_tree": "59f1882ee97a1813b24b28f9955d012af346288cd6e20bd4ecf446d125be9a27"
+        "sha256_tree": "fab2f5d37462cd3f747900a3d39aeee566aa1e9a38976d187690c8fc42830667",
+        "sdb_string_count": 430
+      }
+    },
+    {
+      "asset_id": "monk_arachne_albedos",
+      "category": "hero_costume_texture",
+      "layer_role": "model_texture",
+      "sources": [
+        {
+          "bundle": "base_player_character_heavymagical_texture_assets_all.bundle",
+          "asset_name": "T_Monk_Base_Albedo",
+          "asset_type": "Texture2D"
+        }
+      ],
+      "transform": {
+        "script": "png_to_hades2_pkg.py",
+        "mode": "cloth_recolor_pkg",
+        "cli_args": [],
+        "mask": {
+          "lum_min": 0.46,
+          "lum_ramp": 0.1,
+          "sat_max": 0.25,
+          "sat_ramp": 0.07,
+          "exclude_rects": [
+            [
+              0.458,
+              0.858,
+              0.522,
+              0.892
+            ]
+          ]
+        },
+        "variants": [
+          {
+            "tex_name": "Monk_Arachne_Lavender",
+            "rgb": [
+              206,
+              168,
+              238
+            ],
+            "brightness_boost": 1.05
+          },
+          {
+            "tex_name": "Monk_Arachne_Azure",
+            "rgb": [
+              62,
+              138,
+              240
+            ],
+            "brightness_boost": 1.05
+          },
+          {
+            "tex_name": "Monk_Arachne_Emerald",
+            "rgb": [
+              58,
+              206,
+              102
+            ],
+            "brightness_boost": 1.05
+          },
+          {
+            "tex_name": "Monk_Arachne_Onyx",
+            "rgb": [
+              66,
+              62,
+              74
+            ],
+            "brightness_boost": 1.0
+          },
+          {
+            "tex_name": "Monk_Arachne_Fuchsia",
+            "rgb": [
+              224,
+              74,
+              156
+            ],
+            "brightness_boost": 1.05
+          },
+          {
+            "tex_name": "Monk_Arachne_Gilded",
+            "rgb": [
+              238,
+              190,
+              58
+            ],
+            "brightness_boost": 1.08
+          },
+          {
+            "tex_name": "Monk_Arachne_Moonlight",
+            "rgb": [
+              188,
+              214,
+              250
+            ],
+            "brightness_boost": 1.1
+          },
+          {
+            "tex_name": "Monk_Arachne_Crimson",
+            "rgb": [
+              216,
+              46,
+              54
+            ],
+            "brightness_boost": 1.05
+          }
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "pkg_rel_path": "assets_generated/models/Monk/Monk_Arachne_Albedos.pkg",
+        "deployed_rel_paths": [
+          "data/Monk_Arachne_Albedos.pkg"
+        ]
+      },
+      "verification": {
+        "pkg_entries": [
+          {
+            "pkg": "Monk_Arachne_Albedos.pkg",
+            "key": "GR2\\Monk_Arachne_Lavender",
+            "size": [
+              512,
+              512
+            ],
+            "mips": 6,
+            "format": 28,
+            "payload_bytes": 349440
+          },
+          {
+            "pkg": "Monk_Arachne_Albedos.pkg",
+            "key": "GR2\\Monk_Arachne_Azure",
+            "size": [
+              512,
+              512
+            ],
+            "mips": 6,
+            "format": 28,
+            "payload_bytes": 349440
+          },
+          {
+            "pkg": "Monk_Arachne_Albedos.pkg",
+            "key": "GR2\\Monk_Arachne_Emerald",
+            "size": [
+              512,
+              512
+            ],
+            "mips": 6,
+            "format": 28,
+            "payload_bytes": 349440
+          },
+          {
+            "pkg": "Monk_Arachne_Albedos.pkg",
+            "key": "GR2\\Monk_Arachne_Onyx",
+            "size": [
+              512,
+              512
+            ],
+            "mips": 6,
+            "format": 28,
+            "payload_bytes": 349440
+          },
+          {
+            "pkg": "Monk_Arachne_Albedos.pkg",
+            "key": "GR2\\Monk_Arachne_Fuchsia",
+            "size": [
+              512,
+              512
+            ],
+            "mips": 6,
+            "format": 28,
+            "payload_bytes": 349440
+          },
+          {
+            "pkg": "Monk_Arachne_Albedos.pkg",
+            "key": "GR2\\Monk_Arachne_Gilded",
+            "size": [
+              512,
+              512
+            ],
+            "mips": 6,
+            "format": 28,
+            "payload_bytes": 349440
+          },
+          {
+            "pkg": "Monk_Arachne_Albedos.pkg",
+            "key": "GR2\\Monk_Arachne_Moonlight",
+            "size": [
+              512,
+              512
+            ],
+            "mips": 6,
+            "format": 28,
+            "payload_bytes": 349440
+          },
+          {
+            "pkg": "Monk_Arachne_Albedos.pkg",
+            "key": "GR2\\Monk_Arachne_Crimson",
+            "size": [
+              512,
+              512
+            ],
+            "mips": 6,
+            "format": 28,
+            "payload_bytes": 349440
+          }
+        ],
+        "sha256_tree": "279146df17077b41ec438c3c874cb5f0ed0bc393a497c03d66438505275e5b91"
       }
     },
     {
@@ -6842,7 +7167,29 @@
           "Mace_Primary_Swing",
           "Mace_Primary_Slam",
           "Mace_Secondary_Summon",
-          "Mace_Secondary_Lightning"
+          "Mace_Secondary_Lightning",
+          "Tome_Primary_Prepare",
+          "Tome_Primary_Fire",
+          "Tome_Primary_End",
+          "Tome_Secondary_Prepare",
+          "Tome_Secondary_Fire",
+          "Tome_Secondary_End",
+          "Chimes_Primary_Throw",
+          "Chimes_Primary_Land",
+          "Chimes_Primary_Explode",
+          "Chimes_Secondary_Throw",
+          "Chimes_Secondary_Explode",
+          "StormCall_Release",
+          "StormCall_Strike",
+          "StormCall_Thunder",
+          "StormCall_End",
+          "CrystalTurret_Start",
+          "CrystalTurret_Pulse",
+          "CrystalTurret_End",
+          "BlackHole_Start",
+          "BlackHole_Explode",
+          "ArcaneShield_Start",
+          "ArcaneShield_End"
         ]
       },
       "original_overlay": null,
@@ -10231,6 +10578,3738 @@
           "Content/Maps/R_PostBoss_01.map_text",
           "Content/Maps/bin/R_PostBoss_01.thing_bin"
         ]
+      }
+    },
+    {
+      "asset_id": "monk_weapon_icon_chimes",
+      "category": "Monk/Icons",
+      "layer_role": "weapon_icon",
+      "sources": [
+        {
+          "bundle": "base_weapon_chimes_texture_assets_all.bundle",
+          "asset_name": "T_ChimesIcon_Base",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "128",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkWeaponIcons/T_ChimesIcon_Base.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkWeaponIcons\\T_ChimesIcon_Base",
+        "sjson_animations": [
+          "MonkIcon_Chimes"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "dcf437a98087dfe8a064e367b93ae036cfac530e47978d13f92ac6719c6232e2"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_chimes_blessing_capriccio",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Chimes_Blessing_Capriccio",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Chimes_Blessing_Capriccio.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_Capriccio",
+        "sjson_animations": [
+          "SwornHammerIcon_Chimes_Blessing_Capriccio"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "186275368b38379287b5df1239aa89189d056bdbcda9b92e172c428b35a44fb1"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_chimes_blessing_coda",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Chimes_Blessing_Coda",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Chimes_Blessing_Coda.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_Coda",
+        "sjson_animations": [
+          "SwornHammerIcon_Chimes_Blessing_Coda"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "f2feef795e05f9d499e481b2711d63bf6801c870c1dd987b9a8009add191938f"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_chimes_blessing_echoingnotes",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Chimes_Blessing_EchoingNotes",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Chimes_Blessing_EchoingNotes.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_EchoingNotes",
+        "sjson_animations": [
+          "SwornHammerIcon_Chimes_Blessing_EchoingNotes"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "1a2285e8530bc605d460ad3506965ec23e3a04ad231f1d13c3fa9814e368691b"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_chimes_blessing_grazioso",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Chimes_Blessing_Grazioso",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Chimes_Blessing_Grazioso.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_Grazioso",
+        "sjson_animations": [
+          "SwornHammerIcon_Chimes_Blessing_Grazioso"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "40a44d4544f89df57b6156b3f859090276d10f7aa7f7a8933410d7c70dbddcda"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_chimes_blessing_hollowpitch",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Chimes_Blessing_HollowPitch",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Chimes_Blessing_HollowPitch.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_HollowPitch",
+        "sjson_animations": [
+          "SwornHammerIcon_Chimes_Blessing_HollowPitch"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "0ef3ac8d7fcac6587be30fe7b9035472822e54980b86e55da3b583ebc47d91b5"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_chimes_blessing_jitterbug",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Chimes_Blessing_Jitterbug",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Chimes_Blessing_Jitterbug.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_Jitterbug",
+        "sjson_animations": [
+          "SwornHammerIcon_Chimes_Blessing_Jitterbug"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "ce1a3140df5366d866d1a927a2fa65c152aefd68034935ab56938f58acf6f074"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_chimes_blessing_ornamentalnote",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Chimes_Blessing_OrnamentalNote",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Chimes_Blessing_OrnamentalNote.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_OrnamentalNote",
+        "sjson_animations": [
+          "SwornHammerIcon_Chimes_Blessing_OrnamentalNote"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "b261f5797cec6e41e18d69b8665bae8c8c1ab75d46ad1c475c142a9f4e94ece7"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_chimes_blessing_resonantblast",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Chimes_Blessing_ResonantBlast",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Chimes_Blessing_ResonantBlast.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_ResonantBlast",
+        "sjson_animations": [
+          "SwornHammerIcon_Chimes_Blessing_ResonantBlast"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "6973544a3fae1b2a5a4edd7983e4fd3909c3a706eda8c040994bb52024189aaf"
+      }
+    },
+    {
+      "asset_id": "monk_hammer_icon_chimes_blessing_reverberate",
+      "category": "Monk/Hammer Icons",
+      "layer_role": "hammer_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Chimes_Blessing_Reverberate",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "116",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkHammerIcons/Chimes_Blessing_Reverberate.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkHammerIcons\\Chimes_Blessing_Reverberate",
+        "sjson_animations": [
+          "SwornHammerIcon_Chimes_Blessing_Reverberate"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "69bd2da6261085393bd85002decadca7709752d97edf98eb5a9731cf13696b77"
+      }
+    },
+    {
+      "asset_id": "monk_chimes_music_notes",
+      "category": "Monk/Chimes Attack",
+      "layer_role": "projectile",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_MusicNote0",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "slice_sheet",
+        "cli_args": [
+          "--mode",
+          "slice_sheet",
+          "--cols",
+          "2",
+          "--rows",
+          "2",
+          "--auto-crop-cell",
+          "--canvas-size",
+          "128",
+          "--fit-fraction",
+          "0.78",
+          "--gamma",
+          "0.65",
+          "--alpha-power",
+          "0.60",
+          "--glow-boost",
+          "1.35",
+          "--halo-radius",
+          "5",
+          "--halo-strength",
+          "0.55",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesMusicNote/MonkChimesMusicNote0001.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesMusicNote/MonkChimesMusicNote0002.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesMusicNote/MonkChimesMusicNote0003.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesMusicNote/MonkChimesMusicNote0004.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesMusicNote\\MonkChimesMusicNote",
+        "sjson_animations": [
+          "MonkChimesNoteFx",
+          "MonkChimesSpecialNoteFx",
+          "MonkChimesBurstNoteFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 4,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "36817ad6af98b73eee0b2ff5e7309ae081f00fee9d6803041ce6b590a5be5695"
+      }
+    },
+    {
+      "asset_id": "monk_chimes_music_notes_dark",
+      "category": "Monk/Chimes Attack",
+      "layer_role": "dark_backing",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_MusicNote0",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "slice_sheet",
+        "cli_args": [
+          "--mode",
+          "slice_sheet",
+          "--cols",
+          "2",
+          "--rows",
+          "2",
+          "--auto-crop-cell",
+          "--canvas-size",
+          "128",
+          "--fit-fraction",
+          "0.78",
+          "--gamma",
+          "0.75",
+          "--dark-backing",
+          "--dark-dilate-radius",
+          "2.0",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesMusicNoteDark/MonkChimesMusicNoteDark0001.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesMusicNoteDark/MonkChimesMusicNoteDark0002.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesMusicNoteDark/MonkChimesMusicNoteDark0003.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesMusicNoteDark/MonkChimesMusicNoteDark0004.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesMusicNoteDark\\MonkChimesMusicNoteDark",
+        "sjson_animations": [
+          "MonkChimesNoteDarkFx",
+          "MonkChimesSpecialNoteDarkFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 4,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "0bc94e66de53074d0812d2beab205168dc2cd177478520c808ba06cddac98066"
+      }
+    },
+    {
+      "asset_id": "monk_chimes_rune",
+      "category": "Monk/Chimes Explosion",
+      "layer_role": "rune_core",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Ring_67",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--fit-fraction",
+          "0.92",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.65",
+          "--alpha-power",
+          "0.65",
+          "--glow-boost",
+          "1.45",
+          "--halo-radius",
+          "5",
+          "--halo-strength",
+          "0.40",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesRune.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesRune",
+        "sjson_animations": [
+          "MonkChimesCastRuneFx",
+          "MonkChimesLightRuneFx",
+          "MonkChimesSpecialRuneFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "f8aef52c660460afd5d78be6f07dd05ff914a44cf32190156456035b83b22241"
+      }
+    },
+    {
+      "asset_id": "monk_chimes_ring",
+      "category": "Monk/Chimes Explosion",
+      "layer_role": "ground_ring",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Ring_66",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--fit-fraction",
+          "0.92",
+          "--threshold",
+          "0.03",
+          "--gamma",
+          "0.70",
+          "--alpha-power",
+          "0.70",
+          "--glow-boost",
+          "1.30",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesRing.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesRing",
+        "sjson_animations": [
+          "MonkChimesLightRingFx",
+          "MonkChimesSpecialRingFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "62223b2bb2c71a730efac0f5d24442672e62204a1b74ee60c3c32ce2533b4864"
+      }
+    },
+    {
+      "asset_id": "monk_chimes_shockwave",
+      "category": "Monk/Chimes Explosion",
+      "layer_role": "ground_ring",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Ring_69",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--fit-fraction",
+          "0.94",
+          "--threshold",
+          "0.03",
+          "--gamma",
+          "0.70",
+          "--alpha-power",
+          "0.70",
+          "--glow-boost",
+          "1.35",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesShockwave.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesShockwave",
+        "sjson_animations": [
+          "MonkChimesLightExplodeFx",
+          "MonkChimesSpecialExplodeFx",
+          "MonkChimesLandingRingFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "883906f0b2d768b97607475b37f442261e73783f7fa20d477661b65cc54be227"
+      }
+    },
+    {
+      "asset_id": "monk_chimes_landing_crest",
+      "category": "Monk/Chimes Attack",
+      "layer_role": "ground_ring",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Ring_71",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--fit-fraction",
+          "0.92",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.70",
+          "--alpha-power",
+          "0.68",
+          "--glow-boost",
+          "1.35",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesLandingCrest.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesLandingCrest",
+        "sjson_animations": [
+          "MonkChimesLandingFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "6fa5112b346a11ccf8cb8cbf83babe1906a4ed614d595a0277c00d7e0e665ace"
+      }
+    },
+    {
+      "asset_id": "monk_chimes_soundwave_dark",
+      "category": "Monk/Chimes Explosion",
+      "layer_role": "dark_backing",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Ring_68",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--fit-fraction",
+          "0.92",
+          "--threshold",
+          "0.05",
+          "--gamma",
+          "0.80",
+          "--dark-backing",
+          "--dark-dilate-radius",
+          "1.4",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesSoundwaveDark.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesSoundwaveDark",
+        "sjson_animations": [
+          "MonkChimesSoundwaveDarkFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "4379b22f24450391864d26f3c3ae11fcf719d8be0d144045a9e1b81981fe1008"
+      }
+    },
+    {
+      "asset_id": "monk_chimes_blast_flare",
+      "category": "Monk/Chimes Explosion",
+      "layer_role": "impact_core",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Flare_13",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--fit-fraction",
+          "0.90",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.62",
+          "--alpha-power",
+          "0.62",
+          "--glow-boost",
+          "1.45",
+          "--halo-radius",
+          "5",
+          "--halo-strength",
+          "0.45",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesBlastFlare.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesBlastFlare",
+        "sjson_animations": [
+          "MonkChimesBlastFlareFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "57df4038a13e6faa1d32de934f6c18874fc9b093d38bdd77323d94d154cbb67f"
+      }
+    },
+    {
+      "asset_id": "monk_chimes_spark",
+      "category": "Monk/Chimes Attack",
+      "layer_role": "visual_fx_particle",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Particle_2",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "128",
+          "--fit-fraction",
+          "0.86",
+          "--threshold",
+          "0.03",
+          "--gamma",
+          "0.65",
+          "--alpha-power",
+          "0.65",
+          "--glow-boost",
+          "1.40",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesSpark.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesSpark",
+        "sjson_animations": [
+          "MonkChimesSparkFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "8edecca1f6080dbf26559123b94f12858f494b08918772c8e970bfe454a011b7"
+      }
+    },
+    {
+      "asset_id": "monk_chimes_trail",
+      "category": "Monk/Chimes Attack",
+      "layer_role": "trail",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Trail_65",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-width",
+          "256",
+          "--canvas-height",
+          "96",
+          "--threshold",
+          "0.03",
+          "--gamma",
+          "0.68",
+          "--alpha-power",
+          "0.72",
+          "--glow-boost",
+          "1.30",
+          "--edge-fade-x",
+          "0.32",
+          "--edge-fade-y",
+          "0.08",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkWeapons/MonkAttackVFX/MonkChimesTrail.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkWeapons",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkWeapons\\MonkAttackVFX\\MonkChimesTrail",
+        "sjson_animations": [
+          "MonkChimesTrailFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          96
+        ],
+        "sha256_tree": "1259941862b38d073807dbd7134e8efb854f5e089c072b02886c2063fc05d769"
+      }
+    },
+    {
+      "asset_id": "sworn_motif_book",
+      "category": "Hub/Spell Pedestal",
+      "layer_role": "3d_model",
+      "sources": [
+        {
+          "bundle": "base_prop_general_assets_all.bundle",
+          "asset_name": "MotifBook_Mesh",
+          "asset_type": "SkinnedMeshRenderer",
+          "container_guid_hint": null
+        },
+        {
+          "bundle": "base_prop_general_texture_assets_all.bundle",
+          "asset_name": "MotifBook_Primary",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        },
+        {
+          "bundle": "base_prop_general_texture_assets_all.bundle",
+          "asset_name": "MotifBook_Emission",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/pack_combined_gpk.py",
+        "mode": "combined_gpk",
+        "cli_args": [
+          "--recipe",
+          "recipes/sworn_motif_book_recipe.json"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "gpk_rel_path": "data/Sworn_MotifBook.gpk",
+        "sdb_rel_path": null,
+        "pkg_rel_paths": [
+          "data/Sworn_MotifBook_Albedo.pkg"
+        ],
+        "entries": [
+          "Sworn_MotifBook_Mesh",
+          "Sworn_MotifBook_OpenClip",
+          "Sworn_MotifBook_CloseClip",
+          "Sworn_MotifBook_OpenIdle",
+          "Sworn_MotifBook_ClosedIdle"
+        ]
+      },
+      "verification": {
+        "entry_count": 5,
+        "clip_count": 4,
+        "meshes": [
+          {
+            "entry": "Sworn_MotifBook_Mesh",
+            "tex": "GR2/Sworn_MotifBook_Albedo.png",
+            "pkg": "Sworn_MotifBook_Albedo.pkg",
+            "verts": 112,
+            "tris": 108,
+            "bones": 3
+          }
+        ]
+      }
+    },
+    {
+      "asset_id": "sworn_crystal_turret",
+      "category": "Monk/Spell CrystalTurret",
+      "layer_role": "3d_model",
+      "sources": [
+        {
+          "bundle": "base_player_character_lightmagical_model_assets_all.bundle",
+          "asset_name": "MESH_Turret_Crystal_Full",
+          "asset_type": "Mesh",
+          "container_guid_hint": null
+        },
+        {
+          "bundle": "base_player_character_lightmagical_texture_assets_all.bundle",
+          "asset_name": "Arcaneturret_crystal_emissive",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/pack_combined_gpk.py",
+        "mode": "combined_gpk",
+        "cli_args": [
+          "--recipe",
+          "recipes/sworn_crystal_turret_recipe.json"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "gpk_rel_path": "data/Sworn_CrystalTurret.gpk",
+        "sdb_rel_path": null,
+        "pkg_rel_paths": [
+          "data/Sworn_CrystalTurret_Albedo.pkg"
+        ],
+        "entries": [
+          "Sworn_CrystalTurret_Mesh",
+          "Sworn_CrystalTurret_Idle",
+          "Sworn_CrystalTurret_Fire",
+          "Sworn_CrystalTurret_Death"
+        ]
+      },
+      "verification": {
+        "entry_count": 4,
+        "clip_count": 3,
+        "meshes": [
+          {
+            "entry": "Sworn_CrystalTurret_Mesh",
+            "tex": "GR2/Sworn_CrystalTurret_Albedo.png",
+            "pkg": "Sworn_CrystalTurret_Albedo.pkg",
+            "verts": 78,
+            "tris": 42,
+            "bones": 1
+          }
+        ]
+      }
+    },
+    {
+      "asset_id": "monk_spell_icon_stormcall",
+      "category": "Monk/Spells Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Storm Call_Icon",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellIcons/SpellIcon_StormCall.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellIcons\\SpellIcon_StormCall",
+        "sjson_animations": [
+          "SwornSpellIcon_StormCall"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "776483bda19825f2257c1eba8e662606942581b11e496d7f8486a7f9c7553d34"
+      }
+    },
+    {
+      "asset_id": "monk_spell_icon_crystalturret",
+      "category": "Monk/Spells Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Arcane Turret",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellIcons/SpellIcon_CrystalTurret.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellIcons\\SpellIcon_CrystalTurret",
+        "sjson_animations": [
+          "SwornSpellIcon_CrystalTurret"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "a2b03518f9d8d5eb811238a8e802696c211e63a4c9f47733ac7c84c529f0698f"
+      }
+    },
+    {
+      "asset_id": "monk_spell_icon_blackhole",
+      "category": "Monk/Spells Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Black Hole",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellIcons/SpellIcon_BlackHole.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellIcons\\SpellIcon_BlackHole",
+        "sjson_animations": [
+          "SwornSpellIcon_BlackHole"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "753d9a4eb650f7cb7990e9def0fbe550ebba7a8413ec518e5dd1f6b1a0abaee4"
+      }
+    },
+    {
+      "asset_id": "monk_spell_icon_arcaneshield",
+      "category": "Monk/Spells Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Arcane Shield_Icon",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellIcons/SpellIcon_ArcaneShield.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellIcons\\SpellIcon_ArcaneShield",
+        "sjson_animations": [
+          "SwornSpellIcon_ArcaneShield"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "f3022cea2be4edf47a77dcddf9fce3e031236c10bd200a9384965b653b58c4c4"
+      }
+    },
+    {
+      "asset_id": "monk_spell_hammer_icon_stormcall_maelstrom",
+      "category": "Monk/Spells Hammer Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "patch_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Spell_StormCall_Maelstrom",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellHammerIcons/Spell_StormCall_Maelstrom.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_StormCall_Maelstrom",
+        "sjson_animations": [
+          "SwornHammerIcon_Spell_StormCall_Maelstrom"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "0b61076c39e8e3b634691c523583402aba7e8f899200405193dddc58e232800a"
+      }
+    },
+    {
+      "asset_id": "monk_spell_hammer_icon_stormcall_pursuingstorm",
+      "category": "Monk/Spells Hammer Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "patch_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Spell_StormCall_PursuingStorm",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellHammerIcons/Spell_StormCall_PursuingStorm.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_StormCall_PursuingStorm",
+        "sjson_animations": [
+          "SwornHammerIcon_Spell_StormCall_PursuingStorm"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "a0d43fc8004bc0d96dd36bb1c90ec7ade13c40e1eac2205e42a3c108cc3beb59"
+      }
+    },
+    {
+      "asset_id": "monk_spell_hammer_icon_stormcall_stormsurge",
+      "category": "Monk/Spells Hammer Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "patch_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Spell_StormCall_StormSurge",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellHammerIcons/Spell_StormCall_StormSurge.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_StormCall_StormSurge",
+        "sjson_animations": [
+          "SwornHammerIcon_Spell_StormCall_StormSurge"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "8bc50f293fd55c9c08d55cb8875934f7eb254d2553c42aabb6fd345c08aead38"
+      }
+    },
+    {
+      "asset_id": "monk_spell_hammer_icon_crystalturret_dualcore",
+      "category": "Monk/Spells Hammer Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "patch_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Spell_CrystalTurret_DualCore",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellHammerIcons/Spell_CrystalTurret_DualCore.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_CrystalTurret_DualCore",
+        "sjson_animations": [
+          "SwornHammerIcon_Spell_CrystalTurret_DualCore"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "674a163c5dec44d23e7b182d9271fb154aa6f3c42bc262842f8b35b9bf5ec22e"
+      }
+    },
+    {
+      "asset_id": "monk_spell_hammer_icon_crystalturret_piercingshards",
+      "category": "Monk/Spells Hammer Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "patch_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Spell_CrystalTurret_PiercingShards",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellHammerIcons/Spell_CrystalTurret_PiercingShards.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_CrystalTurret_PiercingShards",
+        "sjson_animations": [
+          "SwornHammerIcon_Spell_CrystalTurret_PiercingShards"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "20658f3a77d340ccc12dbc3078307a74bc70759233346756d3b6cfec3fa90050"
+      }
+    },
+    {
+      "asset_id": "monk_spell_hammer_icon_crystalturret_rapidfire",
+      "category": "Monk/Spells Hammer Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "patch_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Spell_CrystalTurret_RapidFire",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellHammerIcons/Spell_CrystalTurret_RapidFire.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_CrystalTurret_RapidFire",
+        "sjson_animations": [
+          "SwornHammerIcon_Spell_CrystalTurret_RapidFire"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "9b68854ab4a3a46b9d98b6aabab00324bb9bec92ac86a565c00ff45213967570"
+      }
+    },
+    {
+      "asset_id": "monk_spell_hammer_icon_blackhole_collapse",
+      "category": "Monk/Spells Hammer Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "patch_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Spell_BlackHole_Collapse",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellHammerIcons/Spell_BlackHole_Collapse.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_BlackHole_Collapse",
+        "sjson_animations": [
+          "SwornHammerIcon_Spell_BlackHole_Collapse"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "7d4601cf2110bc092210e0e7a10106bc65b767323f56214a9d2b7cb395f0769c"
+      }
+    },
+    {
+      "asset_id": "monk_spell_hammer_icon_blackhole_eventhorizon",
+      "category": "Monk/Spells Hammer Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "patch_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Spell_BlackHole_EventHorizon",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellHammerIcons/Spell_BlackHole_EventHorizon.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_BlackHole_EventHorizon",
+        "sjson_animations": [
+          "SwornHammerIcon_Spell_BlackHole_EventHorizon"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "8651bc74f451b889c8f2de25e97d39930f773e3156d9072afb540eff8c70dea3"
+      }
+    },
+    {
+      "asset_id": "monk_spell_hammer_icon_blackhole_supermassive",
+      "category": "Monk/Spells Hammer Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "patch_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Spell_BlackHole_Supermassive",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellHammerIcons/Spell_BlackHole_Supermassive.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_BlackHole_Supermassive",
+        "sjson_animations": [
+          "SwornHammerIcon_Spell_BlackHole_Supermassive"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "a72cfb34a7f6c08d3c6b9bb05c6bb0ebd1b2a2bdb3793bca09ff712e751177a1"
+      }
+    },
+    {
+      "asset_id": "monk_spell_hammer_icon_arcaneshield_arcanepower",
+      "category": "Monk/Spells Hammer Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "patch_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Spell_ArcaneShield_ArcanePower",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellHammerIcons/Spell_ArcaneShield_ArcanePower.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_ArcaneShield_ArcanePower",
+        "sjson_animations": [
+          "SwornHammerIcon_Spell_ArcaneShield_ArcanePower"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "9c4e38767cb87c6c6f05484f11095b71bb0913c5632efc1152a4b26dd7fc649e"
+      }
+    },
+    {
+      "asset_id": "monk_spell_hammer_icon_arcaneshield_divineshielding",
+      "category": "Monk/Spells Hammer Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "patch_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Spell_ArcaneShield_DivineShielding",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellHammerIcons/Spell_ArcaneShield_DivineShielding.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_ArcaneShield_DivineShielding",
+        "sjson_animations": [
+          "SwornHammerIcon_Spell_ArcaneShield_DivineShielding"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "c6e6a99417e551fb1cda0b464a98393b84f380f7ad0bd905c810938946f6159d"
+      }
+    },
+    {
+      "asset_id": "monk_spell_hammer_icon_arcaneshield_midnightpulse",
+      "category": "Monk/Spells Hammer Icons",
+      "layer_role": "ui_icon",
+      "sources": [
+        {
+          "bundle": "patch_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Spell_ArcaneShield_MidnightPulse",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "icon_rgba",
+        "cli_args": [
+          "--mode",
+          "icon_rgba",
+          "--canvas-size",
+          "128",
+          "--inner-size",
+          "118",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellHammerIcons/Spell_ArcaneShield_MidnightPulse.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_ArcaneShield_MidnightPulse",
+        "sjson_animations": [
+          "SwornHammerIcon_Spell_ArcaneShield_MidnightPulse"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "0bbae751ec3b1e6a4bf9f184d8939a1e7900fc2d07843a7e07eeaaf370dbe745"
+      }
+    },
+    {
+      "asset_id": "monk_spell_pedestal_orb_stormcall",
+      "category": "Monk/Spell Pedestal",
+      "layer_role": "pedestal_orb",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Storm Call_Icon",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "spell_orb_medallion",
+        "cli_args": [
+          "--mode",
+          "spell_orb_medallion",
+          "--canvas-size",
+          "256",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellPedestal/PedestalOrb_StormCall.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalOrb_StormCall",
+        "sjson_animations": [
+          "SwornSpellPedestalOrb_StormCall"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "986226db0d37ce8e67e0c868c799b2853fc291410f6545697172ee0aca5e76fd"
+      }
+    },
+    {
+      "asset_id": "monk_spell_pedestal_orb_crystalturret",
+      "category": "Monk/Spell Pedestal",
+      "layer_role": "pedestal_orb",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Arcane Turret",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "spell_orb_medallion",
+        "cli_args": [
+          "--mode",
+          "spell_orb_medallion",
+          "--canvas-size",
+          "256",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellPedestal/PedestalOrb_CrystalTurret.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalOrb_CrystalTurret",
+        "sjson_animations": [
+          "SwornSpellPedestalOrb_CrystalTurret"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "912e4431b4e1427eeb9e9b5bc1cc517da4152ecba143bd5c05ebd9613bde01f8"
+      }
+    },
+    {
+      "asset_id": "monk_spell_pedestal_orb_blackhole",
+      "category": "Monk/Spell Pedestal",
+      "layer_role": "pedestal_orb",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Black Hole",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "spell_orb_medallion",
+        "cli_args": [
+          "--mode",
+          "spell_orb_medallion",
+          "--canvas-size",
+          "256",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellPedestal/PedestalOrb_BlackHole.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalOrb_BlackHole",
+        "sjson_animations": [
+          "SwornSpellPedestalOrb_BlackHole"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "c2d8345918ac0e193231c234accb1cfdf87454bb4c9e51c90ad439acee58fa2f"
+      }
+    },
+    {
+      "asset_id": "monk_spell_pedestal_orb_arcaneshield",
+      "category": "Monk/Spell Pedestal",
+      "layer_role": "pedestal_orb",
+      "sources": [
+        {
+          "bundle": "base_userinterface_icons_texture_assets_all.bundle",
+          "asset_name": "Arcane Shield_Icon",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "spell_orb_medallion",
+        "cli_args": [
+          "--mode",
+          "spell_orb_medallion",
+          "--canvas-size",
+          "256",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellPedestal/PedestalOrb_ArcaneShield.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalOrb_ArcaneShield",
+        "sjson_animations": [
+          "SwornSpellPedestalOrb_ArcaneShield"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "aae5718448562794e8c9b9e288c72a5e78ae3a7311bda1305609c56e7aa9b0fe"
+      }
+    },
+    {
+      "asset_id": "monk_spell_pedestal_blue_aura",
+      "category": "Monk/Spell Pedestal",
+      "layer_role": "aura_layer",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_133",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        },
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Noise_61",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "256",
+          "--fit-fraction",
+          "0.94",
+          "--threshold",
+          "0.03",
+          "--gamma",
+          "0.72",
+          "--alpha-power",
+          "0.75",
+          "--glow-boost",
+          "1.35",
+          "--halo-radius",
+          "6",
+          "--halo-strength",
+          "0.55",
+          "--radial-fade",
+          "0.92",
+          "--tint-hex",
+          "#2A6CFF",
+          "--core-hex",
+          "#7CD4FF",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellPedestal/PedestalBlueAuraCircle.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalBlueAuraCircle",
+        "sjson_animations": [
+          "SwornSpellPedestalBlueAuraFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "c4c1e66f0c54723de0f83363ba730f1832c8a05cd5e55b1cbfbe578f084ed7e9"
+      }
+    },
+    {
+      "asset_id": "monk_spell_pedestal_blue_flame",
+      "category": "Monk/Spell Pedestal",
+      "layer_role": "aura_layer",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Flame6",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "256",
+          "--fit-fraction",
+          "0.94",
+          "--threshold",
+          "0.05",
+          "--gamma",
+          "0.68",
+          "--alpha-power",
+          "0.72",
+          "--glow-boost",
+          "1.40",
+          "--halo-radius",
+          "6",
+          "--halo-strength",
+          "0.52",
+          "--radial-fade",
+          "0.96",
+          "--tint-hex",
+          "#2266FF",
+          "--core-hex",
+          "#8EE2FF",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellPedestal/PedestalBlueFlame.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalBlueFlame",
+        "sjson_animations": [
+          "SwornSpellPedestalBlueFlameFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "e7d16090859148d3219a3a9a115e9208131233c01a40d28bcb11bff7d6d23407"
+      }
+    },
+    {
+      "asset_id": "monk_spell_pedestal_blue_spark",
+      "category": "Monk/Spell Pedestal",
+      "layer_role": "visual_fx_particle",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Particle_14",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "64",
+          "--fit-fraction",
+          "0.86",
+          "--threshold",
+          "0.03",
+          "--gamma",
+          "0.65",
+          "--alpha-power",
+          "0.70",
+          "--glow-boost",
+          "1.45",
+          "--tint-hex",
+          "#55A6FF",
+          "--core-hex",
+          "#D8F4FF",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellPedestal/PedestalBlueSpark.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalBlueSpark",
+        "sjson_animations": [
+          "SwornSpellPedestalBlueSparkFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          64,
+          64
+        ],
+        "sha256_tree": "770d20ecaa4defa54dffbbd9ee8598d6fc5c05940e8488d48ab3070a9e6db1d6"
+      }
+    },
+    {
+      "asset_id": "monk_spell_aim_reticle_ring",
+      "category": "Monk/Spells Shared",
+      "layer_role": "reticle",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Ring_7",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--fit-fraction",
+          "0.94",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.72",
+          "--alpha-power",
+          "0.78",
+          "--glow-boost",
+          "1.25",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/SpellAimReticleRing.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\SpellAimReticleRing",
+        "sjson_animations": [
+          "SwornSpellAimReticleRing",
+          "SwornCrystalTurretRangeRingFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "92d5b92ea7a862b43614ddf7169d494cfccf2108722ab1023deb6cf748deec32"
+      }
+    },
+    {
+      "asset_id": "monk_spell_stormcall_vortex_swirl",
+      "category": "Monk/Spell StormCall",
+      "layer_role": "ground_aoe",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_125",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        },
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_42",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "polar_radial_burst",
+        "cli_args": [
+          "--mode",
+          "polar_radial_burst",
+          "--canvas-size",
+          "512",
+          "--tile-u",
+          "4",
+          "--inner-radius",
+          "0.18",
+          "--outer-radius",
+          "0.94",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.72",
+          "--alpha-power",
+          "0.78",
+          "--glow-boost",
+          "1.25",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallVortexSwirl.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\StormCallVortexSwirl",
+        "sjson_animations": [
+          "SwornStormCallVortexFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "698565ecbb03cfe1c79621515f938480ed4beb0d6a90df97d56c4f2a23a00134"
+      }
+    },
+    {
+      "asset_id": "monk_spell_stormcall_vortex_edge",
+      "category": "Monk/Spell StormCall",
+      "layer_role": "ground_aoe",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_69",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        },
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Noise_70",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "shockwave_ring",
+        "cli_args": [
+          "--mode",
+          "shockwave_ring",
+          "--canvas-size",
+          "512",
+          "--tile-u",
+          "4",
+          "--inner-radius",
+          "0.66",
+          "--outer-radius",
+          "0.95",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.75",
+          "--alpha-power",
+          "0.80",
+          "--glow-boost",
+          "1.20",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallVortexEdge.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\StormCallVortexEdge",
+        "sjson_animations": [
+          "SwornStormCallEdgeFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "7ec333b37e42fa2409c56127cf4ce9d584d1e05dc8ad3974f1432323ab8a2c91"
+      }
+    },
+    {
+      "asset_id": "monk_spell_stormcall_ring_decal",
+      "category": "Monk/Spell StormCall",
+      "layer_role": "shockwave_ring",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Ring_61",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--fit-fraction",
+          "0.92",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.70",
+          "--alpha-power",
+          "0.75",
+          "--glow-boost",
+          "1.30",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallRingDecal.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\StormCallRingDecal",
+        "sjson_animations": [
+          "SwornStormCallImpactRingFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "0f2f7d3bad475b270e6095287b2b93d9a129ccb925b990b3feb8b428c0410781"
+      }
+    },
+    {
+      "asset_id": "monk_spell_stormcall_bolt",
+      "category": "Monk/Spell StormCall",
+      "layer_role": "base_core",
+      "sources": [
+        {
+          "bundle": "patch_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Lightning_11_4x2",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "slice_sheet",
+        "cli_args": [
+          "--mode",
+          "slice_sheet",
+          "--cols",
+          "4",
+          "--rows",
+          "2",
+          "--canvas-width",
+          "256",
+          "--canvas-height",
+          "512",
+          "--fit-fraction",
+          "0.95",
+          "--auto-crop-cell",
+          "--stretch-x",
+          "1.65",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.60",
+          "--alpha-power",
+          "0.65",
+          "--glow-boost",
+          "1.45",
+          "--halo-radius",
+          "3",
+          "--halo-strength",
+          "0.40",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBolt/StormCallBolt0001.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBolt/StormCallBolt0002.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBolt/StormCallBolt0003.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBolt/StormCallBolt0004.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBolt/StormCallBolt0005.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBolt/StormCallBolt0006.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBolt/StormCallBolt0007.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBolt/StormCallBolt0008.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\StormCallBolt\\StormCallBolt",
+        "sjson_animations": [
+          "SwornStormCallStrikeFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 8,
+        "dimensions": [
+          256,
+          512
+        ],
+        "sha256_tree": "ac7323b75b6837662013f51e092c78f7d0b1a6c180aac5d739e855e200486ab1"
+      }
+    },
+    {
+      "asset_id": "monk_spell_stormcall_bolt_dark",
+      "category": "Monk/Spell StormCall",
+      "layer_role": "dark_backing",
+      "sources": [
+        {
+          "bundle": "patch_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Lightning_11_4x2",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "slice_sheet",
+        "cli_args": [
+          "--mode",
+          "slice_sheet",
+          "--cols",
+          "4",
+          "--rows",
+          "2",
+          "--canvas-width",
+          "256",
+          "--canvas-height",
+          "512",
+          "--fit-fraction",
+          "0.95",
+          "--auto-crop-cell",
+          "--stretch-x",
+          "1.65",
+          "--threshold",
+          "0.06",
+          "--alpha-power",
+          "0.75",
+          "--glow-boost",
+          "1.0",
+          "--dark-backing",
+          "--dark-dilate-radius",
+          "1.0"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBoltDark/StormCallBoltDark0001.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBoltDark/StormCallBoltDark0002.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBoltDark/StormCallBoltDark0003.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBoltDark/StormCallBoltDark0004.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBoltDark/StormCallBoltDark0005.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBoltDark/StormCallBoltDark0006.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBoltDark/StormCallBoltDark0007.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallBoltDark/StormCallBoltDark0008.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\StormCallBoltDark\\StormCallBoltDark",
+        "sjson_animations": [
+          "SwornStormCallStrikeDarkFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 8,
+        "dimensions": [
+          256,
+          512
+        ],
+        "sha256_tree": "6045f06fc87f0f0ccde009e699d8c7d6c7ccdeec2b6a209a38feaa3434319069"
+      }
+    },
+    {
+      "asset_id": "monk_spell_stormcall_sparks",
+      "category": "Monk/Spell StormCall",
+      "layer_role": "visual_fx_particle",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Lightning_6_2x2",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "slice_sheet",
+        "cli_args": [
+          "--mode",
+          "slice_sheet",
+          "--cols",
+          "2",
+          "--rows",
+          "2",
+          "--canvas-size",
+          "256",
+          "--fit-fraction",
+          "0.90",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.65",
+          "--alpha-power",
+          "0.70",
+          "--glow-boost",
+          "1.40",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallSparks/StormCallSparks0001.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallSparks/StormCallSparks0002.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallSparks/StormCallSparks0003.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/StormCallSparks/StormCallSparks0004.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\StormCallSparks\\StormCallSparks",
+        "sjson_animations": [
+          "SwornStormCallSparkFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 4,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "397a865569aacb5570bbd365e8a03351b0d036de6a7971d71c05aa9f357e63bd"
+      }
+    },
+    {
+      "asset_id": "monk_spell_turret_shard_bolt",
+      "category": "Monk/Spell CrystalTurret",
+      "layer_role": "base_core",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Trail_59",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        },
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Trail_68",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "tapered_bolt",
+        "cli_args": [
+          "--mode",
+          "tapered_bolt",
+          "--canvas-width",
+          "256",
+          "--canvas-height",
+          "128",
+          "--threshold",
+          "0.03",
+          "--gamma",
+          "0.62",
+          "--alpha-power",
+          "0.68",
+          "--glow-boost",
+          "1.42",
+          "--halo-radius",
+          "3",
+          "--halo-strength",
+          "0.42",
+          "--secondary-weight",
+          "0.65",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/CrystalTurretShardBolt.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\CrystalTurretShardBolt",
+        "sjson_animations": [
+          "SwornCrystalTurretShardFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          128
+        ],
+        "sha256_tree": "d7f9a28b9551de561741b02eb8875b1fdaf5622dd73bb637a6b4f1f10fac307b"
+      }
+    },
+    {
+      "asset_id": "monk_spell_turret_shard_dark",
+      "category": "Monk/Spell CrystalTurret",
+      "layer_role": "dark_backing",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Trail_59",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "tapered_bolt",
+        "cli_args": [
+          "--mode",
+          "tapered_bolt",
+          "--canvas-width",
+          "256",
+          "--canvas-height",
+          "128",
+          "--threshold",
+          "0.05",
+          "--alpha-power",
+          "0.75",
+          "--glow-boost",
+          "1.0",
+          "--dark-backing",
+          "--dark-dilate-radius",
+          "1.0"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/CrystalTurretShardDark.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\CrystalTurretShardDark",
+        "sjson_animations": [
+          "SwornCrystalTurretShardDarkFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          128
+        ],
+        "sha256_tree": "1d7b93e89db4c0af0492fd735a9764501e649c0ab885507c8b6134e69964596c"
+      }
+    },
+    {
+      "asset_id": "monk_spell_turret_debris",
+      "category": "Monk/Spell CrystalTurret",
+      "layer_role": "visual_fx_particle",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Debris_2_2x2",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "slice_sheet",
+        "cli_args": [
+          "--mode",
+          "slice_sheet",
+          "--cols",
+          "2",
+          "--rows",
+          "2",
+          "--canvas-size",
+          "128",
+          "--fit-fraction",
+          "0.86",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.68",
+          "--alpha-power",
+          "0.72",
+          "--glow-boost",
+          "1.35",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/CrystalTurretDebris/CrystalTurretDebris0001.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/CrystalTurretDebris/CrystalTurretDebris0002.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/CrystalTurretDebris/CrystalTurretDebris0003.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/CrystalTurretDebris/CrystalTurretDebris0004.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\CrystalTurretDebris\\CrystalTurretDebris",
+        "sjson_animations": [
+          "SwornCrystalTurretDebrisFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 4,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "f0ddb3ffce2b6630ced406124a9d4f2af8e965ee674e8285f47b6913de13e5b8"
+      }
+    },
+    {
+      "asset_id": "monk_spell_turret_summon_flash",
+      "category": "Monk/Spell CrystalTurret",
+      "layer_role": "impact_flare",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Rays9",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--fit-fraction",
+          "0.90",
+          "--radial-fade",
+          "0.90",
+          "--threshold",
+          "0.03",
+          "--gamma",
+          "0.68",
+          "--alpha-power",
+          "0.72",
+          "--glow-boost",
+          "1.35",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/CrystalTurretSummonFlash.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\CrystalTurretSummonFlash",
+        "sjson_animations": [
+          "SwornCrystalTurretSummonFlashFx",
+          "SwornArcaneShieldShatterFlareFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "9c87a2157e1707179ff0b864bc6d5340de6cfa378e6251ab017160753939ac90"
+      }
+    },
+    {
+      "asset_id": "monk_spell_blackhole_void_core",
+      "category": "Monk/Spell BlackHole",
+      "layer_role": "dark_backing",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Particle_0",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "256",
+          "--fit-fraction",
+          "0.82",
+          "--threshold",
+          "0.14",
+          "--alpha-power",
+          "0.42",
+          "--glow-boost",
+          "1.55",
+          "--dark-backing"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/BlackHoleVoidCore.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHoleVoidCore",
+        "sjson_animations": [
+          "SwornBlackHoleVoidCoreFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "124cddd2594547cd3363e5062fc9993327dd0c7fd801fad580f3725d0d952f0c"
+      }
+    },
+    {
+      "asset_id": "monk_spell_blackhole_pull_vortex",
+      "category": "Monk/Spell BlackHole",
+      "layer_role": "base_core",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_36",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        },
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Noise_68",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "polar_radial_burst",
+        "cli_args": [
+          "--mode",
+          "polar_radial_burst",
+          "--canvas-size",
+          "512",
+          "--tile-u",
+          "5",
+          "--inner-radius",
+          "0.22",
+          "--outer-radius",
+          "0.94",
+          "--multiply-erosion",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.66",
+          "--alpha-power",
+          "0.72",
+          "--glow-boost",
+          "1.38",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/BlackHolePullVortex.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHolePullVortex",
+        "sjson_animations": [
+          "SwornBlackHolePullVortexFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "2787eddaa35a28642f9866b848f591959b215c84d307f8c267eb6e7a2cd8d122"
+      }
+    },
+    {
+      "asset_id": "monk_spell_blackhole_pull_ring",
+      "category": "Monk/Spell BlackHole",
+      "layer_role": "shockwave_ring",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_155",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        },
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Noise_67",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "shockwave_ring",
+        "cli_args": [
+          "--mode",
+          "shockwave_ring",
+          "--canvas-size",
+          "512",
+          "--tile-u",
+          "4",
+          "--inner-radius",
+          "0.58",
+          "--outer-radius",
+          "0.95",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.70",
+          "--alpha-power",
+          "0.75",
+          "--glow-boost",
+          "1.30",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/BlackHolePullRing.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHolePullRing",
+        "sjson_animations": [
+          "SwornBlackHolePullRingFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "a79bc4a843e7018a455b7f5077dbfda9b315d8c9ea5abd21fcc9e37fed672859"
+      }
+    },
+    {
+      "asset_id": "monk_spell_blackhole_explode_burst",
+      "category": "Monk/Spell BlackHole",
+      "layer_role": "impact_burst",
+      "sources": [
+        {
+          "bundle": "patch_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_175",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        },
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Noise_67",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "polar_radial_burst",
+        "cli_args": [
+          "--mode",
+          "polar_radial_burst",
+          "--canvas-size",
+          "512",
+          "--tile-u",
+          "6",
+          "--inner-radius",
+          "0.14",
+          "--outer-radius",
+          "0.95",
+          "--threshold",
+          "0.03",
+          "--gamma",
+          "0.62",
+          "--alpha-power",
+          "0.68",
+          "--glow-boost",
+          "1.45",
+          "--halo-radius",
+          "4",
+          "--halo-strength",
+          "0.42",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/BlackHoleExplodeBurst.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHoleExplodeBurst",
+        "sjson_animations": [
+          "SwornBlackHoleExplodeBurstFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "2a641365cce39e9ef122750bb7e55bf72819b286efc4dd7c4d48828bb5b2949b"
+      }
+    },
+    {
+      "asset_id": "monk_spell_blackhole_explode_cracks",
+      "category": "Monk/Spell BlackHole",
+      "layer_role": "ground_cracks",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_GroundCracks20",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--fit-fraction",
+          "0.92",
+          "--radial-fade",
+          "0.92",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.70",
+          "--alpha-power",
+          "0.72",
+          "--glow-boost",
+          "1.30",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/BlackHoleExplodeCracks.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHoleExplodeCracks",
+        "sjson_animations": [
+          "SwornBlackHoleExplodeCracksFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "f0f591e6c8665efa49810b3a9fbb02118a26966206db8c2df0e7b9d2f47b622d"
+      }
+    },
+    {
+      "asset_id": "monk_spell_blackhole_explode_flare",
+      "category": "Monk/Spell BlackHole",
+      "layer_role": "impact_flare",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Impact_25",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--fit-fraction",
+          "0.90",
+          "--radial-fade",
+          "0.92",
+          "--threshold",
+          "0.03",
+          "--gamma",
+          "0.64",
+          "--alpha-power",
+          "0.68",
+          "--glow-boost",
+          "1.40",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/BlackHoleExplodeFlare.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHoleExplodeFlare",
+        "sjson_animations": [
+          "SwornBlackHoleExplodeFlareFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "edda4d1447f795ede6fa42f827bb52ba1f795c3b45c0c4a7231345be16c5ffff"
+      }
+    },
+    {
+      "asset_id": "monk_spell_blackhole_rune",
+      "category": "Monk/Spell BlackHole",
+      "layer_role": "cast_rune",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Rune_16",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "256",
+          "--fit-fraction",
+          "0.92",
+          "--radial-fade",
+          "0.94",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.70",
+          "--alpha-power",
+          "0.74",
+          "--glow-boost",
+          "1.30",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/BlackHoleRune.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHoleRune",
+        "sjson_animations": [
+          "SwornBlackHoleCastRuneFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "43d802cd207eb1db17039d39b56f3b4a6f3b5c1d6bc62c84782f1585c344991d"
+      }
+    },
+    {
+      "asset_id": "monk_spell_arcaneshield_bubble",
+      "category": "Monk/Spell ArcaneShield",
+      "layer_role": "base_core",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Noise_41",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        },
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Noise_58",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "fresnel_bubble_sequence",
+        "cli_args": [
+          "--mode",
+          "fresnel_bubble_sequence",
+          "--frames",
+          "12",
+          "--canvas-size",
+          "256",
+          "--threshold",
+          "0.02",
+          "--gamma",
+          "0.75",
+          "--alpha-power",
+          "0.82",
+          "--glow-boost",
+          "1.25",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldBubble/ArcaneShieldBubble0001.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldBubble/ArcaneShieldBubble0002.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldBubble/ArcaneShieldBubble0003.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldBubble/ArcaneShieldBubble0004.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldBubble/ArcaneShieldBubble0005.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldBubble/ArcaneShieldBubble0006.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldBubble/ArcaneShieldBubble0007.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldBubble/ArcaneShieldBubble0008.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldBubble/ArcaneShieldBubble0009.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldBubble/ArcaneShieldBubble0010.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldBubble/ArcaneShieldBubble0011.png",
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldBubble/ArcaneShieldBubble0012.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldBubble\\ArcaneShieldBubble",
+        "sjson_animations": [
+          "SwornArcaneShieldBubbleFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 12,
+        "dimensions": [
+          256,
+          256
+        ],
+        "sha256_tree": "797931ffea655e922098c76196306bf3db23d2cf06fae0c61a44f309c5d30cac"
+      }
+    },
+    {
+      "asset_id": "monk_spell_arcaneshield_cast_rune",
+      "category": "Monk/Spell ArcaneShield",
+      "layer_role": "cast_rune",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Rune_29",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--fit-fraction",
+          "0.94",
+          "--radial-fade",
+          "0.96",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.68",
+          "--alpha-power",
+          "0.74",
+          "--glow-boost",
+          "1.32",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldCastRune.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldCastRune",
+        "sjson_animations": [
+          "SwornArcaneShieldCastRuneFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "8f0e5144cc5c1068221cff31eb1b8709f7cc4ee96efcf057ceb7ab86f1036c92"
+      }
+    },
+    {
+      "asset_id": "monk_spell_arcaneshield_cast_ring",
+      "category": "Monk/Spell ArcaneShield",
+      "layer_role": "shockwave_ring",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Ring_34",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "512",
+          "--fit-fraction",
+          "0.94",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.68",
+          "--alpha-power",
+          "0.74",
+          "--glow-boost",
+          "1.32",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldCastRing.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldCastRing",
+        "sjson_animations": [
+          "SwornArcaneShieldCastRingFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "ef58fe99981fab5b42563f1afb5d300f911bd1b93234bacc25010f0f32454422"
+      }
+    },
+    {
+      "asset_id": "monk_spell_arcaneshield_shatter_wave",
+      "category": "Monk/Spell ArcaneShield",
+      "layer_role": "shockwave_ring",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_126",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        },
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Noise_61",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "shockwave_ring",
+        "cli_args": [
+          "--mode",
+          "shockwave_ring",
+          "--canvas-size",
+          "512",
+          "--tile-u",
+          "5",
+          "--inner-radius",
+          "0.46",
+          "--outer-radius",
+          "0.95",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.66",
+          "--alpha-power",
+          "0.72",
+          "--glow-boost",
+          "1.35",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldShatterWave.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldShatterWave",
+        "sjson_animations": [
+          "SwornArcaneShieldShatterWaveFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "306c67be69b85b4865d7148e5328b9a35b5e22caf87f578977dfe5f3d21b709f"
+      }
+    },
+    {
+      "asset_id": "monk_spell_arcaneshield_midnight_wave",
+      "category": "Monk/Spell ArcaneShield",
+      "layer_role": "shockwave_ring",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_25",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        },
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Noise_44",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "shockwave_ring",
+        "cli_args": [
+          "--mode",
+          "shockwave_ring",
+          "--canvas-size",
+          "512",
+          "--tile-u",
+          "5",
+          "--inner-radius",
+          "0.56",
+          "--outer-radius",
+          "0.95",
+          "--threshold",
+          "0.04",
+          "--gamma",
+          "0.68",
+          "--alpha-power",
+          "0.74",
+          "--glow-boost",
+          "1.32",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldMidnightWave.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldMidnightWave",
+        "sjson_animations": [
+          "SwornArcaneShieldMidnightPulseFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256_tree": "991840f4be014174c288e6561c31b642493b10a4b59b176893d02aa5624c5f11"
+      }
+    },
+    {
+      "asset_id": "monk_spell_arcaneshield_vertical_glow",
+      "category": "Monk/Spell ArcaneShield",
+      "layer_role": "impact_flare",
+      "sources": [
+        {
+          "bundle": "patch_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Mask_173",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "vertical_pillar_beam",
+        "cli_args": [
+          "--mode",
+          "vertical_pillar_beam",
+          "--canvas-width",
+          "256",
+          "--canvas-height",
+          "512",
+          "--threshold",
+          "0.03",
+          "--gamma",
+          "0.72",
+          "--alpha-power",
+          "0.76",
+          "--glow-boost",
+          "1.28",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldVerticalGlow.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldVerticalGlow",
+        "sjson_animations": [
+          "SwornArcaneShieldVerticalGlowFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          256,
+          512
+        ],
+        "sha256_tree": "b3f8c2b8d99a80822706a8137c567a979cf834017484ab9d8825a52bc95aba85"
+      }
+    },
+    {
+      "asset_id": "monk_spell_arcaneshield_spark",
+      "category": "Monk/Spell ArcaneShield",
+      "layer_role": "visual_fx_particle",
+      "sources": [
+        {
+          "bundle": "base_vfx_textures_texture_assets_all.bundle",
+          "asset_name": "T_Particle_16",
+          "asset_type": "Texture2D",
+          "container_guid_hint": null
+        }
+      ],
+      "transform": {
+        "script": "scripts/transform_vfx.py",
+        "mode": "luminance_mask",
+        "cli_args": [
+          "--mode",
+          "luminance_mask",
+          "--canvas-size",
+          "128",
+          "--fit-fraction",
+          "0.86",
+          "--threshold",
+          "0.03",
+          "--gamma",
+          "0.65",
+          "--alpha-power",
+          "0.70",
+          "--glow-boost",
+          "1.40",
+          "--grayscale-neutral",
+          "--premultiply-alpha"
+        ]
+      },
+      "original_overlay": null,
+      "outputs": {
+        "processed_rel_paths": [
+          "assets_generated/processed/JarlUlsfark-SWORNConstructs_MonkSpells/MonkSpellVFX/ArcaneShieldSpark.png"
+        ],
+        "pkg_name": "JarlUlsfark-SWORNConstructs_MonkSpells",
+        "pkg_entry_prefix": "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldSpark",
+        "sjson_animations": [
+          "SwornArcaneShieldSparkFx",
+          "SwornArcaneShieldDivineStarsFx"
+        ]
+      },
+      "verification": {
+        "frame_count": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256_tree": "2ce6505d9cc1146f15de1226a305f7c770a72c59d41735f6af714b0c13003b99"
       }
     }
   ]

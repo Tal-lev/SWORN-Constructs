@@ -31,6 +31,9 @@ reload = mods['SGG_Modding-ReLoad']
 config = chalk.auto 'config.lua'
 public.config = config
 
+---@module 'zerp-MelSkin'
+melskin = rom.mods["zerp-MelSkin"]
+
 local preflight = import 'preflight_guard.lua'
 local preflight_ok = false
 local preflight_result = nil
@@ -74,6 +77,9 @@ local function on_ready()
 	import 'SwornIncantations.lua'
 	import 'SwornWeaponData.lua'
 	import 'Monk/TraitData.lua'
+	import 'Monk/Spells.lua'
+	import 'Monk/Costumes.lua'
+	import 'SwornCastBoons.lua'
 	import 'SwornGodBoonVFX.lua'
 	import 'SwornHammersLogic.lua'
 	import 'SwornHammersData.lua'
@@ -88,6 +94,9 @@ local function on_ready()
 	import 'Enemies/SwornBiomes.lua'
 	import 'WeaponShop.lua'
 	import 'ready.lua'
+	if melskin and melskin.RegisterCustomCharacter then
+		import 'Monk/MelSkin.lua'
+	end
 end
 
 local function on_reload()

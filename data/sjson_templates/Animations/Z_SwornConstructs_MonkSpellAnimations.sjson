@@ -1,0 +1,3051 @@
+{
+	Animations = [
+		// =========================================================================
+		// 3D Models: Spell Pedestal Motif Book & Summoned Crystal Turret
+		// =========================================================================
+		{
+			Name = "Sworn_MotifBook_Open"
+			GrannyModel = "Sworn_MotifBook_Mesh"
+			GrannyAnimation = "Sworn_MotifBook_OpenIdle"
+			Loop = true
+			Scale = 1.0
+			Material = "Unlit"
+			GroupName = "Standing"
+		}
+		{
+			Name = "Sworn_MotifBook_Opening"
+			GrannyModel = "Sworn_MotifBook_Mesh"
+			GrannyAnimation = "Sworn_MotifBook_OpenClip"
+			Loop = false
+			ChainTo = "Sworn_MotifBook_Open"
+			Scale = 1.0
+			Material = "Unlit"
+			GroupName = "Standing"
+		}
+		{
+			Name = "Sworn_MotifBook_Closed"
+			GrannyModel = "Sworn_MotifBook_Mesh"
+			GrannyAnimation = "Sworn_MotifBook_ClosedIdle"
+			Loop = true
+			Scale = 1.0
+			Material = "Unlit"
+			GroupName = "Standing"
+		}
+		{
+			Name = "Sworn_MotifBook_Closing"
+			GrannyModel = "Sworn_MotifBook_Mesh"
+			GrannyAnimation = "Sworn_MotifBook_CloseClip"
+			Loop = false
+			ChainTo = "Sworn_MotifBook_Closed"
+			Scale = 1.0
+			Material = "Unlit"
+			GroupName = "Standing"
+		}
+		{
+			Name = "Sworn_CrystalTurret_Idle"
+			GrannyModel = "Sworn_CrystalTurret_Mesh"
+			GrannyAnimation = "Sworn_CrystalTurret_Idle"
+			Loop = true
+			Scale = 1.0
+			Material = "Unlit"
+			GroupName = "Standing"
+		}
+		{
+			Name = "Sworn_CrystalTurret_Fire"
+			GrannyModel = "Sworn_CrystalTurret_Mesh"
+			GrannyAnimation = "Sworn_CrystalTurret_Fire"
+			Loop = false
+			ChainTo = "Sworn_CrystalTurret_Idle"
+			Scale = 1.0
+			Material = "Unlit"
+			GroupName = "Standing"
+		}
+		{
+			Name = "Sworn_CrystalTurret_Death"
+			GrannyModel = "Sworn_CrystalTurret_Mesh"
+			GrannyAnimation = "Sworn_CrystalTurret_Death"
+			Loop = false
+			Scale = 1.0
+			Material = "Unlit"
+			GroupName = "Standing"
+		}
+
+		// =========================================================================
+		// 4 Spell UI Icons & 12 Spell Hammer UI Icons
+		// =========================================================================
+		{
+			Name = "SwornSpellIcon_StormCall"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellIcons\\SpellIcon_StormCall"
+		}
+		{
+			Name = "SwornSpellIcon_CrystalTurret"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellIcons\\SpellIcon_CrystalTurret"
+		}
+		{
+			Name = "SwornSpellIcon_BlackHole"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellIcons\\SpellIcon_BlackHole"
+		}
+		{
+			Name = "SwornSpellIcon_ArcaneShield"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellIcons\\SpellIcon_ArcaneShield"
+		}
+		{
+			Name = "SwornHammerIcon_Spell_StormCall_Maelstrom"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_StormCall_Maelstrom"
+		}
+		{
+			Name = "SwornHammerIcon_Spell_StormCall_PursuingStorm"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_StormCall_PursuingStorm"
+		}
+		{
+			Name = "SwornHammerIcon_Spell_StormCall_StormSurge"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_StormCall_StormSurge"
+		}
+		{
+			Name = "SwornHammerIcon_Spell_CrystalTurret_DualCore"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_CrystalTurret_DualCore"
+		}
+		{
+			Name = "SwornHammerIcon_Spell_CrystalTurret_PiercingShards"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_CrystalTurret_PiercingShards"
+		}
+		{
+			Name = "SwornHammerIcon_Spell_CrystalTurret_RapidFire"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_CrystalTurret_RapidFire"
+		}
+		{
+			Name = "SwornHammerIcon_Spell_BlackHole_Collapse"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_BlackHole_Collapse"
+		}
+		{
+			Name = "SwornHammerIcon_Spell_BlackHole_EventHorizon"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_BlackHole_EventHorizon"
+		}
+		{
+			Name = "SwornHammerIcon_Spell_BlackHole_Supermassive"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_BlackHole_Supermassive"
+		}
+		{
+			Name = "SwornHammerIcon_Spell_ArcaneShield_ArcanePower"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_ArcaneShield_ArcanePower"
+		}
+		{
+			Name = "SwornHammerIcon_Spell_ArcaneShield_DivineShielding"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_ArcaneShield_DivineShielding"
+		}
+		{
+			Name = "SwornHammerIcon_Spell_ArcaneShield_MidnightPulse"
+			InheritFrom = "BoonIcon"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellHammerIcons\\Spell_ArcaneShield_MidnightPulse"
+		}
+
+		// =========================================================================
+		// Hub Spell Pedestal Selected Aura & Floating Golden Spell Orbs
+		// =========================================================================
+		{
+			Name = "SwornSpellPedestalBlueSparkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalBlueSpark"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			LocationFromOwner = "Ignore"
+			LocationZFromOwner = "Take"
+			StartScale = 0.24
+			EndScale = 0.04
+			StartAlpha = 0.85
+			EndAlpha = 0.0
+			VelocityMin = 28
+			VelocityMax = 68
+			AngleMin = 72
+			AngleMax = 108
+			RandomOffsetX = 36
+			RandomOffsetY = 18
+			RandomDurationMin = 0.65
+			RandomDurationMax = 1.15
+		}
+		{
+			Name = "SwornSpellPedestalBlueFlameFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalBlueFlame"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			DieWithOwner = true
+			DrawBehindOwner = true
+			Loop = true
+			PingPongScale = true
+			StartScale = 0.56
+			EndScale = 0.64
+			Duration = 0.85
+			Alpha = 0.72
+			OffsetY = -28
+		}
+		{
+			Name = "SwornSpellPedestalBlueAuraFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalBlueAuraCircle"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			DieWithOwner = true
+			DrawBehindOwner = true
+			Loop = true
+			PingPongScale = true
+			StartScale = 0.52
+			EndScale = 0.58
+			Duration = 1.25
+			Alpha = 0.62
+			OffsetZ = 195
+			ChildAnimation = "SwornSpellPedestalBlueFlameFx"
+			VisualFx = "SwornSpellPedestalBlueSparkFx"
+			VisualFxIntervalMin = 0.14
+			VisualFxIntervalMax = 0.26
+			VisualFxCap = 14
+		}
+		{
+			Name = "SwornSpellPedestalOrbBase"
+			Material = "Unlit"
+			GroupName = "Standing"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			DieWithOwner = true
+			Loop = true
+			PingPongScale = true
+			StartScale = 0.34
+			EndScale = 0.36
+			Duration = 1.6
+			Alpha = 1.0
+			OffsetZ = 198
+		}
+		{
+			Name = "SwornSpellPedestalOrb_StormCall"
+			InheritFrom = "SwornSpellPedestalOrbBase"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalOrb_StormCall"
+		}
+		{
+			Name = "SwornSpellPedestalOrb_CrystalTurret"
+			InheritFrom = "SwornSpellPedestalOrbBase"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalOrb_CrystalTurret"
+		}
+		{
+			Name = "SwornSpellPedestalOrb_BlackHole"
+			InheritFrom = "SwornSpellPedestalOrbBase"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalOrb_BlackHole"
+		}
+		{
+			Name = "SwornSpellPedestalOrb_ArcaneShield"
+			InheritFrom = "SwornSpellPedestalOrbBase"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalOrb_ArcaneShield"
+		}
+		{
+			Name = "SwornSpellPreviewFlameFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalBlueFlame"
+			Material = "Unlit"
+			GroupName = "Combat_Menu_Overlay_Additive"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			DieWithOwner = true
+			Loop = true
+			PingPongScale = true
+			StartScale = 1.05
+			EndScale = 1.18
+			Duration = 0.90
+			Alpha = 0.72
+			OffsetY = -52
+		}
+		{
+			Name = "SwornSpellPreviewAuraFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalBlueAuraCircle"
+			Material = "Unlit"
+			GroupName = "Combat_Menu_Overlay_Additive"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			DieWithOwner = true
+			Loop = true
+			PingPongScale = true
+			StartScale = 0.98
+			EndScale = 1.08
+			Duration = 1.25
+			Alpha = 0.65
+			ChildAnimation = "SwornSpellPreviewFlameFx"
+		}
+		{
+			Name = "SwornSpellPreviewOrbBase"
+			Material = "Unlit"
+			GroupName = "Combat_Menu_Overlay"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			DieWithOwner = true
+			Loop = true
+			PingPongScale = true
+			StartScale = 0.78
+			EndScale = 0.83
+			Duration = 1.6
+			Alpha = 1.0
+		}
+		{
+			Name = "SwornSpellPreviewOrb_StormCall"
+			InheritFrom = "SwornSpellPreviewOrbBase"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalOrb_StormCall"
+		}
+		{
+			Name = "SwornSpellPreviewOrb_CrystalTurret"
+			InheritFrom = "SwornSpellPreviewOrbBase"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalOrb_CrystalTurret"
+		}
+		{
+			Name = "SwornSpellPreviewOrb_BlackHole"
+			InheritFrom = "SwornSpellPreviewOrbBase"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalOrb_BlackHole"
+		}
+		{
+			Name = "SwornSpellPreviewOrb_ArcaneShield"
+			InheritFrom = "SwornSpellPreviewOrbBase"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellPedestal\\PedestalOrb_ArcaneShield"
+		}
+
+		// =========================================================================
+		// Shared Floor Manual-Aim Reticles (Measured Ring Radius = 219 px)
+		// =========================================================================
+		{
+			Name = "SwornSpellAimReticleRing"
+			InheritFrom = "BlastWarningDecal"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\SpellAimReticleRing"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			LocationZFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			UseOwnAngle = false
+			PostRotateScaleY = 0.58
+			ScaleRadius = 219.0
+			Scale = 1.0
+			Color = { Red = 0.88 Green = 0.96 Blue = 1.0 }
+			StartAlpha = 0.68
+			EndAlpha = 0.92
+			PingPongColor = true
+			Duration = 0.90
+			RotationSpeed = 0.0
+			Loop = true
+		}
+		{
+			Name = "SwornSpellAimReticle_StormCall"
+			InheritFrom = "SwornSpellAimReticleRing"
+		}
+		{
+			Name = "SwornSpellAimReticle_StormCallLarge"
+			InheritFrom = "SwornSpellAimReticleRing"
+		}
+		{
+			Name = "SwornSpellAimReticle_BlackHole"
+			InheritFrom = "SwornSpellAimReticleRing"
+		}
+		{
+			Name = "SwornSpellAimReticle_BlackHoleLarge"
+			InheritFrom = "SwornSpellAimReticleRing"
+		}
+		{
+			Name = "SwornSpellAimReticle_ArcaneShield"
+			InheritFrom = "SwornSpellAimReticleRing"
+			Color = { Red = 1.0 Green = 0.92 Blue = 0.58 }
+		}
+		{
+			Name = "SwornCrystalTurretRangeRingFx"
+			InheritFrom = "SwornSpellAimReticleRing"
+			DieWithOwner = true
+			Color = { Red = 0.85 Green = 0.95 Blue = 1.0 }
+			StartAlpha = 0.34
+			EndAlpha = 0.34
+			PingPongColor = false
+			PostRotateScaleY = 0.56
+			Scale = 2.97
+		}
+
+		// =========================================================================
+		// Spell 1: Storm Call VFX (Layered Swirl + Edge + Lightning Bolt + Sparks)
+		// =========================================================================
+		{
+			Name = "SwornStormCallEdgeFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\StormCallVortexEdge"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			UseOwnAngle = true
+			RotationSpeed = 120.0
+			PostRotateScaleY = 0.56
+			DieWithOwner = true
+			Red = 0.46
+			Green = 0.72
+			Blue = 0.84
+			Alpha = 0.48
+			Scale = 1.0
+			Loop = true
+		}
+		{
+			Name = "SwornStormCallVortexFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\StormCallVortexSwirl"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			UseOwnAngle = true
+			RotationSpeed = -210.0
+			PostRotateScaleY = 0.56
+			DieWithOwner = true
+			Red = 0.38
+			Green = 0.62
+			Blue = 0.78
+			Alpha = 0.58
+			Scale = 1.05
+			Loop = true
+			ChildAnimation = "SwornStormCallEdgeFx"
+		}
+		{
+			Name = "SwornStormCallSparkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\StormCallSparks\\StormCallSparks"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			StartFrame = 1
+			EndFrame = 4
+			NumFrames = 4
+			PlaySpeed = 20.0
+			Red = 1.0
+			Green = 0.90
+			Blue = 0.52
+			StartScale = 0.72
+			EndScale = 1.05
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			OffsetZ = 36
+		}
+		{
+			Name = "SwornStormCallImpactRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\StormCallRingDecal"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			PostRotateScaleY = 0.56
+			Red = 0.78
+			Green = 0.92
+			Blue = 1.0
+			StartScale = 0.42
+			EndScale = 1.08
+			StartAlpha = 0.85
+			EndAlpha = 0.0
+			Duration = 0.28
+		}
+		{
+			Name = "SwornStormCallStrikeDarkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\StormCallBoltDark\\StormCallBoltDark"
+			Material = "Unlit"
+			GroupName = "FX_Dark"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			OriginX = 128.0
+			OriginY = 472.0
+			StartFrame = 1
+			EndFrame = 8
+			NumFrames = 8
+			PlaySpeed = 28.0
+			Red = 0.0
+			Green = 0.0
+			Blue = 0.0
+			Scale = 1.25
+			Alpha = 0.34
+		}
+		{
+			Name = "SwornStormCallStrikeCoreFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\StormCallBolt\\StormCallBolt"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			OriginX = 128.0
+			OriginY = 472.0
+			StartFrame = 1
+			EndFrame = 8
+			NumFrames = 8
+			PlaySpeed = 28.0
+			Red = 1.0
+			Green = 1.0
+			Blue = 1.0
+			Scale = 1.15
+			Alpha = 0.95
+		}
+		{
+			Name = "SwornStormCallStrikeFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\StormCallBolt\\StormCallBolt"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			OriginX = 128.0
+			OriginY = 472.0
+			StartFrame = 1
+			EndFrame = 8
+			NumFrames = 8
+			PlaySpeed = 28.0
+			Red = 1.0
+			Green = 0.90
+			Blue = 0.56
+			Scale = 1.28
+			Alpha = 0.95
+			CreateAnimations = [
+				{ Name = "SwornStormCallStrikeDarkFx" }
+				{ Name = "SwornStormCallStrikeCoreFx" }
+				{ Name = "SwornStormCallImpactRingFx" }
+				{ Name = "SwornStormCallSparkFx" }
+			]
+		}
+
+		// =========================================================================
+		// Spell 2: Crystal Turret VFX (Shard Projectile + Debris + Summon Flash)
+		// =========================================================================
+		{
+			Name = "SwornCrystalTurretDebrisFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\CrystalTurretDebris\\CrystalTurretDebris"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			LocationFromOwner = "Ignore"
+			LocationZFromOwner = "Take"
+			StartFrame = 1
+			EndFrame = 4
+			NumFrames = 4
+			RandomStartFrame = true
+			PlaySpeed = 0.0
+			AngleMin = 0.0
+			AngleMax = 360.0
+			StartRed = 0.82
+			StartGreen = 0.96
+			StartBlue = 1.0
+			EndRed = 0.42
+			EndGreen = 0.80
+			EndBlue = 1.0
+			StartScale = 0.22
+			EndScale = 0.06
+			StartAlpha = 0.88
+			EndAlpha = 0.0
+			VelocityMin = 65
+			VelocityMax = 180
+			Acceleration = -240
+			RandomDurationMin = 0.20
+			RandomDurationMax = 0.38
+		}
+		{
+			Name = "SwornCrystalTurretShardDarkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\CrystalTurretShardDark"
+			Material = "Unlit"
+			GroupName = "FX_Dark"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			DieWithOwner = true
+			DrawBehindOwner = true
+			OriginX = 192.0
+			OriginY = 64.0
+			Red = 0.0
+			Green = 0.0
+			Blue = 0.0
+			Scale = 0.62
+			Alpha = 0.34
+			Loop = true
+		}
+		{
+			Name = "SwornCrystalTurretShardFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\CrystalTurretShardBolt"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Take"
+			DieWithOwner = true
+			OriginX = 192.0
+			OriginY = 64.0
+			Red = 0.80
+			Green = 0.96
+			Blue = 1.0
+			Scale = 0.64
+			Alpha = 0.98
+			Loop = true
+			ChildAnimation = "SwornCrystalTurretShardDarkFx"
+			VisualFx = "SwornCrystalTurretDebrisFx"
+			VisualFxIntervalMin = 0.03
+			VisualFxIntervalMax = 0.06
+			VisualFxCap = 12
+		}
+		{
+			Name = "SwornCrystalTurretSummonFlashFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\CrystalTurretSummonFlash"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.92
+			Blue = 0.62
+			StartScale = 0.18
+			EndScale = 0.62
+			StartAlpha = 0.92
+			EndAlpha = 0.0
+			Duration = 0.30
+			OffsetZ = 75
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretImpactFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\CrystalTurretSummonFlash"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 0.72
+			Green = 0.95
+			Blue = 1.0
+			StartScale = 0.14
+			EndScale = 0.36
+			StartAlpha = 0.92
+			EndAlpha = 0.0
+			Duration = 0.22
+			OffsetZ = 60
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx" }
+			]
+		}
+
+		// =========================================================================
+		// Spell 3: Black Hole VFX (Void Core + Swirling Pull + Implosion Burst)
+		// =========================================================================
+		{
+			Name = "SwornBlackHoleVoidCoreFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHoleVoidCore"
+			Material = "Unlit"
+			GroupName = "FX_Dark"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			DieWithOwner = true
+			Red = 0.0
+			Green = 0.0
+			Blue = 0.0
+			StartScale = 0.25
+			EndScale = 0.92
+			StartAlpha = 0.96
+			EndAlpha = 0.96
+			Duration = 0.46
+			OffsetZ = 52
+		}
+		{
+			Name = "SwornBlackHolePullRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHolePullRing"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			UseOwnAngle = true
+			RotationSpeed = -260.0
+			PostRotateScaleY = 0.56
+			DieWithOwner = true
+			Red = 0.42
+			Green = 0.68
+			Blue = 0.88
+			StartScale = 1.55
+			EndScale = 0.35
+			StartAlpha = 0.72
+			EndAlpha = 0.90
+			Duration = 0.46
+		}
+		{
+			Name = "SwornBlackHoleCastRuneFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHoleRune"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			PostRotateScaleY = 0.56
+			DieWithOwner = true
+			Red = 0.85
+			Green = 0.76
+			Blue = 0.45
+			StartScale = 0.90
+			EndScale = 1.15
+			StartAlpha = 0.68
+			EndAlpha = 0.0
+			Duration = 0.46
+		}
+		{
+			Name = "SwornBlackHolePullVortexFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHolePullVortex"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			UseOwnAngle = true
+			RotationSpeed = 380.0
+			PostRotateScaleY = 0.65
+			DieWithOwner = true
+			Red = 0.52
+			Green = 0.78
+			Blue = 0.92
+			StartScale = 1.48
+			EndScale = 0.55
+			StartAlpha = 0.82
+			EndAlpha = 0.95
+			Duration = 0.46
+			OffsetZ = 42
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleVoidCoreFx" }
+				{ Name = "SwornBlackHolePullRingFx" }
+				{ Name = "SwornBlackHoleCastRuneFx" }
+			]
+		}
+		{
+			Name = "SwornBlackHoleExplodeCracksDarkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHoleExplodeCracks"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Dark"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			PostRotateScaleY = 0.56
+			Red = 0.0
+			Green = 0.0
+			Blue = 0.0
+			Scale = 1.38
+			StartAlpha = 0.65
+			EndAlpha = 0.0
+			Duration = 1.6
+		}
+		{
+			Name = "SwornBlackHoleExplodeCracksFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHoleExplodeCracks"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			PostRotateScaleY = 0.56
+			Red = 0.52
+			Green = 0.80
+			Blue = 0.95
+			Scale = 1.32
+			StartAlpha = 0.72
+			EndAlpha = 0.0
+			Duration = 0.95
+		}
+		{
+			Name = "SwornBlackHoleExplodeFlareFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHoleExplodeFlare"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.98
+			Blue = 0.90
+			StartScale = 0.25
+			EndScale = 1.10
+			StartAlpha = 0.95
+			EndAlpha = 0.0
+			Duration = 0.26
+			OffsetZ = 52
+		}
+		{
+			Name = "SwornBlackHoleExplodeFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\BlackHoleExplodeBurst"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			PostRotateScaleY = 0.62
+			Red = 0.68
+			Green = 0.92
+			Blue = 1.0
+			StartScale = 0.35
+			EndScale = 1.55
+			StartAlpha = 0.98
+			EndAlpha = 0.0
+			Duration = 0.38
+			OffsetZ = 38
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleExplodeFlareFx" }
+				{ Name = "SwornBlackHoleExplodeCracksDarkFx" }
+				{ Name = "SwornBlackHoleExplodeCracksFx" }
+			]
+		}
+
+		// =========================================================================
+		// Spell 4: Arcane Shield VFX (Bubble + Cast Rune + Shatter + Midnight Pulse)
+		// =========================================================================
+		{
+			Name = "SwornArcaneShieldSparkFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldSpark"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			ScaleFromOwner = "Ignore"
+			LocationFromOwner = "Ignore"
+			LocationZFromOwner = "Take"
+			AngleMin = 0.0
+			AngleMax = 360.0
+			StartRed = 1.0
+			StartGreen = 0.90
+			StartBlue = 0.52
+			EndRed = 0.62
+			EndGreen = 0.86
+			EndBlue = 1.0
+			StartScale = 0.24
+			EndScale = 0.04
+			StartAlpha = 0.90
+			EndAlpha = 0.0
+			VelocityMin = 40
+			VelocityMax = 115
+			RandomOffsetX = 48
+			RandomOffsetY = 30
+			RandomDurationMin = 0.30
+			RandomDurationMax = 0.55
+		}
+		{
+			Name = "SwornArcaneShieldBubbleFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldBubble\\ArcaneShieldBubble"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			DieWithOwner = true
+			StartFrame = 1
+			EndFrame = 12
+			NumFrames = 12
+			PlaySpeed = 14.0
+			Loop = true
+			Red = 0.86
+			Green = 0.90
+			Blue = 0.72
+			Scale = 0.84
+			Alpha = 0.76
+			OffsetZ = 76
+		}
+		{
+			Name = "SwornArcaneShieldBubbleDivineFx"
+			InheritFrom = "SwornArcaneShieldBubbleFx"
+			Red = 1.0
+			Green = 0.90
+			Blue = 0.48
+			Alpha = 0.88
+			VisualFx = "SwornArcaneShieldSparkFx"
+			VisualFxIntervalMin = 0.14
+			VisualFxIntervalMax = 0.24
+			VisualFxCap = 12
+		}
+		{
+			Name = "SwornArcaneShieldVerticalGlowFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldVerticalGlow"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			OriginX = 128.0
+			OriginY = 470.0
+			Red = 1.0
+			Green = 0.88
+			Blue = 0.52
+			StartScale = 0.65
+			EndScale = 1.05
+			StartAlpha = 0.78
+			EndAlpha = 0.0
+			Duration = 0.32
+		}
+		{
+			Name = "SwornArcaneShieldCastRingFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldCastRing"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			PostRotateScaleY = 0.56
+			Red = 0.98
+			Green = 0.86
+			Blue = 0.48
+			StartScale = 0.45
+			EndScale = 1.68
+			StartAlpha = 0.86
+			EndAlpha = 0.0
+			Duration = 0.42
+		}
+		{
+			Name = "SwornArcaneShieldCastFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldCastRune"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			PostRotateScaleY = 0.56
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.44
+			StartScale = 0.72
+			EndScale = 1.62
+			StartAlpha = 0.90
+			EndAlpha = 0.0
+			Duration = 0.55
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldCastRingFx" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx" }
+				{ Name = "SwornArcaneShieldSparkFx" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldShatterFlareFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\CrystalTurretSummonFlash"
+			Material = "Unlit"
+			GroupName = "FX_Standing_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			Red = 1.0
+			Green = 0.90
+			Blue = 0.54
+			StartScale = 0.28
+			EndScale = 1.10
+			StartAlpha = 0.94
+			EndAlpha = 0.0
+			Duration = 0.28
+			OffsetZ = 75
+		}
+		{
+			Name = "SwornArcaneShieldShatterFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldShatterWave"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			PostRotateScaleY = 0.56
+			Red = 1.0
+			Green = 0.88
+			Blue = 0.52
+			StartScale = 0.35
+			EndScale = 1.78
+			StartAlpha = 0.94
+			EndAlpha = 0.0
+			Duration = 0.38
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldShatterFlareFx" }
+				{ Name = "SwornCrystalTurretDebrisFx" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldMidnightPulseFx"
+			FilePath = "JarlUlsfark-SWORNConstructs_MonkSpells\\MonkSpellVFX\\ArcaneShieldMidnightWave"
+			Material = "Unlit"
+			GroupName = "FX_Terrain_Add"
+			AddColor = false
+			ColorFromOwner = "Ignore"
+			AngleFromOwner = "Ignore"
+			PostRotateScaleY = 0.56
+			Red = 0.96
+			Green = 0.78
+			Blue = 1.0
+			StartScale = 0.30
+			EndScale = 1.44
+			StartAlpha = 0.86
+			EndAlpha = 0.0
+			Duration = 0.36
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldSparkFx" }
+			]
+		}
+
+		// =========================================================================
+		// 9 Olympian God Cast Boon VFX Color Variants (All 4 Monk Spells)
+		// =========================================================================
+		{
+			Name = "SwornHephaestusCastReadyFx"
+			InheritFrom = "HephaestusSpecialReadyFx"
+		}
+		{
+			Name = "SwornHephaestusCastReadyFx_Dark"
+			InheritFrom = "HephaestusSpecialReadyFx_Dark"
+		}
+		{
+			Name = "SwornSpellAimReticleRing_Aphrodite"
+			InheritFrom = "SwornSpellAimReticleRing"
+			Color = { Red = 1.0 Green = 0.36 Blue = 0.74 }
+		}
+		{
+			Name = "SwornCrystalTurretRangeRingFx_Aphrodite"
+			InheritFrom = "SwornCrystalTurretRangeRingFx"
+			Color = { Red = 1.0 Green = 0.36 Blue = 0.74 }
+		}
+		{
+			Name = "SwornStormCallEdgeFx_Aphrodite"
+			InheritFrom = "SwornStormCallEdgeFx"
+			Red = 1.0
+			Green = 0.58
+			Blue = 0.86
+		}
+		{
+			Name = "SwornStormCallVortexFx_Aphrodite"
+			InheritFrom = "SwornStormCallVortexFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+			ChildAnimation = "SwornStormCallEdgeFx_Aphrodite"
+		}
+		{
+			Name = "SwornStormCallSparkFx_Aphrodite"
+			InheritFrom = "SwornStormCallSparkFx"
+			Red = 1.0
+			Green = 0.78
+			Blue = 0.92
+		}
+		{
+			Name = "SwornStormCallImpactRingFx_Aphrodite"
+			InheritFrom = "SwornStormCallImpactRingFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+		}
+		{
+			Name = "SwornStormCallStrikeFx_Aphrodite"
+			InheritFrom = "SwornStormCallStrikeFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+			CreateAnimations = [
+				{ Name = "SwornStormCallStrikeDarkFx" }
+				{ Name = "SwornStormCallStrikeCoreFx" }
+				{ Name = "SwornStormCallImpactRingFx_Aphrodite" }
+				{ Name = "SwornStormCallSparkFx_Aphrodite" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretDebrisFx_Aphrodite"
+			InheritFrom = "SwornCrystalTurretDebrisFx"
+			StartRed = 1.0
+			StartGreen = 0.58
+			StartBlue = 0.86
+			EndRed = 0.88
+			EndGreen = 0.12
+			EndBlue = 0.62
+		}
+		{
+			Name = "SwornCrystalTurretShardFx_Aphrodite"
+			InheritFrom = "SwornCrystalTurretShardFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+			VisualFx = "SwornCrystalTurretDebrisFx_Aphrodite"
+		}
+		{
+			Name = "SwornCrystalTurretSummonFlashFx_Aphrodite"
+			InheritFrom = "SwornCrystalTurretSummonFlashFx"
+			Red = 1.0
+			Green = 0.78
+			Blue = 0.92
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Aphrodite" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretImpactFx_Aphrodite"
+			InheritFrom = "SwornCrystalTurretImpactFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Aphrodite" }
+			]
+		}
+		{
+			Name = "SwornBlackHolePullRingFx_Aphrodite"
+			InheritFrom = "SwornBlackHolePullRingFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+		}
+		{
+			Name = "SwornBlackHoleCastRuneFx_Aphrodite"
+			InheritFrom = "SwornBlackHoleCastRuneFx"
+			Red = 1.0
+			Green = 0.58
+			Blue = 0.86
+		}
+		{
+			Name = "SwornBlackHolePullVortexFx_Aphrodite"
+			InheritFrom = "SwornBlackHolePullVortexFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleVoidCoreFx" }
+				{ Name = "SwornBlackHolePullRingFx_Aphrodite" }
+				{ Name = "SwornBlackHoleCastRuneFx_Aphrodite" }
+			]
+		}
+		{
+			Name = "SwornBlackHoleExplodeCracksFx_Aphrodite"
+			InheritFrom = "SwornBlackHoleExplodeCracksFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+		}
+		{
+			Name = "SwornBlackHoleExplodeFlareFx_Aphrodite"
+			InheritFrom = "SwornBlackHoleExplodeFlareFx"
+			Red = 1.0
+			Green = 0.78
+			Blue = 0.92
+		}
+		{
+			Name = "SwornBlackHoleExplodeFx_Aphrodite"
+			InheritFrom = "SwornBlackHoleExplodeFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleExplodeFlareFx_Aphrodite" }
+				{ Name = "SwornBlackHoleExplodeCracksDarkFx" }
+				{ Name = "SwornBlackHoleExplodeCracksFx_Aphrodite" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldSparkFx_Aphrodite"
+			InheritFrom = "SwornArcaneShieldSparkFx"
+			StartRed = 1.0
+			StartGreen = 0.58
+			StartBlue = 0.86
+			EndRed = 0.88
+			EndGreen = 0.12
+			EndBlue = 0.62
+		}
+		{
+			Name = "SwornArcaneShieldBubbleFx_Aphrodite"
+			InheritFrom = "SwornArcaneShieldBubbleFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+		}
+		{
+			Name = "SwornArcaneShieldBubbleDivineFx_Aphrodite"
+			InheritFrom = "SwornArcaneShieldBubbleFx_Aphrodite"
+			Red = 1.0
+			Green = 0.78
+			Blue = 0.92
+			Alpha = 0.88
+			VisualFx = "SwornArcaneShieldSparkFx_Aphrodite"
+			VisualFxIntervalMin = 0.14
+			VisualFxIntervalMax = 0.24
+			VisualFxCap = 12
+		}
+		{
+			Name = "SwornArcaneShieldVerticalGlowFx_Aphrodite"
+			InheritFrom = "SwornArcaneShieldVerticalGlowFx"
+			Red = 1.0
+			Green = 0.58
+			Blue = 0.86
+		}
+		{
+			Name = "SwornArcaneShieldCastRingFx_Aphrodite"
+			InheritFrom = "SwornArcaneShieldCastRingFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+		}
+		{
+			Name = "SwornArcaneShieldCastFx_Aphrodite"
+			InheritFrom = "SwornArcaneShieldCastFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldCastRingFx_Aphrodite" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Aphrodite" }
+				{ Name = "SwornArcaneShieldSparkFx_Aphrodite" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldShatterFlareFx_Aphrodite"
+			InheritFrom = "SwornArcaneShieldShatterFlareFx"
+			Red = 1.0
+			Green = 0.78
+			Blue = 0.92
+		}
+		{
+			Name = "SwornArcaneShieldShatterFx_Aphrodite"
+			InheritFrom = "SwornArcaneShieldShatterFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldShatterFlareFx_Aphrodite" }
+				{ Name = "SwornCrystalTurretDebrisFx_Aphrodite" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Aphrodite" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldMidnightPulseFx_Aphrodite"
+			InheritFrom = "SwornArcaneShieldMidnightPulseFx"
+			Red = 1.0
+			Green = 0.36
+			Blue = 0.74
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldSparkFx_Aphrodite" }
+			]
+		}
+		{
+			Name = "SwornSpellAimReticleRing_Apollo"
+			InheritFrom = "SwornSpellAimReticleRing"
+			Color = { Red = 1.0 Green = 0.86 Blue = 0.24 }
+		}
+		{
+			Name = "SwornCrystalTurretRangeRingFx_Apollo"
+			InheritFrom = "SwornCrystalTurretRangeRingFx"
+			Color = { Red = 1.0 Green = 0.86 Blue = 0.24 }
+		}
+		{
+			Name = "SwornStormCallEdgeFx_Apollo"
+			InheritFrom = "SwornStormCallEdgeFx"
+			Red = 1.0
+			Green = 0.94
+			Blue = 0.52
+		}
+		{
+			Name = "SwornStormCallVortexFx_Apollo"
+			InheritFrom = "SwornStormCallVortexFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+			ChildAnimation = "SwornStormCallEdgeFx_Apollo"
+		}
+		{
+			Name = "SwornStormCallSparkFx_Apollo"
+			InheritFrom = "SwornStormCallSparkFx"
+			Red = 1.0
+			Green = 0.96
+			Blue = 0.72
+		}
+		{
+			Name = "SwornStormCallImpactRingFx_Apollo"
+			InheritFrom = "SwornStormCallImpactRingFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+		}
+		{
+			Name = "SwornStormCallStrikeFx_Apollo"
+			InheritFrom = "SwornStormCallStrikeFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+			CreateAnimations = [
+				{ Name = "SwornStormCallStrikeDarkFx" }
+				{ Name = "SwornStormCallStrikeCoreFx" }
+				{ Name = "SwornStormCallImpactRingFx_Apollo" }
+				{ Name = "SwornStormCallSparkFx_Apollo" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretDebrisFx_Apollo"
+			InheritFrom = "SwornCrystalTurretDebrisFx"
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.52
+			EndRed = 1.0
+			EndGreen = 0.58
+			EndBlue = 0.05
+		}
+		{
+			Name = "SwornCrystalTurretShardFx_Apollo"
+			InheritFrom = "SwornCrystalTurretShardFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+			VisualFx = "SwornCrystalTurretDebrisFx_Apollo"
+		}
+		{
+			Name = "SwornCrystalTurretSummonFlashFx_Apollo"
+			InheritFrom = "SwornCrystalTurretSummonFlashFx"
+			Red = 1.0
+			Green = 0.96
+			Blue = 0.72
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Apollo" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretImpactFx_Apollo"
+			InheritFrom = "SwornCrystalTurretImpactFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Apollo" }
+			]
+		}
+		{
+			Name = "SwornBlackHolePullRingFx_Apollo"
+			InheritFrom = "SwornBlackHolePullRingFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+		}
+		{
+			Name = "SwornBlackHoleCastRuneFx_Apollo"
+			InheritFrom = "SwornBlackHoleCastRuneFx"
+			Red = 1.0
+			Green = 0.94
+			Blue = 0.52
+		}
+		{
+			Name = "SwornBlackHolePullVortexFx_Apollo"
+			InheritFrom = "SwornBlackHolePullVortexFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleVoidCoreFx" }
+				{ Name = "SwornBlackHolePullRingFx_Apollo" }
+				{ Name = "SwornBlackHoleCastRuneFx_Apollo" }
+			]
+		}
+		{
+			Name = "SwornBlackHoleExplodeCracksFx_Apollo"
+			InheritFrom = "SwornBlackHoleExplodeCracksFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+		}
+		{
+			Name = "SwornBlackHoleExplodeFlareFx_Apollo"
+			InheritFrom = "SwornBlackHoleExplodeFlareFx"
+			Red = 1.0
+			Green = 0.96
+			Blue = 0.72
+		}
+		{
+			Name = "SwornBlackHoleExplodeFx_Apollo"
+			InheritFrom = "SwornBlackHoleExplodeFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleExplodeFlareFx_Apollo" }
+				{ Name = "SwornBlackHoleExplodeCracksDarkFx" }
+				{ Name = "SwornBlackHoleExplodeCracksFx_Apollo" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldSparkFx_Apollo"
+			InheritFrom = "SwornArcaneShieldSparkFx"
+			StartRed = 1.0
+			StartGreen = 0.94
+			StartBlue = 0.52
+			EndRed = 1.0
+			EndGreen = 0.58
+			EndBlue = 0.05
+		}
+		{
+			Name = "SwornArcaneShieldBubbleFx_Apollo"
+			InheritFrom = "SwornArcaneShieldBubbleFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+		}
+		{
+			Name = "SwornArcaneShieldBubbleDivineFx_Apollo"
+			InheritFrom = "SwornArcaneShieldBubbleFx_Apollo"
+			Red = 1.0
+			Green = 0.96
+			Blue = 0.72
+			Alpha = 0.88
+			VisualFx = "SwornArcaneShieldSparkFx_Apollo"
+			VisualFxIntervalMin = 0.14
+			VisualFxIntervalMax = 0.24
+			VisualFxCap = 12
+		}
+		{
+			Name = "SwornArcaneShieldVerticalGlowFx_Apollo"
+			InheritFrom = "SwornArcaneShieldVerticalGlowFx"
+			Red = 1.0
+			Green = 0.94
+			Blue = 0.52
+		}
+		{
+			Name = "SwornArcaneShieldCastRingFx_Apollo"
+			InheritFrom = "SwornArcaneShieldCastRingFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+		}
+		{
+			Name = "SwornArcaneShieldCastFx_Apollo"
+			InheritFrom = "SwornArcaneShieldCastFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldCastRingFx_Apollo" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Apollo" }
+				{ Name = "SwornArcaneShieldSparkFx_Apollo" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldShatterFlareFx_Apollo"
+			InheritFrom = "SwornArcaneShieldShatterFlareFx"
+			Red = 1.0
+			Green = 0.96
+			Blue = 0.72
+		}
+		{
+			Name = "SwornArcaneShieldShatterFx_Apollo"
+			InheritFrom = "SwornArcaneShieldShatterFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldShatterFlareFx_Apollo" }
+				{ Name = "SwornCrystalTurretDebrisFx_Apollo" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Apollo" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldMidnightPulseFx_Apollo"
+			InheritFrom = "SwornArcaneShieldMidnightPulseFx"
+			Red = 1.0
+			Green = 0.86
+			Blue = 0.24
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldSparkFx_Apollo" }
+			]
+		}
+		{
+			Name = "SwornSpellAimReticleRing_Ares"
+			InheritFrom = "SwornSpellAimReticleRing"
+			Color = { Red = 1.0 Green = 0.12 Blue = 0.08 }
+		}
+		{
+			Name = "SwornCrystalTurretRangeRingFx_Ares"
+			InheritFrom = "SwornCrystalTurretRangeRingFx"
+			Color = { Red = 1.0 Green = 0.12 Blue = 0.08 }
+		}
+		{
+			Name = "SwornStormCallEdgeFx_Ares"
+			InheritFrom = "SwornStormCallEdgeFx"
+			Red = 1.0
+			Green = 0.24
+			Blue = 0.12
+		}
+		{
+			Name = "SwornStormCallVortexFx_Ares"
+			InheritFrom = "SwornStormCallVortexFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+			ChildAnimation = "SwornStormCallEdgeFx_Ares"
+		}
+		{
+			Name = "SwornStormCallSparkFx_Ares"
+			InheritFrom = "SwornStormCallSparkFx"
+			Red = 1.0
+			Green = 0.52
+			Blue = 0.44
+		}
+		{
+			Name = "SwornStormCallImpactRingFx_Ares"
+			InheritFrom = "SwornStormCallImpactRingFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+		}
+		{
+			Name = "SwornStormCallStrikeFx_Ares"
+			InheritFrom = "SwornStormCallStrikeFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornStormCallStrikeDarkFx" }
+				{ Name = "SwornStormCallStrikeCoreFx" }
+				{ Name = "SwornStormCallImpactRingFx_Ares" }
+				{ Name = "SwornStormCallSparkFx_Ares" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretDebrisFx_Ares"
+			InheritFrom = "SwornCrystalTurretDebrisFx"
+			StartRed = 1.0
+			StartGreen = 0.24
+			StartBlue = 0.12
+			EndRed = 0.9
+			EndGreen = 0.0
+			EndBlue = 0.02
+		}
+		{
+			Name = "SwornCrystalTurretShardFx_Ares"
+			InheritFrom = "SwornCrystalTurretShardFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+			VisualFx = "SwornCrystalTurretDebrisFx_Ares"
+		}
+		{
+			Name = "SwornCrystalTurretSummonFlashFx_Ares"
+			InheritFrom = "SwornCrystalTurretSummonFlashFx"
+			Red = 1.0
+			Green = 0.52
+			Blue = 0.44
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Ares" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretImpactFx_Ares"
+			InheritFrom = "SwornCrystalTurretImpactFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Ares" }
+			]
+		}
+		{
+			Name = "SwornBlackHolePullRingFx_Ares"
+			InheritFrom = "SwornBlackHolePullRingFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+		}
+		{
+			Name = "SwornBlackHoleCastRuneFx_Ares"
+			InheritFrom = "SwornBlackHoleCastRuneFx"
+			Red = 1.0
+			Green = 0.24
+			Blue = 0.12
+		}
+		{
+			Name = "SwornBlackHolePullVortexFx_Ares"
+			InheritFrom = "SwornBlackHolePullVortexFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleVoidCoreFx" }
+				{ Name = "SwornBlackHolePullRingFx_Ares" }
+				{ Name = "SwornBlackHoleCastRuneFx_Ares" }
+			]
+		}
+		{
+			Name = "SwornBlackHoleExplodeCracksFx_Ares"
+			InheritFrom = "SwornBlackHoleExplodeCracksFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+		}
+		{
+			Name = "SwornBlackHoleExplodeFlareFx_Ares"
+			InheritFrom = "SwornBlackHoleExplodeFlareFx"
+			Red = 1.0
+			Green = 0.52
+			Blue = 0.44
+		}
+		{
+			Name = "SwornBlackHoleExplodeFx_Ares"
+			InheritFrom = "SwornBlackHoleExplodeFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleExplodeFlareFx_Ares" }
+				{ Name = "SwornBlackHoleExplodeCracksDarkFx" }
+				{ Name = "SwornBlackHoleExplodeCracksFx_Ares" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldSparkFx_Ares"
+			InheritFrom = "SwornArcaneShieldSparkFx"
+			StartRed = 1.0
+			StartGreen = 0.24
+			StartBlue = 0.12
+			EndRed = 0.9
+			EndGreen = 0.0
+			EndBlue = 0.02
+		}
+		{
+			Name = "SwornArcaneShieldBubbleFx_Ares"
+			InheritFrom = "SwornArcaneShieldBubbleFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+		}
+		{
+			Name = "SwornArcaneShieldBubbleDivineFx_Ares"
+			InheritFrom = "SwornArcaneShieldBubbleFx_Ares"
+			Red = 1.0
+			Green = 0.52
+			Blue = 0.44
+			Alpha = 0.88
+			VisualFx = "SwornArcaneShieldSparkFx_Ares"
+			VisualFxIntervalMin = 0.14
+			VisualFxIntervalMax = 0.24
+			VisualFxCap = 12
+		}
+		{
+			Name = "SwornArcaneShieldVerticalGlowFx_Ares"
+			InheritFrom = "SwornArcaneShieldVerticalGlowFx"
+			Red = 1.0
+			Green = 0.24
+			Blue = 0.12
+		}
+		{
+			Name = "SwornArcaneShieldCastRingFx_Ares"
+			InheritFrom = "SwornArcaneShieldCastRingFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+		}
+		{
+			Name = "SwornArcaneShieldCastFx_Ares"
+			InheritFrom = "SwornArcaneShieldCastFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldCastRingFx_Ares" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Ares" }
+				{ Name = "SwornArcaneShieldSparkFx_Ares" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldShatterFlareFx_Ares"
+			InheritFrom = "SwornArcaneShieldShatterFlareFx"
+			Red = 1.0
+			Green = 0.52
+			Blue = 0.44
+		}
+		{
+			Name = "SwornArcaneShieldShatterFx_Ares"
+			InheritFrom = "SwornArcaneShieldShatterFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldShatterFlareFx_Ares" }
+				{ Name = "SwornCrystalTurretDebrisFx_Ares" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Ares" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldMidnightPulseFx_Ares"
+			InheritFrom = "SwornArcaneShieldMidnightPulseFx"
+			Red = 1.0
+			Green = 0.12
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldSparkFx_Ares" }
+			]
+		}
+		{
+			Name = "SwornSpellAimReticleRing_Demeter"
+			InheritFrom = "SwornSpellAimReticleRing"
+			Color = { Red = 0.52 Green = 0.82 Blue = 1.0 }
+		}
+		{
+			Name = "SwornCrystalTurretRangeRingFx_Demeter"
+			InheritFrom = "SwornCrystalTurretRangeRingFx"
+			Color = { Red = 0.52 Green = 0.82 Blue = 1.0 }
+		}
+		{
+			Name = "SwornStormCallEdgeFx_Demeter"
+			InheritFrom = "SwornStormCallEdgeFx"
+			Red = 0.76
+			Green = 0.92
+			Blue = 1.0
+		}
+		{
+			Name = "SwornStormCallVortexFx_Demeter"
+			InheritFrom = "SwornStormCallVortexFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+			ChildAnimation = "SwornStormCallEdgeFx_Demeter"
+		}
+		{
+			Name = "SwornStormCallSparkFx_Demeter"
+			InheritFrom = "SwornStormCallSparkFx"
+			Red = 0.84
+			Green = 0.95
+			Blue = 1.0
+		}
+		{
+			Name = "SwornStormCallImpactRingFx_Demeter"
+			InheritFrom = "SwornStormCallImpactRingFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+		}
+		{
+			Name = "SwornStormCallStrikeFx_Demeter"
+			InheritFrom = "SwornStormCallStrikeFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+			CreateAnimations = [
+				{ Name = "SwornStormCallStrikeDarkFx" }
+				{ Name = "SwornStormCallStrikeCoreFx" }
+				{ Name = "SwornStormCallImpactRingFx_Demeter" }
+				{ Name = "SwornStormCallSparkFx_Demeter" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretDebrisFx_Demeter"
+			InheritFrom = "SwornCrystalTurretDebrisFx"
+			StartRed = 0.76
+			StartGreen = 0.92
+			StartBlue = 1.0
+			EndRed = 0.32
+			EndGreen = 0.58
+			EndBlue = 0.92
+		}
+		{
+			Name = "SwornCrystalTurretShardFx_Demeter"
+			InheritFrom = "SwornCrystalTurretShardFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+			VisualFx = "SwornCrystalTurretDebrisFx_Demeter"
+		}
+		{
+			Name = "SwornCrystalTurretSummonFlashFx_Demeter"
+			InheritFrom = "SwornCrystalTurretSummonFlashFx"
+			Red = 0.84
+			Green = 0.95
+			Blue = 1.0
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Demeter" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretImpactFx_Demeter"
+			InheritFrom = "SwornCrystalTurretImpactFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Demeter" }
+			]
+		}
+		{
+			Name = "SwornBlackHolePullRingFx_Demeter"
+			InheritFrom = "SwornBlackHolePullRingFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+		}
+		{
+			Name = "SwornBlackHoleCastRuneFx_Demeter"
+			InheritFrom = "SwornBlackHoleCastRuneFx"
+			Red = 0.76
+			Green = 0.92
+			Blue = 1.0
+		}
+		{
+			Name = "SwornBlackHolePullVortexFx_Demeter"
+			InheritFrom = "SwornBlackHolePullVortexFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleVoidCoreFx" }
+				{ Name = "SwornBlackHolePullRingFx_Demeter" }
+				{ Name = "SwornBlackHoleCastRuneFx_Demeter" }
+			]
+		}
+		{
+			Name = "SwornBlackHoleExplodeCracksFx_Demeter"
+			InheritFrom = "SwornBlackHoleExplodeCracksFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+		}
+		{
+			Name = "SwornBlackHoleExplodeFlareFx_Demeter"
+			InheritFrom = "SwornBlackHoleExplodeFlareFx"
+			Red = 0.84
+			Green = 0.95
+			Blue = 1.0
+		}
+		{
+			Name = "SwornBlackHoleExplodeFx_Demeter"
+			InheritFrom = "SwornBlackHoleExplodeFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleExplodeFlareFx_Demeter" }
+				{ Name = "SwornBlackHoleExplodeCracksDarkFx" }
+				{ Name = "SwornBlackHoleExplodeCracksFx_Demeter" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldSparkFx_Demeter"
+			InheritFrom = "SwornArcaneShieldSparkFx"
+			StartRed = 0.76
+			StartGreen = 0.92
+			StartBlue = 1.0
+			EndRed = 0.32
+			EndGreen = 0.58
+			EndBlue = 0.92
+		}
+		{
+			Name = "SwornArcaneShieldBubbleFx_Demeter"
+			InheritFrom = "SwornArcaneShieldBubbleFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+		}
+		{
+			Name = "SwornArcaneShieldBubbleDivineFx_Demeter"
+			InheritFrom = "SwornArcaneShieldBubbleFx_Demeter"
+			Red = 0.84
+			Green = 0.95
+			Blue = 1.0
+			Alpha = 0.88
+			VisualFx = "SwornArcaneShieldSparkFx_Demeter"
+			VisualFxIntervalMin = 0.14
+			VisualFxIntervalMax = 0.24
+			VisualFxCap = 12
+		}
+		{
+			Name = "SwornArcaneShieldVerticalGlowFx_Demeter"
+			InheritFrom = "SwornArcaneShieldVerticalGlowFx"
+			Red = 0.76
+			Green = 0.92
+			Blue = 1.0
+		}
+		{
+			Name = "SwornArcaneShieldCastRingFx_Demeter"
+			InheritFrom = "SwornArcaneShieldCastRingFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+		}
+		{
+			Name = "SwornArcaneShieldCastFx_Demeter"
+			InheritFrom = "SwornArcaneShieldCastFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldCastRingFx_Demeter" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Demeter" }
+				{ Name = "SwornArcaneShieldSparkFx_Demeter" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldShatterFlareFx_Demeter"
+			InheritFrom = "SwornArcaneShieldShatterFlareFx"
+			Red = 0.84
+			Green = 0.95
+			Blue = 1.0
+		}
+		{
+			Name = "SwornArcaneShieldShatterFx_Demeter"
+			InheritFrom = "SwornArcaneShieldShatterFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldShatterFlareFx_Demeter" }
+				{ Name = "SwornCrystalTurretDebrisFx_Demeter" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Demeter" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldMidnightPulseFx_Demeter"
+			InheritFrom = "SwornArcaneShieldMidnightPulseFx"
+			Red = 0.52
+			Green = 0.82
+			Blue = 1.0
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldSparkFx_Demeter" }
+			]
+		}
+		{
+			Name = "SwornSpellAimReticleRing_Hephaestus"
+			InheritFrom = "SwornSpellAimReticleRing"
+			Color = { Red = 1.0 Green = 0.5 Blue = 0.08 }
+		}
+		{
+			Name = "SwornCrystalTurretRangeRingFx_Hephaestus"
+			InheritFrom = "SwornCrystalTurretRangeRingFx"
+			Color = { Red = 1.0 Green = 0.5 Blue = 0.08 }
+		}
+		{
+			Name = "SwornStormCallEdgeFx_Hephaestus"
+			InheritFrom = "SwornStormCallEdgeFx"
+			Red = 1.0
+			Green = 0.72
+			Blue = 0.24
+		}
+		{
+			Name = "SwornStormCallVortexFx_Hephaestus"
+			InheritFrom = "SwornStormCallVortexFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+			ChildAnimation = "SwornStormCallEdgeFx_Hephaestus"
+		}
+		{
+			Name = "SwornStormCallSparkFx_Hephaestus"
+			InheritFrom = "SwornStormCallSparkFx"
+			Red = 1.0
+			Green = 0.82
+			Blue = 0.48
+		}
+		{
+			Name = "SwornStormCallImpactRingFx_Hephaestus"
+			InheritFrom = "SwornStormCallImpactRingFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+		}
+		{
+			Name = "SwornStormCallStrikeFx_Hephaestus"
+			InheritFrom = "SwornStormCallStrikeFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornStormCallStrikeDarkFx" }
+				{ Name = "SwornStormCallStrikeCoreFx" }
+				{ Name = "SwornStormCallImpactRingFx_Hephaestus" }
+				{ Name = "SwornStormCallSparkFx_Hephaestus" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretDebrisFx_Hephaestus"
+			InheritFrom = "SwornCrystalTurretDebrisFx"
+			StartRed = 1.0
+			StartGreen = 0.72
+			StartBlue = 0.24
+			EndRed = 1.0
+			EndGreen = 0.22
+			EndBlue = 0.0
+		}
+		{
+			Name = "SwornCrystalTurretShardFx_Hephaestus"
+			InheritFrom = "SwornCrystalTurretShardFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+			VisualFx = "SwornCrystalTurretDebrisFx_Hephaestus"
+		}
+		{
+			Name = "SwornCrystalTurretSummonFlashFx_Hephaestus"
+			InheritFrom = "SwornCrystalTurretSummonFlashFx"
+			Red = 1.0
+			Green = 0.82
+			Blue = 0.48
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Hephaestus" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretImpactFx_Hephaestus"
+			InheritFrom = "SwornCrystalTurretImpactFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Hephaestus" }
+			]
+		}
+		{
+			Name = "SwornBlackHolePullRingFx_Hephaestus"
+			InheritFrom = "SwornBlackHolePullRingFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+		}
+		{
+			Name = "SwornBlackHoleCastRuneFx_Hephaestus"
+			InheritFrom = "SwornBlackHoleCastRuneFx"
+			Red = 1.0
+			Green = 0.72
+			Blue = 0.24
+		}
+		{
+			Name = "SwornBlackHolePullVortexFx_Hephaestus"
+			InheritFrom = "SwornBlackHolePullVortexFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleVoidCoreFx" }
+				{ Name = "SwornBlackHolePullRingFx_Hephaestus" }
+				{ Name = "SwornBlackHoleCastRuneFx_Hephaestus" }
+			]
+		}
+		{
+			Name = "SwornBlackHoleExplodeCracksFx_Hephaestus"
+			InheritFrom = "SwornBlackHoleExplodeCracksFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+		}
+		{
+			Name = "SwornBlackHoleExplodeFlareFx_Hephaestus"
+			InheritFrom = "SwornBlackHoleExplodeFlareFx"
+			Red = 1.0
+			Green = 0.82
+			Blue = 0.48
+		}
+		{
+			Name = "SwornBlackHoleExplodeFx_Hephaestus"
+			InheritFrom = "SwornBlackHoleExplodeFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleExplodeFlareFx_Hephaestus" }
+				{ Name = "SwornBlackHoleExplodeCracksDarkFx" }
+				{ Name = "SwornBlackHoleExplodeCracksFx_Hephaestus" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldSparkFx_Hephaestus"
+			InheritFrom = "SwornArcaneShieldSparkFx"
+			StartRed = 1.0
+			StartGreen = 0.72
+			StartBlue = 0.24
+			EndRed = 1.0
+			EndGreen = 0.22
+			EndBlue = 0.0
+		}
+		{
+			Name = "SwornArcaneShieldBubbleFx_Hephaestus"
+			InheritFrom = "SwornArcaneShieldBubbleFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+		}
+		{
+			Name = "SwornArcaneShieldBubbleDivineFx_Hephaestus"
+			InheritFrom = "SwornArcaneShieldBubbleFx_Hephaestus"
+			Red = 1.0
+			Green = 0.82
+			Blue = 0.48
+			Alpha = 0.88
+			VisualFx = "SwornArcaneShieldSparkFx_Hephaestus"
+			VisualFxIntervalMin = 0.14
+			VisualFxIntervalMax = 0.24
+			VisualFxCap = 12
+		}
+		{
+			Name = "SwornArcaneShieldVerticalGlowFx_Hephaestus"
+			InheritFrom = "SwornArcaneShieldVerticalGlowFx"
+			Red = 1.0
+			Green = 0.72
+			Blue = 0.24
+		}
+		{
+			Name = "SwornArcaneShieldCastRingFx_Hephaestus"
+			InheritFrom = "SwornArcaneShieldCastRingFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+		}
+		{
+			Name = "SwornArcaneShieldCastFx_Hephaestus"
+			InheritFrom = "SwornArcaneShieldCastFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldCastRingFx_Hephaestus" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Hephaestus" }
+				{ Name = "SwornArcaneShieldSparkFx_Hephaestus" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldShatterFlareFx_Hephaestus"
+			InheritFrom = "SwornArcaneShieldShatterFlareFx"
+			Red = 1.0
+			Green = 0.82
+			Blue = 0.48
+		}
+		{
+			Name = "SwornArcaneShieldShatterFx_Hephaestus"
+			InheritFrom = "SwornArcaneShieldShatterFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldShatterFlareFx_Hephaestus" }
+				{ Name = "SwornCrystalTurretDebrisFx_Hephaestus" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Hephaestus" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldMidnightPulseFx_Hephaestus"
+			InheritFrom = "SwornArcaneShieldMidnightPulseFx"
+			Red = 1.0
+			Green = 0.5
+			Blue = 0.08
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldSparkFx_Hephaestus" }
+			]
+		}
+		{
+			Name = "SwornSpellAimReticleRing_Hera"
+			InheritFrom = "SwornSpellAimReticleRing"
+			Color = { Red = 0.18 Green = 0.95 Blue = 0.45 }
+		}
+		{
+			Name = "SwornCrystalTurretRangeRingFx_Hera"
+			InheritFrom = "SwornCrystalTurretRangeRingFx"
+			Color = { Red = 0.18 Green = 0.95 Blue = 0.45 }
+		}
+		{
+			Name = "SwornStormCallEdgeFx_Hera"
+			InheritFrom = "SwornStormCallEdgeFx"
+			Red = 0.05
+			Green = 1.0
+			Blue = 0.25
+		}
+		{
+			Name = "SwornStormCallVortexFx_Hera"
+			InheritFrom = "SwornStormCallVortexFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+			ChildAnimation = "SwornStormCallEdgeFx_Hera"
+		}
+		{
+			Name = "SwornStormCallSparkFx_Hera"
+			InheritFrom = "SwornStormCallSparkFx"
+			Red = 0.62
+			Green = 1.0
+			Blue = 0.78
+		}
+		{
+			Name = "SwornStormCallImpactRingFx_Hera"
+			InheritFrom = "SwornStormCallImpactRingFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+		}
+		{
+			Name = "SwornStormCallStrikeFx_Hera"
+			InheritFrom = "SwornStormCallStrikeFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+			CreateAnimations = [
+				{ Name = "SwornStormCallStrikeDarkFx" }
+				{ Name = "SwornStormCallStrikeCoreFx" }
+				{ Name = "SwornStormCallImpactRingFx_Hera" }
+				{ Name = "SwornStormCallSparkFx_Hera" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretDebrisFx_Hera"
+			InheritFrom = "SwornCrystalTurretDebrisFx"
+			StartRed = 0.05
+			StartGreen = 1.0
+			StartBlue = 0.25
+			EndRed = 0.15
+			EndGreen = 0.35
+			EndBlue = 1.0
+		}
+		{
+			Name = "SwornCrystalTurretShardFx_Hera"
+			InheritFrom = "SwornCrystalTurretShardFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+			VisualFx = "SwornCrystalTurretDebrisFx_Hera"
+		}
+		{
+			Name = "SwornCrystalTurretSummonFlashFx_Hera"
+			InheritFrom = "SwornCrystalTurretSummonFlashFx"
+			Red = 0.62
+			Green = 1.0
+			Blue = 0.78
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Hera" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretImpactFx_Hera"
+			InheritFrom = "SwornCrystalTurretImpactFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Hera" }
+			]
+		}
+		{
+			Name = "SwornBlackHolePullRingFx_Hera"
+			InheritFrom = "SwornBlackHolePullRingFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+		}
+		{
+			Name = "SwornBlackHoleCastRuneFx_Hera"
+			InheritFrom = "SwornBlackHoleCastRuneFx"
+			Red = 0.05
+			Green = 1.0
+			Blue = 0.25
+		}
+		{
+			Name = "SwornBlackHolePullVortexFx_Hera"
+			InheritFrom = "SwornBlackHolePullVortexFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleVoidCoreFx" }
+				{ Name = "SwornBlackHolePullRingFx_Hera" }
+				{ Name = "SwornBlackHoleCastRuneFx_Hera" }
+			]
+		}
+		{
+			Name = "SwornBlackHoleExplodeCracksFx_Hera"
+			InheritFrom = "SwornBlackHoleExplodeCracksFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+		}
+		{
+			Name = "SwornBlackHoleExplodeFlareFx_Hera"
+			InheritFrom = "SwornBlackHoleExplodeFlareFx"
+			Red = 0.62
+			Green = 1.0
+			Blue = 0.78
+		}
+		{
+			Name = "SwornBlackHoleExplodeFx_Hera"
+			InheritFrom = "SwornBlackHoleExplodeFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleExplodeFlareFx_Hera" }
+				{ Name = "SwornBlackHoleExplodeCracksDarkFx" }
+				{ Name = "SwornBlackHoleExplodeCracksFx_Hera" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldSparkFx_Hera"
+			InheritFrom = "SwornArcaneShieldSparkFx"
+			StartRed = 0.05
+			StartGreen = 1.0
+			StartBlue = 0.25
+			EndRed = 0.15
+			EndGreen = 0.35
+			EndBlue = 1.0
+		}
+		{
+			Name = "SwornArcaneShieldBubbleFx_Hera"
+			InheritFrom = "SwornArcaneShieldBubbleFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+		}
+		{
+			Name = "SwornArcaneShieldBubbleDivineFx_Hera"
+			InheritFrom = "SwornArcaneShieldBubbleFx_Hera"
+			Red = 0.62
+			Green = 1.0
+			Blue = 0.78
+			Alpha = 0.88
+			VisualFx = "SwornArcaneShieldSparkFx_Hera"
+			VisualFxIntervalMin = 0.14
+			VisualFxIntervalMax = 0.24
+			VisualFxCap = 12
+		}
+		{
+			Name = "SwornArcaneShieldVerticalGlowFx_Hera"
+			InheritFrom = "SwornArcaneShieldVerticalGlowFx"
+			Red = 0.05
+			Green = 1.0
+			Blue = 0.25
+		}
+		{
+			Name = "SwornArcaneShieldCastRingFx_Hera"
+			InheritFrom = "SwornArcaneShieldCastRingFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+		}
+		{
+			Name = "SwornArcaneShieldCastFx_Hera"
+			InheritFrom = "SwornArcaneShieldCastFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldCastRingFx_Hera" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Hera" }
+				{ Name = "SwornArcaneShieldSparkFx_Hera" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldShatterFlareFx_Hera"
+			InheritFrom = "SwornArcaneShieldShatterFlareFx"
+			Red = 0.62
+			Green = 1.0
+			Blue = 0.78
+		}
+		{
+			Name = "SwornArcaneShieldShatterFx_Hera"
+			InheritFrom = "SwornArcaneShieldShatterFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldShatterFlareFx_Hera" }
+				{ Name = "SwornCrystalTurretDebrisFx_Hera" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Hera" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldMidnightPulseFx_Hera"
+			InheritFrom = "SwornArcaneShieldMidnightPulseFx"
+			Red = 0.18
+			Green = 0.95
+			Blue = 0.45
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldSparkFx_Hera" }
+			]
+		}
+		{
+			Name = "SwornSpellAimReticleRing_Hestia"
+			InheritFrom = "SwornSpellAimReticleRing"
+			Color = { Red = 1.0 Green = 0.32 Blue = 0.04 }
+		}
+		{
+			Name = "SwornCrystalTurretRangeRingFx_Hestia"
+			InheritFrom = "SwornCrystalTurretRangeRingFx"
+			Color = { Red = 1.0 Green = 0.32 Blue = 0.04 }
+		}
+		{
+			Name = "SwornStormCallEdgeFx_Hestia"
+			InheritFrom = "SwornStormCallEdgeFx"
+			Red = 1.0
+			Green = 0.48
+			Blue = 0.08
+		}
+		{
+			Name = "SwornStormCallVortexFx_Hestia"
+			InheritFrom = "SwornStormCallVortexFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+			ChildAnimation = "SwornStormCallEdgeFx_Hestia"
+		}
+		{
+			Name = "SwornStormCallSparkFx_Hestia"
+			InheritFrom = "SwornStormCallSparkFx"
+			Red = 1.0
+			Green = 0.68
+			Blue = 0.36
+		}
+		{
+			Name = "SwornStormCallImpactRingFx_Hestia"
+			InheritFrom = "SwornStormCallImpactRingFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+		}
+		{
+			Name = "SwornStormCallStrikeFx_Hestia"
+			InheritFrom = "SwornStormCallStrikeFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+			CreateAnimations = [
+				{ Name = "SwornStormCallStrikeDarkFx" }
+				{ Name = "SwornStormCallStrikeCoreFx" }
+				{ Name = "SwornStormCallImpactRingFx_Hestia" }
+				{ Name = "SwornStormCallSparkFx_Hestia" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretDebrisFx_Hestia"
+			InheritFrom = "SwornCrystalTurretDebrisFx"
+			StartRed = 1.0
+			StartGreen = 0.48
+			StartBlue = 0.08
+			EndRed = 0.99
+			EndGreen = 0.14
+			EndBlue = 0.0
+		}
+		{
+			Name = "SwornCrystalTurretShardFx_Hestia"
+			InheritFrom = "SwornCrystalTurretShardFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+			VisualFx = "SwornCrystalTurretDebrisFx_Hestia"
+		}
+		{
+			Name = "SwornCrystalTurretSummonFlashFx_Hestia"
+			InheritFrom = "SwornCrystalTurretSummonFlashFx"
+			Red = 1.0
+			Green = 0.68
+			Blue = 0.36
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Hestia" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretImpactFx_Hestia"
+			InheritFrom = "SwornCrystalTurretImpactFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Hestia" }
+			]
+		}
+		{
+			Name = "SwornBlackHolePullRingFx_Hestia"
+			InheritFrom = "SwornBlackHolePullRingFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+		}
+		{
+			Name = "SwornBlackHoleCastRuneFx_Hestia"
+			InheritFrom = "SwornBlackHoleCastRuneFx"
+			Red = 1.0
+			Green = 0.48
+			Blue = 0.08
+		}
+		{
+			Name = "SwornBlackHolePullVortexFx_Hestia"
+			InheritFrom = "SwornBlackHolePullVortexFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleVoidCoreFx" }
+				{ Name = "SwornBlackHolePullRingFx_Hestia" }
+				{ Name = "SwornBlackHoleCastRuneFx_Hestia" }
+			]
+		}
+		{
+			Name = "SwornBlackHoleExplodeCracksFx_Hestia"
+			InheritFrom = "SwornBlackHoleExplodeCracksFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+		}
+		{
+			Name = "SwornBlackHoleExplodeFlareFx_Hestia"
+			InheritFrom = "SwornBlackHoleExplodeFlareFx"
+			Red = 1.0
+			Green = 0.68
+			Blue = 0.36
+		}
+		{
+			Name = "SwornBlackHoleExplodeFx_Hestia"
+			InheritFrom = "SwornBlackHoleExplodeFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleExplodeFlareFx_Hestia" }
+				{ Name = "SwornBlackHoleExplodeCracksDarkFx" }
+				{ Name = "SwornBlackHoleExplodeCracksFx_Hestia" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldSparkFx_Hestia"
+			InheritFrom = "SwornArcaneShieldSparkFx"
+			StartRed = 1.0
+			StartGreen = 0.48
+			StartBlue = 0.08
+			EndRed = 0.99
+			EndGreen = 0.14
+			EndBlue = 0.0
+		}
+		{
+			Name = "SwornArcaneShieldBubbleFx_Hestia"
+			InheritFrom = "SwornArcaneShieldBubbleFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+		}
+		{
+			Name = "SwornArcaneShieldBubbleDivineFx_Hestia"
+			InheritFrom = "SwornArcaneShieldBubbleFx_Hestia"
+			Red = 1.0
+			Green = 0.68
+			Blue = 0.36
+			Alpha = 0.88
+			VisualFx = "SwornArcaneShieldSparkFx_Hestia"
+			VisualFxIntervalMin = 0.14
+			VisualFxIntervalMax = 0.24
+			VisualFxCap = 12
+		}
+		{
+			Name = "SwornArcaneShieldVerticalGlowFx_Hestia"
+			InheritFrom = "SwornArcaneShieldVerticalGlowFx"
+			Red = 1.0
+			Green = 0.48
+			Blue = 0.08
+		}
+		{
+			Name = "SwornArcaneShieldCastRingFx_Hestia"
+			InheritFrom = "SwornArcaneShieldCastRingFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+		}
+		{
+			Name = "SwornArcaneShieldCastFx_Hestia"
+			InheritFrom = "SwornArcaneShieldCastFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldCastRingFx_Hestia" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Hestia" }
+				{ Name = "SwornArcaneShieldSparkFx_Hestia" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldShatterFlareFx_Hestia"
+			InheritFrom = "SwornArcaneShieldShatterFlareFx"
+			Red = 1.0
+			Green = 0.68
+			Blue = 0.36
+		}
+		{
+			Name = "SwornArcaneShieldShatterFx_Hestia"
+			InheritFrom = "SwornArcaneShieldShatterFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldShatterFlareFx_Hestia" }
+				{ Name = "SwornCrystalTurretDebrisFx_Hestia" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Hestia" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldMidnightPulseFx_Hestia"
+			InheritFrom = "SwornArcaneShieldMidnightPulseFx"
+			Red = 1.0
+			Green = 0.32
+			Blue = 0.04
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldSparkFx_Hestia" }
+			]
+		}
+		{
+			Name = "SwornSpellAimReticleRing_Poseidon"
+			InheritFrom = "SwornSpellAimReticleRing"
+			Color = { Red = 0.08 Green = 0.92 Blue = 0.86 }
+		}
+		{
+			Name = "SwornCrystalTurretRangeRingFx_Poseidon"
+			InheritFrom = "SwornCrystalTurretRangeRingFx"
+			Color = { Red = 0.08 Green = 0.92 Blue = 0.86 }
+		}
+		{
+			Name = "SwornStormCallEdgeFx_Poseidon"
+			InheritFrom = "SwornStormCallEdgeFx"
+			Red = 0.14
+			Green = 1.0
+			Blue = 0.84
+		}
+		{
+			Name = "SwornStormCallVortexFx_Poseidon"
+			InheritFrom = "SwornStormCallVortexFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+			ChildAnimation = "SwornStormCallEdgeFx_Poseidon"
+		}
+		{
+			Name = "SwornStormCallSparkFx_Poseidon"
+			InheritFrom = "SwornStormCallSparkFx"
+			Red = 0.58
+			Green = 1.0
+			Blue = 0.96
+		}
+		{
+			Name = "SwornStormCallImpactRingFx_Poseidon"
+			InheritFrom = "SwornStormCallImpactRingFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+		}
+		{
+			Name = "SwornStormCallStrikeFx_Poseidon"
+			InheritFrom = "SwornStormCallStrikeFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+			CreateAnimations = [
+				{ Name = "SwornStormCallStrikeDarkFx" }
+				{ Name = "SwornStormCallStrikeCoreFx" }
+				{ Name = "SwornStormCallImpactRingFx_Poseidon" }
+				{ Name = "SwornStormCallSparkFx_Poseidon" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretDebrisFx_Poseidon"
+			InheritFrom = "SwornCrystalTurretDebrisFx"
+			StartRed = 0.14
+			StartGreen = 1.0
+			StartBlue = 0.84
+			EndRed = 0.0
+			EndGreen = 0.58
+			EndBlue = 1.0
+		}
+		{
+			Name = "SwornCrystalTurretShardFx_Poseidon"
+			InheritFrom = "SwornCrystalTurretShardFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+			VisualFx = "SwornCrystalTurretDebrisFx_Poseidon"
+		}
+		{
+			Name = "SwornCrystalTurretSummonFlashFx_Poseidon"
+			InheritFrom = "SwornCrystalTurretSummonFlashFx"
+			Red = 0.58
+			Green = 1.0
+			Blue = 0.96
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Poseidon" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretImpactFx_Poseidon"
+			InheritFrom = "SwornCrystalTurretImpactFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Poseidon" }
+			]
+		}
+		{
+			Name = "SwornBlackHolePullRingFx_Poseidon"
+			InheritFrom = "SwornBlackHolePullRingFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+		}
+		{
+			Name = "SwornBlackHoleCastRuneFx_Poseidon"
+			InheritFrom = "SwornBlackHoleCastRuneFx"
+			Red = 0.14
+			Green = 1.0
+			Blue = 0.84
+		}
+		{
+			Name = "SwornBlackHolePullVortexFx_Poseidon"
+			InheritFrom = "SwornBlackHolePullVortexFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleVoidCoreFx" }
+				{ Name = "SwornBlackHolePullRingFx_Poseidon" }
+				{ Name = "SwornBlackHoleCastRuneFx_Poseidon" }
+			]
+		}
+		{
+			Name = "SwornBlackHoleExplodeCracksFx_Poseidon"
+			InheritFrom = "SwornBlackHoleExplodeCracksFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+		}
+		{
+			Name = "SwornBlackHoleExplodeFlareFx_Poseidon"
+			InheritFrom = "SwornBlackHoleExplodeFlareFx"
+			Red = 0.58
+			Green = 1.0
+			Blue = 0.96
+		}
+		{
+			Name = "SwornBlackHoleExplodeFx_Poseidon"
+			InheritFrom = "SwornBlackHoleExplodeFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleExplodeFlareFx_Poseidon" }
+				{ Name = "SwornBlackHoleExplodeCracksDarkFx" }
+				{ Name = "SwornBlackHoleExplodeCracksFx_Poseidon" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldSparkFx_Poseidon"
+			InheritFrom = "SwornArcaneShieldSparkFx"
+			StartRed = 0.14
+			StartGreen = 1.0
+			StartBlue = 0.84
+			EndRed = 0.0
+			EndGreen = 0.58
+			EndBlue = 1.0
+		}
+		{
+			Name = "SwornArcaneShieldBubbleFx_Poseidon"
+			InheritFrom = "SwornArcaneShieldBubbleFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+		}
+		{
+			Name = "SwornArcaneShieldBubbleDivineFx_Poseidon"
+			InheritFrom = "SwornArcaneShieldBubbleFx_Poseidon"
+			Red = 0.58
+			Green = 1.0
+			Blue = 0.96
+			Alpha = 0.88
+			VisualFx = "SwornArcaneShieldSparkFx_Poseidon"
+			VisualFxIntervalMin = 0.14
+			VisualFxIntervalMax = 0.24
+			VisualFxCap = 12
+		}
+		{
+			Name = "SwornArcaneShieldVerticalGlowFx_Poseidon"
+			InheritFrom = "SwornArcaneShieldVerticalGlowFx"
+			Red = 0.14
+			Green = 1.0
+			Blue = 0.84
+		}
+		{
+			Name = "SwornArcaneShieldCastRingFx_Poseidon"
+			InheritFrom = "SwornArcaneShieldCastRingFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+		}
+		{
+			Name = "SwornArcaneShieldCastFx_Poseidon"
+			InheritFrom = "SwornArcaneShieldCastFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldCastRingFx_Poseidon" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Poseidon" }
+				{ Name = "SwornArcaneShieldSparkFx_Poseidon" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldShatterFlareFx_Poseidon"
+			InheritFrom = "SwornArcaneShieldShatterFlareFx"
+			Red = 0.58
+			Green = 1.0
+			Blue = 0.96
+		}
+		{
+			Name = "SwornArcaneShieldShatterFx_Poseidon"
+			InheritFrom = "SwornArcaneShieldShatterFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldShatterFlareFx_Poseidon" }
+				{ Name = "SwornCrystalTurretDebrisFx_Poseidon" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Poseidon" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldMidnightPulseFx_Poseidon"
+			InheritFrom = "SwornArcaneShieldMidnightPulseFx"
+			Red = 0.08
+			Green = 0.92
+			Blue = 0.86
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldSparkFx_Poseidon" }
+			]
+		}
+		{
+			Name = "SwornSpellAimReticleRing_Zeus"
+			InheritFrom = "SwornSpellAimReticleRing"
+			Color = { Red = 1.0 Green = 0.95 Blue = 0.22 }
+		}
+		{
+			Name = "SwornCrystalTurretRangeRingFx_Zeus"
+			InheritFrom = "SwornCrystalTurretRangeRingFx"
+			Color = { Red = 1.0 Green = 0.95 Blue = 0.22 }
+		}
+		{
+			Name = "SwornStormCallEdgeFx_Zeus"
+			InheritFrom = "SwornStormCallEdgeFx"
+			Red = 1.0
+			Green = 0.98
+			Blue = 0.45
+		}
+		{
+			Name = "SwornStormCallVortexFx_Zeus"
+			InheritFrom = "SwornStormCallVortexFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+			ChildAnimation = "SwornStormCallEdgeFx_Zeus"
+		}
+		{
+			Name = "SwornStormCallSparkFx_Zeus"
+			InheritFrom = "SwornStormCallSparkFx"
+			Red = 1.0
+			Green = 0.98
+			Blue = 0.74
+		}
+		{
+			Name = "SwornStormCallImpactRingFx_Zeus"
+			InheritFrom = "SwornStormCallImpactRingFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+		}
+		{
+			Name = "SwornStormCallStrikeFx_Zeus"
+			InheritFrom = "SwornStormCallStrikeFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+			CreateAnimations = [
+				{ Name = "SwornStormCallStrikeDarkFx" }
+				{ Name = "SwornStormCallStrikeCoreFx" }
+				{ Name = "SwornStormCallImpactRingFx_Zeus" }
+				{ Name = "SwornStormCallSparkFx_Zeus" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretDebrisFx_Zeus"
+			InheritFrom = "SwornCrystalTurretDebrisFx"
+			StartRed = 1.0
+			StartGreen = 0.98
+			StartBlue = 0.45
+			EndRed = 1.0
+			EndGreen = 0.74
+			EndBlue = 0.06
+		}
+		{
+			Name = "SwornCrystalTurretShardFx_Zeus"
+			InheritFrom = "SwornCrystalTurretShardFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+			VisualFx = "SwornCrystalTurretDebrisFx_Zeus"
+		}
+		{
+			Name = "SwornCrystalTurretSummonFlashFx_Zeus"
+			InheritFrom = "SwornCrystalTurretSummonFlashFx"
+			Red = 1.0
+			Green = 0.98
+			Blue = 0.74
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Zeus" }
+			]
+		}
+		{
+			Name = "SwornCrystalTurretImpactFx_Zeus"
+			InheritFrom = "SwornCrystalTurretImpactFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+			CreateAnimations = [
+				{ Name = "SwornCrystalTurretDebrisFx_Zeus" }
+			]
+		}
+		{
+			Name = "SwornBlackHolePullRingFx_Zeus"
+			InheritFrom = "SwornBlackHolePullRingFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+		}
+		{
+			Name = "SwornBlackHoleCastRuneFx_Zeus"
+			InheritFrom = "SwornBlackHoleCastRuneFx"
+			Red = 1.0
+			Green = 0.98
+			Blue = 0.45
+		}
+		{
+			Name = "SwornBlackHolePullVortexFx_Zeus"
+			InheritFrom = "SwornBlackHolePullVortexFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleVoidCoreFx" }
+				{ Name = "SwornBlackHolePullRingFx_Zeus" }
+				{ Name = "SwornBlackHoleCastRuneFx_Zeus" }
+			]
+		}
+		{
+			Name = "SwornBlackHoleExplodeCracksFx_Zeus"
+			InheritFrom = "SwornBlackHoleExplodeCracksFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+		}
+		{
+			Name = "SwornBlackHoleExplodeFlareFx_Zeus"
+			InheritFrom = "SwornBlackHoleExplodeFlareFx"
+			Red = 1.0
+			Green = 0.98
+			Blue = 0.74
+		}
+		{
+			Name = "SwornBlackHoleExplodeFx_Zeus"
+			InheritFrom = "SwornBlackHoleExplodeFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+			CreateAnimations = [
+				{ Name = "SwornBlackHoleExplodeFlareFx_Zeus" }
+				{ Name = "SwornBlackHoleExplodeCracksDarkFx" }
+				{ Name = "SwornBlackHoleExplodeCracksFx_Zeus" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldSparkFx_Zeus"
+			InheritFrom = "SwornArcaneShieldSparkFx"
+			StartRed = 1.0
+			StartGreen = 0.98
+			StartBlue = 0.45
+			EndRed = 1.0
+			EndGreen = 0.74
+			EndBlue = 0.06
+		}
+		{
+			Name = "SwornArcaneShieldBubbleFx_Zeus"
+			InheritFrom = "SwornArcaneShieldBubbleFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+		}
+		{
+			Name = "SwornArcaneShieldBubbleDivineFx_Zeus"
+			InheritFrom = "SwornArcaneShieldBubbleFx_Zeus"
+			Red = 1.0
+			Green = 0.98
+			Blue = 0.74
+			Alpha = 0.88
+			VisualFx = "SwornArcaneShieldSparkFx_Zeus"
+			VisualFxIntervalMin = 0.14
+			VisualFxIntervalMax = 0.24
+			VisualFxCap = 12
+		}
+		{
+			Name = "SwornArcaneShieldVerticalGlowFx_Zeus"
+			InheritFrom = "SwornArcaneShieldVerticalGlowFx"
+			Red = 1.0
+			Green = 0.98
+			Blue = 0.45
+		}
+		{
+			Name = "SwornArcaneShieldCastRingFx_Zeus"
+			InheritFrom = "SwornArcaneShieldCastRingFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+		}
+		{
+			Name = "SwornArcaneShieldCastFx_Zeus"
+			InheritFrom = "SwornArcaneShieldCastFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldCastRingFx_Zeus" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Zeus" }
+				{ Name = "SwornArcaneShieldSparkFx_Zeus" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldShatterFlareFx_Zeus"
+			InheritFrom = "SwornArcaneShieldShatterFlareFx"
+			Red = 1.0
+			Green = 0.98
+			Blue = 0.74
+		}
+		{
+			Name = "SwornArcaneShieldShatterFx_Zeus"
+			InheritFrom = "SwornArcaneShieldShatterFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldShatterFlareFx_Zeus" }
+				{ Name = "SwornCrystalTurretDebrisFx_Zeus" }
+				{ Name = "SwornArcaneShieldVerticalGlowFx_Zeus" }
+			]
+		}
+		{
+			Name = "SwornArcaneShieldMidnightPulseFx_Zeus"
+			InheritFrom = "SwornArcaneShieldMidnightPulseFx"
+			Red = 1.0
+			Green = 0.95
+			Blue = 0.22
+			CreateAnimations = [
+				{ Name = "SwornArcaneShieldSparkFx_Zeus" }
+			]
+		}
+	]
+}

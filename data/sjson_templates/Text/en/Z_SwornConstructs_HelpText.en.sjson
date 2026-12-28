@@ -53,5 +53,9 @@
 			Id = "SwornRunClearTitle"
 			DisplayName = "CAMELOT VANQUISHED"
 		}
+		{
+			Id = "UseSwornSpellPedestal"
+			DisplayName = "{I} Select Monk Spell"
+		}
 	]
 }

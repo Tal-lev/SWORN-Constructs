@@ -515,7 +515,7 @@ local function set_cannon_primary_enabled(enabled)
 	end
 	for _, wn in ipairs(CANNON_LOCKED_WEAPONS) do
 		if hero.Weapons and hero.Weapons[wn] then
-			if enabled and wn == "WeaponSworn5" and (has_trait("StaffMonkAspect") or has_trait("StaffMonkMaceAspect")) then
+			if enabled and wn == "WeaponSworn5" and (has_trait("StaffMonkAspect") or has_trait("StaffMonkMaceAspect") or has_trait("StaffMonkChimesAspect")) then
 				game.SetWeaponProperty({ WeaponName = wn, DestinationId = hero.ObjectId, Property = "Enabled", Value = false })
 			else
 				game.SetWeaponProperty({ WeaponName = wn, DestinationId = hero.ObjectId, Property = "Enabled", Value = enabled })
@@ -1239,42 +1239,469 @@ local function handle_sworn_weapon_fired(weaponName)
 		spawn_hammer_proj("MonkTomeChargedBlast", { angleDeg = angle + 16, mult = 0.60 })
 	end
 
-	-- === MONK CHIMES ===
-	if isLight and has_trait("SwornHammer_Chimes_Cappriccio") then
-		local list = get_active_enemy_list(700)
-		if #list > 0 then
-			local pick = list[game.RandomInt(1, #list)]
-			local angTo = game.GetAngleBetween({ Id = hero.ObjectId, DestinationId = pick.enemy.ObjectId })
-			spawn_hammer_proj("SwornHammerChimesNote", { angleDeg = angTo })
-		end
-	end
-	if isLight and has_trait("SwornHammer_Chimes_ResonantBlast") then
-		spawn_hammer_proj("SwornHammerChimesNote", { angleDeg = angle, range = 120 })
-	end
-	if weaponName == "WeaponSworn3" and has_trait("SwornHammer_Chimes_Coda") then
-		spawn_hammer_proj("SwornHammerChimesCoda", { angleDeg = angle })
-	end
-	if isSpecial and has_trait("SwornHammer_Chimes_OrnamentalNote") then
-		spawn_hammer_proj("MonkChimesResonanceNova", { angleDeg = angle + 25 })
-	end
-	if isSpecial and has_trait("SwornHammer_Chimes_Jitterbug") then
-		for _ = 1, 3 do
-			spawn_hammer_proj("SwornHammerChimesNote", { angleDeg = game.RandomInt(0, 359) })
-		end
-	end
-	if isSpecial and has_trait("SwornHammer_Chimes_Reverberate") and game.thread and game.wait then
-		game.thread(function()
-			game.wait(0.35)
-			if hero.ObjectId and game.IdExists({ Id = hero.ObjectId }) then
-				spawn_hammer_proj("MonkChimesResonanceNova", { angleDeg = angle + 12, mult = 0.80 })
+	-- === MONK CHIMES (Exact SWORN Curved Fixed-Pattern Attack + Opposite-Arc Intersecting Special) ===
+	if has_trait("StaffMonkChimesAspect") then
+		local CHIMES_GODS = { "Aphrodite", "Apollo", "Ares", "Demeter", "Hephaestus", "Hera", "Hestia", "Poseidon", "Zeus" }
+
+		local function get_chimes_god_suffix(slotSuffix)
+			for _, g in ipairs(CHIMES_GODS) do
+				if has_trait(g .. slotSuffix) then
+					return "_" .. g
+				end
 			end
-		end)
-	end
-	if isSpecial and has_trait("SwornHammer_Chimes_Grazioso") then
-		local list = get_active_enemy_list(750)
-		if #list > 0 then
-			local angTo = game.GetAngleBetween({ Id = hero.ObjectId, DestinationId = list[1].enemy.ObjectId })
-			spawn_hammer_proj("MonkChimesResonanceNova", { angleDeg = angTo, mult = 0.65 })
+			return ""
+		end
+
+		local function get_derived_proj_props(projName, wName)
+			if not game.GetDerivedPropertyChangeValues then
+				return nil, nil
+			end
+			local derived = game.GetDerivedPropertyChangeValues({
+				ProjectileName = projName,
+				WeaponName = wName,
+				Type = "Projectile",
+			})
+			return derived and derived.PropertyChanges or nil, derived and derived.ThingPropertyChanges or nil
+		end
+
+		-- Convert local (fwd, lat) in aim-frame to world (dx, dy)
+		-- Note: Hades II angleDeg=0 is +X (East), angleDeg=90 is -Y (North), matching CalcOffset(cos, -sin).
+		local function local_to_world_delta(aimRad, fwd, lat)
+			local fx = math.cos(aimRad)
+			local fy = -math.sin(aimRad)
+			-- Perpendicular right vector (clockwise 90 deg from forward)
+			local rx = -fy
+			local ry = fx
+			return fx * fwd + rx * lat, fy * fwd + ry * lat
+		end
+
+		local function spawn_chimes_blast_at(projName, wName, bx, by, dmgMult, scaleMult, blastMult)
+			local curHero = game.CurrentRun and game.CurrentRun.Hero
+			if not curHero or not curHero.ObjectId or not game.IdExists({ Id = curHero.ObjectId }) then
+				return
+			end
+			local dProps, tProps = get_derived_proj_props(projName, wName)
+			local marker = game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = bx, LocationY = by })
+			if not marker or marker <= 0 then
+				return
+			end
+			game.CreateProjectileFromUnit({
+				Name = projName,
+				WeaponName = wName,
+				Id = curHero.ObjectId,
+				DestinationId = marker,
+				FireFromTarget = true,
+				DataProperties = dProps,
+				ThingProperties = tProps,
+				DamageMultiplier = dmgMult or 1.0,
+				ScaleMultiplier = scaleMult or 1.0,
+				BlastRadiusModifier = blastMult or 1.0,
+			})
+			if game.thread and game.wait then
+				game.thread(function()
+					game.wait(0.15)
+					if game.IdExists and game.IdExists({ Id = marker }) then
+						game.Destroy({ Id = marker })
+					end
+				end)
+			else
+				game.Destroy({ Id = marker })
+			end
+		end
+
+		-- Launch a single fixed-pattern curving Light Attack Note (unblocked by units/obstacles; damages ONLY on end explosion!)
+		local function launch_chimes_light_note(sx, sy, endX, endY, ctrlX, ctrlY, opts)
+			opts = opts or {}
+			local wName = opts.weaponName or "WeaponSworn"
+			local flightDur = opts.flightDur or 0.33
+			local dmgMult = opts.dmgMult or 1.0
+			local allowEcho = (opts.allowEcho ~= false)
+			local scaleMult, blastMult = get_weapon_scale_and_blast(hero.ObjectId, wName)
+			local atkGod = get_chimes_god_suffix("WeaponBoon")
+			local noteAnim = "MonkChimesNoteFx" .. atkGod
+			local landAnim = "MonkChimesLandingFx" .. atkGod
+
+			local function run_note()
+				local curHero = game.CurrentRun and game.CurrentRun.Hero
+				if not curHero or not curHero.ObjectId or not game.IdExists({ Id = curHero.ObjectId }) then
+					return
+				end
+				local originId = game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = sx, LocationY = sy })
+				local carrierId = game.SpawnObstacle({ Name = "BlankObstacle", LocationX = sx, LocationY = sy, Group = "FX_Standing_Add" })
+				if not originId or originId <= 0 or not carrierId or carrierId <= 0 then
+					if originId and originId > 0 then game.Destroy({ Id = originId }) end
+					if carrierId and carrierId > 0 then game.Destroy({ Id = carrierId }) end
+					return
+				end
+
+				game.SetAnimation({ Name = noteAnim, DestinationId = carrierId })
+				if scaleMult and scaleMult ~= 1.0 and game.SetScale then
+					game.SetScale({ Id = carrierId, Fraction = scaleMult, Duration = 0 })
+				end
+
+				-- Smooth 50 Hz quadratic Bezier flight: B(t) = (1-t)^2*P0 + 2*(1-t)*t*P1 + t^2*P2
+				local dt = 0.02
+				local steps = math.max(1, math.floor(flightDur / dt + 0.5))
+				local prevX, prevY = sx, sy
+				for step = 1, steps do
+					if not game.IdExists({ Id = carrierId }) or not game.IdExists({ Id = originId }) then
+						break
+					end
+					local t = step / steps
+					local u = 1.0 - t
+					local px = u * u * sx + 2.0 * u * t * ctrlX + t * t * endX
+					local py = u * u * sy + 2.0 * u * t * ctrlY + t * t * endY
+					local tx = px - prevX
+					local ty = py - prevY
+					if (tx * tx + ty * ty) > 0.01 and game.SetAngle then
+						local tangDeg = math.deg(math.atan2(-ty, tx))
+						game.SetAngle({ Id = carrierId, Angle = tangDeg, Duration = 0 })
+					end
+					game.Move({ Id = carrierId, DestinationId = originId, OffsetX = px - sx, OffsetY = py - sy, Duration = dt })
+					prevX, prevY = px, py
+					game.wait(dt)
+				end
+
+				-- Landing phase (skipped immediately if Hollow Pitch is active!)
+				local instantDetonate = has_trait("SwornHammer_Chimes_HollowPitch")
+				local landId = nil
+				if not instantDetonate and game.IdExists({ Id = carrierId }) then
+					if game.PlaySound and game.SwornAudio and game.SwornAudio.Chimes_Primary_Land then
+						game.PlaySound({ Name = game.SwornAudio.Chimes_Primary_Land, Id = carrierId })
+					end
+					landId = game.SpawnObstacle({ Name = "BlankObstacle", LocationX = endX, LocationY = endY, Group = "FX_Terrain_Add" })
+					if landId and landId > 0 then
+						game.SetAnimation({ Name = landAnim, DestinationId = landId })
+						if blastMult and blastMult ~= 1.0 and game.SetScale then
+							game.SetScale({ Id = landId, Fraction = blastMult, Duration = 0 })
+						end
+					end
+					game.wait(0.48)
+				end
+
+				if landId and landId > 0 and game.IdExists({ Id = landId }) then
+					game.Destroy({ Id = landId })
+				end
+				if game.IdExists({ Id = carrierId }) then
+					game.Destroy({ Id = carrierId })
+				end
+				if game.IdExists({ Id = originId }) then
+					game.Destroy({ Id = originId })
+				end
+
+				-- Final Explosion (15 base damage, triggers all Attack Boons & modifiers)
+				spawn_chimes_blast_at("MonkChimesLightBlast", wName, endX, endY, dmgMult, scaleMult, blastMult)
+
+				-- Echoing Notes Hammer: second explosion after short delay for 65% damage (SWORN damageReduction=0.35)
+				if allowEcho and has_trait("SwornHammer_Chimes_EchoingNotes") then
+					game.wait(0.45)
+					spawn_chimes_blast_at("MonkChimesLightBlast", wName, endX, endY, dmgMult * 0.65, scaleMult, blastMult)
+				end
+			end
+
+			if game.thread and game.wait then
+				game.thread(run_note)
+			else
+				spawn_chimes_blast_at("MonkChimesLightBlast", wName, endX, endY, dmgMult, scaleMult, blastMult)
+			end
+		end
+
+		-- Launch Light Attack pattern from (hx, hy) along aimDeg
+		local function launch_chimes_pattern_note(hx, hy, aimRad, endFwd, endLat, arcFwd, arcLat, wName, flightDur)
+			local edx, edy = local_to_world_delta(aimRad, endFwd, endLat)
+			local cdx, cdy = local_to_world_delta(aimRad, arcFwd, arcLat)
+			launch_chimes_light_note(hx, hy, hx + edx, hy + edy, hx + cdx, hy + cdy, {
+				weaponName = wName,
+				flightDur = flightDur or 0.33,
+			})
+		end
+
+		-- Special: Two notes flying in opposite arcs, penetrating enemies for 15 dmg, exploding for 45 dmg on intersection!
+		local function fire_chimes_special_volley(sx, sy, aimDeg, isReverberateBounce)
+			local curHero = game.CurrentRun and game.CurrentRun.Hero
+			if not curHero or not curHero.ObjectId or not game.IdExists({ Id = curHero.ObjectId }) then
+				return
+			end
+			local scaleMult, blastMult = get_weapon_scale_and_blast(curHero.ObjectId, "WeaponSwornSpecial")
+			local noteDProps, noteTProps = get_derived_proj_props("MonkChimesSpecialNote", "WeaponSwornSpecial")
+			local hasOrnamental = has_trait("SwornHammer_Chimes_OrnamentalNote")
+			local hasGrazioso = has_trait("SwornHammer_Chimes_Grazioso")
+
+			local targetEnemyId = nil
+			local aimRad = math.rad(aimDeg)
+			local defaultDist = 620
+			local endX, endY
+			if isReverberateBounce then
+				-- Exact SWORN Path (2)/(3) - Reverberate: bounce outward in symmetric loops and intersect back at origin (or nearest enemy with Grazioso)
+				endX, endY = sx, sy
+			else
+				local edx, edy = local_to_world_delta(aimRad, defaultDist, 0)
+				endX, endY = sx + edx, sy + edy
+			end
+
+			if hasGrazioso then
+				local originProbe = game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = sx, LocationY = sy })
+				local enemies = get_active_enemy_list(780, (originProbe and originProbe > 0) and originProbe or curHero.ObjectId)
+				if originProbe and originProbe > 0 then
+					game.Destroy({ Id = originProbe })
+				end
+				if #enemies > 0 then
+					targetEnemyId = enemies[1].enemy.ObjectId
+					local eloc = game.GetLocation({ Id = targetEnemyId })
+					if eloc and eloc.X and eloc.Y then
+						endX, endY = eloc.X, eloc.Y
+						aimRad = math.atan2(-(endY - sy), endX - sx)
+					end
+				end
+			end
+
+			local function run_special()
+				local h = game.CurrentRun and game.CurrentRun.Hero
+				if not h or not h.ObjectId or not game.IdExists({ Id = h.ObjectId }) then
+					return
+				end
+				local originId = game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = sx, LocationY = sy })
+				local carrierL = game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = sx, LocationY = sy })
+				local carrierR = game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = sx, LocationY = sy })
+				local carrierM = hasOrnamental and game.SpawnObstacle({ Name = "InvisibleTarget", LocationX = sx, LocationY = sy }) or nil
+
+				local function cleanup_all(pids)
+					if pids and #pids > 0 and game.ExpireProjectiles then
+						game.ExpireProjectiles({ ProjectileIds = pids, BlockSpawns = true })
+					end
+					for _, cid in ipairs({ carrierL, carrierR, carrierM, originId }) do
+						if cid and cid > 0 and game.IdExists({ Id = cid }) then
+							game.Destroy({ Id = cid })
+						end
+					end
+				end
+
+				if not originId or originId <= 0 or not carrierL or carrierL <= 0 or not carrierR or carrierR <= 0 then
+					cleanup_all(nil)
+					return
+				end
+
+				local function spawn_attached_note(carrierId)
+					local pid = game.CreateProjectileFromUnit({
+						Name = "MonkChimesSpecialNote",
+						WeaponName = "WeaponSwornSpecial",
+						Id = h.ObjectId,
+						DestinationId = carrierId,
+						FireFromTarget = true,
+						Angle = aimDeg,
+						DataProperties = noteDProps,
+						ThingProperties = noteTProps,
+						ScaleMultiplier = scaleMult,
+					})
+					if pid and pid > 0 and game.AttachProjectiles then
+						game.AttachProjectiles({ Ids = { pid }, DestinationId = carrierId })
+					end
+					return pid
+				end
+
+				local projIds = {}
+				local pidL = spawn_attached_note(carrierL)
+				local pidR = spawn_attached_note(carrierR)
+				if pidL and pidL > 0 then table.insert(projIds, pidL) end
+				if pidR and pidR > 0 then table.insert(projIds, pidR) end
+				if carrierM and carrierM > 0 then
+					local pidM = spawn_attached_note(carrierM)
+					if pidM and pidM > 0 then table.insert(projIds, pidM) end
+				end
+
+				local dt = 0.02
+				local flightDur = isReverberateBounce and 0.62 or 0.52
+				local steps = math.max(1, math.floor(flightDur / dt + 0.5))
+				local curEndX, curEndY = endX, endY
+				local ix, iy = curEndX, curEndY
+				local prevLx, prevLy = sx, sy
+				local prevRx, prevRy = sx, sy
+
+				for step = 1, steps do
+					if not game.IdExists({ Id = carrierL }) or not game.IdExists({ Id = carrierR }) or not game.IdExists({ Id = originId }) then
+						break
+					end
+					-- Dynamic Grazioso homing updates target convergence point if enemy moves
+					if hasGrazioso and targetEnemyId and game.IdExists({ Id = targetEnemyId }) then
+						local enemyTbl = game.ActiveEnemies and game.ActiveEnemies[targetEnemyId]
+						if not enemyTbl or not enemyTbl.IsDead then
+							local eloc = game.GetLocation({ Id = targetEnemyId })
+							if eloc and eloc.X and eloc.Y then
+								curEndX, curEndY = eloc.X, eloc.Y
+							end
+						end
+					end
+
+					local t = step / steps
+					local pxL, pyL, pxR, pyR, pxM, pyM
+					if isReverberateBounce then
+						-- SWORN Path (2)/(3) Reverberate: two mirrored loops bulging wide outward (amp = +-260, fwd = +-180) and meeting back at curEnd!
+						local theta = t * math.pi * 2.0
+						local baseX = sx + (curEndX - sx) * t
+						local baseY = sy + (curEndY - sy) * t
+						local loopFwd = math.sin(theta) * 165
+						local loopLat = (1.0 - math.cos(theta)) * 0.5 * 265
+						local dLx, dLy = local_to_world_delta(aimRad, loopFwd, -loopLat)
+						local dRx, dRy = local_to_world_delta(aimRad, loopFwd, loopLat)
+						pxL, pyL = baseX + dLx, baseY + dLy
+						pxR, pyR = baseX + dRx, baseY + dRy
+						if carrierM then
+							local dMx, dMy = local_to_world_delta(aimRad, (1.0 - math.cos(theta)) * 0.5 * 240, 0)
+							pxM, pyM = baseX + dMx, baseY + dMy
+						end
+					else
+						-- SWORN Chime Secondary Entity symmetric opposite arcs (vesica shape):
+						-- Straight chord from (sx, sy) -> (curEndX, curEndY), plus symmetric sin(pi*t) lateral bulge +-180!
+						local chordX = curEndX - sx
+						local chordY = curEndY - sy
+						local chordLen = math.sqrt(chordX * chordX + chordY * chordY)
+						if chordLen < 1.0 then chordLen = 1.0 end
+						local perpX = -chordY / chordLen
+						local perpY = chordX / chordLen
+						local bulge = math.sin(t * math.pi) * math.min(200, math.max(110, chordLen * 0.30))
+						local baseX = sx + chordX * t
+						local baseY = sy + chordY * t
+						pxL, pyL = baseX - perpX * bulge, baseY - perpY * bulge
+						pxR, pyR = baseX + perpX * bulge, baseY + perpY * bulge
+						if carrierM then
+							pxM, pyM = baseX, baseY
+						end
+					end
+
+					if game.SetAngle then
+						local dLx, dLy = pxL - prevLx, pyL - prevLy
+						if (dLx * dLx + dLy * dLy) > 0.01 then
+							local angL = math.deg(math.atan2(-dLy, dLx))
+							game.SetAngle({ Id = carrierL, Angle = angL, Duration = 0 })
+						end
+						local dRx, dRy = pxR - prevRx, pyR - prevRy
+						if (dRx * dRx + dRy * dRy) > 0.01 then
+							local angR = math.deg(math.atan2(-dRy, dRx))
+							game.SetAngle({ Id = carrierR, Angle = angR, Duration = 0 })
+						end
+					end
+					prevLx, prevLy = pxL, pyL
+					prevRx, prevRy = pxR, pyR
+
+					game.Move({ Id = carrierL, DestinationId = originId, OffsetX = pxL - sx, OffsetY = pyL - sy, Duration = dt })
+					game.Move({ Id = carrierR, DestinationId = originId, OffsetX = pxR - sx, OffsetY = pyR - sy, Duration = dt })
+					if carrierM and pxM then
+						game.Move({ Id = carrierM, DestinationId = originId, OffsetX = pxM - sx, OffsetY = pyM - sy, Duration = dt })
+					end
+
+					game.wait(dt)
+
+					-- Check projectile intersection in second half of flight
+					if t >= 0.55 then
+						local ddx = pxL - pxR
+						local ddy = pyL - pyR
+						if (ddx * ddx + ddy * ddy) <= (36 * 36) or step == steps then
+							ix = (pxL + pxR) * 0.5
+							iy = (pyL + pyR) * 0.5
+							break
+						end
+					end
+				end
+
+				-- Intersection reached! Destroy BOTH (all) special projectiles & trigger 45-damage blast!
+				cleanup_all(projIds)
+				spawn_chimes_blast_at("MonkChimesSpecialBlast", "WeaponSwornSpecial", ix, iy, 1.0, scaleMult, blastMult)
+
+				-- Jitterbug Hammer: fires 3 Light Notes in random directions when Special explodes!
+				if has_trait("SwornHammer_Chimes_Jitterbug") then
+					local baseRand = game.RandomFloat and game.RandomFloat(0, 360) or math.random(0, 359)
+					for j = 0, 2 do
+						local rDeg = baseRand + j * 120 + ((game.RandomFloat and game.RandomFloat(-25, 25)) or 0)
+						local rRad = math.rad(rDeg)
+						local jDist = 255
+						local edx, edy = local_to_world_delta(rRad, jDist, 0)
+						local cdx, cdy = local_to_world_delta(rRad, jDist * 0.5, (j % 2 == 0) and 65 or -65)
+						launch_chimes_light_note(ix, iy, ix + edx, iy + edy, ix + cdx, iy + cdy, {
+							weaponName = "WeaponSworn",
+							flightDur = 0.28,
+						})
+					end
+				end
+
+				-- Reverberate Hammer: bounces into a second mirrored arc and explodes a second time!
+				if (not isReverberateBounce) and has_trait("SwornHammer_Chimes_Reverberate") then
+					game.wait(0.08)
+					fire_chimes_special_volley(ix, iy, aimDeg, true)
+				end
+			end
+
+			if game.thread and game.wait then
+				game.thread(run_special)
+			else
+				spawn_chimes_blast_at("MonkChimesSpecialBlast", "WeaponSwornSpecial", endX, endY, 1.0, scaleMult, blastMult)
+			end
+		end
+
+		local hloc = game.GetLocation and game.GetLocation({ Id = hero.ObjectId })
+		if hloc and hloc.X and hloc.Y then
+			local hx, hy = hloc.X, hloc.Y
+			local aimRad = math.rad(angle)
+			if isLight then
+				if game.CreateAnimation then
+					game.CreateAnimation({ Name = "MonkChimesCastFx", DestinationId = hero.ObjectId })
+				end
+				if weaponName == "WeaponSworn" then
+					-- Attack 1: Single Note (SWORN Primary Combo 1)
+					launch_chimes_pattern_note(hx, hy, aimRad, 420, 0, 210, 90, weaponName, 0.33)
+				elseif weaponName == "WeaponSworn2" then
+					-- Attack 2: Two Notes with central overlap zone so a well-aimed target takes both hits
+					launch_chimes_pattern_note(hx, hy, aimRad, 440, 85, 220, 150, weaponName, 0.33)
+					launch_chimes_pattern_note(hx, hy, aimRad, 440, -85, 220, -150, weaponName, 0.33)
+				elseif weaponName == "WeaponSworn3" or weaponName == "WeaponSwornDash" then
+					if weaponName == "WeaponSworn3" and has_trait("SwornHammer_Chimes_Coda") then
+						-- Coda Hammer: SWORN Primary Combo 4 (5-Note Cross Finisher with overlapping center)
+						launch_chimes_pattern_note(hx, hy, aimRad, 465, 0, 235, 65, weaponName, 0.34)
+						launch_chimes_pattern_note(hx, hy, aimRad, 345, 0, 175, -60, weaponName, 0.30)
+						launch_chimes_pattern_note(hx, hy, aimRad, 225, 0, 115, 55, weaponName, 0.25)
+						launch_chimes_pattern_note(hx, hy, aimRad, 345, -110, 175, -165, weaponName, 0.32)
+						launch_chimes_pattern_note(hx, hy, aimRad, 345, 110, 175, 165, weaponName, 0.32)
+					else
+						-- Attack 3 & Dash Attack: Compact overlapping 3-note triangle (all 3 overlap at centroid)
+						launch_chimes_pattern_note(hx, hy, aimRad, 450, 0, 225, 65, weaponName, 0.33)
+						launch_chimes_pattern_note(hx, hy, aimRad, 355, 78, 180, 135, weaponName, 0.31)
+						launch_chimes_pattern_note(hx, hy, aimRad, 355, -78, 180, -135, weaponName, 0.31)
+					end
+				end
+
+				-- Resonant Blast Hammer: creates an extra Light Note at the position of your weapon
+				if has_trait("SwornHammer_Chimes_ResonantBlast") then
+					launch_chimes_light_note(hx, hy, hx, hy, hx, hy - 30, {
+						weaponName = weaponName,
+						flightDur = 0.06,
+					})
+				end
+
+				-- Capriccio Hammer: launches an additional Note at a random nearby foe
+				if has_trait("SwornHammer_Chimes_Cappriccio") then
+					local list = get_active_enemy_list(680)
+					if #list > 0 then
+						local pick = list[game.RandomInt(1, #list)]
+						local eloc = game.GetLocation({ Id = pick.enemy.ObjectId })
+						if eloc and eloc.X and eloc.Y then
+							local midX = (hx + eloc.X) * 0.5
+							local midY = (hy + eloc.Y) * 0.5
+							local dx = eloc.X - hx
+							local dy = eloc.Y - hy
+							local len = math.max(1.0, math.sqrt(dx * dx + dy * dy))
+							local side = (math.random(0, 1) == 0) and 85 or -85
+							launch_chimes_light_note(hx, hy, eloc.X, eloc.Y, midX - (dy / len) * side, midY + (dx / len) * side, {
+								weaponName = weaponName,
+								flightDur = 0.32,
+							})
+						end
+					end
+				end
+			elseif isSpecial then
+				if game.CreateAnimation then
+					game.CreateAnimation({ Name = "MonkChimesCastFx", DestinationId = hero.ObjectId })
+				end
+				fire_chimes_special_volley(hx, hy, angle, false)
+			end
 		end
 	end
 end
@@ -1653,9 +2080,7 @@ if modutil and modutil.mod and modutil.mod.Path then
 			factor = factor * (1 + st.tomeChamberBonus)
 		end
 
-		if isSpecial and has_trait("SwornHammer_Chimes_Grazioso") then
-			factor = factor * 1.50
-		end
+		-- Note: SwornHammer_Chimes_Grazioso applies its +50% Special damage natively via AddOutgoingDamageModifiers in Monk/Hammers.lua.
 
 		return commit_factor()
 	end)
@@ -1889,15 +2314,7 @@ if modutil and modutil.mod and modutil.mod.Path then
 			end
 		end
 
-		if isLight and pname == "MonkChimesWave" and has_trait("SwornHammer_Chimes_EchoingNotes") and game.thread and game.wait then
-			local vId = victim.ObjectId
-			game.thread(function()
-				game.wait(0.32)
-				if game.IdExists({ Id = vId }) and not victim.IsDead then
-					spawn_hammer_proj("SwornHammerChimesNote", { destId = vId, fromTarget = true, mult = 0.65 })
-				end
-			end)
-		end
+		-- Note: SwornHammer_Chimes_EchoingNotes triggers directly at the Light Note explosion location inside launch_chimes_light_note().
 
 		return ret
 	end)

@@ -9,7 +9,8 @@
 		}
 		{
 			Id = "WeaponSworn_Aspects"
-			DisplayName = "Knightsworn Armaments Aspects"
+			DisplayName = "Knightsworn"
+			Description = "The SWORN Armaments"
 		}
 		{
 			Id = "WeaponSworn_FlavorText"
@@ -110,6 +111,35 @@
 			DisplayName = "Ancient scriptures bound in iron focus the Monk's incantations."
 		}
 		{
+			Id = "StaffMonkChimesAspect"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Aspect of the Monk's Chimes"
+			Description = "Channel the form and resonant chimes of the Monk."
+		}
+		{
+			Id = "MonkChimesAspectStatDisplay1"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Form:"
+			Description = "{#UpgradeFormat}Monk (Chimes)"
+		}
+		{
+			Id = "StaffMonkChimesAspect_Shop"
+			InheritFrom = "StaffMonkChimesAspect"
+			DisplayName = "Knightsworn Armaments, Aspect of the Monk's Chimes"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkChimesAspect_Upgrade"
+			InheritFrom = "BaseBoon"
+			DisplayName = "Aspect of the Monk's Chimes {$TooltipData.AspectRarityText}"
+			DisplayNameMaxLength = 50
+		}
+		{
+			Id = "StaffMonkChimesAspect_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Sacred bells ring out with every strike, echoing across the Crossroads."
+		}
+		{
 			Id = "SwornZeusSprintBoon"
 			InheritFrom = "BaseBoon"
 			DisplayName = "Thunder Dash"
@@ -144,6 +174,181 @@
 			InheritFrom = "BaseBoonMultiline"
 			DisplayName = "Heat Dash"
 			Description = "Your {$Keywords.Dash} leaves a cinder trail, and any damage you take from burning is reduced to {#UpgradeFormat}{$TraitData.SwornHestiaSprintBoon.DamageClamps.Value}{#Prev}."
+		}
+		{
+			Id = "MonkVitalityCostume"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Emerald Robe"
+			Description = "Don a {#UpgradeFormat}+{$TooltipData.ExtractData.TooltipAmount}{#Prev}{!Icons.ArmorTotal_NoTooltip} {$Keywords.Costume} that makes you restore {#UpgradeFormat}{$TooltipData.ExtractData.TooltipHeal}{#Prev}{!Icons.Health} whenever you exit a {$Keywords.RoomAlt}."
+		}
+		{
+			Id = "MonkManaCostume"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Azure Robe"
+			Description = "Don a {#UpgradeFormat}+{$TooltipData.ExtractData.TooltipAmount}{#Prev}{!Icons.ArmorTotal_NoTooltip} {$Keywords.Costume} that makes you restore {#ManaFormat}{$TooltipData.ExtractData.TooltipManaRecovery}{#Prev}{!Icons.Mana} every {#BoldFormat}1 Sec."
+		}
+		{
+			Id = "MonkAgilityCostume"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Lavender Robe"
+			Description = "Don a {#UpgradeFormat}+{$TooltipData.ExtractData.TooltipAmount}{#Prev}{!Icons.ArmorTotal_NoTooltip} {$Keywords.Costume} that makes you {$Keywords.HoldAlt} {#UpgradeFormat}{$TooltipData.ExtractData.TooltipSpeed}% {#Prev}faster."
+		}
+		{
+			Id = "MonkCastDamageCostume"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Fuchsia Robe"
+			Description = "Don a {#UpgradeFormat}+{$TooltipData.ExtractData.TooltipAmount}{#Prev}{!Icons.ArmorTotal_NoTooltip} {$Keywords.Costume} that makes your {$Keywords.CastSet} deal {#UpgradeFormat}{$TooltipData.ExtractData.TooltipDamage:P} {#Prev}damage."
+		}
+		{
+			Id = "MonkIncomeCostume"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Gilded Robe"
+			Description = "Don a {#UpgradeFormat}+{$TooltipData.ExtractData.TooltipAmount}{#Prev}{!Icons.ArmorTotal_NoTooltip} {$Keywords.Costume} that grants {#MoneyFormatBold}+{$TooltipData.ExtractData.TooltipCash}{!Icons.Currency} {#Prev}whenever you exit a {$Keywords.RoomAlt}."
+		}
+		{
+			Id = "MonkHighArmorCostume"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Onyx Robe"
+			Description = "Don a {#UpgradeFormat}+{$TooltipData.ExtractData.TooltipAmount}{#Prev}{!Icons.ArmorTotal_NoTooltip} {$Keywords.Costume} that creates {#BoldFormatGraft}+{$TooltipData.ExtractData.ResourceCount}{#Prev}{!Icons.MetaFabricIcon} now."
+		}
+		{
+			Id = "MonkSpellCostume"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Moonlight Robe"
+			Description = "Don a {#UpgradeFormat}+{$TooltipData.ExtractData.TooltipAmount}{#Prev}{!Icons.ArmorTotal_NoTooltip} {$Keywords.Costume} that makes you use {#ManaFormat}{$TooltipData.ExtractData.Multiplier:F}{#Prev}{!Icons.Mana} less than before to recharge your {$Keywords.Spell}."
+		}
+		{
+			Id = "MonkEscalatingCostume"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Crimson Robe"
+			Description = "Don a {#UpgradeFormat}+{$TooltipData.ExtractData.TooltipAmount}{#Prev}{!Icons.ArmorTotal_NoTooltip} {$Keywords.Costume} that makes you deal more damage and {#UpgradeFormat}{$TooltipData.ExtractData.IncreasePerRoom:P} {#Prev}after each {$Keywords.EncounterAlt}."
+		}
+		{
+			Id = "SwornSpell_StormCall"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Storm Call"
+			Description = "Replaces your {$Keywords.Cast}. Summon lightning to strike an area repeatedly for {#ManaFormat}50 {#Prev}{!Icons.Mana}."
+		}
+		{
+			Id = "SwornSpell_StormCall_StatLine"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Magick Cost:"
+			Description = "{#ManaFormat}50 {!Icons.Mana}"
+		}
+		{
+			Id = "SwornSpell_StormCall_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Call down a relentless tempest upon any point in the arena."
+		}
+		{
+			Id = "SwornSpell_CrystalTurret"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Crystal Turret"
+			Description = "Replaces your {$Keywords.Cast}. Summon a turret that automatically attacks nearby enemies for {#ManaFormat}50 {#Prev}{!Icons.Mana}."
+		}
+		{
+			Id = "SwornSpell_CrystalTurret_StatLine"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Magick Cost:"
+			Description = "{#ManaFormat}50 {!Icons.Mana}"
+		}
+		{
+			Id = "SwornSpell_CrystalTurret_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Conjure a hovering arcane crystal that fires bolts at nearby foes."
+		}
+		{
+			Id = "SwornSpell_BlackHole"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Black Hole"
+			Description = "Replaces your {$Keywords.Cast}. Create a vortex that pulls enemies to its center and then explodes for {#ManaFormat}50 {#Prev}{!Icons.Mana}."
+		}
+		{
+			Id = "SwornSpell_BlackHole_StatLine"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Magick Cost:"
+			Description = "{#ManaFormat}50 {!Icons.Mana}"
+		}
+		{
+			Id = "SwornSpell_BlackHole_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Collapse gravity into a crushing singularity before detonating it."
+		}
+		{
+			Id = "SwornSpell_ArcaneShield"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Arcane Shield"
+			Description = "Replaces your {$Keywords.Cast}. Grant a shield that reduces the next instance of damage taken by {#UpgradeFormat}50% {#Prev}and explodes when broken or reapplied for {#ManaFormat}50 {#Prev}{!Icons.Mana}."
+		}
+		{
+			Id = "SwornSpell_ArcaneShield_StatLine"
+			InheritFrom = "BaseStatLine"
+			DisplayName = "{!Icons.Bullet}{#PropertyFormat}Magick Cost:"
+			Description = "{#ManaFormat}50 {!Icons.Mana}"
+		}
+		{
+			Id = "SwornSpell_ArcaneShield_FlavorText"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Surround yourself in a luminous ward that shatters in a radiant blast."
+		}
+		{
+			Id = "SwornSpellSelectScreen_Title"
+			DisplayName = "Monk Spells"
+			Description = "Select the SWORN Spell that replaces your Cast."
+		}
+		{
+			Id = "SwornAphroditeCastBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Flutter Spell"
+			Description = "Your {$Keywords.CastSet} deal more damage to nearby foes."
+		}
+		{
+			Id = "SwornApolloCastBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Nova Spell"
+			Description = "Your {$Keywords.CastSet} deal more damage in a larger area."
+		}
+		{
+			Id = "SwornAresCastBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Vicious Spell"
+			Description = "Your {$Keywords.CastSet} deal more damage and inflict {$Keywords.Rend}."
+		}
+		{
+			Id = "SwornDemeterCastBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Ice Spell"
+			Description = "Your {$Keywords.CastSet} deal more damage and inflict {$Keywords.Root}."
+		}
+		{
+			Id = "SwornHephaestusCastBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Volcanic Spell"
+			Description = "Your {$Keywords.CastSet} can cause a blast that deals {$TooltipData.ExtractData.Damage} damage in the area."
+		}
+		{
+			Id = "SwornHeraCastBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Sworn Spell"
+			Description = "Your {$Keywords.CastSet} deal more damage and inflict {$Keywords.Link}."
+		}
+		{
+			Id = "SwornHestiaCastBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Flame Spell"
+			Description = "Your {$Keywords.CastSet} inflict {$Keywords.Burn}."
+		}
+		{
+			Id = "SwornPoseidonCastBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Wave Spell"
+			Description = "Your {$Keywords.CastSet} hit foes with a splash that knocks other foes away."
+		}
+		{
+			Id = "SwornZeusCastBoon"
+			InheritFrom = "BaseBoonMultiline"
+			DisplayName = "Heaven Spell"
+			Description = "Your {$Keywords.CastSet} inflict {$Keywords.Echo}."
 		}
 	]
 }

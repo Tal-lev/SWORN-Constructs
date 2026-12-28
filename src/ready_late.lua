@@ -11,6 +11,10 @@ if game.SwornRefreshAllTraitWeaponLookups then
 	game.SwornRefreshAllTraitWeaponLookups()
 end
 
+if game.SwornRestrictNonMonkArachneCostumes then
+	game.SwornRestrictNonMonkArachneCostumes()
+end
+
 if public and public.RegisterSwornLateWraps then
 	public.RegisterSwornLateWraps()
 elseif mod and mod.RegisterSwornLateWraps then

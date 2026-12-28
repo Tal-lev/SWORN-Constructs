@@ -13,7 +13,7 @@ local M = {}
 
 M.EXPECTED_BUILD_SCHEMA = 1
 M.EXPECTED_SLICE_ID = "monk_wirral_v1"
-M.EXPECTED_MOD_VERSION = "0.1.2"
+M.EXPECTED_MOD_VERSION = "0.1.3"
 
 -- Exact list of generated files expected in plugins_data/<ModGUID>/ after
 -- running SwornAssetBuilder.exe (populated per slice).
@@ -22,13 +22,23 @@ M.REQUIRED_FILES = {
 	"Monk.gpk",
 	"Monk.sdb",
 	"Monk_Base_Albedo.pkg",
+	"Monk_Paladin_Albedo.pkg",
+	"Monk_Tempest_Albedo.pkg",
+	"Monk_Arachne_Albedos.pkg",
 	"Monk_Mace_Albedo.pkg",
 	"Monk_MagicStaff_Albedo.pkg",
 	"Monk_Tome_Albedo.pkg",
+	"Monk_Chimes_Albedo.pkg",
 	"JarlUlsfark-SWORNConstructs_MonkWeapons.pkg",
 	"JarlUlsfark-SWORNConstructs_MonkWeapons.pkg_manifest",
+	"JarlUlsfark-SWORNConstructs_MonkSpells.pkg",
+	"JarlUlsfark-SWORNConstructs_MonkSpells.pkg_manifest",
 	"Sworn_Pedestal.gpk",
 	"Sworn_Pedestal_Albedo.pkg",
+	"Sworn_MotifBook.gpk",
+	"Sworn_MotifBook_Albedo.pkg",
+	"Sworn_CrystalTurret.gpk",
+	"Sworn_CrystalTurret_Albedo.pkg",
 	"SwornCrystalBeacon.gpk",
 	"SwornCrystalSpawner.gpk",
 	"SwornLootGoblin.gpk",
@@ -68,6 +78,7 @@ M.REQUIRED_FILES = {
 	"JarlUlsfark-SWORNConstructs_BossLadyKay.pkg_manifest",
 	"Audio\\SwornWeaponsAudio.bank",
 	"Hell2Modding-SJSON\\Animations\\Z_SwornConstructs_PlayerAnimations.sjson",
+	"Hell2Modding-SJSON\\Animations\\Z_SwornConstructs_MonkSpellAnimations.sjson",
 	"Hell2Modding-SJSON\\Projectiles\\Z_SwornConstructs_PlayerProjectiles.sjson",
 	"Hell2Modding-SJSON\\Units\\Z_SwornConstructs_Enemies.sjson",
 	"Hell2Modding-SJSON\\Obstacles\\Z_SwornConstructs_MapObstacles.sjson",
