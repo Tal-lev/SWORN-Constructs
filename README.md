@@ -54,7 +54,6 @@ https://store.steampowered.com/app/1763250/SWORN/
     <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
         <img src="https://media.githubusercontent.com/media/Tal-lev/SWORN-Constructs/refs/heads/main/images/WirralForest.PNG" alt="WirralForest" width="60%">
      </div>
-- **Safe Pre-Flight Asset Guard:** If you launch Hades II before running `SwornAssetBuilder.exe`, the mod cleanly pauses itself and shows an in-game reminder so vanilla Hades II runs without crashing.
 
 ## Installation (r2modman)
 
