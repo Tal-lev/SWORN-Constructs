@@ -693,6 +693,7 @@ def build_hades2_map(
     shared_staging_dir: Path | None = None,
     skip_props: bool = False,
     skip_pack: bool = False,
+    skip_map_files: bool = False,
 ) -> dict:
     """Full end-to-end deterministic SWORN -> Hades II map pipeline.
 
@@ -772,6 +773,24 @@ def build_hades2_map(
         # Step 5: Pack Terrain + Props into <pkg_name>.pkg + .pkg_manifest inside Active/plugins_data/ (unless caller packs biome once)
         if not skip_pack:
             pack_map_pkg(staging_dir, active_data_dir, pkg_name)
+
+        # Fast path: when .map_text and .thing_bin are pre-shipped with the mod (zero SWORN assets),
+        # skip regenerating map geometry/SGB1 once SWORN terrain tiles are rendered!
+        if skip_map_files:
+            maps_dir = active_data_dir / "Content" / "Maps"
+            map_text_path = maps_dir / f"{room_name}.map_text"
+            thing_bin_path = maps_dir / "bin" / f"{room_name}.thing_bin"
+            if map_text_path.is_file() and thing_bin_path.is_file():
+                return {
+                    "room_name": room_name,
+                    "map_name": map_name,
+                    "pkg_name": pkg_name,
+                    "map_text": str(map_text_path),
+                    "thing_bin": str(thing_bin_path),
+                    "total_things": 0,
+                    "terrain_tiles": len(terrain_things),
+                    "enemy_spawns": 0,
+                }
 
         # Step 6: Assemble Hades II SGB1 v12 Things list!
         things = []

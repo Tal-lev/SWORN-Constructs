@@ -2640,6 +2640,8 @@ def resolve_and_render_objects(
     write_registry: bool = True,
     render_all_recipes: bool = False,
     tileset_name: str = "Wirral",
+    only_keys: list[str] | None = None,
+    generate_water: bool = True,
 ) -> dict:
     """Resolve every SWORN object needed by extracted_map.json (reuse first, create & register if missing).
 
@@ -2656,7 +2658,10 @@ def resolve_and_render_objects(
     objs_reg = reg.setdefault("objects", {})
 
     # Determine canonical object keys needed for this map (or ALL biome recipes in unified per-biome mode!)
-    needed_keys: set[str] = set(KINGSWOOD_OBJECT_RECIPES.keys()) if (render_all_recipes or not ext) else set()
+    if only_keys is not None:
+        needed_keys: set[str] = set(only_keys)
+    else:
+        needed_keys = set(KINGSWOOD_OBJECT_RECIPES.keys()) if (render_all_recipes or not ext) else set()
     if ext.get("exit_portals"):
         for ep in ext["exit_portals"]:
             needed_keys.add(ep["sworn_key"])
@@ -4540,13 +4545,15 @@ def resolve_and_render_objects(
             created.append(key)
 
     # Generate seamlessly looping SWORN animated water caustics & waterfall cascades under Tilesets\<Biome>\Water
-    if sprite_out_dir.parent.parent.name == "Tilesets":
-        staging_root = sprite_out_dir.parent.parent.parent
-    elif sprite_out_dir.parent.name == "SwornMaps":
-        staging_root = sprite_out_dir.parent.parent
-    else:
-        staging_root = sprite_out_dir.parent
-    water_obs_blocks, water_anim_blocks = generate_animated_water_assets(sworn_dir, staging_root, pkg_name, tileset_name=tileset_name)
+    water_obs_blocks, water_anim_blocks = ([], [])
+    if generate_water:
+        if sprite_out_dir.parent.parent.name == "Tilesets":
+            staging_root = sprite_out_dir.parent.parent.parent
+        elif sprite_out_dir.parent.name == "SwornMaps":
+            staging_root = sprite_out_dir.parent.parent
+        else:
+            staging_root = sprite_out_dir.parent
+        water_obs_blocks, water_anim_blocks = generate_animated_water_assets(sworn_dir, staging_root, pkg_name, tileset_name=tileset_name)
 
     if write_registry:
         registry_path.parent.mkdir(parents=True, exist_ok=True)
