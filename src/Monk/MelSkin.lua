@@ -115,8 +115,8 @@ local function isMonkActive()
 end
 
 local menuParams = {
-	OffsetY = -60,
-	ZoomFraction = 0.85,
+	OffsetY = 0,
+	ZoomFraction = 1.2,
 }
 
 melskin.RegisterCustomCharacter("Monk", monkDressData, dressOrder, isMonkActive, menuParams, "Monk_Mesh")
