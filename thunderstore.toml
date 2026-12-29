@@ -6,7 +6,7 @@ schemaVersion = "0.0.1"
 namespace = "JarlUlsfark"
 name = "SWORNConstructs"
 versionNumber = "0.1.2"
-description = "Adds the SWORN Monk with its 4 weapons, 4 spell casts, Daedalus Hammers, and Route Avalon Biome 1 (Wirral Forest). Requires a local copy of SWORN; run SwornAssetBuilder.exe once after install."
+description = "Requires a local copy of SWORN to work. Adds the SWORN Monk with its 4 weapons, 4 spell casts, Daedalus Hammers, and Route Avalon Biome 1 (Wirral Forest)."
 websiteUrl = "https://github.com/Tal-lev/SWORN-Constructs"
 containsNsfwContent = false
 
